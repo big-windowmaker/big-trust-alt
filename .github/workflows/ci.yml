@@ -45,7 +45,8 @@ jobs:
       - name: Pacote (makepkg + namcap)
         run: |
           useradd -m builder
-          cp -r "$GITHUB_WORKSPACE" /home/builder/src && chown -R builder: /home/builder/src
+          cp -R "$GITHUB_WORKSPACE" /home/builder/src && chown -R builder: /home/builder/src
+          # shellcheck disable=SC2016 # quem expande é o shell do builder
           su builder -c 'cd /home/builder/src/pkgbuild && \
             BIG_TRUST_ALT_SOURCE="git+file:///home/builder/src#commit=$(git -C /home/builder/src rev-parse HEAD)" \
             PACKAGER="Big WindowMaker <rruscher@gmail.com>" makepkg --noconfirm -f'

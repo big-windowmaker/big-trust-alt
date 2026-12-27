@@ -5,8 +5,8 @@ from __future__ import annotations
 import contextlib
 import fcntl
 import json
+import logging
 import os
-import sys
 import time
 from collections.abc import Iterator
 from pathlib import Path
@@ -14,6 +14,7 @@ from pathlib import Path
 from .settings import load_settings, write_private
 
 MAX_ENTRIES = 500
+log = logging.getLogger(__name__)
 
 
 def history_path() -> Path:
@@ -43,7 +44,7 @@ def record(name: str, sha256: str, file_format: str, app_id: str, action: str, r
                 fh.write(json.dumps(item) + "\n")
             _trim(path)
     except OSError as exc:
-        print(f"big-trust-alt: history not written: {exc}", file=sys.stderr)
+        log.warning("history not written: %s", exc)
 
 
 def entries() -> list[dict]:

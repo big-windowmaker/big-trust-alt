@@ -113,7 +113,7 @@ def test_history_keeps_names_only(tmp_path):
     assert history.entries() == []
 
 
-def test_history_survives_bad_files(tmp_path, capsys):
+def test_history_survives_bad_files(caplog):
     path = history.history_path()
     path.parent.mkdir(parents=True)
     path.write_bytes(b'\xff\n[1]\nnot json\n{"file": "a.exe"}\n')
@@ -122,7 +122,7 @@ def test_history_survives_bad_files(tmp_path, capsys):
     path.unlink()
     path.mkdir()  # cannot be written
     history.record("b.exe", "", "exe", "", "analyze", "unknown")
-    assert "history not written" in capsys.readouterr().err
+    assert "history not written" in caplog.text
 
 
 def test_history_clear_waits_for_writers():

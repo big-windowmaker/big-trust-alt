@@ -29,6 +29,7 @@ WINDOWS_TYPES = (
     "application/msix",
     "application/appx",
     "application/x-bat",
+    "application/x-powershell",
 )
 LINUX_TYPES = (
     "application/vnd.debian.binary-package",

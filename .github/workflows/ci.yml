@@ -58,8 +58,8 @@ jobs:
         run: ruff check src tests tools
       - name: Metadados
         run: |
-          appstreamcli validate --no-net data/desktop/*.metainfo.xml
-          desktop-file-validate data/desktop/*.desktop
+          appstreamcli validate --no-net build/*.metainfo.xml
+          desktop-file-validate build/*.desktop
       - name: Pacote (makepkg + namcap)
         run: |
           useradd -m builder

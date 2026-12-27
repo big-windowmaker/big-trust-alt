@@ -11,8 +11,7 @@
 4. **AppImage:** integrar ao menu (Gear Lever, se instalado) e ler o `.desktop` interno (squashfs) sem extrair.
 5. **BigStore:** abrir a página do aplicativo quando houver uma interface suportada para isso.
 6. **appimage-creator** como recurso avançado para empacotar programas Linux (não para os do Windows).
-7. Mais idiomas (a estrutura gettext já está pronta).
-8. Testes no KDE Plasma, GNOME e XFCE; teste de instalação real numa VM descartável.
+7. Testes no KDE Plasma, GNOME e XFCE; teste de instalação real numa VM descartável.
 
 **Pendências fora deste repositório:**
 

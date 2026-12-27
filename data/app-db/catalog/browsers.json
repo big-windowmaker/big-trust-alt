@@ -52,8 +52,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -121,16 +120,14 @@
           "id": "chromium",
           "relation": "alternative",
           "note": {
-            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services.",
-            "pt_BR": "Navegador de código aberto que serve de base ao Chrome, Edge e outros, sem serviços do fabricante."
+            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Use the Linux version.",
-          "pt_BR": "Use a versão para Linux."
+          "en": "Use the Linux version."
         }
       },
       "verified": "2026-11-12",
@@ -230,24 +227,21 @@
           "id": "chromium",
           "relation": "alternative",
           "note": {
-            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services.",
-            "pt_BR": "Navegador de código aberto que serve de base ao Chrome, Edge e outros, sem serviços do fabricante."
+            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services."
           }
         },
         {
           "id": "firefox",
           "relation": "alternative",
           "note": {
-            "en": "Independent open-source browser by Mozilla, with its own engine.",
-            "pt_BR": "Navegador independente de código aberto da Mozilla, com motor próprio."
+            "en": "Independent open-source browser by Mozilla, with its own engine."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Use the Linux version.",
-          "pt_BR": "Use a versão para Linux."
+          "en": "Use the Linux version."
         }
       },
       "verified": "2026-11-12",
@@ -288,24 +282,21 @@
           "id": "microsoft-edge",
           "relation": "successor",
           "note": {
-            "en": "Microsoft replaced Internet Explorer with Edge, which has a Linux version.",
-            "pt_BR": "A Microsoft substituiu o Internet Explorer pelo Edge, que tem versão para Linux."
+            "en": "Microsoft replaced Internet Explorer with Edge, which has a Linux version."
           }
         },
         {
           "id": "firefox",
           "relation": "alternative",
           "note": {
-            "en": "Independent open-source browser by Mozilla, with its own engine.",
-            "pt_BR": "Navegador independente de código aberto da Mozilla, com motor próprio."
+            "en": "Independent open-source browser by Mozilla, with its own engine."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Internet Explorer is retired and part of old Windows versions.",
-          "pt_BR": "O Internet Explorer foi aposentado e fazia parte de versões antigas do Windows."
+          "en": "Internet Explorer is retired and part of old Windows versions."
         }
       },
       "verified": "2026-11-12",
@@ -359,8 +350,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -413,8 +403,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -457,8 +446,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -512,8 +500,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -566,8 +553,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -616,8 +602,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -651,16 +636,14 @@
           "id": "zen-browser",
           "relation": "alternative",
           "note": {
-            "en": "Firefox-based browser with a vertical tab layout and workspaces, similar in spirit.",
-            "pt_BR": "Navegador baseado no Firefox com abas verticais e espaços de trabalho, de proposta parecida."
+            "en": "Firefox-based browser with a vertical tab layout and workspaces, similar in spirit."
           }
         },
         {
           "id": "vivaldi",
           "relation": "alternative",
           "note": {
-            "en": "Chromium-based browser with tab stacks and side panels.",
-            "pt_BR": "Navegador baseado no Chromium com pilhas de abas e painéis laterais."
+            "en": "Chromium-based browser with tab stacks and side panels."
           }
         }
       ],
@@ -695,16 +678,14 @@
           "id": "brave",
           "relation": "alternative",
           "note": {
-            "en": "Chromium-based browser with built-in ad and tracker blocking.",
-            "pt_BR": "Navegador baseado no Chromium com bloqueio de anúncios e rastreadores embutido."
+            "en": "Chromium-based browser with built-in ad and tracker blocking."
           }
         },
         {
           "id": "chromium",
           "relation": "alternative",
           "note": {
-            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services.",
-            "pt_BR": "Navegador de código aberto que serve de base ao Chrome, Edge e outros, sem serviços do fabricante."
+            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services."
           }
         }
       ],
@@ -739,16 +720,14 @@
           "id": "brave",
           "relation": "alternative",
           "note": {
-            "en": "Chromium-based browser with built-in ad and tracker blocking.",
-            "pt_BR": "Navegador baseado no Chromium com bloqueio de anúncios e rastreadores embutido."
+            "en": "Chromium-based browser with built-in ad and tracker blocking."
           }
         },
         {
           "id": "chromium",
           "relation": "alternative",
           "note": {
-            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services.",
-            "pt_BR": "Navegador de código aberto que serve de base ao Chrome, Edge e outros, sem serviços do fabricante."
+            "en": "Open-source browser that Chrome, Edge and others are built on, without vendor services."
           }
         }
       ],
@@ -797,8 +776,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -842,8 +820,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -888,8 +865,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -936,8 +912,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -986,8 +961,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",

@@ -51,24 +51,21 @@
           "id": "vscodium",
           "relation": "alternative",
           "note": {
-            "en": "VS Code built from the open-source code, without Microsoft telemetry.",
-            "pt_BR": "VS Code compilado do código aberto, sem a telemetria da Microsoft."
+            "en": "VS Code built from the open-source code, without Microsoft telemetry."
           }
         },
         {
           "id": "code-oss",
           "relation": "alternative",
           "note": {
-            "en": "Microsoft's open-source build of VS Code; its extensions come from Open VSX.",
-            "pt_BR": "A versão de código aberto do VS Code; as extensões dela vêm do Open VSX."
+            "en": "Microsoft's open-source build of VS Code; its extensions come from Open VSX."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -145,8 +142,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -189,16 +185,14 @@
           "id": "vscode",
           "relation": "alternative",
           "note": {
-            "en": "Microsoft's code editor, available natively for Linux.",
-            "pt_BR": "Editor de código da Microsoft, disponível nativamente para Linux."
+            "en": "Microsoft's code editor, available natively for Linux."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -227,31 +221,28 @@
         ]
       },
       "linux": {
-        "website": "https://windsurf.com/download/editor"
+        "website": "https://devin.ai/download"
       },
       "alternatives": [
         {
           "id": "vscode",
           "relation": "alternative",
           "note": {
-            "en": "Microsoft's code editor, available natively for Linux.",
-            "pt_BR": "Editor de código da Microsoft, disponível nativamente para Linux."
+            "en": "Microsoft's code editor, available natively for Linux."
           }
         },
         {
           "id": "vscodium",
           "relation": "alternative",
           "note": {
-            "en": "VS Code built from the open-source code, without Microsoft telemetry.",
-            "pt_BR": "VS Code compilado do código aberto, sem a telemetria da Microsoft."
+            "en": "VS Code built from the open-source code, without Microsoft telemetry."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -293,8 +284,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -341,8 +331,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -379,32 +368,28 @@
           "id": "notepadnext",
           "relation": "alternative",
           "note": {
-            "en": "Cross-platform reimplementation of Notepad++.",
-            "pt_BR": "Reimplementação multiplataforma do Notepad++."
+            "en": "Cross-platform reimplementation of Notepad++."
           }
         },
         {
           "id": "kate",
           "relation": "alternative",
           "note": {
-            "en": "KDE's advanced text editor with tabs, sessions and syntax highlighting.",
-            "pt_BR": "Editor de texto avançado do KDE com abas, sessões e realce de sintaxe."
+            "en": "KDE's advanced text editor with tabs, sessions and syntax highlighting."
           }
         },
         {
           "id": "geany",
           "relation": "alternative",
           "note": {
-            "en": "Light and fast text editor and IDE.",
-            "pt_BR": "Editor de texto e IDE leve e rápido."
+            "en": "Light and fast text editor and IDE."
           }
         }
       ],
       "windows": {
         "wine": "works",
         "note": {
-          "en": "Notepad++ runs in Wine, but the native alternatives integrate better with the system.",
-          "pt_BR": "O Notepad++ roda no Wine, mas as alternativas nativas se integram melhor ao sistema."
+          "en": "Notepad++ runs in Wine, but the native alternatives integrate better with the system."
         }
       },
       "verified": "2026-11-12",
@@ -447,8 +432,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -527,8 +511,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -569,8 +552,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -607,8 +589,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -657,8 +638,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -704,8 +684,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -750,8 +729,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "Git is a native Linux tool and is usually already installed.",
-          "pt_BR": "O Git é uma ferramenta nativa do Linux e normalmente já vem instalado."
+          "en": "Git is a native Linux tool and is usually already installed."
         }
       },
       "verified": "2026-11-12",
@@ -789,8 +767,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -804,8 +781,7 @@
           "id": "desktop-plus",
           "relation": "alternative",
           "note": {
-            "en": "Community version of GitHub Desktop with extra features.",
-            "pt_BR": "Versão da comunidade do GitHub Desktop, com recursos a mais."
+            "en": "Community version of GitHub Desktop with extra features."
           }
         }
       ]
@@ -869,16 +845,14 @@
           "id": "docker",
           "relation": "alternative",
           "note": {
-            "en": "Docker Engine runs natively on Linux, without a virtual machine.",
-            "pt_BR": "O Docker Engine roda nativamente no Linux, sem máquina virtual."
+            "en": "Docker Engine runs natively on Linux, without a virtual machine."
           }
         },
         {
           "id": "podman-desktop",
           "relation": "alternative",
           "note": {
-            "en": "Open-source graphical tool for containers (Podman and Docker).",
-            "pt_BR": "Ferramenta gráfica de código aberto para contêineres (Podman e Docker)."
+            "en": "Open-source graphical tool for containers (Podman and Docker)."
           }
         }
       ],
@@ -954,8 +928,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -998,8 +971,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "Python is already part of BigLinux; use pacman or a virtual environment (python -m venv) for extra packages.",
-          "pt_BR": "O Python já faz parte do BigLinux; use o pacman ou um ambiente virtual (python -m venv) para pacotes extras."
+          "en": "Python is already part of BigLinux; use pacman or a virtual environment (python -m venv) for extra packages."
         }
       },
       "verified": "2026-11-12",
@@ -1043,8 +1015,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "Install the Linux Node.js from the repositories instead.",
-          "pt_BR": "Instale o Node.js para Linux pelos repositórios."
+          "en": "Install the Linux Node.js from the repositories instead."
         }
       },
       "verified": "2026-11-12",
@@ -1095,8 +1066,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1147,8 +1117,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1180,16 +1149,14 @@
           "id": "putty",
           "relation": "alternative",
           "note": {
-            "en": "SSH and Telnet client, native on Linux; the terminal's ssh command also works.",
-            "pt_BR": "Cliente SSH e Telnet, nativo no Linux; o comando ssh do terminal também funciona."
+            "en": "SSH and Telnet client, native on Linux; the terminal's ssh command also works."
           }
         },
         {
           "id": "remmina",
           "relation": "alternative",
           "note": {
-            "en": "Remote desktop client that also handles SSH and SFTP.",
-            "pt_BR": "Cliente de área de trabalho remota que também faz SSH e SFTP."
+            "en": "Remote desktop client that also handles SSH and SFTP."
           }
         }
       ],
@@ -1227,16 +1194,14 @@
           "id": "filezilla",
           "relation": "alternative",
           "note": {
-            "en": "FTP, FTPS and SFTP client with a two-pane interface.",
-            "pt_BR": "Cliente FTP, FTPS e SFTP com interface de dois painéis."
+            "en": "FTP, FTPS and SFTP client with a two-pane interface."
           }
         },
         {
           "id": "dolphin",
           "relation": "alternative",
           "note": {
-            "en": "KDE's file manager opens sftp:// addresses directly.",
-            "pt_BR": "O gerenciador de arquivos do KDE abre endereços sftp:// diretamente."
+            "en": "KDE's file manager opens sftp:// addresses directly."
           }
         }
       ],
@@ -1310,8 +1275,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1357,8 +1321,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1409,8 +1372,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1459,8 +1421,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1505,8 +1466,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1551,8 +1511,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1597,8 +1556,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1643,8 +1601,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1689,8 +1646,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1735,8 +1691,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1775,8 +1730,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1820,8 +1774,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1860,8 +1813,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1898,24 +1850,21 @@
           "id": "rider",
           "relation": "alternative",
           "note": {
-            "en": "Cross-platform .NET and C# IDE by JetBrains.",
-            "pt_BR": "IDE multiplataforma para .NET e C# da JetBrains."
+            "en": "Cross-platform .NET and C# IDE by JetBrains."
           }
         },
         {
           "id": "vscode",
           "relation": "alternative",
           "note": {
-            "en": "Microsoft's code editor, available natively for Linux.",
-            "pt_BR": "Editor de código da Microsoft, disponível nativamente para Linux."
+            "en": "Microsoft's code editor, available natively for Linux."
           }
         },
         {
           "id": "qtcreator",
           "relation": "alternative",
           "note": {
-            "en": "C and C++ IDE with CMake support.",
-            "pt_BR": "IDE para C e C++ com suporte a CMake."
+            "en": "C and C++ IDE with CMake support."
           }
         }
       ],
@@ -1989,8 +1938,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2034,8 +1982,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2081,8 +2028,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2120,8 +2066,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2153,16 +2098,14 @@
           "id": "meld",
           "relation": "alternative",
           "note": {
-            "en": "Visual diff and merge tool for files and folders.",
-            "pt_BR": "Ferramenta visual de comparação e mesclagem de arquivos e pastas."
+            "en": "Visual diff and merge tool for files and folders."
           }
         },
         {
           "id": "kdiff3",
           "relation": "alternative",
           "note": {
-            "en": "Compares and merges up to three files or folders.",
-            "pt_BR": "Compara e mescla até três arquivos ou pastas."
+            "en": "Compares and merges up to three files or folders."
           }
         }
       ],
@@ -2210,8 +2153,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2281,8 +2223,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2314,16 +2255,14 @@
           "id": "vscode",
           "relation": "alternative",
           "note": {
-            "en": "Microsoft's code editor, available natively for Linux.",
-            "pt_BR": "Editor de código da Microsoft, disponível nativamente para Linux."
+            "en": "Microsoft's code editor, available natively for Linux."
           }
         },
         {
           "id": "vscodium",
           "relation": "alternative",
           "note": {
-            "en": "VS Code built from the open-source code, without Microsoft telemetry.",
-            "pt_BR": "VS Code compilado do código aberto, sem a telemetria da Microsoft."
+            "en": "VS Code built from the open-source code, without Microsoft telemetry."
           }
         }
       ],
@@ -2331,8 +2270,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "Brackets is no longer actively maintained.",
-        "pt_BR": "O Brackets não é mais mantido ativamente."
+        "en": "Brackets is no longer actively maintained."
       },
       "verified": "2026-11-12",
       "provenance": [

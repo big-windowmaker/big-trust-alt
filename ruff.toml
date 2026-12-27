@@ -34,5 +34,3 @@ ignore = [
 
 [lint.per-file-ignores]
 "tests/*" = ["S", "B", "E501"]
-"tools/pt_BR.py" = ["E501"]
-"tools/update_po.py" = ["E501"]

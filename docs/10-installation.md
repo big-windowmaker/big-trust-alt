@@ -30,7 +30,7 @@ O pacote roda `make build` (traduções), `make check` (catálogo + testes) e `m
 | `/usr/share/applications/io.github.big_windowmaker.BigTrustAlt.desktop` | tipos que o programa analisa declarados, sem padrão gravado |
 | `/usr/share/metainfo/…metainfo.xml` | AppStream (validado com `appstreamcli`) |
 | `/usr/share/icons/hicolor/{scalable,symbolic}/apps/` | ícones |
-| `/usr/share/locale/pt_BR/LC_MESSAGES/big-trust-alt.mo` | tradução |
+| `/usr/share/locale/*/LC_MESSAGES/big-trust-alt.mo` | traduções (29 idiomas) |
 
 **Validado em 12/11/2026:**
 

@@ -25,7 +25,7 @@
 | `match.packages` | nome do pacote `.deb/.rpm/.pkg.tar` ou ID Flatpak |
 | `match.formats` | restringe a quais formatos a entrada se aplica |
 | `linux.packages` / `flatpak` / `desktop` / `website` / `instructions` / `steam` | o mesmo programa no Linux |
-| `alternatives[]` | `successor`, `alternative`, `web`, `launcher`, com nota em en/pt_BR explicando a diferença |
+| `alternatives[]` | `successor`, `alternative`, `web`, `launcher`, com nota em inglês explicando a diferença, traduzida em `po/` |
 | `windows.wine` | works, partial, unsupported, unknown, not-needed |
 | `message` | casos especiais (antivírus, drivers, runtimes) |
 | `verified`, `provenance` | data da última conferência e de onde vieram os dados |

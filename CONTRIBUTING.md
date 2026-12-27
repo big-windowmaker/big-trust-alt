@@ -6,7 +6,7 @@
 2. Siga o esquema em [docs/04-app-database.md](docs/04-app-database.md):
    - globs sobre o nome **normalizado** (`"Firefox Setup 133.0.exe"` → `"firefox setup 133 0"`);
    - pacotes e IDs Flatpak que **existem hoje** (`pacman -Si`, `flatpak remote-info flathub ID`, página do AUR);
-   - alternativas com uma nota honesta da diferença, em en e pt_BR.
+   - alternativas com uma nota honesta da diferença, em inglês (`en`); as traduções ficam em `po/`.
 3. Acrescente nomes reais de instaladores em `tests/fixtures/catalog_samples.json`.
 4. `make check`.
 
@@ -19,7 +19,8 @@ Nunca invente um pacote, uma versão ou um link.
 - **O resolvedor não instala nem executa.**
 - Comandos sempre como lista de argumentos; nunca `shell=True`.
 - Nada de rede ou trabalho pesado na thread da interface.
-- Todo texto visível passa por `_()`. Depois rode `python3 tools/update_po.py`, que atualiza o `.pot` e o `pt_BR.po` a partir de `tools/pt_BR.py`.
+- Todo texto visível passa por `_()`. Depois rode `python3 tools/update_po.py`: ele junta os textos do programa, do menu, da página na loja e das notas do catálogo no `.pot`, atualiza os `po/*.po` e diz o que falta traduzir.
+- Uma contagem não vira frase ("Arquivos abertos: {n}"), para não depender do plural de cada idioma.
 - `make check`, `ruff check .` e `ruff format .` antes do PR.
 
 ## Testar a interface

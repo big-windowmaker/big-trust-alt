@@ -41,32 +41,28 @@
           "id": "peazip",
           "relation": "alternative",
           "note": {
-            "en": "Cross-platform archiver with a WinRAR/7-Zip style interface.",
-            "pt_BR": "Compactador multiplataforma com interface no estilo do WinRAR/7-Zip."
+            "en": "Cross-platform archiver with a WinRAR/7-Zip style interface."
           }
         },
         {
           "id": "ark",
           "relation": "alternative",
           "note": {
-            "en": "KDE archive manager: zip, 7z, rar (extract), tar and more.",
-            "pt_BR": "Gerenciador de arquivos compactados do KDE: zip, 7z, rar (extração), tar e outros."
+            "en": "KDE archive manager: zip, 7z, rar (extract), tar and more."
           }
         },
         {
           "id": "file-roller",
           "relation": "alternative",
           "note": {
-            "en": "GNOME archive manager for zip, 7z, tar and more.",
-            "pt_BR": "Gerenciador de arquivos compactados do GNOME para zip, 7z, tar e outros."
+            "en": "GNOME archive manager for zip, 7z, tar and more."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "7-Zip has an official Linux command-line version (7z); graphical managers handle .7z too.",
-          "pt_BR": "O 7-Zip tem versão oficial de linha de comando para Linux (7z); os gerenciadores gráficos também abrem .7z."
+          "en": "7-Zip has an official Linux command-line version (7z); graphical managers handle .7z too."
         }
       },
       "verified": "2026-11-12",
@@ -112,32 +108,28 @@
           "id": "peazip",
           "relation": "alternative",
           "note": {
-            "en": "Cross-platform archiver with a WinRAR/7-Zip style interface.",
-            "pt_BR": "Compactador multiplataforma com interface no estilo do WinRAR/7-Zip."
+            "en": "Cross-platform archiver with a WinRAR/7-Zip style interface."
           }
         },
         {
           "id": "ark",
           "relation": "alternative",
           "note": {
-            "en": "KDE archive manager: zip, 7z, rar (extract), tar and more.",
-            "pt_BR": "Gerenciador de arquivos compactados do KDE: zip, 7z, rar (extração), tar e outros."
+            "en": "KDE archive manager: zip, 7z, rar (extract), tar and more."
           }
         },
         {
           "id": "file-roller",
           "relation": "alternative",
           "note": {
-            "en": "GNOME archive manager for zip, 7z, tar and more.",
-            "pt_BR": "Gerenciador de arquivos compactados do GNOME para zip, 7z, tar e outros."
+            "en": "GNOME archive manager for zip, 7z, tar and more."
           }
         }
       ],
       "windows": {
         "wine": "partial",
         "note": {
-          "en": "RARLAB offers rar/unrar for Linux on the command line; graphical archivers use them to open .rar files.",
-          "pt_BR": "A RARLAB oferece rar/unrar para Linux na linha de comando; os compactadores gráficos os usam para abrir .rar."
+          "en": "RARLAB offers rar/unrar for Linux on the command line; graphical archivers use them to open .rar files."
         }
       },
       "verified": "2026-11-12",
@@ -171,24 +163,21 @@
           "id": "ark",
           "relation": "alternative",
           "note": {
-            "en": "KDE archive manager: zip, 7z, rar (extract), tar and more.",
-            "pt_BR": "Gerenciador de arquivos compactados do KDE: zip, 7z, rar (extração), tar e outros."
+            "en": "KDE archive manager: zip, 7z, rar (extract), tar and more."
           }
         },
         {
           "id": "file-roller",
           "relation": "alternative",
           "note": {
-            "en": "GNOME archive manager for zip, 7z, tar and more.",
-            "pt_BR": "Gerenciador de arquivos compactados do GNOME para zip, 7z, tar e outros."
+            "en": "GNOME archive manager for zip, 7z, tar and more."
           }
         },
         {
           "id": "peazip",
           "relation": "alternative",
           "note": {
-            "en": "Cross-platform archiver with a WinRAR/7-Zip style interface.",
-            "pt_BR": "Compactador multiplataforma com interface no estilo do WinRAR/7-Zip."
+            "en": "Cross-platform archiver with a WinRAR/7-Zip style interface."
           }
         }
       ],
@@ -236,8 +225,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -356,16 +344,14 @@
           "id": "rustdesk",
           "relation": "alternative",
           "note": {
-            "en": "Open-source remote support tool, similar to TeamViewer and AnyDesk.",
-            "pt_BR": "Ferramenta de suporte remoto de código aberto, semelhante ao TeamViewer e ao AnyDesk."
+            "en": "Open-source remote support tool, similar to TeamViewer and AnyDesk."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -418,16 +404,14 @@
           "id": "rustdesk",
           "relation": "alternative",
           "note": {
-            "en": "Open-source remote support tool, similar to TeamViewer and AnyDesk.",
-            "pt_BR": "Ferramenta de suporte remoto de código aberto, semelhante ao TeamViewer e ao AnyDesk."
+            "en": "Open-source remote support tool, similar to TeamViewer and AnyDesk."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -478,8 +462,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -548,24 +531,21 @@
           "id": "albert",
           "relation": "alternative",
           "note": {
-            "en": "Keyboard launcher, similar to PowerToys Run.",
-            "pt_BR": "Lançador por teclado, semelhante ao PowerToys Run."
+            "en": "Keyboard launcher, similar to PowerToys Run."
           }
         },
         {
           "id": "eyedropper",
           "relation": "alternative",
           "note": {
-            "en": "Color picker, similar to the PowerToys Color Picker.",
-            "pt_BR": "Seletor de cores, semelhante ao Color Picker do PowerToys."
+            "en": "Color picker, similar to the PowerToys Color Picker."
           }
         },
         {
           "id": "krename",
           "relation": "alternative",
           "note": {
-            "en": "Batch file renamer, similar to PowerRename.",
-            "pt_BR": "Renomeador de arquivos em lote, semelhante ao PowerRename."
+            "en": "Batch file renamer, similar to PowerRename."
           }
         }
       ],
@@ -573,8 +553,7 @@
         "wine": "unsupported"
       },
       "message": {
-        "en": "PowerToys is Windows-only. Many of its features (window snapping, launcher, shortcuts) are built into Linux desktops.",
-        "pt_BR": "O PowerToys é exclusivo do Windows. Muitos recursos dele (encaixe de janelas, lançador, atalhos) já vêm nos ambientes Linux."
+        "en": "PowerToys is Windows-only. Many of its features (window snapping, launcher, shortcuts) are built into Linux desktops."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -687,8 +666,7 @@
           "id": "bleachbit",
           "relation": "alternative",
           "note": {
-            "en": "Frees disk space by removing caches and temporary files.",
-            "pt_BR": "Libera espaço em disco removendo caches e arquivos temporários."
+            "en": "Frees disk space by removing caches and temporary files."
           }
         }
       ],
@@ -696,8 +674,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "Linux has no registry to clean; BleachBit removes caches and temporary files.",
-        "pt_BR": "O Linux não tem registro para limpar; o BleachBit remove caches e arquivos temporários."
+        "en": "Linux has no registry to clean; BleachBit removes caches and temporary files."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -739,8 +716,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -773,16 +749,14 @@
           "id": "cpu-x",
           "relation": "alternative",
           "note": {
-            "en": "Shows CPU, motherboard, memory and GPU details, like CPU-Z.",
-            "pt_BR": "Mostra detalhes de CPU, placa-mãe, memória e GPU, como o CPU-Z."
+            "en": "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
           }
         },
         {
           "id": "hardinfo2",
           "relation": "alternative",
           "note": {
-            "en": "System information and benchmark tool.",
-            "pt_BR": "Ferramenta de informações do sistema e benchmark."
+            "en": "System information and benchmark tool."
           }
         }
       ],
@@ -817,16 +791,14 @@
           "id": "cpu-x",
           "relation": "alternative",
           "note": {
-            "en": "Shows CPU, motherboard, memory and GPU details, like CPU-Z.",
-            "pt_BR": "Mostra detalhes de CPU, placa-mãe, memória e GPU, como o CPU-Z."
+            "en": "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
           }
         },
         {
           "id": "hardinfo2",
           "relation": "alternative",
           "note": {
-            "en": "System information and benchmark tool.",
-            "pt_BR": "Ferramenta de informações do sistema e benchmark."
+            "en": "System information and benchmark tool."
           }
         }
       ],
@@ -918,16 +890,14 @@
           "id": "filelight",
           "relation": "alternative",
           "note": {
-            "en": "KDE disk usage analyzer with a ring chart.",
-            "pt_BR": "Analisador de uso de disco do KDE com gráfico em anéis."
+            "en": "KDE disk usage analyzer with a ring chart."
           }
         },
         {
           "id": "baobab",
           "relation": "alternative",
           "note": {
-            "en": "GNOME disk usage analyzer.",
-            "pt_BR": "Analisador de uso de disco do GNOME."
+            "en": "GNOME disk usage analyzer."
           }
         }
       ],
@@ -962,16 +932,14 @@
           "id": "filelight",
           "relation": "alternative",
           "note": {
-            "en": "KDE disk usage analyzer with a ring chart.",
-            "pt_BR": "Analisador de uso de disco do KDE com gráfico em anéis."
+            "en": "KDE disk usage analyzer with a ring chart."
           }
         },
         {
           "id": "baobab",
           "relation": "alternative",
           "note": {
-            "en": "GNOME disk usage analyzer.",
-            "pt_BR": "Analisador de uso de disco do GNOME."
+            "en": "GNOME disk usage analyzer."
           }
         }
       ],
@@ -1071,16 +1039,14 @@
           "id": "redshift",
           "relation": "alternative",
           "note": {
-            "en": "Adjusts screen color temperature by time of day (X11).",
-            "pt_BR": "Ajusta a temperatura de cor da tela conforme o horário (X11)."
+            "en": "Adjusts screen color temperature by time of day (X11)."
           }
         },
         {
           "id": "gammastep",
           "relation": "alternative",
           "note": {
-            "en": "Screen color temperature tool that also works on Wayland.",
-            "pt_BR": "Ferramenta de temperatura de cor da tela que também funciona no Wayland."
+            "en": "Screen color temperature tool that also works on Wayland."
           }
         }
       ],
@@ -1088,8 +1054,7 @@
         "wine": "unsupported"
       },
       "message": {
-        "en": "KDE Plasma and GNOME include a built-in night light in the display settings.",
-        "pt_BR": "O KDE Plasma e o GNOME já trazem luz noturna nas configurações de tela."
+        "en": "KDE Plasma and GNOME include a built-in night light in the display settings."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -1178,24 +1143,21 @@
           "id": "impression",
           "relation": "alternative",
           "note": {
-            "en": "Writes disk images (ISO) to USB drives.",
-            "pt_BR": "Grava imagens de disco (ISO) em pendrives."
+            "en": "Writes disk images (ISO) to USB drives."
           }
         },
         {
           "id": "isoimagewriter",
           "relation": "alternative",
           "note": {
-            "en": "KDE tool to write ISO images to USB drives.",
-            "pt_BR": "Ferramenta do KDE para gravar imagens ISO em pendrives."
+            "en": "KDE tool to write ISO images to USB drives."
           }
         },
         {
           "id": "ventoy",
           "relation": "alternative",
           "note": {
-            "en": "Prepares a USB drive that boots many ISO files.",
-            "pt_BR": "Prepara um pendrive que inicia vários arquivos ISO."
+            "en": "Prepares a USB drive that boots many ISO files."
           }
         }
       ],
@@ -1239,16 +1201,14 @@
           "id": "impression",
           "relation": "alternative",
           "note": {
-            "en": "Writes disk images (ISO) to USB drives.",
-            "pt_BR": "Grava imagens de disco (ISO) em pendrives."
+            "en": "Writes disk images (ISO) to USB drives."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1291,8 +1251,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1426,8 +1385,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1466,24 +1424,21 @@
           "id": "virt-manager",
           "relation": "alternative",
           "note": {
-            "en": "Full virtual machine manager based on KVM/QEMU.",
-            "pt_BR": "Gerenciador completo de máquinas virtuais baseado em KVM/QEMU."
+            "en": "Full virtual machine manager based on KVM/QEMU."
           }
         },
         {
           "id": "gnome-boxes",
           "relation": "alternative",
           "note": {
-            "en": "Simple app to create and run virtual machines.",
-            "pt_BR": "Aplicativo simples para criar e usar máquinas virtuais."
+            "en": "Simple app to create and run virtual machines."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1593,8 +1548,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1632,16 +1586,14 @@
           "id": "kio-gdrive",
           "relation": "alternative",
           "note": {
-            "en": "Shows Google Drive inside KDE's file manager (Dolphin).",
-            "pt_BR": "Mostra o Google Drive dentro do gerenciador de arquivos do KDE (Dolphin)."
+            "en": "Shows Google Drive inside KDE's file manager (Dolphin)."
           }
         },
         {
           "id": "rclone",
           "relation": "alternative",
           "note": {
-            "en": "Command-line sync and mount tool for Google Drive and many other clouds.",
-            "pt_BR": "Ferramenta de linha de comando para sincronizar e montar Google Drive e outras nuvens."
+            "en": "Command-line sync and mount tool for Google Drive and many other clouds."
           }
         }
       ],
@@ -1733,16 +1685,14 @@
           "id": "onedrive-abraunegg",
           "relation": "alternative",
           "note": {
-            "en": "Unofficial OneDrive sync client for Linux.",
-            "pt_BR": "Cliente não oficial de sincronização do OneDrive para Linux."
+            "en": "Unofficial OneDrive sync client for Linux."
           }
         },
         {
           "id": "rclone",
           "relation": "alternative",
           "note": {
-            "en": "Can sync and mount OneDrive from the command line.",
-            "pt_BR": "Sincroniza e monta o OneDrive pela linha de comando."
+            "en": "Can sync and mount OneDrive from the command line."
           }
         }
       ],
@@ -1819,8 +1769,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1869,8 +1818,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1908,8 +1856,7 @@
           "id": "rclone",
           "relation": "alternative",
           "note": {
-            "en": "Supports Proton Drive from the command line.",
-            "pt_BR": "Suporta o Proton Drive pela linha de comando."
+            "en": "Supports Proton Drive from the command line."
           }
         }
       ],
@@ -1957,8 +1904,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2008,8 +1954,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2077,24 +2022,21 @@
           "id": "qbittorrent",
           "relation": "alternative",
           "note": {
-            "en": "Ad-free open-source BitTorrent client.",
-            "pt_BR": "Cliente BitTorrent de código aberto e sem anúncios."
+            "en": "Ad-free open-source BitTorrent client."
           }
         },
         {
           "id": "transmission",
           "relation": "alternative",
           "note": {
-            "en": "Simple, lightweight BitTorrent client.",
-            "pt_BR": "Cliente BitTorrent simples e leve."
+            "en": "Simple, lightweight BitTorrent client."
           }
         },
         {
           "id": "ktorrent",
           "relation": "alternative",
           "note": {
-            "en": "KDE BitTorrent client.",
-            "pt_BR": "Cliente BitTorrent do KDE."
+            "en": "KDE BitTorrent client."
           }
         }
       ],
@@ -2133,24 +2075,21 @@
           "id": "qbittorrent",
           "relation": "alternative",
           "note": {
-            "en": "Ad-free open-source BitTorrent client.",
-            "pt_BR": "Cliente BitTorrent de código aberto e sem anúncios."
+            "en": "Ad-free open-source BitTorrent client."
           }
         },
         {
           "id": "transmission",
           "relation": "alternative",
           "note": {
-            "en": "Simple, lightweight BitTorrent client.",
-            "pt_BR": "Cliente BitTorrent simples e leve."
+            "en": "Simple, lightweight BitTorrent client."
           }
         },
         {
           "id": "ktorrent",
           "relation": "alternative",
           "note": {
-            "en": "KDE BitTorrent client.",
-            "pt_BR": "Cliente BitTorrent do KDE."
+            "en": "KDE BitTorrent client."
           }
         }
       ],
@@ -2198,8 +2137,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -2237,24 +2175,21 @@
           "id": "gnome-boxes",
           "relation": "alternative",
           "note": {
-            "en": "Simple app to create and run virtual machines.",
-            "pt_BR": "Aplicativo simples para criar e usar máquinas virtuais."
+            "en": "Simple app to create and run virtual machines."
           }
         },
         {
           "id": "virt-manager",
           "relation": "alternative",
           "note": {
-            "en": "Full virtual machine manager based on KVM/QEMU.",
-            "pt_BR": "Gerenciador completo de máquinas virtuais baseado em KVM/QEMU."
+            "en": "Full virtual machine manager based on KVM/QEMU."
           }
         },
         {
           "id": "virtualbox",
           "relation": "alternative",
           "note": {
-            "en": "Oracle's virtual machine program, also available for Linux.",
-            "pt_BR": "Programa de máquinas virtuais da Oracle, também disponível para Linux."
+            "en": "Oracle's virtual machine program, also available for Linux."
           }
         }
       ],
@@ -2262,8 +2197,7 @@
         "wine": "unsupported"
       },
       "message": {
-        "en": "To use Windows alongside BigLinux, install it in a virtual machine (GNOME Boxes, virt-manager or VirtualBox).",
-        "pt_BR": "Para usar o Windows junto com o BigLinux, instale-o em uma máquina virtual (GNOME Boxes, virt-manager ou VirtualBox)."
+        "en": "To use Windows alongside BigLinux, install it in a virtual machine (GNOME Boxes, virt-manager or VirtualBox)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -2293,13 +2227,11 @@
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Drivers cannot be installed through Wine.",
-          "pt_BR": "Drivers não podem ser instalados pelo Wine."
+          "en": "Drivers cannot be installed through Wine."
         }
       },
       "message": {
-        "en": "NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver with the BigLinux Driver Manager.",
-        "pt_BR": "O driver da NVIDIA para Windows não funciona no Linux. Instale o driver NVIDIA pelo Gerenciador de Drivers do BigLinux."
+        "en": "NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver with the BigLinux Driver Manager."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -2310,8 +2242,7 @@
           "id": "biglinux-driver-manager",
           "relation": "alternative",
           "note": {
-            "en": "Installs and switches the right driver for your hardware.",
-            "pt_BR": "Instala e troca o driver certo para o seu hardware."
+            "en": "Installs and switches the right driver for your hardware."
           }
         }
       ]
@@ -2338,13 +2269,11 @@
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Drivers cannot be installed through Wine.",
-          "pt_BR": "Drivers não podem ser instalados pelo Wine."
+          "en": "Drivers cannot be installed through Wine."
         }
       },
       "message": {
-        "en": "AMD graphics drivers are already part of the Linux kernel and Mesa; nothing needs to be installed.",
-        "pt_BR": "Os drivers gráficos da AMD já fazem parte do kernel Linux e do Mesa; não é preciso instalar nada."
+        "en": "AMD graphics drivers are already part of the Linux kernel and Mesa; nothing needs to be installed."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -2385,13 +2314,11 @@
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Drivers cannot be installed through Wine.",
-          "pt_BR": "Drivers não podem ser instalados pelo Wine."
+          "en": "Drivers cannot be installed through Wine."
         }
       },
       "message": {
-        "en": "Windows drivers do not work on Linux. Most hardware is supported by the kernel; for the rest use the BigLinux Driver Manager or the package manager.",
-        "pt_BR": "Drivers do Windows não funcionam no Linux. A maior parte do hardware é suportada pelo kernel; para o resto, use o Gerenciador de Drivers do BigLinux ou o gerenciador de pacotes."
+        "en": "Windows drivers do not work on Linux. Most hardware is supported by the kernel; for the rest use the BigLinux Driver Manager or the package manager."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -2424,16 +2351,14 @@
           "id": "razergenie",
           "relation": "alternative",
           "note": {
-            "en": "Configures Razer devices using OpenRazer.",
-            "pt_BR": "Configura dispositivos Razer usando o OpenRazer."
+            "en": "Configures Razer devices using OpenRazer."
           }
         },
         {
           "id": "openrgb",
           "relation": "alternative",
           "note": {
-            "en": "Controls RGB lighting of many brands.",
-            "pt_BR": "Controla a iluminação RGB de várias marcas."
+            "en": "Controls RGB lighting of many brands."
           }
         }
       ],
@@ -2511,8 +2436,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",

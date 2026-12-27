@@ -10,7 +10,7 @@ from builders import build_pe
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
+from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
 from big_trust_alt import detectors  # noqa: E402
 from big_trust_alt.core import history  # noqa: E402
@@ -148,7 +148,10 @@ def test_run_waits_for_consent(win, write):
     assert not dialog.get_response_enabled("run")
     dialog.make_exec.set_active(True)
     assert dialog.get_response_enabled("run")
-    assert isinstance(dialog, Adw.AlertDialog)
+    signed = write("a.exe", build_pe({}, signed=True))
+    dialog = RunDialog(win, Option(kind=OptionKind.RUN_WINE, relation=Relation.COMPATIBILITY, app_id="", title="x",
+                                   target=signed, command=["wine", signed]), detectors.analyze_file(signed))
+    assert "not verified" in dialog.get_body()
 
 
 def test_broken_mimeapps_disables_the_switch(win):

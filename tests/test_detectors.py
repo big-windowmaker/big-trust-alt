@@ -437,3 +437,27 @@ def test_long_script_says_so(write):
 
 def test_package_disguised_as_document(write):
     assert analyze_file(write("fatura.pdf", build_deb("x"))).has("disguised-executable")
+
+
+def test_link_swapped_in_is_refused(write, tmp_path, monkeypatch):
+    link = tmp_path / "link"
+    link.symlink_to(write("real.exe", build_pe({})))
+    monkeypatch.setattr(os.path, "realpath", lambda path, **_kw: path)
+    assert analyze_file(str(link)).error == "unreadable"
+
+
+def test_elf_string_table_beyond_file(write):
+    data = bytearray(build_appimage())
+    (table,) = struct.unpack_from("<Q", data, 0x28)
+    struct.pack_into("<Q", data, table + 64 + 32, 1 << 40)  # sh_size of .shstrtab
+    assert "appimage.update" not in analyze_file(write("a.AppImage", bytes(data))).metadata
+
+
+def test_long_zip_list_is_refused(write, monkeypatch):
+    monkeypatch.setattr(archive, "MAX_READ", 200)
+    assert analyze_file(write("a.jar", build_jar("App"))).format == "jar"
+    buf = io.BytesIO(build_jar("App"))
+    with zipfile.ZipFile(buf, "a") as zf:
+        for n in range(9):
+            zf.writestr(f"class{n}", b"")
+    assert analyze_file(write("b.jar", buf.getvalue())).has("damaged")

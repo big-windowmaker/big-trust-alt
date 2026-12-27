@@ -304,3 +304,12 @@ def test_choice_without_candidate_stands(catalog, write):
     report = analyze_file(write("setup.exe", build_pe({})))
     a = Resolver(catalog, FakeSystem(**FULL), Preferences()).analyze(report, chosen="gimp")
     assert a.entry_id == "gimp"
+
+
+@pytest.mark.parametrize("maintainer,out_of_date", [("someone", True), ("", False)])
+def test_neglected_aur_package_is_never_recommended(catalog, write, maintainer, out_of_date):
+    aur = FakeAur()
+    aur.info = lambda names: {n: providers.AurPackage(n, "1", 1, 0.1, maintainer, out_of_date, "") for n in names}
+    a = resolve(catalog, write("ChromeSetup.exe", build_pe({})), aur=aur, flatpak=FakeFlatpak(), repos=FakeRepos())
+    assert any(o.kind == OptionKind.INSTALL_AUR and o.experimental for o in a.options)
+    assert a.recommended.kind != OptionKind.INSTALL_AUR

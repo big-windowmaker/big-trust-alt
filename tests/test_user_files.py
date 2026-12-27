@@ -50,12 +50,14 @@ def test_unreadable_mimeapps_is_kept(content):
 def test_mimeapps_link_and_comments_kept(tmp_path):
     real = tmp_path / "dotfiles-mimeapps"
     real.write_text("# mine\n[Default Applications]\n# editor\ntext/plain=kate.desktop;\n")
+    real.chmod(0o640)
     path = mime.mimeapps_path()
     path.parent.mkdir(parents=True)
     path.symlink_to(real)
     mime.associate()
     mime.dissociate()
     text = real.read_text()
+    assert real.stat().st_mode & 0o777 == 0o640
     assert path.is_symlink() and "# mine" in text and "# editor" in text and "text/plain=kate.desktop;" in text
 
 

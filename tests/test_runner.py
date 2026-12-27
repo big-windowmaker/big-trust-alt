@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -201,3 +202,15 @@ def test_file_name_is_no_shell_code_in_terminal(stub, write, launches, monkeypat
     runner.run_original(_option(OptionKind.RUN_NATIVE, path, [path]), analyze_file(path), False, True)
     # After "--" the script passes the arguments on as they are; after "-e" they are a shell line.
     assert launches == [["big-wm-terminal", "--", path]]
+
+
+def test_launched_program_ignores_download_folder(stub, tmp_path, monkeypatch):
+    out = tmp_path / "out"
+    stub("tool", f'echo "$PWD|$PYTHONPATH" > {out}.new; mv {out}.new {out}')
+    monkeypatch.setenv("HOME", str(tmp_path / "bin"))
+    monkeypatch.setenv("PYTHONPATH", "src")
+    runner.launch_detached(["tool"])
+    end = time.monotonic() + 5
+    while not out.exists() and time.monotonic() < end:
+        time.sleep(0.01)
+    assert out.read_text() == f"{tmp_path / 'bin'}|\n"

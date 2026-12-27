@@ -299,7 +299,7 @@ class ResultPage:
         meta = {k: v for k, v in r.metadata.items() if not k.endswith(("Copyright",))}
         text = "\n".join(
             [
-                "### Big Trust Alt — wrong or missing match",
+                "### Big Trust Alt: wrong or missing match",
                 f"- file name: `{visible(r.name)}`",
                 f"- format: {r.format} · {r.architecture}",
                 f"- sha256: {r.identity.sha256 if r.identity else '?'}",

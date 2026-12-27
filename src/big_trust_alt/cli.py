@@ -104,7 +104,7 @@ def _analyze(path: str, as_json: bool, offline: bool) -> int:
         say(f"  {_('Downloaded from')}: {report.origin_url}")
     say(
         f"  {_('Identification')}: {level_text(analysis.level)}"
-        + (f" — {analysis.candidates[0].name}" if analysis.candidates and analysis.entry_id else "")
+        + (f" · {analysis.candidates[0].name}" if analysis.candidates and analysis.entry_id else "")
     )
     if analysis.level.value == "ambiguous":
         for c in analysis.candidates[:3]:
@@ -115,7 +115,7 @@ def _analyze(path: str, as_json: bool, offline: bool) -> int:
         say(f"  {analysis.message}")
     if analysis.recommended:
         r = analysis.recommended
-        say(f"  {_('Recommended')}: {r.title} — {r.source_label}")
+        say(f"  {_('Recommended')}: {r.title} · {r.source_label}")
     for o in analysis.options:
         state = "" if o.available else f"  ({o.unavailable_reason})"
         say(f"   - {relation_text(o.relation)}: {o.title} · {o.source_label}{state}")

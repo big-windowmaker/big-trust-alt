@@ -53,9 +53,9 @@ big-trust-alt --search photoshop
 DiscordSetup.exe
   Type: Windows installer · x86
   SHA-256: ac228f28664041bed106873a8cccc460fb24d14d2545004bb283f95078665b31
-  Identification: Confirmed match — Discord
+  Identification: Confirmed match · Discord
   [warning] No digital signature.
-  Recommended: Discord — BigLinux repositories (extra)
+  Recommended: Discord · BigLinux repositories (extra)
    - Same program: Discord · BigLinux repositories (extra)
    - Same program: Discord · Flathub
    - Same program: Discord · Official website

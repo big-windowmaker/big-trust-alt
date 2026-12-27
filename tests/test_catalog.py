@@ -85,9 +85,6 @@ def test_overlay_invalid_is_ignored(tmp_path, monkeypatch):
 
 
 def test_shipped_catalog_is_valid():
-    files = sorted((ROOT / "data/app-db/catalog").glob("*.json"))
-    if not files:
-        pytest.skip("catalog not generated yet")
     cat = catalog_mod.load(use_overlay=False)
     assert len(cat) > 100
 

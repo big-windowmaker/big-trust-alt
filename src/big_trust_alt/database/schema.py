@@ -95,7 +95,7 @@ ID_RE = re.compile(r"[a-z0-9][a-z0-9.+-]{0,63}")
 PKG_RE = re.compile(r"[a-z0-9@_+][a-z0-9@._+-]{0,127}")
 FLATPAK_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}")
 DESKTOP_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.desktop")
-# Globs are matched against the normalized file name (see matcher.normalize):
+# Globs are matched against the normalized file name (see normalize.normalize_filename):
 # lowercase letters, digits, single spaces and the wildcards * and ?.
 GLOB_RE = re.compile(r"(?:[a-z0-9 *?+]|\[0-9\]){2,64}")
 TEXT_RE = re.compile(r"[^\x00-\x1f\x7f]{1,160}")

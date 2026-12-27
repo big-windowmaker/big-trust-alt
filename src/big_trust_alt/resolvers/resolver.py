@@ -352,7 +352,7 @@ class Resolver:
                 )
             )
 
-        if report.platform == Platform.WINDOWS and fmt in WINDOWS_FORMATS and report.format != "dos":
+        if report.platform == Platform.WINDOWS and fmt in WINDOWS_FORMATS:
             if report.metadata.get("pe.type") == "dll":
                 return opts
             if report.declared_extension == ".ps1":

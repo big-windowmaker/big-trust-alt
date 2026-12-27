@@ -282,6 +282,32 @@ def test_answers_stay_until_closed(win, write, monkeypatch):
     assert not page.answer.get_revealed()
 
 
+def test_refusal_names_the_file_left_behind(win, write):
+    path = write("a.exe", build_pe({}))
+    win.analyze(path)
+    until(lambda: titles(win) == ["Result"])
+    option = Option(kind=OptionKind.RUN_WINE, relation=Relation.ORIGINAL, app_id="", title="x", target="x")
+    refused = runner.Result(runner.Outcome.REFUSED, "It changed.")
+    win.hand_over(option, detectors.analyze_file(path), lambda: refused, "Started.")
+    win.nav.pop()
+    until(win.nav.get_visible_page().answer.get_revealed)
+    assert win.nav.get_visible_page().answer.get_title() == "a.exe: It changed."
+
+
+def test_uncleared_history_says_why(win, monkeypatch):
+    from big_trust_alt.ui.window import HistoryPage
+
+    def refuse():
+        raise PermissionError(13, "Permission denied")
+
+    history.record("a.exe", "", "exe", "", "analyze", "unknown")
+    monkeypatch.setattr(history, "clear", refuse)
+    page = HistoryPage(win)
+    win.nav.push(page.build())
+    page._clear()
+    assert "Permission denied" in win.nav.get_visible_page().answer.get_title()
+
+
 def test_many_dropped_files_are_counted(win, write):
     files = [Gio.File.new_for_path(write(f"{n}.exe", build_pe({}))) for n in range(6)]
     win._on_drop(None, Gdk.FileList.new_from_list(files), 0, 0)
@@ -304,7 +330,10 @@ def test_type_of_new_version_keeps_the_switch(win, monkeypatch):
     from big_trust_alt.integrations import mime
     from big_trust_alt.ui.preferences import PreferencesDialog
 
-    assert not PreferencesDialog(win).assoc.get_active()
+    path = mime.mimeapps_path()
+    path.parent.mkdir(parents=True)
+    path.write_text(f"[Default Applications]\napplication/x-msdownload={mime.DESKTOP_ID};\n")
+    assert not PreferencesDialog(win).assoc.get_active()  # one type chosen in a file manager
     mime.associate()
     monkeypatch.setattr(mime, "ALL_TYPES", (*mime.ALL_TYPES, "application/x-new"))
     assert PreferencesDialog(win).assoc.get_active()

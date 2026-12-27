@@ -272,9 +272,15 @@ class Window(Adw.ApplicationWindow):
 
         def done(result) -> None:
             self._handing_over = False
-            launched = result is not None and result.outcome == "launched"
             self.record(option, report, str(result.outcome) if result else "failed")
-            self.tell(started if launched else (result and result.message) or _("Could not run the file."), page)
+            if result is not None and result.outcome == "launched":
+                self.tell(started, page)
+                return
+            problem = (result and result.message) or _("Could not run the file.")
+            if page in self.pages():
+                self.tell(problem, page)
+            else:  # the person went back: what is on the screen may be about another file
+                self.tell(f"{visible(report.name) if report else option.title}: {problem}")
 
         in_background(start, done, "hand-over")
 
@@ -492,6 +498,10 @@ class HistoryPage:
         self.box.append(listbox)
 
     def _clear(self, *_args) -> None:
-        history.clear()
+        try:
+            history.clear()
+        except OSError as exc:
+            self.win.tell(_("{file} could not be written: {error}").format(file=history.history_path(), error=exc.strerror))
+            return
         self._fill()
         self.win.announce(_("History cleared"), Gtk.AccessibleAnnouncementPriority.MEDIUM)

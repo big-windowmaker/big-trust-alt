@@ -89,8 +89,9 @@ def _save(row: Adw.SwitchRow, _pspec, key: str, app) -> None:
 
 
 def _associated() -> bool:
-    # Any: a type that a new version adds is not associated yet, and must not hide that the others are.
-    return any(ours for _type, _current, ours in mime.status())
+    """Whether every type opens here, or those that associate() changed do: a new version may have added one."""
+    ours = [mine for _type, _current, mine in mime.status()]
+    return all(ours) or (any(ours) and bool(load_settings()["mime_backup"]))
 
 
 def _associate(row: Adw.SwitchRow, _pspec) -> None:

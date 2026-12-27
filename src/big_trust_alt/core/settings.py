@@ -6,8 +6,7 @@ import json
 import os
 from pathlib import Path
 
-DEFAULTS = {"prefer_flatpak": False, "show_aur": True, "keep_history": True,
-            "mime_backup": {}}
+DEFAULTS = {"prefer_flatpak": False, "show_aur": True, "keep_history": True, "mime_backup": {}}
 
 
 def config_dir() -> Path:
@@ -23,21 +22,20 @@ def load_settings() -> dict:
             stored = json.load(fh)
         if isinstance(stored, dict):
             data.update({k: v for k, v in stored.items() if k in DEFAULTS and type(v) is type(DEFAULTS[k])})
-    except (OSError, ValueError):
+    except OSError, ValueError:
         pass
     return data
 
 
 def save_settings(data: dict) -> None:
-    write_private_json(config_dir() / "settings.json", data)
+    write_private(config_dir() / "settings.json", json.dumps(data, ensure_ascii=False, indent=1))
 
 
-def write_private_json(path: Path, data) -> None:
+def write_private(path: Path, text: str) -> None:
+    """Replace a file only its owner can read, in one step."""
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, ensure_ascii=False, indent=1)
-        fh.flush()
-        os.fsync(fh.fileno())
+        fh.write(text)
     os.replace(tmp, path)

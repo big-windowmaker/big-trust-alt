@@ -18,7 +18,7 @@
         "filenames": [
           "vscodesetup*",
           "vscodeusersetup*",
-          "code * amd64*"
+          "code [0-9]* amd64*"
         ],
         "products": [
           "visual studio code"
@@ -35,15 +35,13 @@
       },
       "linux": {
         "packages": [
-          "visual-studio-code-bin",
-          "code"
+          "visual-studio-code-bin"
         ],
         "flatpak": [
           "com.visualstudio.code"
         ],
         "desktop": [
           "code.desktop",
-          "code-oss.desktop",
           "com.visualstudio.code.desktop"
         ],
         "website": "https://code.visualstudio.com/download"
@@ -55,6 +53,14 @@
           "note": {
             "en": "VS Code built from the open-source code, without Microsoft telemetry.",
             "pt_BR": "VS Code compilado do código aberto, sem a telemetria da Microsoft."
+          }
+        },
+        {
+          "id": "code-oss",
+          "relation": "alternative",
+          "note": {
+            "en": "Microsoft's open-source build of VS Code; its extensions come from Open VSX.",
+            "pt_BR": "A versão de código aberto do VS Code; as extensões dela vêm do Open VSX."
           }
         }
       ],
@@ -72,6 +78,32 @@
         "pacman",
         "flathub",
         "vendor"
+      ]
+    },
+    {
+      "id": "code-oss",
+      "name": "Code - OSS",
+      "category": "development",
+      "kind": "application",
+      "platforms": [
+        "linux"
+      ],
+      "match": {
+        "products": [
+          "code oss"
+        ]
+      },
+      "linux": {
+        "packages": [
+          "code"
+        ],
+        "desktop": [
+          "code-oss.desktop"
+        ]
+      },
+      "verified": "2026-12-27",
+      "provenance": [
+        "pacman"
       ]
     },
     {
@@ -240,7 +272,12 @@
       ],
       "match": {
         "filenames": [
-          "antigravity*"
+          "antigravity",
+          "antigravitysetup*",
+          "antigravity setup*",
+          "antigravity [0-9]*",
+          "antigravity x64*",
+          "antigravity arm64*"
         ],
         "formats": [
           "exe",
@@ -428,6 +465,7 @@
       "category": "development",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -746,12 +784,6 @@
       "linux": {
         "packages": [
           "github-desktop-bin"
-        ],
-        "flatpak": [
-          "io.github.shiftey.Desktop"
-        ],
-        "desktop": [
-          "io.github.shiftey.Desktop.desktop"
         ]
       },
       "windows": {
@@ -765,6 +797,43 @@
       "provenance": [
         "zorin-exec-guard-app-db",
         "aur",
+        "flathub"
+      ],
+      "alternatives": [
+        {
+          "id": "desktop-plus",
+          "relation": "alternative",
+          "note": {
+            "en": "Community version of GitHub Desktop with extra features.",
+            "pt_BR": "Versão da comunidade do GitHub Desktop, com recursos a mais."
+          }
+        }
+      ]
+    },
+    {
+      "id": "desktop-plus",
+      "name": "Desktop Plus",
+      "category": "development",
+      "kind": "application",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "match": {
+        "products": [
+          "desktop plus"
+        ]
+      },
+      "linux": {
+        "flatpak": [
+          "org.desktop_plus.desktop-plus"
+        ],
+        "desktop": [
+          "org.desktop_plus.desktop-plus.desktop"
+        ]
+      },
+      "verified": "2026-12-27",
+      "provenance": [
         "flathub"
       ]
     },
@@ -839,8 +908,7 @@
       },
       "linux": {
         "packages": [
-          "docker",
-          "docker-compose"
+          "docker"
         ],
         "instructions": "https://wiki.archlinux.org/title/Docker"
       },
@@ -909,7 +977,7 @@
       ],
       "match": {
         "filenames": [
-          "python 3 *",
+          "python 3 [0-9]*",
           "python 2 7*"
         ],
         "packages": [
@@ -923,8 +991,7 @@
       },
       "linux": {
         "packages": [
-          "python",
-          "python-pip"
+          "python"
         ],
         "website": "https://www.python.org/downloads/source/"
       },
@@ -1113,8 +1180,8 @@
           "id": "putty",
           "relation": "alternative",
           "note": {
-            "en": "The same PuTTY SSH client, native on Linux; the terminal's ssh command also works.",
-            "pt_BR": "O mesmo cliente SSH PuTTY, nativo no Linux; o comando ssh do terminal também funciona."
+            "en": "SSH and Telnet client, native on Linux; the terminal's ssh command also works.",
+            "pt_BR": "Cliente SSH e Telnet, nativo no Linux; o comando ssh do terminal também funciona."
           }
         },
         {
@@ -1325,7 +1392,7 @@
       },
       "linux": {
         "packages": [
-          "intellij-idea-community-edition",
+          "intellij-idea-oss",
           "intellij-idea-ultimate-edition"
         ],
         "flatpak": [
@@ -1866,6 +1933,7 @@
       "category": "development",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -2160,6 +2228,7 @@
       "category": "development",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {

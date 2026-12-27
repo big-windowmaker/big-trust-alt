@@ -15,7 +15,7 @@
       ],
       "match": {
         "filenames": [
-          "gimp * setup*"
+          "gimp [0-9]* setup*"
         ],
         "products": [
           "gimp",
@@ -122,7 +122,7 @@
       ],
       "match": {
         "filenames": [
-          "blender * windows*"
+          "blender [0-9]* windows*"
         ],
         "products": [
           "blender"
@@ -261,8 +261,8 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters.",
+            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros."
           }
         }
       ],
@@ -513,8 +513,8 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters.",
+            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros."
           }
         }
       ],
@@ -720,8 +720,8 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters, for what Photoshop does.",
+            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros, para o que o Photoshop faz."
           }
         },
         {
@@ -765,7 +765,9 @@
       ],
       "match": {
         "filenames": [
-          "adobe*photoshop*installer*",
+          "adobe photoshop installer*",
+          "adobe photoshop [0-9]*",
+          "adobe photoshop cc*",
           "photoshop set up*"
         ],
         "products": [
@@ -1043,16 +1045,16 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters.",
+            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros."
           }
         },
         {
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG).",
+            "pt_BR": "Editor de gráficos vetoriais livre (SVG)."
           }
         },
         {
@@ -1111,8 +1113,8 @@
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG).",
+            "pt_BR": "Editor de gráficos vetoriais livre (SVG)."
           }
         }
       ],
@@ -1197,16 +1199,16 @@
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG).",
+            "pt_BR": "Editor de gráficos vetoriais livre (SVG)."
           }
         },
         {
           "id": "penpot",
           "relation": "alternative",
           "note": {
-            "en": "Open-source design and prototyping tool, comparable to Figma.",
-            "pt_BR": "Ferramenta de design e protótipos de código aberto, comparável ao Figma."
+            "en": "Open-source design and prototyping tool that runs in the browser.",
+            "pt_BR": "Ferramenta de design e protótipos de código aberto que roda no navegador."
           }
         }
       ],

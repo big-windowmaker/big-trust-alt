@@ -1,5 +1,8 @@
 #!/bin/sh
 # Big Trust Alt launcher. The program lives in /usr/share/big-trust-alt.
 APP_DIR="${BIG_TRUST_ALT_APPDIR:-/usr/share/big-trust-alt}"
-export PYTHONPATH="$APP_DIR${PYTHONPATH:+:$PYTHONPATH}"
-exec python3 -m big_trust_alt "$@"
+# A file manager starts this in the folder of the downloaded file, and a module planted there
+# must not be imported: -P leaves that folder out, and so does dropping the inherited
+# PYTHONPATH, where an empty entry means the current folder.
+export PYTHONPATH="$APP_DIR"
+exec python3 -P -m big_trust_alt "$@"

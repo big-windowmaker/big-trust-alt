@@ -9,18 +9,38 @@ from __future__ import annotations
 
 import os
 import struct
+from collections.abc import Sequence
 
 MAGIC = bytes.fromhex("D0CF11E0A1B11AE1")
 MAX_SECTORS = 1 << 16
 MAX_STREAM = 1 << 20
+MAX_DIFAT = 256  # sectors listing the sector table: enough for the 2 GiB an MSI can have
 ENDOFCHAIN = 0xFFFFFFFE
 FREESECT = 0xFFFFFFFF
 SUMMARY = "\x05SummaryInformation"
+CLSID = bytes.fromhex("84100C0000000000C000000000000046")  # msiexec opens nothing else; Word files have a summary too
 PIDS = {2: "Title", 3: "Subject", 4: "Author", 5: "Keywords", 6: "Comments", 7: "Template"}
 
 
 def is_cfb(head: bytes) -> bool:
     return head[:8] == MAGIC
+
+
+class _Fat(Sequence):
+    """The sector table, read where a chain passes: in a large package it takes megabytes."""
+
+    def __init__(self, cfb: _CFB, sectors: list[int]) -> None:
+        self.cfb, self.sectors, self.per = cfb, sectors, cfb.sector // 4
+        self.loaded: dict[int, tuple[int, ...]] = {}
+
+    def __len__(self) -> int:
+        return len(self.sectors) * self.per
+
+    def __getitem__(self, index: int) -> int:
+        part, offset = divmod(index, self.per)
+        if part not in self.loaded:
+            self.loaded[part] = struct.unpack(f"<{self.per}I", self.cfb._sector(self.sectors[part]))
+        return self.loaded[part][offset]
 
 
 class _CFB:
@@ -42,18 +62,13 @@ class _CFB:
         difat = list(struct.unpack_from("<109I", hdr, 0x4C))
         nxt, guard = difat_start, 0
         per = self.sector // 4 - 1
-        while nxt not in (ENDOFCHAIN, FREESECT) and guard < ndifat and guard < 1024:
+        while nxt not in (ENDOFCHAIN, FREESECT) and guard < min(ndifat, MAX_DIFAT):
             data = self._sector(nxt)
             values = struct.unpack_from(f"<{per + 1}I", data)
             difat.extend(values[:per])
             nxt = values[per]
             guard += 1
-        fat_sectors = [s for s in difat if s not in (ENDOFCHAIN, FREESECT)][: min(nfat, 4096)]
-        self.fat: list[int] = []
-        for s in fat_sectors:
-            self.fat.extend(struct.unpack_from(f"<{self.sector // 4}I", self._sector(s)))
-            if len(self.fat) > MAX_SECTORS * 4:
-                break
+        self.fat = _Fat(self, [s for s in difat if s not in (ENDOFCHAIN, FREESECT)][:nfat])
 
     def _sector(self, index: int) -> bytes:
         offset = (index + 1) * self.sector
@@ -61,7 +76,7 @@ class _CFB:
             raise ValueError("sector out of bounds")
         return os.pread(self.fd, self.sector, offset)
 
-    def _chain(self, start: int, fat: list[int]) -> list[int]:
+    def _chain(self, start: int, fat: Sequence[int]) -> list[int]:
         chain, seen = [], set()
         while start not in (ENDOFCHAIN, FREESECT):
             if start in seen or start >= len(fat) or len(chain) >= MAX_SECTORS:
@@ -80,46 +95,43 @@ class _CFB:
         return bytes(out[:limit])
 
     def summary_stream(self) -> bytes | None:
+        """The stream, empty when there is none; None when the file is not an installer."""
         directory = self._read_chain(self.dir_start, 128 * 4096)
-        root_start = root_size = None
+        if directory[80:96] != CLSID:  # the root is the first entry
+            return None
+        root_start, root_size = struct.unpack_from("<IQ", directory, 0x74)
         target = None
-        for off in range(0, len(directory) - 127, 128):
-            entry = directory[off:off + 128]
+        for off in range(128, len(directory) - 127, 128):
+            entry = directory[off : off + 128]
             (name_len,) = struct.unpack_from("<H", entry, 64)
             kind = entry[66]
-            if not 2 <= name_len <= 64 or kind == 0:
+            if kind != 2 or not 2 <= name_len <= 64:
                 continue
             name = entry[: name_len - 2].decode("utf-16-le", "replace")
-            start, size = struct.unpack_from("<IQ", entry, 0x74)
-            if kind == 5:
-                root_start, root_size = start, size
-            elif name == SUMMARY and kind == 2:
-                target = (start, size)
+            if name == SUMMARY:
+                target = struct.unpack_from("<IQ", entry, 0x74)
         if target is None:
-            return None
+            return b""
         start, size = target
         size = min(size, MAX_STREAM)
         if size >= self.cutoff:
             return self._read_chain(start, size)
-        if root_start is None:
-            return None
-        ministream = self._read_chain(root_start, min(root_size or 0, 64 << 20))
+        ministream = self._read_chain(root_start, min(root_size, 64 << 20))
         minifat = []
         for s in self._chain(self.minifat_start, self.fat):
             minifat.extend(struct.unpack_from(f"<{self.sector // 4}I", self._sector(s)))
         out = bytearray()
         for s in self._chain(start, minifat):
-            out += ministream[s * self.mini:(s + 1) * self.mini]
+            out += ministream[s * self.mini : (s + 1) * self.mini]
             if len(out) >= size:
                 break
         return bytes(out[:size])
 
 
-def parse(fd: int, size: int) -> dict[str, str]:
+def parse(fd: int, size: int) -> dict[str, str] | None:
+    """What the installer says about itself, or None for another kind of compound file."""
     stream = _CFB(fd, size).summary_stream()
-    if not stream:
-        return {"msi.summary": "missing"}
-    return parse_summary(stream)
+    return None if stream is None else parse_summary(stream)
 
 
 def parse_summary(stream: bytes) -> dict[str, str]:
@@ -149,7 +161,7 @@ def parse_summary(stream: bytes) -> dict[str, str]:
         vtype, length = struct.unpack_from("<II", stream, pos)
         if vtype != 0x1E or length > 4096:
             continue
-        raw = stream[pos + 8:pos + 8 + length].split(b"\0", 1)[0]
+        raw = stream[pos + 8 : pos + 8 + length].split(b"\0", 1)[0]
         try:
             text = raw.decode(codepage, "replace")
         except LookupError:

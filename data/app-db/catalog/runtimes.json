@@ -105,9 +105,7 @@
       ],
       "match": {
         "filenames": [
-          "dotnet runtime *win*",
-          "aspnetcore runtime *win*",
-          "dotnet hosting *win*"
+          "dotnet runtime *win*"
         ],
         "formats": [
           "exe",
@@ -116,8 +114,7 @@
       },
       "linux": {
         "packages": [
-          "dotnet-runtime",
-          "aspnet-runtime"
+          "dotnet-runtime"
         ],
         "website": "https://learn.microsoft.com/dotnet/core/install/linux"
       },
@@ -131,6 +128,45 @@
       "verified": "2026-11-12",
       "provenance": [
         "big-trust-alt",
+        "pacman",
+        "vendor"
+      ]
+    },
+    {
+      "id": "aspnet-runtime",
+      "name": "ASP.NET Core Runtime",
+      "vendor": "Microsoft Corporation",
+      "category": "runtime",
+      "kind": "runtime",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "match": {
+        "filenames": [
+          "aspnetcore runtime *win*",
+          "dotnet hosting *win*"
+        ],
+        "formats": [
+          "exe",
+          "msi"
+        ]
+      },
+      "linux": {
+        "packages": [
+          "aspnet-runtime"
+        ],
+        "website": "https://learn.microsoft.com/dotnet/core/install/linux"
+      },
+      "windows": {
+        "wine": "not-needed",
+        "note": {
+          "en": "Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for example with winetricks); native apps do not need the Windows installer.",
+          "pt_BR": "O .NET moderno roda nativamente no Linux. No Wine, instale-o por prefixo (por exemplo, com o winetricks); apps nativos não precisam do instalador do Windows."
+        }
+      },
+      "verified": "2026-12-27",
+      "provenance": [
         "pacman",
         "vendor"
       ]

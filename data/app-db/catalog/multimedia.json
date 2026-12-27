@@ -63,6 +63,7 @@
       "category": "video",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -161,6 +162,7 @@
       "category": "video",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -957,8 +959,8 @@
       ],
       "match": {
         "filenames": [
-          "kodi * x64*",
-          "kodi * x86*"
+          "kodi [0-9]* x64*",
+          "kodi [0-9]* x86*"
         ],
         "packages": [
           "kodi"
@@ -1053,7 +1055,7 @@
       ],
       "match": {
         "filenames": [
-          "audacity win*"
+          "audacity win [0-9]*"
         ],
         "products": [
           "audacity"
@@ -1240,7 +1242,7 @@
       ],
       "match": {
         "filenames": [
-          "kdenlive *"
+          "kdenlive [0-9]*"
         ],
         "packages": [
           "kdenlive"
@@ -1458,7 +1460,7 @@
       ],
       "match": {
         "filenames": [
-          "adobe*premiere*installer*",
+          "adobe premiere pro*",
           "premiere pro set up*"
         ],
         "formats": [
@@ -1782,7 +1784,7 @@
           "ardour9.desktop",
           "org.ardour.Ardour.desktop"
         ],
-        "website": "https://ardour.org/download.html"
+        "website": "https://community.ardour.org/download"
       },
       "windows": {
         "wine": "not-needed",
@@ -1857,7 +1859,8 @@
       ],
       "match": {
         "filenames": [
-          "musescore *"
+          "musescore [0-9]*",
+          "musescore studio [0-9]*"
         ],
         "packages": [
           "musescore"

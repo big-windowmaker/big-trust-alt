@@ -12,7 +12,12 @@
       ],
       "match": {
         "filenames": [
-          "avast*"
+          "avast free antivirus*",
+          "avast antivirus*",
+          "avast premium security*",
+          "avast internet security*",
+          "avast one*",
+          "avast setup*"
         ],
         "formats": [
           "exe",
@@ -102,7 +107,11 @@
       ],
       "match": {
         "filenames": [
-          "avira*"
+          "avira ?? av*",
+          "avira ?? sptl*",
+          "avira free antivirus*",
+          "avira antivirus*",
+          "avira security*"
         ],
         "formats": [
           "exe",
@@ -146,7 +155,16 @@
       ],
       "match": {
         "filenames": [
-          "kaspersky*",
+          "kaspersky4win*",
+          "kaspersky[0-9]*",
+          "kaspersky free*",
+          "kaspersky antivirus*",
+          "kaspersky anti virus*",
+          "kaspersky internet security*",
+          "kaspersky total security*",
+          "kaspersky standard*",
+          "kaspersky plus*",
+          "kaspersky premium*",
           "startup kaspersky*"
         ],
         "formats": [
@@ -191,7 +209,12 @@
       ],
       "match": {
         "filenames": [
-          "mcafee*"
+          "mcafee installer*",
+          "mcafee setup*",
+          "mcafeesetup*",
+          "mcafee antivirus*",
+          "mcafee total protection*",
+          "mcafee livesafe*"
         ],
         "formats": [
           "exe",
@@ -280,8 +303,14 @@
       ],
       "match": {
         "filenames": [
-          "norton*setup*",
-          "norton*installer*"
+          "norton setup*",
+          "nortonsetup*",
+          "norton installer*",
+          "nortoninstaller*",
+          "norton antivirus*",
+          "norton 360*",
+          "norton360*",
+          "norton security*"
         ],
         "formats": [
           "exe",
@@ -325,7 +354,11 @@
       ],
       "match": {
         "filenames": [
-          "sophos*"
+          "sophossetup*",
+          "sophos setup*",
+          "sophosinstall*",
+          "sophos home*",
+          "sophos endpoint*"
         ],
         "formats": [
           "exe",
@@ -369,7 +402,14 @@
       ],
       "match": {
         "filenames": [
-          "bitdefender*"
+          "bitdefender avfree*",
+          "bitdefender av*",
+          "bitdefender tsecurity*",
+          "bitdefender isecurity*",
+          "bitdefender antivirus*",
+          "bitdefender total security*",
+          "bitdefender internet security*",
+          "bitdefender windows*"
         ],
         "formats": [
           "exe",
@@ -464,8 +504,7 @@
       },
       "linux": {
         "packages": [
-          "clamtk",
-          "clamav"
+          "clamtk"
         ],
         "desktop": [
           "clamtk.desktop"
@@ -1195,8 +1234,7 @@
       },
       "linux": {
         "packages": [
-          "networkmanager-openvpn",
-          "openvpn"
+          "networkmanager-openvpn"
         ]
       },
       "verified": "2026-11-12",

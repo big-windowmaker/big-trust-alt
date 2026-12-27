@@ -1,5 +1,36 @@
 # Changelog
 
+## Não lançado
+
+Segurança:
+
+- O nome do arquivo não vira comando no terminal, e módulos Python plantados na pasta do download não são carregados.
+- Um pacote, `.flatpakref` ou conversão só segue se o arquivo ainda é o que foi analisado.
+- Um `.flatpakref` de fora do Flathub nunca é a opção recomendada e pede confirmação com o nome do repositório.
+- Um pacote do Arch que se descreve duas vezes só é instalado se o Pacman lê o mesmo que foi mostrado.
+- Arquivos feitos para gastar memória ou tempo (`.tar`, MSIX, RPM, scripts) são lidos dentro de um limite.
+- Avisos novos ou corrigidos: extensão escondida por espaços ou caracteres sem desenho, assinatura do Windows forjada, script lido só em parte, comandos perigosos que passavam sem aviso. Um documento do Word ou do Excel não é mais chamado de programa disfarçado.
+
+Interface:
+
+- Os avisos sobre o arquivo aparecem na página do resultado, antes das opções.
+- A página cabe em 360 px, a de instalação é percorrida pelo teclado, e fechar a janela durante uma instalação pede confirmação.
+- Depois de instalar, o resultado volta atualizado.
+- O terminal espera um Enter antes de fechar, para dar tempo de ler as mensagens do programa.
+- Uma instalação só é dada como verificada quando o pacote certo está instalado, e cancelar tarde demais não esconde que ela terminou.
+
+Dados:
+
+- Um `mimeapps.list` que o programa não consegue ler fica como está: antes, as associações eram apagadas.
+- Preferências que não podem ser gravadas voltam ao valor anterior e dizem por quê.
+
+Catálogo e opções:
+
+- 361 entradas. Nomes de instaladores parecidos não são mais confundidos, e pacotes que deixaram de existir foram trocados.
+- Um programa instalado pelo AUR é reconhecido como instalado.
+
+Pacote: exige Python 3.14, que lê os pacotes `.zst`.
+
 ## 0.1.1 — 2026-11-12
 
 - O Big Trust Alt se declara para todos os tipos que analisa (`.deb`, `.rpm`, AppImage, executáveis ELF, scripts, `.jar`, `.flatpakref`), além dos do Windows. Nas sessões Big WindowMaker ele abre primeiro (padrão do big-wm); nos outros desktops, pela opção das Preferências, que agora cobre todos esses tipos.

@@ -706,6 +706,7 @@
       "category": "games",
       "kind": "launcher",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -913,7 +914,9 @@
       ],
       "match": {
         "filenames": [
-          "overwatch*"
+          "overwatch",
+          "overwatch setup*",
+          "overwatch 2 setup*"
         ],
         "formats": [
           "exe",
@@ -1036,7 +1039,7 @@
       ],
       "match": {
         "filenames": [
-          "*distance*windows setup*"
+          "distance windows setup*"
         ],
         "formats": [
           "exe",
@@ -1353,8 +1356,8 @@
       ],
       "match": {
         "filenames": [
-          "dolphin * x64*",
-          "dolphin master*"
+          "dolphin [0-9]* x64*",
+          "dolphin master [0-9]*"
         ],
         "packages": [
           "dolphin-emu"
@@ -1705,6 +1708,7 @@
       "category": "emulator",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -1776,6 +1780,7 @@
       "category": "emulator",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -1788,10 +1793,10 @@
           "ryujinx"
         ],
         "flatpak": [
-          "io.github.ryubing.Ryujinx"
+          "app.ryujinx.Ryujinx"
         ],
         "desktop": [
-          "io.github.ryubing.Ryujinx.desktop"
+          "app.ryujinx.Ryujinx.desktop"
         ]
       },
       "verified": "2026-11-12",
@@ -1928,8 +1933,12 @@
       ],
       "match": {
         "filenames": [
-          "*flash*player*",
-          "install flash player*"
+          "flashplayer [0-9]*",
+          "flashplayer[0-9]*",
+          "install flash player*",
+          "install flashplayer*",
+          "adobe flash player*",
+          "adobe flashplayer*"
         ],
         "formats": [
           "exe",
@@ -1964,6 +1973,7 @@
       "category": "runtime",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {

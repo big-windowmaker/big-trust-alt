@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -20,8 +21,7 @@ _DEV_ICONS = Path(__file__).resolve().parents[3] / "data" / "icons"
 
 class Application(Adw.Application):
     def __init__(self) -> None:
-        super().__init__(application_id=APP_ID,
-                         flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.NON_UNIQUE)
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.NON_UNIQUE)
         GLib.set_application_name("Big Trust Alt")
         self._resolver = None
         self._system = None
@@ -33,15 +33,16 @@ class Application(Adw.Application):
             from ..database.catalog import load
             from ..providers import System
             from ..resolvers.resolver import Preferences, Resolver
+
             s = load_settings()
             self._system = System()
-            self._resolver = Resolver(load(), self._system,
-                                      Preferences(prefer_flatpak=s["prefer_flatpak"], show_aur=s["show_aur"]))
+            self._resolver = Resolver(load(), self._system, Preferences(prefer_flatpak=s["prefer_flatpak"], show_aur=s["show_aur"]))
         return self._resolver
 
     def reload_preferences(self) -> None:
         if self._resolver is not None:
             from ..core.settings import load_settings
+
             s = load_settings()
             self._resolver.prefs.prefer_flatpak = s["prefer_flatpak"]
             self._resolver.prefs.show_aur = s["show_aur"]
@@ -63,7 +64,7 @@ class Application(Adw.Application):
             ("preferences", ["<Control>comma"], lambda *_: self._active().show_preferences()),
             ("about", [], lambda *_: self._about()),
             ("close", ["<Control>w"], lambda *_: self._active().close()),
-            ("quit", ["<Control>q"], lambda *_: self.quit()),
+            ("quit", ["<Control>q"], lambda *_: self._close_windows()),
         ):
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", cb)
@@ -73,14 +74,20 @@ class Application(Adw.Application):
 
     def _active(self):
         from .window import Window
+
         win = self.get_active_window()
         return win if isinstance(win, Window) else self._new_window()
 
     def _new_window(self):
         from .window import Window
+
         win = Window(self)
         win.present()
         return win
+
+    def _close_windows(self) -> None:
+        for win in self.get_windows():
+            win.close()  # asks first while it installs, which quit() does not
 
     def do_activate(self) -> None:
         self._new_window()
@@ -90,6 +97,8 @@ class Application(Adw.Application):
             win = self._new_window()
             if gfile.get_path():
                 win.analyze(gfile.get_path())
+            else:
+                win.toast(_("Only local files can be analyzed."))
 
     def _about(self) -> None:
         about = Adw.AboutDialog(
@@ -97,27 +106,38 @@ class Application(Adw.Application):
             application_icon=APP_ID,
             version=__version__,
             developer_name="Big WindowMaker",
-            comments=_("Identifies programs downloaded from the internet and shows the best way "
-                       "to use them on Linux: native packages first, without taking away your choice."),
+            comments=_(
+                "Identifies programs downloaded from the internet and shows the best way "
+                "to use them on Linux: native packages first, without taking away your choice."
+            ),
             website="https://github.com/big-windowmaker/big-trust-alt",
             issue_url="https://github.com/big-windowmaker/big-trust-alt/issues",
             license_type=Gtk.License.GPL_3_0,
-            developers=["Rafael Ruscher <rruscher@gmail.com>",
-                        "Barnabé Di Kartola <barnabedikartola@gmail.com>"],
+            developers=["Rafael Ruscher <rruscher@gmail.com>", "Barnabé Di Kartola <barnabedikartola@gmail.com>"],
             copyright="© 2026 Big WindowMaker",
         )
-        about.add_acknowledgement_section(_("Based on ideas and data from"), [
-            "Zorin Exec Guard https://github.com/ruscher/zorin-exec-guard",
-            "Zorin Exec Guard App DB https://github.com/ruscher/zorin-exec-guard-app-db",
-        ])
-        about.add_acknowledgement_section(_("Works with"), [
-            "big-pkg-installer https://github.com/biglinux/big-pkg-installer",
-            "Pamac https://github.com/manjaro/pamac",
-            "Flatpak https://flatpak.org",
-        ])
-        about.add_acknowledgement_section(_("Special thanks"), [
-            "Bruno Gonçalves (BigLinux)", "Tales A. Mendonça (BigCommunity)",
-        ])
+        about.add_acknowledgement_section(
+            _("Based on ideas and data from"),
+            [
+                "Zorin Exec Guard https://github.com/ruscher/zorin-exec-guard",
+                "Zorin Exec Guard App DB https://github.com/ruscher/zorin-exec-guard-app-db",
+            ],
+        )
+        about.add_acknowledgement_section(
+            _("Works with"),
+            [
+                "big-pkg-installer https://github.com/biglinux/big-pkg-installer",
+                "Pamac https://github.com/manjaro/pamac",
+                "Flatpak https://flatpak.org",
+            ],
+        )
+        about.add_acknowledgement_section(
+            _("Special thanks"),
+            [
+                "Bruno Gonçalves (BigLinux)",
+                "Tales A. Mendonça (BigCommunity)",
+            ],
+        )
         about.present(self.get_active_window())
 
 
@@ -143,6 +163,8 @@ CSS = """
 .alert-card { padding: 14px; border-radius: 12px; }
 .alert-card.danger { background: color-mix(in srgb, var(--error-bg-color) 14%, var(--card-bg-color));
   border: 1px solid color-mix(in srgb, var(--error-bg-color) 50%, transparent); }
+.alert-card.warning { background: color-mix(in srgb, var(--warning-bg-color) 14%, var(--card-bg-color));
+  border: 1px solid color-mix(in srgb, var(--warning-bg-color) 50%, transparent); }
 .alert-card.info { background: color-mix(in srgb, var(--accent-bg-color) 8%, var(--card-bg-color)); }
 .script-view { font-family: monospace; font-size: 0.92em; padding: 10px; }
 .drop-highlight { background: color-mix(in srgb, var(--accent-bg-color) 12%, transparent); }
@@ -151,6 +173,8 @@ CSS = """
 floating-sheet > sheet, bottom-sheet > sheet, dialog.floating sheet {
   background-color: var(--dialog-bg-color, @theme_bg_color); color: var(--dialog-fg-color, @theme_fg_color);
   border-radius: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.12); }
+/* OneStepBack-Dark paints the preferences light gray under light text. */
+navigation-view-page preferencespage clamp { background-color: transparent; }
 floating-sheet > dimming, bottom-sheet > dimming { background-color: rgba(0, 0, 0, 0.25); }
 dialog.alert .message-area { padding: 20px 20px 12px 20px; }
 dialog.alert .response-area { padding: 8px 12px 12px 12px; }
@@ -159,6 +183,9 @@ dialog.alert .response-area > button { margin: 0 4px; }
 
 
 def run(files: list[str]) -> int:
-    app = Application()
-    argv = [sys.argv[0], *files]
-    return app.run(argv)
+    files = [Gio.File.new_for_commandline_arg(name).get_uri() for name in files]
+    # What is started from here, some of it written in Python, would import the modules
+    # planted in the folder of the download.
+    os.environ.pop("PYTHONPATH", None)
+    os.chdir(os.path.expanduser("~"))
+    return Application().run([sys.argv[0], *files])

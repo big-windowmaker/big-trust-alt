@@ -5,7 +5,7 @@ Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores
 | Formato | Como é reconhecido | O que é lido |
 |---|---|---|
 | `.exe` (PE) | `MZ` + `PE\0\0` | arquitetura (x86, x86_64, ARM64), GUI/console, VERSIONINFO (ProductName, CompanyName, FileDescription, versão, nome original), .NET (diretório CLR), assinatura Authenticode presente, manifesto (`requireAdministrator`), construtor do instalador (Inno, NSIS, InstallShield, WiX, Squirrel, 7-Zip SFX…) |
-| `.msi` | OLE CFB `D0CF11E0` | SummaryInformation: Subject (produto), Author (fabricante), Template (plataforma) |
+| `.msi` | OLE CFB `D0CF11E0` com a classe do Windows Installer na raiz (sem ela, é documento) | SummaryInformation: Subject (produto), Author (fabricante), Template (plataforma) |
 | `.msix/.appx` (+bundle) | ZIP com `AppxManifest.xml` | Identity, Publisher, DisplayName, arquitetura (XML com DTD recusado) |
 | `.deb` | `!<arch>\ndebian-binary` | `control`: Package, Version, Architecture, Description |
 | `.rpm` | `ED AB EE DB` | cabeçalho: Name, Version, Summary, Vendor, Arch |
@@ -16,7 +16,7 @@ Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores
 | `.jar` | ZIP com `META-INF/MANIFEST.MF` | Main-Class, título, fabricante, DLLs do Windows embutidas |
 | `.pkg.tar.*` | tar com `.PKGINFO` | pkgname, pkgver, arch |
 | `.tar.*`, `.zip` | magia gzip/xz/zstd/bzip2/zip | primeiros membros: install.sh, Makefile, .desktop, programas do Windows |
-| `.flatpakref` / `.flatpak` | `[Flatpak Ref]` / extensão | Name, Url (avisa se o repositório não é o Flathub) |
+| `.flatpakref` / `.flatpak` | `[Flatpak Ref]` / extensão | Name, Url (avisa se o repositório não é o Flathub; nesse caso a opção nunca é a recomendada e pede confirmação) |
 
 **Avisos sobre o arquivo:**
 

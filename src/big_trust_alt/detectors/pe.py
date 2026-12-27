@@ -15,13 +15,24 @@ MAX_RESOURCE_BYTES = 1 << 20
 MAX_SCAN = 8 << 20
 
 MACHINES = {
-    0x14C: "x86", 0x8664: "x86_64", 0x1C0: "arm", 0x1C4: "arm",
-    0xAA64: "aarch64", 0x200: "ia64", 0x5064: "riscv64",
+    0x14C: "x86",
+    0x8664: "x86_64",
+    0x1C0: "arm",
+    0x1C4: "arm",
+    0xAA64: "aarch64",
+    0x200: "ia64",
+    0x5064: "riscv64",
 }
 SUBSYSTEMS = {1: "native", 2: "gui", 3: "console", 9: "wince", 10: "efi", 16: "boot"}
 VERSION_KEYS = (
-    "ProductName", "CompanyName", "FileDescription", "ProductVersion",
-    "FileVersion", "OriginalFilename", "InternalName", "LegalCopyright",
+    "ProductName",
+    "CompanyName",
+    "FileDescription",
+    "ProductVersion",
+    "FileVersion",
+    "OriginalFilename",
+    "InternalName",
+    "LegalCopyright",
 )
 # Markers of common installer builders, searched in the first MAX_SCAN bytes.
 INSTALLERS = (
@@ -38,7 +49,8 @@ INSTALLERS = (
     (b"InstallAware", "installaware"),
     (b"Setup Factory", "setup-factory"),
 )
-_REQUESTED_LEVEL = re.compile(rb'requestedExecutionLevel\s+level\s*=\s*"(\w+)"')
+PKCS_SIGNED_DATA = 2
+_REQUESTED_LEVEL = re.compile(rb"""requestedExecutionLevel\s+level\s*=\s*["'](\w+)["']""")
 
 
 class Reader:
@@ -109,8 +121,10 @@ def parse(fd: int, size: int) -> dict[str, str]:
     if ndirs > 4 and dirs[4][0] and dirs[4][1]:
         # The certificate table holds a file offset, not an RVA.
         cert_offset, cert_size = dirs[4]
-        if cert_offset + cert_size <= size and cert_size >= 8:
-            info["pe.signature"] = "present"
+        if cert_size >= 8 and cert_offset + cert_size <= size:
+            length, revision, kind = r.unpack("<IHH", cert_offset)
+            if 8 < length <= cert_size and revision in (0x0100, 0x0200) and kind == PKCS_SIGNED_DATA:
+                info["pe.signature"] = "present"
 
     end_of_sections = max((rawptr + rawsize for *_, rawptr, rawsize in sections), default=0)
     if end_of_sections and size > end_of_sections + 1024:
@@ -120,7 +134,7 @@ def parse(fd: int, size: int) -> dict[str, str]:
         try:
             root = rva_to_offset(dirs[2][0])
             _read_resources(r, root, rva_to_offset, info)
-        except (ValueError, struct.error):
+        except ValueError, struct.error:
             info["pe.resources"] = "damaged"
 
     head = os.pread(fd, min(size, MAX_SCAN), 0)
@@ -155,11 +169,11 @@ def _read_resources(r: Reader, root: int, rva_to_offset, info: dict[str, str]) -
         return r.read(rva_to_offset(rva), length)
 
     for name, target in entries(root):
-        if name == 16:      # RT_VERSION
+        if name == 16:  # RT_VERSION
             data = first_leaf(target)
             if data:
                 info.update(parse_version_info(data))
-        elif name == 24:    # RT_MANIFEST
+        elif name == 24:  # RT_MANIFEST
             data = first_leaf(target)
             if data:
                 m = _REQUESTED_LEVEL.search(data)
@@ -180,7 +194,7 @@ def parse_version_info(data: bytes) -> dict[str, str]:
         stop = min(offset + length, end)
         key_start = offset + 6
         key_end = key_start
-        while key_end + 1 < stop and data[key_end:key_end + 2] != b"\0\0":
+        while key_end + 1 < stop and data[key_end : key_end + 2] != b"\0\0":
             key_end += 2
         key = data[key_start:key_end].decode("utf-16-le", "replace")
         pos = _align(key_end + 2)
@@ -188,7 +202,7 @@ def parse_version_info(data: bytes) -> dict[str, str]:
             # value_len counts WORDs for text values and bytes for binary ones.
             byte_len = value_len * 2 if value_type == 1 else value_len
             if depth >= 3 and value_type == 1 and key in VERSION_KEYS and key not in found:
-                text = data[pos:min(pos + byte_len, stop)].decode("utf-16-le", "replace")
+                text = data[pos : min(pos + byte_len, stop)].decode("utf-16-le", "replace")
                 text = text.split("\0", 1)[0].strip()
                 if text:
                     found[key] = text[:200]

@@ -1,19 +1,44 @@
-from builders import build_appimage, build_deb, build_msi, build_pe, build_rpm
+import http.client
+import io
+import json
+import urllib.request
+
+import pytest
+from builders import build_appimage, build_deb, build_msi, build_pe, build_pkg, build_rpm
 from conftest import FakeAur, FakeDesktop, FakeFlatpak, FakeRepos, FakeSystem, FakeTools
 
+from big_trust_alt import providers
 from big_trust_alt.core.model import Level, OptionKind, Relation
+from big_trust_alt.database.catalog import load
 from big_trust_alt.detectors import analyze_file
 from big_trust_alt.resolvers.resolver import Preferences, Resolver
 
-FULL = dict(
-    repos=FakeRepos({"chromium": "extra", "firefox": "extra", "kate": "extra", "gimp": "extra", "7zip": "extra",
-                     "spotify-launcher": "extra", "discord": "extra"}),
-    aur=FakeAur({"google-chrome"}),
-    flatpak=FakeFlatpak({"com.google.Chrome", "org.mozilla.firefox", "com.discordapp.Discord", "com.spotify.Client",
-                         "com.github.dail8859.NotepadNext"}),
-    tools=FakeTools(wine="/usr/bin/wine", big_pkg_installer="/usr/bin/big-pkg-installer-gui",
-                    pamac_installer="/usr/bin/pamac-installer"),
-)
+FULL = {
+    "repos": FakeRepos(
+        {
+            "chromium": "extra",
+            "firefox": "extra",
+            "kate": "extra",
+            "gimp": "extra",
+            "7zip": "extra",
+            "spotify-launcher": "extra",
+            "discord": "extra",
+        }
+    ),
+    "aur": FakeAur({"google-chrome"}),
+    "flatpak": FakeFlatpak(
+        {
+            "com.google.Chrome",
+            "org.mozilla.firefox",
+            "com.discordapp.Discord",
+            "com.spotify.Client",
+            "com.github.dail8859.NotepadNext",
+        }
+    ),
+    "tools": FakeTools(
+        wine="/usr/bin/wine", big_pkg_installer="/usr/bin/big-pkg-installer-gui", pamac_installer="/usr/bin/pamac-installer"
+    ),
+}
 
 
 def resolve(catalog, path, **system):
@@ -27,27 +52,31 @@ def kinds(analysis):
 
 
 def test_chrome_setup(catalog, write):
-    a = resolve(catalog, write("ChromeSetup.exe", build_pe({"ProductName": "Google Installer (x86)",
-                                                             "CompanyName": "Google LLC"})))
+    a = resolve(catalog, write("ChromeSetup.exe", build_pe({"ProductName": "Google Installer (x86)", "CompanyName": "Google LLC"})))
     assert a.level == Level.PROBABLE and a.entry_id == "google-chrome"
     assert a.recommended.kind == OptionKind.INSTALL_FLATPAK and a.recommended.relation == Relation.SAME
     assert (OptionKind.INSTALL_AUR, Relation.SAME, "google-chrome") in kinds(a)
-    alt = [o for o in a.options if o.app_id == "chromium"][0]
+    alt = next(o for o in a.options if o.app_id == "chromium")
     assert alt.relation == Relation.ALTERNATIVE and alt.note
-    wine = [o for o in a.options if o.kind == OptionKind.RUN_WINE][0]
+    wine = next(o for o in a.options if o.kind == OptionKind.RUN_WINE)
     assert wine.available and wine.experimental  # catalog says the Linux version is the way
 
 
 def test_discord_confirmed_by_metadata(catalog, write):
-    a = resolve(catalog, write("DiscordSetup.exe", build_pe({"ProductName": "Discord - https://discord.com/",
-                                                              "CompanyName": "Discord Inc."})))
+    a = resolve(
+        catalog,
+        write("DiscordSetup.exe", build_pe({"ProductName": "Discord - https://discord.com/", "CompanyName": "Discord Inc."})),
+    )
     assert a.level == Level.CONFIRMED and a.entry_id == "discord"
     assert a.recommended.kind == OptionKind.INSTALL_REPO and a.recommended.target == "discord"
 
 
 def test_firefox_installed_opens_directly(catalog, write):
-    a = resolve(catalog, write("Firefox Setup 133.0.exe", build_pe({"ProductName": "Firefox", "CompanyName": "Mozilla"})),
-                desktop=FakeDesktop({"firefox.desktop"}))
+    a = resolve(
+        catalog,
+        write("Firefox Setup 133.0.exe", build_pe({"ProductName": "Firefox", "CompanyName": "Mozilla"})),
+        desktop=FakeDesktop({"firefox.desktop"}),
+    )
     assert a.level == Level.CONFIRMED
     assert a.recommended.kind == OptionKind.OPEN_INSTALLED
 
@@ -83,7 +112,7 @@ def test_deb_prefers_native_before_conversion(catalog, write):
 
 def test_rpm_uses_big_pkg_installer(catalog, write):
     a = resolve(catalog, write("unknown-1.0.x86_64.rpm", build_rpm("unknown-thing")))
-    conv = [o for o in a.options if o.kind == OptionKind.CONVERT_PACKAGE][0]
+    conv = next(o for o in a.options if o.kind == OptionKind.CONVERT_PACKAGE)
     assert conv.available and conv.command[0] == "big-pkg-installer-gui"
 
 
@@ -106,9 +135,8 @@ def test_without_wine(catalog, write):
 
 
 def test_without_flatpak(catalog, write):
-    a = resolve(catalog, write("SpotifySetup.exe", build_pe({"ProductName": "Spotify"})),
-                flatpak=FakeFlatpak(present=False))
-    fp = [o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAK][0]
+    a = resolve(catalog, write("SpotifySetup.exe", build_pe({"ProductName": "Spotify"})), flatpak=FakeFlatpak(present=False))
+    fp = next(o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAK)
     assert not fp.available and "Flatpak" in fp.unavailable_reason
     assert a.recommended.kind == OptionKind.INSTALL_REPO
 
@@ -136,7 +164,7 @@ def test_choosing_a_candidate(catalog, write):
 def test_msi_vendor_and_product(catalog, write):
     a = resolve(catalog, write("7z2501-x64.msi", build_msi("7-Zip (x64 edition) Package", "Igor Pavlov")))
     assert a.level == Level.CONFIRMED and a.entry_id == "7zip"
-    wine = [o for o in a.options if o.kind == OptionKind.RUN_WINE][0]
+    wine = next(o for o in a.options if o.kind == OptionKind.RUN_WINE)
     assert wine.command[:3] == ["wine", "msiexec", "/i"]
 
 
@@ -148,7 +176,7 @@ def test_photoshop_alternative_is_labelled(catalog, write):
 def test_malicious_name_stays_one_argument(catalog, write):
     name = "x; rm -rf ~ $(touch pwned) `id`.exe"
     a = resolve(catalog, write(name, build_pe({})))
-    wine = [o for o in a.options if o.kind == OptionKind.RUN_WINE][0]
+    wine = next(o for o in a.options if o.kind == OptionKind.RUN_WINE)
     assert wine.command[0] == "wine" and wine.command[1].endswith(name) and len(wine.command) == 2
 
 
@@ -164,7 +192,8 @@ def test_prefer_flatpak_and_hide_aur(catalog, write):
 def test_search(catalog):
     r = Resolver(catalog, FakeSystem(**FULL))
     assert r.search("photoshop")[0]["id"] == "photoshop"
-    opts = r.entry_analysis("photoshop")
+    opts, unanswered = r.entry_analysis("photoshop")
+    assert not unanswered
     assert opts and opts[0].app_id == "gimp"
 
 
@@ -182,7 +211,169 @@ def test_unknown_deb_recommends_big_pkg_installer(catalog, write):
 
 
 def test_known_deb_without_native_recommends_big_pkg_installer(catalog, write):
-    a = resolve(catalog, write("google-chrome-stable_current_amd64.deb", build_deb("google-chrome-stable")),
-                flatpak=FakeFlatpak(), aur=FakeAur())
+    a = resolve(
+        catalog,
+        write("google-chrome-stable_current_amd64.deb", build_deb("google-chrome-stable")),
+        flatpak=FakeFlatpak(),
+        aur=FakeAur(),
+    )
     assert a.entry_id == "google-chrome"
     assert a.recommended.kind == OptionKind.CONVERT_PACKAGE
+
+
+@pytest.mark.parametrize(
+    "name,data",
+    [
+        ("lib.dll", build_pe({"ProductName": "x"})),
+        ("a.ps1", "Write-Host hi\r\n"),
+    ],
+)
+def test_library_and_powershell_have_no_run(catalog, write, name, data):
+    path = write(name, data)
+    report = analyze_file(path)
+    if name == "lib.dll":
+        report.metadata["pe.type"] = "dll"
+    assert not Resolver(catalog, FakeSystem(**FULL)).analyze(report).options
+
+
+@pytest.mark.parametrize("first,command", [("#!/bin/sh\n", []), ("", ["sh"])])
+def test_script_without_shebang_uses_sh(catalog, write, first, command):
+    path = write("install.sh", first + "echo hi\n")
+    assert resolve(catalog, path).options[0].command == [*command, path]
+
+
+def test_package_file_needs_pamac_name(catalog, write):
+    good, bad = (resolve(catalog, write(n, build_pkg("thing"))).options[0] for n in ("a.pkg.tar.xz", "a.tar.xz"))
+    assert good.available and good.command[:2] == ["pamac-installer", "--"]
+    assert not bad.available and ".pkg.tar" in bad.unavailable_reason
+
+
+def test_vendor_alone_identifies_nothing(catalog, write):
+    a = resolve(catalog, write("tool.exe", build_pe({"ProductName": "Tool", "CompanyName": "Spotify Ltd"})))
+    assert a.level == Level.UNKNOWN and not a.candidates
+
+
+def test_user_remote_installs_for_user(catalog, write):
+    flatpak = FakeFlatpak()
+    flatpak.remote_of = lambda _app_id: ("flathub", "--user")
+    a = resolve(catalog, write("ChromeSetup.exe", build_pe({})), flatpak=flatpak)
+    assert "--user" in a.recommended.command and "--system" not in a.recommended.command
+
+
+class _Answer(io.BytesIO):
+    def __enter__(self):
+        return self
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        b"<html>",
+        b"[]",
+        b'{"type": "error", "error": "x"}',
+        b'{"type": "multiinfo", "results": [{"Name": "a", "NumVotes": "x"}]}',
+        b'{"type": "multiinfo", "results": [1]}',
+        http.client.BadStatusLine("x"),
+        OSError("offline"),
+    ],
+)
+def test_odd_aur_answer_is_unavailable(monkeypatch, answer):
+    def urlopen(_request, timeout):
+        if isinstance(answer, Exception):
+            raise answer
+        return _Answer(answer)
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    with pytest.raises(providers.ProviderUnavailable):
+        providers.Aur().info(["a"])
+
+
+def test_aur_answer(monkeypatch):
+    answer = json.dumps({"type": "multiinfo", "results": [{"Name": "a", "Version": "1-1", "OutOfDate": 5}]}).encode()
+    monkeypatch.setattr(urllib.request, "urlopen", lambda _request, timeout: _Answer(answer))
+    found = providers.Aur().info(["a", "b"])
+    assert found["a"].out_of_date and not found["a"].maintainer and found["b"] is None
+
+
+def test_failed_command_is_unavailable():
+    with pytest.raises(providers.ProviderUnavailable):
+        providers.run(["false"])
+    assert providers.run(["printf", r"/usr/caf\351\n"]) == "/usr/caf\ufffd\n"
+
+
+def test_installed_aur_package_opens(catalog, write):
+    a = resolve(
+        catalog,
+        write("ChromeSetup.exe", build_pe({})),
+        repos=FakeRepos(installed={"google-chrome"}),
+        desktop=FakeDesktop({"google-chrome.desktop"}),
+    )
+    assert a.recommended.kind == OptionKind.OPEN_INSTALLED and a.recommended.available
+    assert not [o for o in a.options if o.relation == Relation.SAME and o is not a.recommended]
+
+
+def test_sibling_packages_have_own_titles(catalog):
+    entry = {"id": "x", "name": "X", "linux": {"packages": ["x-gtk", "x-qt"]}}
+
+    def options(installed=()):
+        system = FakeSystem(repos=FakeRepos({"x-gtk": "extra", "x-qt": "extra"}, installed))
+        return Resolver(catalog, system).app_options(entry, Relation.SAME, set())
+
+    assert [o.title for o in options()] == ["X (x-gtk)", "X (x-qt)"]
+    assert [(o.kind, o.title) for o in options({"x-qt"})] == [(OptionKind.OPEN_INSTALLED, "X")]
+
+
+@pytest.mark.parametrize("product", ["Dolphin", "Ark", "Spectacle"])
+def test_linux_only_program_refuses_windows_file(write, product):
+    catalog = load()
+    assert any(e["name"] == product for e in catalog.entries.values())
+    a = resolve(catalog, write("setup.exe", build_pe({"ProductName": product, "CompanyName": "Someone Else"})))
+    assert not a.entry_id and a.level == Level.UNKNOWN
+
+
+def test_flathub_wins_over_other_remotes(monkeypatch):
+    answers = {
+        "remotes": "evil\nflathub\nlast\n",
+        "list": "",
+        "remote-ls": "org.x.X\tevil\norg.x.X\tflathub\norg.x.X\tlast\norg.y.Y\tevil\n",
+    }
+    monkeypatch.setattr(providers.Flatpak, "available", lambda _self: True)
+    monkeypatch.setattr(providers, "run", lambda cmd, timeout=15: answers[cmd[1]])
+    flatpak = providers.Flatpak()
+    assert flatpak.remote_of("org.x.X")[0] == "flathub" and flatpak.remote_of("org.y.Y")[0] == "evil"
+
+
+def test_flatpak_without_remotes_has_answered(monkeypatch):
+    monkeypatch.setattr(providers.Flatpak, "available", lambda _self: True)
+    monkeypatch.setattr(providers, "run", lambda cmd, timeout=15: "")
+    assert providers.Flatpak().remote_of("org.x.X") == ("", "")
+
+
+def test_choice_without_candidate_stands(catalog, write):
+    report = analyze_file(write("setup.exe", build_pe({})))
+    a = Resolver(catalog, FakeSystem(**FULL), Preferences()).analyze(report, chosen="gimp")
+    assert a.entry_id == "gimp"
+
+
+@pytest.mark.parametrize("maintainer,out_of_date", [("someone", True), ("", False)])
+def test_neglected_aur_package_is_never_recommended(catalog, write, maintainer, out_of_date):
+    aur = FakeAur()
+    aur.info = lambda names: {n: providers.AurPackage(n, "1", 1, 0.1, maintainer, out_of_date, "") for n in names}
+    a = resolve(catalog, write("ChromeSetup.exe", build_pe({})), aur=aur, flatpak=FakeFlatpak(), repos=FakeRepos())
+    assert any(o.kind == OptionKind.INSTALL_AUR and o.experimental for o in a.options)
+    assert a.recommended.kind != OptionKind.INSTALL_AUR
+
+
+def test_entry_formats_limit_the_match(catalog, write):
+    catalog.entries["google-chrome"]["match"]["formats"] = ["exe"]
+    assert resolve(catalog, write("ChromeSetup.exe", build_pe({}))).entry_id == "google-chrome"
+    assert not resolve(catalog, write("ChromeSetup.msi", build_msi("Other", "Other"))).entry_id
+
+
+@pytest.mark.parametrize("url,recommended", [("https://dl.flathub.org/repo/", True), ("https://evil.example/repo", False)])
+def test_third_party_flatpakref_needs_consent(catalog, write, url, recommended):
+    path = write("a.flatpakref", f"[Flatpak Ref]\nName=org.x.X\nTitle=X\nUrl={url}\n")
+    a = resolve(catalog, path)
+    (option,) = [o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAKREF]
+    assert (a.recommended is option) == recommended
+    assert ("evil.example" in option.confirm) != recommended

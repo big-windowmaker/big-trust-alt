@@ -7,10 +7,10 @@ import struct
 
 LEAD_MAGIC = b"\xed\xab\xee\xdb"
 HEADER_MAGIC = b"\x8e\xad\xe8\x01"
-TAGS = {1000: "Name", 1001: "Version", 1002: "Release", 1004: "Summary",
-        1011: "Vendor", 1020: "URL", 1022: "Arch"}
+TAGS = {1000: "Name", 1001: "Version", 1002: "Release", 1004: "Summary", 1011: "Vendor", 1020: "URL", 1022: "Arch"}
 MAX_INDEX = 4096
 MAX_STORE = 16 << 20
+MAX_VALUE = 300
 
 
 def is_rpm(head: bytes) -> bool:
@@ -37,10 +37,10 @@ def parse(fd: int, size: int) -> dict[str, str]:
     nindex, _, index, store = _header(fd, main, size)
     info = {}
     for i in range(nindex):
-        tag, typ, off, count = struct.unpack_from(">IIII", index, i * 16)
+        tag, typ, off, _count = struct.unpack_from(">IIII", index, i * 16)
         if tag not in TAGS or typ not in (6, 8, 9) or off >= len(store):
             continue
-        value = store[off:store.find(b"\0", off)].decode("utf-8", "replace").strip()
+        value = store[off : off + MAX_VALUE].split(b"\0", 1)[0].decode("utf-8", "replace").strip()
         if value:
-            info[f"rpm.{TAGS[tag]}"] = value[:300]
+            info[f"rpm.{TAGS[tag]}"] = value
     return info

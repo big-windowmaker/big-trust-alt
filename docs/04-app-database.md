@@ -1,13 +1,13 @@
 # 04 — Catálogo (Big Trust Alt App DB)
 
-`data/app-db/catalog/*.json`: **358 entradas** em 11 arquivos, esquema v1, todas conferidas em 12/11/2026.
-265 entradas têm bloco `linux`; 247 vieram da base do Zorin (reescritas, com IDs conferidos).
+`data/app-db/catalog/*.json`: **361 entradas** em 11 arquivos, esquema v1, cada uma com a data da conferência em `verified`.
+268 entradas têm bloco `linux`; 247 vieram da base do Zorin (reescritas, com IDs conferidos).
 
 | Tipo | Entradas |
 |---|---|
-| application | 304 |
+| application | 306 |
 | launcher (lojas e lançadores de jogos) | 17 |
-| runtime (Java, .NET, VC++, DirectX…) | 13 |
+| runtime (Java, .NET, VC++, DirectX…) | 14 |
 | security (antivírus do Windows) | 11 |
 | game | 7 |
 | system (drivers, ISO do Windows…) | 6 |
@@ -20,7 +20,7 @@
 | Campo | Para quê |
 |---|---|
 | `id`, `name`, `aliases`, `vendor`, `category`, `kind`, `platforms` | identidade |
-| `match.filenames` | globs (`*`, `?`) sobre o **nome normalizado** (`"Firefox Setup 133.0.exe"` → `"firefox setup 133 0"`); no mínimo 3 letras fixas, no máximo 4 curingas, sem regex |
+| `match.filenames` | globs (`*`, `?` e `[0-9]` para um dígito) sobre o **nome normalizado** (`"Firefox Setup 133.0.exe"` → `"firefox setup 133 0"`); no mínimo 3 caracteres fixos, no máximo 4 `*`, sem regex |
 | `match.products` / `match.vendors` | ProductName/CompanyName do PE, Subject/Author do MSI, DisplayName do MSIX |
 | `match.packages` | nome do pacote `.deb/.rpm/.pkg.tar` ou ID Flatpak |
 | `match.formats` | restringe a quais formatos a entrada se aplica |
@@ -49,7 +49,7 @@
 
 A partir de 80 é **confirmado**; a partir de 40, **provável**. Dois candidatos a menos de 15 pontos um do outro são **ambíguos**, e aí o usuário escolhe.
 
-**Colisões:** `tests/fixtures/catalog_samples.json` traz 422 nomes reais de instaladores, cada um precisa casar só com a sua entrada, e 93 nomes difíceis com o resultado esperado (chromedriver, mini_installer, setup.exe, WebView2, JRE × JDK…). O teste é `test_catalog_globs_do_not_collide`.
+**Colisões:** `tests/fixtures/catalog_samples.json` traz 429 nomes reais de instaladores, cada um precisa casar só com a sua entrada, e 130 nomes difíceis com o resultado esperado (chromedriver, mini_installer, setup.exe, WebView2, JRE × JDK…). O teste é `test_catalog_globs_do_not_collide`.
 
 **Atualizar sem reinstalar:**
 

@@ -38,7 +38,7 @@ def parse(fd: int, size: int) -> dict[str, str]:
     nindex, _, index, store = _header(fd, main, size)
     info = {}
     for i in range(nindex):
-        tag, typ, off, count = struct.unpack_from(">IIII", index, i * 16)
+        tag, typ, off, _count = struct.unpack_from(">IIII", index, i * 16)
         if tag not in TAGS or typ not in (6, 8, 9) or off >= len(store):
             continue
         value = store[off:off + MAX_VALUE].split(b"\0", 1)[0].decode("utf-8", "replace").strip()

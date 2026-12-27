@@ -39,7 +39,7 @@ def test_changed_file_is_refused(write, launches):
 def test_replaced_file_same_content_other_inode_is_refused(write, launches):
     path = write("App.AppImage", build_appimage(), mode=0o755)
     report = analyze_file(path)
-    data = open(path, "rb").read()
+    data = Path(path).read_bytes()
     os.unlink(path)
     with open(path, "wb") as fh:
         fh.write(data)

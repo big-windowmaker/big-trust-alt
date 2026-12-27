@@ -1,3 +1,4 @@
+import contextlib
 import gzip
 import io
 import os
@@ -89,7 +90,7 @@ def test_disguised_executable_and_double_extension(write):
 
 
 def test_rtlo_name(write):
-    r = analyze_file(write("invoice‮fdp.exe", build_pe({})))
+    r = analyze_file(write("invoice\u202efdp.exe", build_pe({})))
     assert r.has("deceptive-name")
 
 
@@ -155,9 +156,8 @@ def test_pe_bad_offsets_raise_value_error(write):
     data = bytearray(build_pe({"ProductName": "x"}))
     struct.pack_into("<I", data, 0x3C, 0x7FFFFFFF)
     path = write("bad.exe", bytes(data))
-    with open(path, "rb") as fh:
-        with pytest.raises(ValueError):
-            pe.parse(fh.fileno(), len(data))
+    with open(path, "rb") as fh, pytest.raises(ValueError):
+        pe.parse(fh.fileno(), len(data))
     assert analyze_file(path).has("damaged")
 
 
@@ -250,7 +250,7 @@ def test_expansion_is_bounded(write, monkeypatch):
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tar:
         tar.addfile(info)
-    monkeypatch.setattr(gzip, "GzipFile", lambda fileobj: _Counted(buf.getvalue()))
+    monkeypatch.setitem(archive.COMPRESSED, b"\x1f\x8b", lambda _raw: contextlib.nullcontext(_Counted(buf.getvalue())))
     assert analyze_file(write("a.tar.gz", gzip.compress(b"x"))).has("damaged")
     assert _Counted.given <= MAX_OUTPUT + 2 * archive.MAX_MEMBER
 

@@ -31,7 +31,7 @@ _NOISE = {
 }
 _COMPANY_NOISE = {"inc", "llc", "ltd", "limited", "corp", "corporation", "co", "gmbh", "ag",
                   "sa", "srl", "bv", "ab", "oy", "as", "pty", "plc", "foundation", "the"}
-_URL = re.compile(r"https?://\S*|www\.\S*", re.I)
+_URL = re.compile(r"https?://\S*|www\.\S*", re.IGNORECASE)
 _EMAIL = re.compile(r"<[^>]*>|\S+@\S+")
 _PUBLISHER_CN = re.compile(r"(?:^|,)\s*(?:CN|O)=\"?([^,\"]+)")
 FORMAT_MAP = {"exe": "exe", "dos": "exe", "msi": "msi", "msix": "msix", "deb": "deb", "rpm": "rpm",

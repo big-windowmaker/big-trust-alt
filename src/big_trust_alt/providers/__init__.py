@@ -242,8 +242,8 @@ def _desktop_fields(path: Path) -> dict[str, str]:
     try:
         with path.open(encoding="utf-8", errors="replace") as fh:
             in_entry = False
-            for line in fh:
-                line = line.strip()
+            for raw in fh:
+                line = raw.strip()
                 if line.startswith("["):
                     if in_entry:
                         break

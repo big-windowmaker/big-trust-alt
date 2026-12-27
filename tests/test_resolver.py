@@ -13,15 +13,15 @@ from big_trust_alt.database.catalog import load
 from big_trust_alt.detectors import analyze_file
 from big_trust_alt.resolvers.resolver import Preferences, Resolver
 
-FULL = dict(
-    repos=FakeRepos({"chromium": "extra", "firefox": "extra", "kate": "extra", "gimp": "extra", "7zip": "extra",
+FULL = {
+    "repos": FakeRepos({"chromium": "extra", "firefox": "extra", "kate": "extra", "gimp": "extra", "7zip": "extra",
                      "spotify-launcher": "extra", "discord": "extra"}),
-    aur=FakeAur({"google-chrome"}),
-    flatpak=FakeFlatpak({"com.google.Chrome", "org.mozilla.firefox", "com.discordapp.Discord", "com.spotify.Client",
+    "aur": FakeAur({"google-chrome"}),
+    "flatpak": FakeFlatpak({"com.google.Chrome", "org.mozilla.firefox", "com.discordapp.Discord", "com.spotify.Client",
                          "com.github.dail8859.NotepadNext"}),
-    tools=FakeTools(wine="/usr/bin/wine", big_pkg_installer="/usr/bin/big-pkg-installer-gui",
+    "tools": FakeTools(wine="/usr/bin/wine", big_pkg_installer="/usr/bin/big-pkg-installer-gui",
                     pamac_installer="/usr/bin/pamac-installer"),
-)
+}
 
 
 def resolve(catalog, path, **system):
@@ -40,9 +40,9 @@ def test_chrome_setup(catalog, write):
     assert a.level == Level.PROBABLE and a.entry_id == "google-chrome"
     assert a.recommended.kind == OptionKind.INSTALL_FLATPAK and a.recommended.relation == Relation.SAME
     assert (OptionKind.INSTALL_AUR, Relation.SAME, "google-chrome") in kinds(a)
-    alt = [o for o in a.options if o.app_id == "chromium"][0]
+    alt = next(o for o in a.options if o.app_id == "chromium")
     assert alt.relation == Relation.ALTERNATIVE and alt.note
-    wine = [o for o in a.options if o.kind == OptionKind.RUN_WINE][0]
+    wine = next(o for o in a.options if o.kind == OptionKind.RUN_WINE)
     assert wine.available and wine.experimental  # catalog says the Linux version is the way
 
 
@@ -91,7 +91,7 @@ def test_deb_prefers_native_before_conversion(catalog, write):
 
 def test_rpm_uses_big_pkg_installer(catalog, write):
     a = resolve(catalog, write("unknown-1.0.x86_64.rpm", build_rpm("unknown-thing")))
-    conv = [o for o in a.options if o.kind == OptionKind.CONVERT_PACKAGE][0]
+    conv = next(o for o in a.options if o.kind == OptionKind.CONVERT_PACKAGE)
     assert conv.available and conv.command[0] == "big-pkg-installer-gui"
 
 
@@ -116,7 +116,7 @@ def test_without_wine(catalog, write):
 def test_without_flatpak(catalog, write):
     a = resolve(catalog, write("SpotifySetup.exe", build_pe({"ProductName": "Spotify"})),
                 flatpak=FakeFlatpak(present=False))
-    fp = [o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAK][0]
+    fp = next(o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAK)
     assert not fp.available and "Flatpak" in fp.unavailable_reason
     assert a.recommended.kind == OptionKind.INSTALL_REPO
 
@@ -144,7 +144,7 @@ def test_choosing_a_candidate(catalog, write):
 def test_msi_vendor_and_product(catalog, write):
     a = resolve(catalog, write("7z2501-x64.msi", build_msi("7-Zip (x64 edition) Package", "Igor Pavlov")))
     assert a.level == Level.CONFIRMED and a.entry_id == "7zip"
-    wine = [o for o in a.options if o.kind == OptionKind.RUN_WINE][0]
+    wine = next(o for o in a.options if o.kind == OptionKind.RUN_WINE)
     assert wine.command[:3] == ["wine", "msiexec", "/i"]
 
 
@@ -156,7 +156,7 @@ def test_photoshop_alternative_is_labelled(catalog, write):
 def test_malicious_name_stays_one_argument(catalog, write):
     name = "x; rm -rf ~ $(touch pwned) `id`.exe"
     a = resolve(catalog, write(name, build_pe({})))
-    wine = [o for o in a.options if o.kind == OptionKind.RUN_WINE][0]
+    wine = next(o for o in a.options if o.kind == OptionKind.RUN_WINE)
     assert wine.command[0] == "wine" and wine.command[1].endswith(name) and len(wine.command) == 2
 
 

@@ -84,8 +84,8 @@ class Job:
         if self._cancelled.is_set():  # cancelled before there was a process to interrupt
             self._interrupt()
         assert self._proc.stdout is not None
-        for line in self._proc.stdout:
-            line = line.rstrip()
+        for raw in self._proc.stdout:
+            line = raw.rstrip()
             if line:
                 self.on_line(visible(line[-300:]))
         return self._proc.wait()

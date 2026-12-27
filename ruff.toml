@@ -3,7 +3,26 @@ target-version = "py314"
 src = ["src", "tests"]
 
 [lint]
-select = ["E", "F", "W", "B", "UP", "S", "I"]
+extend-select = [
+    "E",
+    "F",
+    "W",
+    "B",
+    "UP",
+    "S",
+    "I",
+    "PGH003",
+    "PGH004",
+    "RUF006",
+    "LOG004",
+    "LOG007",
+    "PLE0237",
+    "PLE0302",
+    "PLW2901",
+    "PLW1641",
+    "DTZ",
+    "TID251",
+]
 ignore = [
   "S603",  # subprocess with argument lists is the intended pattern
   "S607",  # tools are looked up in PATH on purpose (pacman, flatpak, wine…)

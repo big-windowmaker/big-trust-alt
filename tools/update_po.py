@@ -41,7 +41,7 @@ def main() -> int:
             tr = ""
         return f'msgid {block}msgstr "{esc(tr)}"\n'
 
-    body = re.sub(r'^msgid ((?:".*"\n)+)msgstr ""\n', fill, pot, flags=re.M)
+    body = re.sub(r'^msgid ((?:".*"\n)+)msgstr ""\n', fill, pot, flags=re.MULTILINE)
     (ROOT / "po/pt_BR.po").write_text(header + body, encoding="utf-8")
     out = ROOT / "build/locale/pt_BR/LC_MESSAGES"
     out.mkdir(parents=True, exist_ok=True)

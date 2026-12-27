@@ -179,27 +179,26 @@ class Resolver:
                              unavailable_reason="" if available else _("Steam is not installed."),
                              command=["xdg-open", f"steam://store/{linux['steam']}"]))
 
-        if aur_names and self.prefs.show_aur and not installed:
-            if self.prefs.query_aur:
-                try:
-                    found = self.system.aur.info(aur_names)
-                except ProviderUnavailable:
-                    offline.add("aur")
-                    found = {}
-                for pkg in aur_names:
-                    info = found.get(pkg)
-                    if info is None:
-                        continue
-                    detail = _("Community package: its build script is not reviewed by BigLinux. "
-                               "Read it before building.")
-                    if info.out_of_date:
-                        detail += " " + _("Marked out of date.")
-                    if not info.maintainer:
-                        detail += " " + _("Without a maintainer.")
-                    opts.append(make(OptionKind.INSTALL_AUR, 40, pkg, "AUR",
-                                     note=detail if relation == Relation.SAME else note,
-                                     experimental=info.out_of_date or not info.maintainer,
-                                     command=["pamac-installer", "--build", pkg]))
+        if aur_names and self.prefs.show_aur and not installed and self.prefs.query_aur:
+            try:
+                found = self.system.aur.info(aur_names)
+            except ProviderUnavailable:
+                offline.add("aur")
+                found = {}
+            for pkg in aur_names:
+                info = found.get(pkg)
+                if info is None:
+                    continue
+                detail = _("Community package: its build script is not reviewed by BigLinux. "
+                           "Read it before building.")
+                if info.out_of_date:
+                    detail += " " + _("Marked out of date.")
+                if not info.maintainer:
+                    detail += " " + _("Without a maintainer.")
+                opts.append(make(OptionKind.INSTALL_AUR, 40, pkg, "AUR",
+                                 note=detail if relation == Relation.SAME else note,
+                                 experimental=info.out_of_date or not info.maintainer,
+                                 command=["pamac-installer", "--build", pkg]))
 
         site = linux.get("website") or linux.get("instructions")
         if site and not installed:

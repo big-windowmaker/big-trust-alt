@@ -9,8 +9,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 os.environ["LANGUAGE"] = "en"  # the catalog is chosen when the program is imported
 
-from big_trust_alt.providers import (AurPackage, DesktopApp, ProviderUnavailable,  # noqa: E402
-                                     RepoPackage)
+from big_trust_alt.providers import AurPackage, DesktopApp, ProviderUnavailable, RepoPackage  # noqa: E402
 
 
 @pytest.fixture(autouse=True)

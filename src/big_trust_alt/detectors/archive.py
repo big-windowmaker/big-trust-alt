@@ -5,10 +5,15 @@ Only metadata members are read, with size limits; nothing is extracted to disk.
 
 from __future__ import annotations
 
+import bz2
+import contextlib
+import gzip
+import lzma
 import os
 import tarfile
 import xml.etree.ElementTree as ET
 import zipfile
+from compression import zstd
 
 from .compress import MAX_OUTPUT, Bounded
 
@@ -108,37 +113,23 @@ def _appx(zf, name, bundle: bool = False) -> dict[str, str]:
     return {k: v for k, v in info.items() if v}
 
 
-TAR_MAGICS = (b"\x1f\x8b", b"\xfd7zXZ\x00", b"\x28\xb5\x2f\xfd", b"BZh")
+COMPRESSED = {b"\x1f\x8b": gzip.open, b"\xfd7zXZ\x00": lzma.open, b"\x28\xb5\x2f\xfd": zstd.open, b"BZh": bz2.open}
 
 
 def is_tar(head: bytes) -> bool:
-    return head.startswith(TAR_MAGICS) or head[257:262] == b"ustar"
+    return head.startswith(tuple(COMPRESSED)) or head[257:262] == b"ustar"
 
 
 def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
     """Look at the first members of a (compressed) tar: Arch package or tarball."""
-    import gzip
-    import lzma
-    import bz2
-
     head = os.pread(fd, 8, 0)
-    raw = _FdFile(fd, size)
-    if head.startswith(b"\x1f\x8b"):
-        stream = gzip.GzipFile(fileobj=raw)
-    elif head.startswith(b"\xfd7zXZ"):
-        stream = lzma.LZMAFile(raw)
-    elif head.startswith(b"\x28\xb5\x2f\xfd"):
-        from compression import zstd
-        stream = zstd.ZstdFile(raw)
-    elif head.startswith(b"BZh"):
-        stream = bz2.BZ2File(raw)
-    else:
-        stream = raw
+    opener = next((opener for magic, opener in COMPRESSED.items() if head.startswith(magic)), contextlib.nullcontext)
     info: dict[str, str] = {}
     members: list[str] = []
     budget = MAX_OUTPUT
     # The member sizes below do not count the long-name and pax headers, which tarfile reads whole.
-    with tarfile.open(fileobj=Bounded(stream, MAX_OUTPUT + MAX_MEMBER), mode="r|") as tar:
+    with opener(_FdFile(fd, size)) as stream, \
+            tarfile.open(fileobj=Bounded(stream, MAX_OUTPUT + MAX_MEMBER), mode="r|") as tar:
         for count, member in enumerate(tar):
             if count >= 400:
                 info["tar.truncated"] = "yes"

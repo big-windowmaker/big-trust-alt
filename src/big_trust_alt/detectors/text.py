@@ -25,9 +25,9 @@ RISKY = (
     ("disk-write", re.compile(r"\b(dd\s+if=|mkfs(\.\w+)?\s|wipefs|fdisk|parted)\b")),
     ("system-files", re.compile(r"(>|\btee\s++(?:(?:-a|--append)\s++)?)\s*+/(etc|usr|boot|lib)/")),
     ("world-writable", re.compile(r"\bchmod\s+(-R\s+)?0?777\b")),
-    ("obfuscation", re.compile(r"(base64\s+(-d|--decode)|\beval\s+\"?\$\(|\\x[0-9a-f]{2}\\x[0-9a-f]{2})", re.I)),
+    ("obfuscation", re.compile(r"(base64\s+(-d|--decode)|\beval\s+\"?\$\(|\\x[0-9a-f]{2}\\x[0-9a-f]{2})", re.IGNORECASE)),
     ("persistence", re.compile(r"(crontab|systemctl\s+enable|/etc/rc\.local|\.bashrc|\.profile|autostart)")),
-    ("binary-payload", re.compile(r"^__ARCHIVE_BELOW__|^PAYLOAD:|MAKESELF", re.M)),
+    ("binary-payload", re.compile(r"^__ARCHIVE_BELOW__|^PAYLOAD:|MAKESELF", re.MULTILINE)),
 )
 SHEBANG = re.compile(rb"^#!\s*(/\S+)(?:\s+(\S+))?")
 

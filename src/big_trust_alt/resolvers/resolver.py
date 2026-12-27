@@ -11,6 +11,7 @@ Ranks (lower is better) implement the default preference order:
 from __future__ import annotations
 
 import os
+from collections import Counter
 from dataclasses import dataclass
 
 from ..core.model import (Analysis, FileReport, Level, Option, OptionKind, Platform,
@@ -141,18 +142,16 @@ class Resolver:
             except ProviderUnavailable:
                 offline.add("repos")
                 break
-            if info:
-                if info.installed and not installed:
-                    # Installed but no launcher found (CLI program or renamed .desktop).
-                    opts.append(make(OptionKind.OPEN_INSTALLED, 0, pkg, _("Installed on this computer"),
-                                     available=False,
-                                     unavailable_reason=_("Already installed. It has no menu entry: use it from "
-                                                          "the terminal or from other programs.")))
-                    installed = True
-                elif not info.installed:
-                    opts.append(make(OptionKind.INSTALL_REPO, repo_rank, pkg,
-                                     _("BigLinux repositories ({repo})").format(repo=info.repo),
-                                     command=["pamac-installer", "--", pkg]))
+            if installed:
+                break
+            if self.system.repos.installed(pkg):
+                installed = True
+                # One package of the entry is enough: the others are other builds of it, and may conflict.
+                opts = [self._installed_package(pkg, make)]
+            elif info:
+                opts.append(make(OptionKind.INSTALL_REPO, repo_rank, pkg,
+                                 _("BigLinux repositories ({repo})").format(repo=info.repo),
+                                 command=["pamac-installer", "--", pkg]))
             else:
                 aur_names.append(pkg)
 
@@ -205,6 +204,11 @@ class Resolver:
         if site and not installed:
             label = _("Official website") if linux.get("website") else _("Installation instructions")
             opts.append(make(OptionKind.OPEN_WEBSITE, 60, site, label, command=["xdg-open", site]))
+
+        rows = Counter((opt.title, opt.source_label) for opt in opts)
+        for opt in opts:
+            if rows[opt.title, opt.source_label] > 1:
+                opt.title = f"{opt.title} ({opt.target})"
 
         if best_only and opts:
             opts.sort(key=lambda o: (not o.available, o.rank))
@@ -314,6 +318,20 @@ class Resolver:
         return opts
 
     # -- helpers ------------------------------------------------------------
+    def _installed_package(self, pkg: str, make) -> Option:
+        try:
+            launchers = self.system.repos.launchers(pkg)
+        except ProviderUnavailable:
+            launchers = []
+        for desktop_id in launchers:
+            app = self.system.desktop.find(desktop_id)
+            if app and app.in_menu:
+                return make(OptionKind.OPEN_INSTALLED, 0, desktop_id, _("Installed on this computer"),
+                            command=["gtk-launch", desktop_id[:-8]])
+        return make(OptionKind.OPEN_INSTALLED, 0, pkg, _("Installed on this computer"), available=False,
+                    unavailable_reason=_("Already installed. It has no menu entry: use it from "
+                                         "the terminal or from other programs."))
+
     @staticmethod
     def _dedupe(options: list[Option]) -> list[Option]:
         seen, out = set(), []

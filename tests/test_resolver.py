@@ -259,3 +259,20 @@ def test_aur_answer(monkeypatch):
 def test_failed_command_is_unavailable():
     with pytest.raises(providers.ProviderUnavailable):
         providers.run(["false"])
+
+
+def test_installed_aur_package_opens(catalog, write):
+    a = resolve(catalog, write("ChromeSetup.exe", build_pe({})), repos=FakeRepos(installed={"google-chrome"}),
+                desktop=FakeDesktop({"google-chrome.desktop"}))
+    assert a.recommended.kind == OptionKind.OPEN_INSTALLED and a.recommended.available
+    assert not [o for o in a.options if o.relation == Relation.SAME and o is not a.recommended]
+
+
+def test_packages_of_one_program_are_told_apart(catalog):
+    entry = {"id": "x", "name": "X", "linux": {"packages": ["x-gtk", "x-qt"]}}
+
+    def options(installed=()):
+        system = FakeSystem(repos=FakeRepos({"x-gtk": "extra", "x-qt": "extra"}, installed))
+        return Resolver(catalog, system).app_options(entry, Relation.SAME, set())
+    assert [o.title for o in options()] == ["X (x-gtk)", "X (x-qt)"]
+    assert [(o.kind, o.title) for o in options({"x-qt"})] == [(OptionKind.OPEN_INSTALLED, "X")]

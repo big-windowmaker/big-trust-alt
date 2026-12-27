@@ -78,7 +78,14 @@ class Repos:
         return self._load()[0].get(name)
 
     def installed(self, name: str) -> bool:
+        """Also true for a package from outside the repositories (AUR, package file)."""
         return name in self._load()[1]
+
+    def launchers(self, name: str) -> list[str]:
+        """The .desktop ids an installed package brings to the applications menu."""
+        prefix = "/usr/share/applications/"
+        return [path.removeprefix(prefix) for path in run(["pacman", "-Qlq", "--", name]).splitlines()
+                if path.startswith(prefix) and path.endswith(".desktop")]
 
     def refresh_installed(self) -> None:
         with self._lock:
@@ -194,6 +201,7 @@ class DesktopApp:
     name: str
     icon: str
     path: str
+    in_menu: bool = True
 
 
 class Desktop:
@@ -220,7 +228,8 @@ class Desktop:
                 fields = _desktop_fields(path)
                 if fields.get("Hidden") == "true" or fields.get("Type", "Application") != "Application":
                     continue
-                return DesktopApp(desktop_id, fields.get("Name", desktop_id[:-8]), fields.get("Icon", ""), str(path))
+                return DesktopApp(desktop_id, fields.get("Name", desktop_id[:-8]), fields.get("Icon", ""), str(path),
+                                  fields.get("NoDisplay") != "true")
         return None
 
 

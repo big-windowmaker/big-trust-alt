@@ -6,7 +6,7 @@ import pytest
 
 from big_trust_alt.database import catalog as catalog_mod
 from big_trust_alt.database.normalize import normalize_filename
-from big_trust_alt.database.schema import SchemaError, validate_catalog, validate_entry
+from big_trust_alt.database.schema import SchemaError, validate_catalog, validate_document, validate_entry
 
 ROOT = Path(__file__).resolve().parent.parent
 GOOD = {"id": "x", "name": "X", "category": "utilities", "kind": "application", "match": {"filenames": ["xsetup*"]},
@@ -23,6 +23,14 @@ GOOD = {"id": "x", "name": "X", "category": "utilities", "kind": "application", 
     (lambda e: e.update(category="nope"), "unknown category"),
     (lambda e: e.update(extra=1), "unknown keys"),
     (lambda e: e.pop("linux"), "offers nothing"),
+    (lambda e: e["linux"].update(packages=["--overwrite=*"]), "invalid value"),
+    (lambda e: e["linux"].update(desktop=["../x.desktop"]), "invalid value"),
+    (lambda e: e["linux"].update(steam="1/../2"), "Steam"),
+    (lambda e: e["match"].update(filenames=["*a*b*c*d*"]), "wildcards"),
+    (lambda e: e.update(category=[]), "unknown category"),
+    (lambda e: e.update(windows={"wine": {}}), "unknown state"),
+    (lambda e: e.update(alternatives=[{"id": "y", "relation": []}]), "unknown relation"),
+    (lambda e: e["match"].update(formats=[["exe"]]), "is not one of"),
 ])
 def test_schema_rejects(change, message):
     entry = copy.deepcopy(GOOD)
@@ -38,6 +46,13 @@ def test_alternatives_must_exist():
         validate_catalog([entry])
 
 
+def test_document_refusals():
+    with pytest.raises(SchemaError, match="unsupported version"):
+        validate_document({"schema_version": 2, "entries": [GOOD]})
+    with pytest.raises(SchemaError, match="duplicate id"):
+        validate_catalog([GOOD, GOOD])
+
+
 def test_normalize():
     assert normalize_filename("Firefox Setup 133.0.exe") == "firefox setup 133 0"
     assert normalize_filename("npp.8.6.Installer.x64.exe") == "npp 8 6 installer x64"
@@ -49,11 +64,13 @@ def test_overlay_invalid_is_ignored(tmp_path, monkeypatch):
     overlay = catalog_mod.overlay_dir()
     overlay.mkdir(parents=True)
     (overlay / "bad.json").write_text('{"schema_version": 1, "entries": [{"id": "BAD"}]}')
+    (overlay / "large.json").write_text(json.dumps({"schema_version": 1, "entries": [GOOD]}) + " " * catalog_mod.MAX_FILE)
+    (overlay / "types.json").write_text(json.dumps({"schema_version": 1, "entries": [{**GOOD, "category": []}]}))
     good = {"schema_version": 1, "entries": [GOOD]}
     (overlay / "good.json").write_text(json.dumps(good))
     cat = catalog_mod.load(extra_dirs=[ROOT / "tests/fixtures/catalog"])
     assert "x" in cat.entries
-    assert any("bad.json" in p for p in cat.problems)
+    assert {p.split()[1] for p in cat.problems} == {"bad.json", "large.json", "types.json"}
 
 
 def test_shipped_catalog_is_valid():

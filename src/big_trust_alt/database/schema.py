@@ -86,13 +86,18 @@ def _list(value, path: str, regex: re.Pattern | None = None, enum=None, max_len:
         raise _err(path, "has duplicate items")
     for i, item in enumerate(value):
         if enum is not None:
-            if item not in enum:
-                raise _err(f"{path}[{i}]", f"'{item}' is not one of {sorted(enum)}")
+            if not isinstance(item, str) or item not in enum:
+                raise _err(f"{path}[{i}]", f"{item!r} is not one of {sorted(enum)}")
         elif regex is not None:
             if not isinstance(item, str) or not regex.fullmatch(item):
                 raise _err(f"{path}[{i}]", f"invalid value {item!r}")
         else:
             _text(item, f"{path}[{i}]")
+
+
+def _one_of(value, enum: frozenset[str], path: str, what: str) -> None:
+    if not isinstance(value, str) or value not in enum:
+        raise _err(path, f"{what} {value!r}, must be one of {sorted(enum)}")
 
 
 def _https(value, path: str) -> None:
@@ -117,10 +122,8 @@ def validate_entry(entry, path: str = "entry") -> None:
         _list(entry["aliases"], f"{path}.aliases")
     if "vendor" in entry:
         _text(entry["vendor"], f"{path}.vendor")
-    if entry["category"] not in CATEGORIES:
-        raise _err(f"{path}.category", f"unknown category {entry['category']!r}")
-    if entry["kind"] not in KINDS:
-        raise _err(f"{path}.kind", f"unknown kind {entry['kind']!r}")
+    _one_of(entry["category"], CATEGORIES, f"{path}.category", "unknown category")
+    _one_of(entry["kind"], KINDS, f"{path}.kind", "unknown kind")
     if "platforms" in entry:
         _list(entry["platforms"], f"{path}.platforms", enum=PLATFORMS)
 
@@ -160,7 +163,7 @@ def validate_entry(entry, path: str = "entry") -> None:
         for key in ("website", "instructions"):
             if key in linux:
                 _https(linux[key], f"{path}.linux.{key}")
-        if "steam" in linux and (not isinstance(linux["steam"], str) or not linux["steam"].isdigit()):
+        if "steam" in linux and (not isinstance(linux["steam"], str) or not re.fullmatch("[0-9]+", linux["steam"])):
             raise _err(f"{path}.linux.steam", "must be a numeric Steam app id")
 
     if "alternatives" in entry:
@@ -176,16 +179,14 @@ def validate_entry(entry, path: str = "entry") -> None:
             if alt["id"] in seen or alt["id"] == entry["id"]:
                 raise _err(f"{apath}.id", "duplicate or self reference")
             seen.add(alt["id"])
-            if alt["relation"] not in RELATIONS:
-                raise _err(f"{apath}.relation", f"must be one of {sorted(RELATIONS)}")
+            _one_of(alt["relation"], RELATIONS, f"{apath}.relation", "unknown relation")
             if "note" in alt:
                 _i18n(alt["note"], f"{apath}.note")
 
     if "windows" in entry:
         win = entry["windows"]
         _keys(win, WINDOWS_KEYS, f"{path}.windows", required=("wine",))
-        if win["wine"] not in WINE:
-            raise _err(f"{path}.windows.wine", f"must be one of {sorted(WINE)}")
+        _one_of(win["wine"], WINE, f"{path}.windows.wine", "unknown state")
         if "note" in win:
             _i18n(win["note"], f"{path}.windows.note")
     if "message" in entry:

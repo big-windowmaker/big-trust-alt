@@ -51,12 +51,19 @@ def check_button(text: str) -> Gtk.CheckButton:
     return button
 
 
+def text_button(text: str, *classes: str, **properties: Any) -> Gtk.Button:
+    """A button whose text wraps between words, so that a long translation does not widen the window."""
+    button = Gtk.Button(label=text, **properties)
+    for css in classes:
+        button.add_css_class(css)
+    text_label = button.get_child()
+    text_label.set_wrap(True)
+    text_label.set_justify(Gtk.Justification.CENTER)
+    return button
+
+
 def badge(text: str, css: str) -> Gtk.Label:
-    widget = Gtk.Label(label=text)
-    widget.add_css_class("badge")
-    widget.add_css_class(css)
-    widget.set_valign(Gtk.Align.CENTER)
-    return widget
+    return Gtk.Label(label=text, css_classes=["badge", css], valign=Gtk.Align.CENTER, wrap=True)
 
 
 def icon(name: str, size: int, fallback: str = "application-x-executable") -> Gtk.Image:
@@ -111,12 +118,14 @@ def option_row(win: Window, opt: Option, analysis: Analysis | None) -> Adw.Actio
         subtitle += "\n" + opt.note
     row = Adw.ActionRow(title=GLib.markup_escape_text(opt.title), subtitle=GLib.markup_escape_text(subtitle))
     row.add_prefix(icon(opt.icon, 32, KIND_ICON[opt.kind]))
+    suffix = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER)
     if opt.experimental:
-        row.add_suffix(badge(_("Experimental"), "compat"))
-    button = Gtk.Button(label=action_text(opt.kind), valign=Gtk.Align.CENTER, sensitive=opt.available)
+        suffix.append(badge(_("Experimental"), "compat"))
+    button = text_button(action_text(opt.kind), sensitive=opt.available)
     button.connect("clicked", lambda *_: win.activate_option(opt, analysis))
     button.update_property([Gtk.AccessibleProperty.LABEL], [f"{action_text(opt.kind)} {opt.title}"])
-    row.add_suffix(button)
+    suffix.append(button)
+    row.add_suffix(suffix)
     row.set_activatable_widget(button)
     return row
 

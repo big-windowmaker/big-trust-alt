@@ -11,7 +11,7 @@ from ..core.messages import error_text
 from ..core.model import Analysis, Option, OptionKind
 from ..i18n import _
 from .result import ResultPage
-from .widgets import KIND_ICON, focus_shown, icon, in_background, label, launch_desktop
+from .widgets import KIND_ICON, focus_shown, icon, in_background, label, launch_desktop, text_button
 
 if TYPE_CHECKING:
     from .window import Window
@@ -46,14 +46,11 @@ class ProgressPage:
         group.add(messages)
         box.append(group)
         buttons = Gtk.Box(spacing=8, halign=Gtk.Align.CENTER)
-        self.cancel = Gtk.Button(label=_("Cancel"), sensitive=self.job.cancellable)
-        self.cancel.add_css_class("pill")
+        self.cancel = text_button(_("Cancel"), "pill", sensitive=self.job.cancellable)
         self.cancel.connect("clicked", self._cancel)
         if not self.job.cancellable:
             self.cancel.set_tooltip_text(_("Cancel in the Pamac window."))
-        self.open = Gtk.Button(label=_("Open"), visible=False)
-        self.open.add_css_class("pill")
-        self.open.add_css_class("suggested-action")
+        self.open = text_button(_("Open"), "pill", "suggested-action", visible=False)
         self.open.connect("clicked", self._open)
         buttons.append(self.cancel)
         buttons.append(self.open)

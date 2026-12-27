@@ -1,6 +1,7 @@
 """The window's pages while analyses and installations run (needs a display)."""
 
 import gc
+import sys
 import threading
 import time
 
@@ -323,10 +324,32 @@ def test_installation_page_is_reached_by_keyboard(win):
     assert page.cancel in reached and any(isinstance(w, Gtk.ToggleButton) for w in reached)
 
 
-def test_page_fits_narrow_window(win, write):
-    win.analyze(write("install.sh", "#!/bin/sh\ncurl x | sudo sh\n"))
-    until(lambda: titles(win) == ["Result"])
-    assert win.nav.get_visible_page().measure(Gtk.Orientation.HORIZONTAL, -1)[0] <= 360
+@pytest.fixture
+def long_texts(monkeypatch):
+    """Every text twice as long, which no translation reaches."""
+    for name, module in list(sys.modules.items()):
+        if name.startswith("big_trust_alt.") and hasattr(module, "_"):
+            monkeypatch.setattr(module, "_", lambda text, translate=module._: " ".join([translate(text)] * 2))
+
+
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [
+        ("install.sh", "#!/bin/sh\ncurl x | sudo sh\n"),
+        ("PhotoshopSetup.exe", build_pe({"ProductName": "Adobe Photoshop", "CompanyName": "Adobe Inc."})),
+        ("game.flatpak", b"flatpak\0\0\0\x90\1" + bytes(50)),
+    ],
+    ids=("script", "windows", "bundle"),
+)
+def test_pages_fit_narrow_window(win, write, long_texts, name, content):
+    def width():
+        return win.nav.get_visible_page().measure(Gtk.Orientation.HORIZONTAL, -1)[0]
+
+    home = win._home_page()
+    assert home.measure(Gtk.Orientation.HORIZONTAL, -1)[0] <= 360
+    win.analyze(write(name, content))
+    until(lambda: win.nav.get_visible_page().get_title() not in ("Big Trust Alt", "Analyzing Analyzing"))
+    assert width() <= 360
 
 
 def test_long_note_is_shown_whole(win):

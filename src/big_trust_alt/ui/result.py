@@ -10,7 +10,7 @@ from ..core.messages import action_text, error_text, finding_text, format_text, 
 from ..core.model import Analysis, FileReport, Level, Option, OptionKind, Platform, Relation, Severity
 from ..i18n import _
 from ..security.fileinfo import host_of, visible
-from .widgets import RUN_KINDS, add_not_consulted, badge, focus_shown, icon, label, option_row
+from .widgets import RUN_KINDS, add_not_consulted, badge, focus_shown, icon, label, option_row, text_button
 
 if TYPE_CHECKING:
     from .window import Window
@@ -107,7 +107,7 @@ class ResultPage:
             title = _("Choose which program this is") if a.level == Level.AMBIGUOUS else _("We could not identify this program")
             hero.append(label(title, "hero-title", xalign=0.5))
             hero.append(label(format_text(report), xalign=0.5))
-        badges = Adw.WrapBox(child_spacing=6, line_spacing=6, halign=Gtk.Align.CENTER, justify=Adw.JustifyMode.NONE)
+        badges = Adw.WrapBox(child_spacing=6, line_spacing=6, align=0.5)
         css = {"confirmed": "same", "probable": "alt", "ambiguous": "compat", "unknown": "neutral"}[a.level]
         badges.append(badge(level_text(a.level), css))
         platform = {Platform.WINDOWS: _("Made for Windows"), Platform.LINUX: _("Made for Linux"), Platform.JAVA: _("Java")}.get(
@@ -175,9 +175,7 @@ class ResultPage:
             card.append(label(opt.unavailable_reason, "caption"))
             self.box.append(card)
             return
-        button = Gtk.Button(label=self._primary_label(opt), halign=Gtk.Align.END)
-        button.add_css_class("suggested-action")
-        button.add_css_class("pill")
+        button = text_button(self._primary_label(opt), "suggested-action", "pill", halign=Gtk.Align.END)
         button.connect("clicked", lambda *_: self.win.activate_option(opt, self.analysis))
         card.append(button)
         self.box.append(card)
@@ -288,14 +286,10 @@ class ResultPage:
         self.win.announce(_("Copied"), Gtk.AccessibleAnnouncementPriority.MEDIUM)
 
     def _footer(self) -> None:
-        box = Adw.WrapBox(child_spacing=8, line_spacing=8, halign=Gtk.Align.CENTER)
-        other = Gtk.Button(label=_("Analyze another file"), action_name="app.open")
-        other.add_css_class("pill")
-        report = Gtk.Button(label=_("Report a wrong match"))
-        report.add_css_class("pill")
-        report.add_css_class("flat")
+        box = Adw.WrapBox(child_spacing=8, line_spacing=8, align=0.5)
+        report = text_button(_("Report a wrong match"), "pill", "flat")
         report.connect("clicked", self._report_wrong)
-        box.append(other)
+        box.append(text_button(_("Analyze another file"), "pill", action_name="app.open"))
         box.append(report)
         self.box.append(box)
 

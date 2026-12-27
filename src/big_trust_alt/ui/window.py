@@ -16,7 +16,18 @@ from ..i18n import _, pick
 from ..security.fileinfo import visible
 from .progress import ProgressPage
 from .result import ResultPage
-from .widgets import RUN_KINDS, add_not_consulted, check_button, focus_shown, icon, in_background, label, launch_desktop, option_row
+from .widgets import (
+    RUN_KINDS,
+    add_not_consulted,
+    check_button,
+    focus_shown,
+    icon,
+    in_background,
+    label,
+    launch_desktop,
+    option_row,
+    text_button,
+)
 
 
 MAX_DROPPED = 4  # each file opens a window
@@ -113,6 +124,8 @@ class Window(Adw.ApplicationWindow):
     # home
     def _home_page(self) -> Adw.NavigationPage:
         status = Adw.StatusPage(
+            margin_start=16,
+            margin_end=16,
             icon_name="io.github.big_windowmaker.BigTrustAlt",
             title=_("Open a downloaded program"),
             description=_(
@@ -121,13 +134,8 @@ class Window(Adw.ApplicationWindow):
             ),
         )
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, halign=Gtk.Align.CENTER)
-        choose = Gtk.Button(label=_("Choose a file…"), action_name="app.open")
-        choose.add_css_class("pill")
-        choose.add_css_class("suggested-action")
-        search = Gtk.Button(label=_("Find a Linux alternative for a program"), action_name="app.search")
-        search.add_css_class("pill")
-        box.append(choose)
-        box.append(search)
+        box.append(text_button(_("Choose a file…"), "pill", "suggested-action", action_name="app.open"))
+        box.append(text_button(_("Find a Linux alternative for a program"), "pill", action_name="app.search"))
         status.set_child(box)
         return self.make_page("Big Trust Alt", status, tag="home", scroll=False)
 
@@ -179,8 +187,7 @@ class Window(Adw.ApplicationWindow):
         status = Adw.StatusPage(
             title=_("Analyzing…"), description=GLib.markup_escape_text(name), child=Adw.Spinner(width_request=48, height_request=48)
         )
-        cancel = Gtk.Button(label=_("Cancel"), halign=Gtk.Align.CENTER)
-        cancel.add_css_class("pill")
+        cancel = text_button(_("Cancel"), "pill", halign=Gtk.Align.CENTER)
         cancel.connect("clicked", lambda *_: self.nav.pop_to_tag("home"))
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
         box.append(status)

@@ -52,6 +52,9 @@ class FakeRepos:
     def installed(self, name):
         return name in self.local
 
+    def launchers(self, name):
+        return [f"{name}.desktop"]
+
     def refresh_installed(self):
         pass
 

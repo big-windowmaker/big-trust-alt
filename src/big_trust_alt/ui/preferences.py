@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from gi.repository import Adw, GLib
+from gi.repository import Adw, GLib, Gtk
 
 from ..core.settings import load_settings, save_settings
 from ..i18n import _
@@ -12,8 +12,7 @@ from ..integrations import mime
 class PreferencesDialog(Adw.PreferencesDialog):
     def __init__(self, win) -> None:
         super().__init__(title=_("Preferences"))
-        self.win = win
-        self.settings = load_settings()
+        settings = load_settings()
         page = Adw.PreferencesPage(title=_("General"), icon_name="preferences-system-symbolic")
         self.add(page)
 
@@ -21,10 +20,10 @@ class PreferencesDialog(Adw.PreferencesDialog):
                                        description=_("Safety checks stay the same whatever you choose."))
         self.flatpak = Adw.SwitchRow(title=_("Prefer Flatpak"),
                                      subtitle=_("Recommend Flathub before the system repositories"),
-                                     active=self.settings["prefer_flatpak"])
+                                     active=settings["prefer_flatpak"])
         self.aur = Adw.SwitchRow(title=_("Show AUR packages"),
                                  subtitle=_("Community packages, built on your computer"),
-                                 active=self.settings["show_aur"])
+                                 active=settings["show_aur"])
         sources.add(self.flatpak)
         sources.add(self.aur)
         page.add(sources)
@@ -32,7 +31,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         privacy = Adw.PreferencesGroup(title=_("Privacy"))
         self.keep = Adw.SwitchRow(title=_("Keep a history"),
                                   subtitle=_("File names, hashes and choices; stored only on this computer"),
-                                  active=self.settings["keep_history"])
+                                  active=settings["keep_history"])
         privacy.add(self.keep)
         page.add(privacy)
 
@@ -43,34 +42,54 @@ class PreferencesDialog(Adw.PreferencesDialog):
                           "the default. Your previous choices are saved and come back when you turn this off."))
         self.assoc = Adw.SwitchRow(title=_("Open downloaded programs and packages with Big Trust Alt"))
         try:
-            self.assoc.set_active(any(ours for _t, _c, ours in mime.status()))
+            self.assoc.set_active(_associated())
         except mime.AssociationError as exc:
             self.assoc.set_subtitle(GLib.markup_escape_text(str(exc)))
             self.assoc.set_sensitive(False)
         assoc.add(self.assoc)
         page.add(assoc)
 
-        for row in (self.flatpak, self.aur, self.keep):
-            row.connect("notify::active", self._save)
-        self._assoc_handler = self.assoc.connect("notify::active", self._assoc)
+        for row, key in ((self.flatpak, "prefer_flatpak"), (self.aur, "show_aur"), (self.keep, "keep_history")):
+            row.connect("notify::active", _save, key, win.app)
+        self.assoc.connect("notify::active", _associate)
 
-    def _save(self, *_args) -> None:
-        self.settings = load_settings()
-        self.settings.update(prefer_flatpak=self.flatpak.get_active(), show_aur=self.aur.get_active(),
-                             keep_history=self.keep.get_active())
-        save_settings(self.settings)
-        self.win.app.reload_preferences()
 
-    def _assoc(self, row, *_args) -> None:
-        try:
-            if row.get_active():
-                text = _("Associated: {n} file types.").format(n=len(mime.associate()))
-            else:
-                text = _("Restored: {n} file types.").format(n=len(mime.dissociate()))
-        except (mime.AssociationError, OSError) as exc:
-            row.set_subtitle(GLib.markup_escape_text(str(exc)))
-            with row.handler_block(self._assoc_handler):
-                row.set_active(not row.get_active())
+# The handlers find the dialog from their row: one that held the dialog would keep it alive after it closes.
+def _dialog(row: Gtk.Widget) -> PreferencesDialog:
+    return row.get_ancestor(PreferencesDialog)
+
+
+def _refused(row: Adw.SwitchRow, error: Exception) -> None:
+    """Say why nothing was saved and put the switch back."""
+    banner = Adw.Banner(title=_("Not saved: {error}").format(error=error), use_markup=False, revealed=True)
+    _dialog(row).get_visible_page().set_banner(banner)
+    row.set_active(not row.get_active())
+
+
+def _save(row: Adw.SwitchRow, _pspec, key: str, app) -> None:
+    settings = load_settings()
+    if settings[key] == row.get_active():  # _refused() put the switch back
+        return
+    try:
+        save_settings({**settings, key: row.get_active()})
+    except OSError as exc:
+        _refused(row, exc)
+    app.reload_preferences()
+
+
+def _associated() -> bool:
+    return all(ours for _type, _current, ours in mime.status())
+
+
+def _associate(row: Adw.SwitchRow, _pspec) -> None:
+    try:
+        if _associated() == row.get_active():
             return
-        row.set_subtitle("")
-        self.add_toast(Adw.Toast(title=text))
+        if row.get_active():
+            text = _("Associated: {n} file types.").format(n=len(mime.associate()))
+        else:
+            text = _("Restored: {n} file types.").format(n=len(mime.dissociate()))
+    except (mime.AssociationError, OSError) as exc:
+        _refused(row, exc)
+        return
+    _dialog(row).add_toast(Adw.Toast(title=text))

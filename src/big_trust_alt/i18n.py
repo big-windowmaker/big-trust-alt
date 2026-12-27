@@ -39,11 +39,8 @@ def bind_gtk() -> None:
 
 
 def catalog_lang() -> str:
-    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
-        value = os.environ.get(var, "")
-        if value:
-            return "pt_BR" if value.lower().startswith("pt") else "en"
-    return "en"
+    """The language of the interface, so that both speak the same one."""
+    return "pt_BR" if _translation.info().get("language") == "pt_BR" else "en"
 
 
 def pick(texts: dict | None) -> str:

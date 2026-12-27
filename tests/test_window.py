@@ -1,5 +1,6 @@
 """The window's pages while analyses and installations run (needs a display)."""
 
+import gc
 import threading
 import time
 
@@ -154,3 +155,88 @@ def test_broken_mimeapps_disables_the_switch(win):
     path.write_text("broken\n")
     row = PreferencesDialog(win).assoc
     assert not row.get_sensitive() and "mimeapps.list" in row.get_subtitle()
+
+
+def test_unsaved_preference_goes_back(win, monkeypatch):
+    from big_trust_alt.ui import preferences
+
+    def refuse(_settings):
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(preferences, "save_settings", refuse)
+    dialog = preferences.PreferencesDialog(win)
+    dialog.present(win)
+    dialog.aur.set_active(False)
+    assert dialog.aur.get_active()
+    assert "No space left" in dialog.get_visible_page().get_banner().get_title()
+
+
+def test_closed_pages_are_freed(win, write):
+    from big_trust_alt.ui.preferences import PreferencesDialog
+
+    def freed(ref):
+        gc.collect()
+        return ref() is None
+
+    path = write("a.sh", "#!/bin/sh\nrm -rf ~\n")
+    for title, show in (("Result", lambda: win.analyze(path)), ("Find an alternative", win.show_search),
+                        ("History", win.show_history)):
+        show()
+        until(lambda title=title: titles(win) == [title])
+        ref = win.nav.get_visible_page().weak_ref()
+        until(ref().get_mapped)
+        win.nav.pop()
+        until(lambda ref=ref: freed(ref))
+    dialog = PreferencesDialog(win)
+    ref = dialog.weak_ref()
+    dialog.present(win)
+    until(dialog.get_mapped)
+    dialog.close()
+    del dialog
+    until(lambda: freed(ref))
+
+
+def test_copy_and_cancel_say_so(win):
+    from big_trust_alt.ui.window import ProgressPage, ResultPage
+    shown = []
+    win.toast = shown.append
+    ResultPage(win, None)._copy(None, "text")
+    page = ProgressPage(win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x",
+                                    target="org.x.X"), None)
+    page.cancel.emit("clicked")
+    assert shown == ["Copied"] and page.status.get_label() == "Cancelling…"
+
+
+def test_search_says_nothing_found(win):
+    win.show_search()
+    page = win.nav.get_visible_page()
+    until(lambda: win.get_focus() is not None)
+    entry = win.get_focus().get_ancestor(Gtk.SearchEntry)
+    entry.set_text("zzzz")
+    until(lambda: any("zzzz" in text and "found" in text for text in labels(page)))
+
+
+def test_installation_page_is_reached_by_keyboard(win):
+    from big_trust_alt.ui.window import ProgressPage
+    page = ProgressPage(win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x",
+                                    target="org.x.X"), None)
+    shown = []
+    page.page.connect("shown", shown.append)
+    win.nav.push(page.page)
+    until(lambda: shown)
+    reached = set()
+    for _ in range(6):
+        win.child_focus(Gtk.DirectionType.TAB_FORWARD)
+        reached.add(win.get_focus())
+    assert page.cancel in reached and any(isinstance(w, Gtk.ToggleButton) for w in reached)
+
+
+def test_page_fits_narrow_window(win, write):
+    win.analyze(write("install.sh", "#!/bin/sh\ncurl x | sudo sh\n"))
+    until(lambda: titles(win) == ["Result"])
+    assert win.nav.get_visible_page().measure(Gtk.Orientation.HORIZONTAL, -1)[0] <= 360
+
+
+def test_warnings_are_on_the_page(win, write):
+    win.analyze(write("install.sh", "#!/bin/sh\ncurl x | sudo sh\n"))
+    until(lambda: titles(win) == ["Result"])
+    assert "• Downloads and runs code from the internet." in labels(win.nav.get_visible_page())

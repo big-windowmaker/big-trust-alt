@@ -61,6 +61,29 @@ def level_text(level: Level) -> str:
     }[level]
 
 
+def reason_text(reason: str) -> str:
+    """Why the matcher took an entry for a candidate."""
+    return {
+        "package": _("package name"),
+        "product": _("product name"),
+        "filename": _("file name"),
+        "vendor": _("vendor"),
+        "origin": _("download site"),
+        "appimage-update-info": _("update address"),
+    }.get(reason, reason)
+
+
+def history_text(action: str, result: str) -> str:
+    """One line of the history. Values of another version of the program are shown as they are."""
+    if action == "analyze":
+        done = level_text(Level(result)) if result in set(Level) else result
+        return _("Analyzed: {result}").format(result=done)
+    action = action_text(OptionKind(action)).rstrip("…") if action in set(OptionKind) else action
+    outcome = {"done": _("finished"), "launched": _("started"), "failed": _("failed"),
+               "cancelled": _("cancelled"), "refused": _("refused")}.get(result, result)
+    return f"{action}: {outcome}"
+
+
 def relation_text(relation: Relation) -> str:
     return {
         Relation.SAME: _("Same program"),

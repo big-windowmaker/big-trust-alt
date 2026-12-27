@@ -145,6 +145,8 @@ CSS = """
 .alert-card { padding: 14px; border-radius: 12px; }
 .alert-card.danger { background: color-mix(in srgb, var(--error-bg-color) 14%, var(--card-bg-color));
   border: 1px solid color-mix(in srgb, var(--error-bg-color) 50%, transparent); }
+.alert-card.warning { background: color-mix(in srgb, var(--warning-bg-color) 14%, var(--card-bg-color));
+  border: 1px solid color-mix(in srgb, var(--warning-bg-color) 50%, transparent); }
 .alert-card.info { background: color-mix(in srgb, var(--accent-bg-color) 8%, var(--card-bg-color)); }
 .script-view { font-family: monospace; font-size: 0.92em; padding: 10px; }
 .drop-highlight { background: color-mix(in srgb, var(--accent-bg-color) 12%, transparent); }
@@ -153,6 +155,8 @@ CSS = """
 floating-sheet > sheet, bottom-sheet > sheet, dialog.floating sheet {
   background-color: var(--dialog-bg-color, @theme_bg_color); color: var(--dialog-fg-color, @theme_fg_color);
   border-radius: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.12); }
+/* OneStepBack-Dark paints the preferences light gray under light text. */
+navigation-view-page preferencespage clamp { background-color: transparent; }
 floating-sheet > dimming, bottom-sheet > dimming { background-color: rgba(0, 0, 0, 0.25); }
 dialog.alert .message-area { padding: 20px 20px 12px 20px; }
 dialog.alert .response-area { padding: 8px 12px 12px 12px; }

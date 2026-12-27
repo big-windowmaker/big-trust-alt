@@ -121,7 +121,8 @@ def test_early_cancel_interrupts(stub):
 
 
 @pytest.mark.parametrize("code,query,outcome", [
-    (0, "echo gimp 1.0-1", "done"), (0, "exit 1", "failed"), (0, "echo gimp 0.9-1", "failed"), (1, "echo gimp 1.0-1", "failed"),
+    (0, "echo gimp 1.0-1", "done"), (0, "exit 1", "failed"), (0, "echo gimp 0.9-1", "failed"),
+    (0, "echo other 1.0-1", "failed"), (1, "echo gimp 1.0-1", "failed"),
 ])
 def test_package_file_install_is_verified(stub, write, code, query, outcome):
     stub("pamac-installer", f"exit {code}")
@@ -159,10 +160,10 @@ def test_same_size_and_time_is_refused(write, launches):
     assert result.outcome == runner.Outcome.REFUSED and not launches
 
 
-def test_launcher_ignores_planted_modules(tmp_path):
+@pytest.mark.parametrize("inherited", ["", "/nonexistent:"])
+def test_launcher_ignores_planted_modules(tmp_path, inherited):
     (tmp_path / "json.py").write_text("print('PLANTED')\n")
-    env = dict(os.environ, BIG_TRUST_ALT_APPDIR=str(ROOT / "src"))
-    env.pop("PYTHONPATH", None)
+    env = dict(os.environ, BIG_TRUST_ALT_APPDIR=str(ROOT / "src"), PYTHONPATH=inherited)
     out = subprocess.run([ROOT / "bin/big-trust-alt", "--search", "gimp", "--json"], cwd=tmp_path,
                          capture_output=True, text=True, env=env, check=False)
     assert out.returncode == 0 and "PLANTED" not in out.stdout
@@ -196,21 +197,18 @@ def test_cli_json(write, tmp_path):
     assert missing.returncode == 2 and "does not exist" in missing.stderr
 
 
-def test_file_name_is_no_shell_code_in_terminal(stub, write, launches, monkeypatch):
-    monkeypatch.setattr(runner, "find_terminal", lambda: ["big-wm-terminal", *dict(runner.TERMINALS)["big-wm-terminal"]])
-    path = write("x;id.sh", "#!/bin/sh\n", mode=0o755)
-    runner.run_original(_option(OptionKind.RUN_NATIVE, path, [path]), analyze_file(path), False, True)
-    # After "--" the script passes the arguments on as they are; after "-e" they are a shell line.
-    assert launches == [["big-wm-terminal", "--", path]]
-
-
-def test_launched_program_ignores_download_folder(stub, tmp_path, monkeypatch):
+@pytest.mark.parametrize("terminal", ['exec "$@"', 'exec sh -c "$*"'])
+def test_file_name_is_no_shell_code_in_terminal(stub, write, tmp_path, monkeypatch, terminal):
+    """Terminals differ: some keep the arguments, some join them into a shell line."""
+    stub("term", terminal)
+    monkeypatch.setattr(runner, "find_terminal", lambda: ["term"])
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path / "bin"))
     out = tmp_path / "out"
-    stub("tool", f'echo "$PWD|$PYTHONPATH" > {out}.new; mv {out}.new {out}')
-    monkeypatch.setenv("HOME", str(tmp_path / "bin"))
-    monkeypatch.setenv("PYTHONPATH", "src")
-    runner.launch_detached(["tool"])
+    path = write("x 'y;touch PLANTED;.sh", f'#!/bin/sh\necho "$PWD|$0" > {out}.new; mv {out}.new {out}\n', mode=0o755)
+    report = analyze_file(path)
+    assert runner.run_original(_option(OptionKind.RUN_NATIVE, path, [path]), report, False, True).outcome == "launched"
     end = time.monotonic() + 5
     while not out.exists() and time.monotonic() < end:
         time.sleep(0.01)
-    assert out.read_text() == f"{tmp_path / 'bin'}|\n"
+    assert out.read_text() == f"{os.path.dirname(path)}|{path}\n"
+    assert not list(tmp_path.rglob("PLANTED")) and not list(tmp_path.rglob("big-trust-alt-*"))

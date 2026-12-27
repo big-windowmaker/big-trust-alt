@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -63,7 +64,7 @@ class Application(Adw.Application):
             ("preferences", ["<Control>comma"], lambda *_: self._active().show_preferences()),
             ("about", [], lambda *_: self._about()),
             ("close", ["<Control>w"], lambda *_: self._active().close()),
-            ("quit", ["<Control>q"], lambda *_: self.quit()),
+            ("quit", ["<Control>q"], lambda *_: self._close_windows()),
         ):
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", cb)
@@ -81,6 +82,10 @@ class Application(Adw.Application):
         win = Window(self)
         win.present()
         return win
+
+    def _close_windows(self) -> None:
+        for win in self.get_windows():
+            win.close()  # asks first while it installs, which quit() does not
 
     def do_activate(self) -> None:
         self._new_window()
@@ -165,6 +170,9 @@ dialog.alert .response-area > button { margin: 0 4px; }
 
 
 def run(files: list[str]) -> int:
-    app = Application()
-    argv = [sys.argv[0], *files]
-    return app.run(argv)
+    files = [Gio.File.new_for_commandline_arg(name).get_uri() for name in files]
+    # What is started from here, some of it written in Python, would import the modules
+    # planted in the folder of the download.
+    os.environ.pop("PYTHONPATH", None)
+    os.chdir(os.path.expanduser("~"))
+    return Application().run([sys.argv[0], *files])

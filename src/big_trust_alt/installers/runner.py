@@ -12,10 +12,12 @@
 from __future__ import annotations
 
 import os
+import shlex
 import shutil
 import signal
 import stat
 import subprocess
+import tempfile
 import threading
 from dataclasses import dataclass
 from enum import StrEnum
@@ -78,7 +80,7 @@ class Job:
     def _stream(self, cmd: list[str]) -> int:
         self._proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                       stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
-                                      bufsize=1, env=_child_env(), cwd=os.path.expanduser("~"))
+                                      bufsize=1)
         if self._cancelled.is_set():  # cancelled before there was a process to interrupt
             self._interrupt()
         assert self._proc.stdout is not None
@@ -115,7 +117,9 @@ class Job:
             name, version = self._metadata("pkg.pkgname"), self._metadata("pkg.pkgver")
         query = subprocess.run(["pacman", "-Q", "--", name], capture_output=True, text=True, encoding="utf-8",
                                errors="replace", check=False)
-        if query.returncode == 0 and (not version or query.stdout.split()[1:] == [version]):
+        # pacman also answers with a package that provides the name.
+        found = query.stdout.split()
+        if query.returncode == 0 and found[:1] == [name] and (not version or found[1:] == [version]):
             return Result(Outcome.DONE)
         return Result(Outcome.FAILED, _("Pamac finished, but the package is not installed."))
 
@@ -146,18 +150,10 @@ def _changed_text() -> str:
     return _("The file changed after it was analyzed. Analyze it again.")
 
 
-def _child_env() -> dict[str, str]:
-    env = dict(os.environ)
-    env.pop("PYTHONPATH", None)
-    return env
-
-
 def launch_detached(cmd: list[str], cwd: str | None = None) -> None:
-    """Start a program and leave it. It starts in the home folder unless `cwd` says otherwise:
-    a tool written in Python would import modules planted in the folder of the download."""
-    subprocess.Popen(cmd, cwd=cwd or os.path.expanduser("~"), stdin=subprocess.DEVNULL,
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
-                     env=_child_env())
+    """Start a program and leave it."""
+    subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
 
 
 def open_converter(option: Option, report: FileReport | None) -> Result:
@@ -176,6 +172,18 @@ def find_terminal() -> list[str]:
         if shutil.which(name):
             return [name, *args]
     return []
+
+
+def _in_terminal(terminal: list[str], cmd: list[str], cwd: str) -> list[str]:
+    """The command that opens `cmd` in a terminal, by a script that deletes itself.
+
+    Some terminals join the arguments into a shell line, where a file name would run as code:
+    the terminal gets only the path of the script, which has nothing to quote.
+    """
+    fd, script = tempfile.mkstemp(prefix="big-trust-alt-", suffix=".sh", dir=os.environ.get("XDG_RUNTIME_DIR"))
+    with os.fdopen(fd, "wb") as fh:
+        fh.write(os.fsencode(f'rm -f -- "$0"\ncd -- {shlex.quote(cwd)} && exec {shlex.join(cmd)}\n'))
+    return [*terminal, "sh", script]
 
 
 def run_original(option: Option, report: FileReport | None, make_executable: bool,
@@ -197,9 +205,11 @@ def run_original(option: Option, report: FileReport | None, make_executable: boo
         terminal = find_terminal()
         if not terminal:
             return Result(Outcome.FAILED, _("No terminal emulator was found."))
-        cmd = [*terminal, *cmd]
     try:
-        launch_detached(cmd, cwd=os.path.dirname(path))
+        if in_terminal:
+            launch_detached(_in_terminal(terminal, cmd, os.path.dirname(path)))
+        else:
+            launch_detached(cmd, cwd=os.path.dirname(path))
     except OSError as exc:
         return Result(Outcome.FAILED, str(exc))
     return Result(Outcome.LAUNCHED)

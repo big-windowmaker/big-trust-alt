@@ -20,7 +20,7 @@ def history_path() -> Path:
 
 def record(name: str, sha256: str, file_format: str, app_id: str, action: str, result: str) -> None:
     """Add a line. The history is a convenience: failing to write it is reported, never raised."""
-    if not load_settings().get("keep_history", True):
+    if not load_settings()["keep_history"]:
         return
     item = {
         "time": int(time.time()),

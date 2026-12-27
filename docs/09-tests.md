@@ -1,6 +1,6 @@
 # 09 — Testes
 
-`make check` = validação do catálogo + testes (pytest). Mais `ruff check src tests tools`. Os testes da janela (`tests/test_window.py`) só rodam com uma tela; sem ela, são pulados.
+`make check` = validação do catálogo + testes (pytest). Mais `ruff check src tests tools`. Os testes da janela (`tests/test_window.py`) só rodam com uma tela; sem ela, são pulados. A CI os roda na tela virtual do GTK (`gtk4-broadwayd`).
 
 ## Matriz da especificação
 
@@ -33,7 +33,7 @@
 - **Robustez dos leitores:** `test_mutations_never_crash` faz 150 mutações em cada um de 6 formatos. Pegou um `NotImplementedError` do `zipfile`, já corrigido.
 - **Arquivo trocado depois da análise:** `test_changed_file_is_refused` (conteúdo) e `test_replaced_file_same_content_other_inode_is_refused` (inode).
 - **Catálogo:**
-  - `test_schema_rejects` (9 casos), `test_alternatives_must_exist`, `test_overlay_invalid_is_ignored`, `test_shipped_catalog_is_valid`;
+  - `test_schema_rejects`, `test_alternatives_must_exist`, `test_overlay_invalid_is_ignored`, `test_shipped_catalog_is_valid`;
   - `test_catalog_globs_do_not_collide`: 429 nomes reais e 130 difíceis.
 - **Associação:** `test_mime_associate_and_restore`, com um `mimeapps.list` que já tinha o Wine e o big-pkg-installer.
 - **Privacidade:** `test_history_keeps_names_not_paths` (permissão 0600, sem `/home`).

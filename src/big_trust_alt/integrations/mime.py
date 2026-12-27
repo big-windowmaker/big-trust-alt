@@ -10,6 +10,7 @@ previous defaults, and `dissociate()` puts them back.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import tempfile
 from pathlib import Path
@@ -155,5 +156,6 @@ def dissociate() -> list[str]:
                 restored.append(mime_type)
     if restored:
         _write(apps)
-    save_settings({**settings, "mime_backup": {}})
+    with contextlib.suppress(OSError):  # the next associate() replaces what stays in the backup
+        save_settings({**settings, "mime_backup": {}})
     return restored

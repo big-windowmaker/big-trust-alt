@@ -81,6 +81,16 @@ def test_dissociate_restores_latest_choice():
     assert "application/x-msdownload=bottles.desktop;" in path.read_text()
 
 
+def test_restored_types_despite_full_disk(monkeypatch):
+    mime.associate()
+
+    def refuse(_settings):
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(mime, "save_settings", refuse)
+    assert mime.dissociate() and not any(ours for _type, _current, ours in mime.status())
+
+
 def test_desktop_file_declares_every_associated_type():
     desktop = ROOT / "data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop"
     line = next(x for x in desktop.read_text().splitlines() if x.startswith("MimeType="))

@@ -75,9 +75,7 @@ def _resolver(offline: bool):
     from .core.settings import load_settings
 
     settings = load_settings()
-    prefs = Preferences(
-        prefer_flatpak=settings.get("prefer_flatpak", False), show_aur=settings.get("show_aur", True), query_aur=not offline
-    )
+    prefs = Preferences(prefer_flatpak=settings["prefer_flatpak"], show_aur=settings["show_aur"], query_aur=not offline)
     return Resolver(load(), prefs=prefs)
 
 

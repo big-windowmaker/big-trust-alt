@@ -57,7 +57,7 @@ def text_button(text: str, *classes: str, **properties: Any) -> Gtk.Button:
     for css in classes:
         button.add_css_class(css)
     text_label = button.get_child()
-    text_label.set_wrap(True)
+    text_label.set_wrap(len(text) > 12)  # a short one stays whole: Japanese breaks between any two characters
     text_label.set_justify(Gtk.Justification.CENTER)
     return button
 

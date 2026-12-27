@@ -102,6 +102,13 @@ def test_word_document_is_a_document(write):
     assert analyze_file(write("contract.doc", build_msi("Setup", "Someone"))).has("disguised-executable")
 
 
+def test_unused_directory_entry_hides_no_installer(write):
+    data = bytearray(build_msi("Setup", "Someone"))
+    data[1024 + 3 * 128 + 66] = 5  # a second root, linked to nothing
+    data[1024 + 3 * 128 + 64] = 4
+    assert analyze_file(write("contract.doc", bytes(data))).has("disguised-executable")
+
+
 def test_unknown_architecture_is_short(write):
     for name, data in (("a.deb", build_deb("x", arch="\u202e" + "a" * 290)), ("a.msi", build_msi("x", "y", "b" * 200))):
         architecture = analyze_file(write(name, data)).architecture
@@ -359,6 +366,8 @@ def test_rpm_repeated_tags_are_fast(write):
         "curl " * 13000,
         "curl | sudo " + "-a " * 20000,
         "sh " + " " * 60000,
+        "curl|sudo -a " * 5000,
+        "curl|/" * 10000,
     ],
 )
 def test_script_patterns_are_linear(write, line):

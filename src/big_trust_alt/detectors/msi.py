@@ -97,31 +97,26 @@ class _CFB:
     def summary_stream(self) -> bytes | None:
         """The stream, empty when there is none; None when the file is not an installer."""
         directory = self._read_chain(self.dir_start, 128 * 4096)
-        root_start = root_size = None
+        if directory[80:96] != CLSID:  # the root is the first entry
+            return None
+        root_start, root_size = struct.unpack_from("<IQ", directory, 0x74)
         target = None
-        for off in range(0, len(directory) - 127, 128):
+        for off in range(128, len(directory) - 127, 128):
             entry = directory[off : off + 128]
             (name_len,) = struct.unpack_from("<H", entry, 64)
             kind = entry[66]
-            if not 2 <= name_len <= 64 or kind == 0:
+            if kind != 2 or not 2 <= name_len <= 64:
                 continue
             name = entry[: name_len - 2].decode("utf-16-le", "replace")
-            start, size = struct.unpack_from("<IQ", entry, 0x74)
-            if kind == 5:
-                if entry[80:96] != CLSID:
-                    return None
-                root_start, root_size = start, size
-            elif name == SUMMARY and kind == 2:
-                target = (start, size)
-        if root_start is None:
-            return None
+            if name == SUMMARY:
+                target = struct.unpack_from("<IQ", entry, 0x74)
         if target is None:
             return b""
         start, size = target
         size = min(size, MAX_STREAM)
         if size >= self.cutoff:
             return self._read_chain(start, size)
-        ministream = self._read_chain(root_start, min(root_size or 0, 64 << 20))
+        ministream = self._read_chain(root_start, min(root_size, 64 << 20))
         minifat = []
         for s in self._chain(self.minifat_start, self.fat):
             minifat.extend(struct.unpack_from(f"<{self.sector // 4}I", self._sector(s)))

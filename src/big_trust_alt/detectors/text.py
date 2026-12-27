@@ -19,7 +19,7 @@ RISKY = (
     (
         "download-and-run",
         re.compile(
-            r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-\S++\s++([^-\s|;]\S*+\s++)??)*?)?(/\S*/)?(ba|z|da)?sh\b"
+            r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-[^\s|;]++\s++([^-\s|;][^\s|;]*+\s++)??)*?)?(/[^\s|;]*/)?(ba|z|da)?sh\b"
             r"|\b(ba|z|da)?sh\s++(-c\s++)?[\"']?[$<]\(\s*+(curl|wget)\b"
         ),
     ),

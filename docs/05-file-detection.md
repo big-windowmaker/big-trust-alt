@@ -42,4 +42,4 @@ Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores
 | 7z2501-x64.msi | 2,0 MB | 0,4 ms | 0,6 ms | 2 ms |
 | putty-64bit-0.85-installer.msi | 3,8 MB | 0,4 ms | 0,3 ms | 3 ms |
 
-As 900 mutações aleatórias de cada formato (`test_mutations_never_crash`) nunca derrubam o leitor.
+As 900 mutações aleatórias, 150 em cada um de 6 formatos (`test_mutations_never_crash`), nunca derrubam o leitor.

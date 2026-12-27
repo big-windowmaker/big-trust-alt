@@ -3,7 +3,7 @@
 | Provedor | Consulta (somente leitura) | Ação | Rede |
 |---|---|---|---|
 | Repositórios (pacman) | `pacman -Sl`, `pacman -Qq` (uma vez, ~220 ms) | `pamac-installer PACOTE`: a janela do Pamac revisa a transação e pede o Polkit | não |
-| Flatpak | `flatpak remote-ls --cached` (~130 ms); sem cache, busca de novo | `flatpak install --system -y --noninteractive REMOTO ID`, com progresso real e cancelamento | só sem cache |
+| Flatpak | `flatpak remote-ls --cached` (~130 ms); sem cache, busca de novo | `flatpak install --system -y --noninteractive REMOTO ID` (`--user` quando o repositório é só do usuário), com progresso real e cancelamento | só sem cache |
 | AUR | RPC v5 (`/rpc/v5/info`, ~1 s): versão, votos, mantenedor, desatualizado | `pamac-installer --build PACOTE`: o Pamac oferece ler os arquivos de compilação | sim |
 | Instalados | `.desktop` em `XDG_DATA_DIRS` e nos exports do Flatpak; `flatpak list` | `Gio.DesktopAppInfo.launch` / `flatpak run` | não |
 | `.deb/.rpm` | — | `big-pkg-installer-gui ARQUIVO` (conversão), **depois** de mostrar o nativo | não |

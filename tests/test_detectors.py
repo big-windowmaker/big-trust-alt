@@ -580,6 +580,7 @@ def test_world_writable_file_warns(write, monkeypatch):
     assert not analyze_file(path).has("world-writable")
     monkeypatch.setattr(os, "getuid", lambda: -1)
     assert analyze_file(path).has("world-writable")
+    assert analyze_file(write("sticky.exe", build_pe({}), mode=0o1666)).has("world-writable")
     os.chmod(path, 0o644)
     for mode, warned in ((0o755, False), (0o777, True), (0o1777, False)):
         os.chmod(os.path.dirname(path), mode)

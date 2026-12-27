@@ -135,7 +135,8 @@ def analyze_file(path: str, cancel=None, hash_file: bool = True) -> FileReport:
 
 def _open_to_others(st: os.stat_result) -> bool:
     """Whether anyone may write a file, or replace what a folder holds. A drive mounted for this user is theirs."""
-    return st.st_uid != os.getuid() and bool(st.st_mode & stat.S_IWOTH) and not st.st_mode & stat.S_ISVTX
+    sticky = stat.S_ISDIR(st.st_mode) and st.st_mode & stat.S_ISVTX  # on a file the bit protects nothing
+    return st.st_uid != os.getuid() and bool(st.st_mode & stat.S_IWOTH) and not sticky
 
 
 def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:

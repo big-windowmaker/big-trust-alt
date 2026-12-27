@@ -49,7 +49,7 @@
 
 A partir de 80 é **confirmado**; a partir de 40, **provável**. Dois candidatos a menos de 15 pontos um do outro são **ambíguos**, e aí o usuário escolhe.
 
-**Colisões:** `tests/fixtures/catalog_samples.json` traz 429 nomes reais de instaladores, cada um precisa casar só com a sua entrada, e 130 nomes difíceis com o resultado esperado (chromedriver, mini_installer, setup.exe, WebView2, JRE × JDK…). O teste é `test_catalog_globs_do_not_collide`.
+**Colisões:** `tests/fixtures/catalog_samples.json` traz 429 nomes reais de instaladores, cada um precisa casar só com a sua entrada, e 130 nomes difíceis com o resultado esperado (chromedriver, mini_installer, setup.exe, WebView2, JRE × JDK…). O teste é `test_catalog_globs_match_one_entry`.
 
 **Atualizar sem reinstalar:**
 

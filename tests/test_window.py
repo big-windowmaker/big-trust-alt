@@ -14,7 +14,7 @@ from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
 from big_trust_alt import detectors  # noqa: E402
 from big_trust_alt.core import history  # noqa: E402
-from big_trust_alt.core.model import Option, OptionKind, Relation  # noqa: E402
+from big_trust_alt.core.model import Analysis, Level, Option, OptionKind, Relation  # noqa: E402
 from big_trust_alt.installers import runner  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not Gtk.init_check() or not Gdk.Display.get_default(), reason="no display")
@@ -84,6 +84,8 @@ def test_result_replaces_analysis_below(win, write, slow):
     slow.set()
     until(lambda: "Analyzing" not in titles(win))
     assert titles(win) == ["Result", "Find an alternative"]
+    win.nav.pop()
+    assert "slow.exe" in labels(win.nav.get_visible_page())
 
 
 def test_cancelled_analysis_stays_away(win, write, slow):
@@ -119,7 +121,7 @@ def test_markup_in_name_is_shown(win, write):
 
 
 def test_installation_keeps_its_page(win, write, monkeypatch):
-    from big_trust_alt.ui.window import ProgressPage
+    from big_trust_alt.ui.progress import ProgressPage
 
     release = threading.Event()
 
@@ -189,8 +191,24 @@ def test_unsaved_preference_goes_back(win, monkeypatch):
     dialog = preferences.PreferencesDialog(win)
     dialog.present(win)
     dialog.aur.set_active(False)
-    assert dialog.aur.get_active()
+    until(dialog.aur.get_active)
     assert "No space left" in dialog.get_visible_page().get_banner().get_title()
+
+
+def test_refused_association_goes_back(win):
+    from big_trust_alt.integrations import mime
+    from big_trust_alt.ui.preferences import PreferencesDialog
+
+    path = mime.mimeapps_path()
+    path.parent.mkdir(parents=True)
+    dialog = PreferencesDialog(win)
+    dialog.present(win)
+    path.write_text("broken\n")  # after the dialog read it
+    for _ in range(2):
+        dialog.assoc.set_active(True)
+        until(lambda: not dialog.assoc.get_active())
+        assert path.read_text() == "broken\n"
+    assert "mimeapps.list" in dialog.get_visible_page().get_banner().get_title()
 
 
 def test_closed_pages_are_freed(win, write):
@@ -222,7 +240,8 @@ def test_closed_pages_are_freed(win, write):
 
 
 def test_copy_and_cancel_say_so(win):
-    from big_trust_alt.ui.window import ProgressPage, ResultPage
+    from big_trust_alt.ui.progress import ProgressPage
+    from big_trust_alt.ui.result import ResultPage
 
     shown = []
     win.toast = shown.append
@@ -244,7 +263,7 @@ def test_search_says_nothing_found(win):
 
 
 def test_installation_page_is_reached_by_keyboard(win):
-    from big_trust_alt.ui.window import ProgressPage
+    from big_trust_alt.ui.progress import ProgressPage
 
     page = ProgressPage(
         win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x", target="org.x.X"), None
@@ -294,19 +313,76 @@ def test_third_party_remote_asks_first(win, monkeypatch):
 
 
 def test_result_returns_after_installing(win, write, monkeypatch):
-    from big_trust_alt.ui.window import ProgressPage
+    from big_trust_alt.ui.progress import ProgressPage
 
     monkeypatch.setattr(runner.Job, "run", lambda _job: runner.Result(runner.Outcome.DONE))
     win.analyze(write("a.exe", build_pe({})))
     until(lambda: titles(win) == ["Result"])
     old = win.nav.get_visible_page()
     option = Option(kind=OptionKind.INSTALL_REPO, relation=Relation.COMPATIBILITY, app_id="", title="Wine", target="wine")
-    ProgressPage(win, option, detectors.analyze_file(write("a.exe", build_pe({})))).start()
+    ProgressPage(win, option, Analysis(detectors.analyze_file(write("a.exe", build_pe({}))), Level.UNKNOWN)).start()
     until(lambda: titles(win) == ["Result", "Installation"] and old not in win.nav.get_navigation_stack(), 30)
 
 
+def settle():
+    end = time.monotonic() + 0.3
+    while time.monotonic() < end:
+        GLib.MainContext.default().iteration(False)
+
+
+def test_covered_page_takes_no_focus(win, write, slow, monkeypatch):
+    option = Option(kind=OptionKind.INSTALL_REPO, relation=Relation.SAME, app_id="gimp", title="GIMP", target="gimp")
+    monkeypatch.setattr(
+        win.app.resolver(),
+        "analyze",
+        lambda report, chosen=None: Analysis(report, Level.UNKNOWN, options=[option], recommended=option),
+    )
+    win.analyze(write("slow.exe", build_pe({})))
+    win.show_search()
+    until(lambda: win.get_focus() is not None and win.get_focus().get_ancestor(Gtk.SearchEntry))
+    focused = win.get_focus()
+    slow.set()
+    until(lambda: "Analyzing" not in titles(win))
+    settle()
+    assert win.get_focus() == focused
+    win.nav.pop()
+    win.analyze(write("b.exe", build_pe({})))
+    until(lambda: isinstance(win.get_focus(), Gtk.Button) and win.get_focus().get_label() == "Install Linux version")
+
+
+def test_finished_installation_takes_no_focus(win, monkeypatch):
+    from big_trust_alt.ui.progress import ProgressPage
+
+    release = threading.Event()
+    monkeypatch.setattr(runner.Job, "run", lambda _job: release.wait(5) and runner.Result(runner.Outcome.DONE))
+    page = ProgressPage(
+        win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x", target="org.x.X"), None
+    )
+    page.start()
+    win.show_search()
+    until(lambda: win.get_focus() is not None and win.get_focus().get_ancestor(Gtk.SearchEntry))
+    focused = win.get_focus()
+    release.set()
+    until(page.open.get_visible)
+    settle()
+    assert win.get_focus() == focused
+
+
+def test_chosen_program_survives_installation(win, write, monkeypatch):
+    from big_trust_alt.ui.progress import ProgressPage
+
+    asked = []
+    monkeypatch.setattr(runner.Job, "run", lambda _job: runner.Result(runner.Outcome.DONE))
+    analysis = win.app.resolver().analyze(detectors.analyze_file(write("a.exe", build_pe({}))), chosen="gimp")
+    monkeypatch.setattr(win.app.resolver(), "analyze", lambda report, chosen=None: asked.append(chosen))
+    option = Option(kind=OptionKind.INSTALL_REPO, relation=Relation.SAME, app_id="gimp", title="GIMP", target="gimp")
+    ProgressPage(win, option, analysis).start()
+    until(lambda: asked, 30)
+    assert asked == ["gimp"]
+
+
 def test_quit_asks_while_installing(win):
-    from big_trust_alt.ui.window import ProgressPage
+    from big_trust_alt.ui.progress import ProgressPage
 
     page = ProgressPage(
         win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x", target="org.x.X"), None

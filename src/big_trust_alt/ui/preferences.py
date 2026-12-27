@@ -65,21 +65,26 @@ def _dialog(row: Gtk.Widget) -> PreferencesDialog:
     return row.get_ancestor(PreferencesDialog)
 
 
-def _refused(row: Adw.SwitchRow, error: Exception) -> None:
-    """Say why nothing was saved and put the switch back."""
+def _refused(row: Adw.SwitchRow, handler, error: Exception) -> None:
+    """Say why nothing was saved and put the switch back, without calling its `handler` again."""
     banner = Adw.Banner(title=_("Not saved: {error}").format(error=error), use_markup=False, revealed=True)
     _dialog(row).get_visible_page().set_banner(banner)
-    row.set_active(not row.get_active())
+
+    def put_back() -> bool:
+        row.handler_block_by_func(handler)
+        row.set_active(not row.get_active())
+        row.handler_unblock_by_func(handler)
+        return GLib.SOURCE_REMOVE
+
+    # Changed inside the handler, the row notifies after the block ends, and calls it again without end.
+    GLib.idle_add(put_back)
 
 
 def _save(row: Adw.SwitchRow, _pspec, key: str, app) -> None:
-    settings = load_settings()
-    if settings[key] == row.get_active():  # _refused() put the switch back
-        return
     try:
-        save_settings({**settings, key: row.get_active()})
+        save_settings({**load_settings(), key: row.get_active()})
     except OSError as exc:
-        _refused(row, exc)
+        _refused(row, _save, exc)
     app.reload_preferences()
 
 
@@ -89,13 +94,11 @@ def _associated() -> bool:
 
 def _associate(row: Adw.SwitchRow, _pspec) -> None:
     try:
-        if _associated() == row.get_active():
-            return
         if row.get_active():
             text = _("Associated: {n} file types.").format(n=len(mime.associate()))
         else:
             text = _("Restored: {n} file types.").format(n=len(mime.dissociate()))
     except (mime.AssociationError, OSError) as exc:
-        _refused(row, exc)
+        _refused(row, _associate, exc)
         return
     _dialog(row).add_toast(Adw.Toast(title=text))

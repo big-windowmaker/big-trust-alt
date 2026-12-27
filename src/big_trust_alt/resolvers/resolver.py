@@ -248,7 +248,11 @@ class Resolver:
         elif fmt == "flatpakref":
             ok = self.system.flatpak.available()
             meta = report.metadata
-            opts.append(make(OptionKind.INSTALL_FLATPAKREF, Relation.ORIGINAL, 15, "Flatpak",
+            remotes = sorted({f.detail for f in report.findings if f.code == "third-party-remote"})
+            confirm = _("It comes from outside Flathub. Whoever keeps this repository decides what is "
+                        "installed now and in every update: {address}").format(address=", ".join(remotes))
+            opts.append(make(OptionKind.INSTALL_FLATPAKREF, Relation.ORIGINAL, 45 if remotes else 15, "Flatpak",
+                             confirm=confirm if remotes else "",
                              title=visible(meta.get("flatpakref.Title") or meta.get("flatpakref.Name", report.name)),
                              available=ok,
                              unavailable_reason="" if ok else _("Flatpak is not installed on this system."),
@@ -351,7 +355,7 @@ class Resolver:
             if opt.kind == OptionKind.OPEN_INSTALLED and opt.relation == Relation.SAME:
                 return opt
         for opt in options:
-            if not opt.available or opt.experimental:
+            if not opt.available or opt.experimental or opt.confirm:
                 continue
             # The file itself is recommended only when it is a package to install;
             # it comes after the native options because of its rank.

@@ -120,6 +120,7 @@ class Option:
     available: bool = True
     unavailable_reason: str = ""
     experimental: bool = False
+    confirm: str = ""               # to be accepted before it starts; such an option is never recommended
     icon: str = ""
     rank: int = 1000                # lower is better
     command: list[str] = field(default_factory=list)  # shown in advanced mode

@@ -63,11 +63,11 @@ msgstr "Associados: {n} tipos de arquivo."
 msgid "Restored: {n} file types."
 msgstr "Restaurados: {n} tipos de arquivo."
 
-#: src/big_trust_alt/cli.py:95 src/big_trust_alt/ui/window.py:566
+#: src/big_trust_alt/cli.py:95 src/big_trust_alt/ui/window.py:582
 msgid "Type"
 msgstr "Tipo"
 
-#: src/big_trust_alt/cli.py:100 src/big_trust_alt/ui/window.py:571
+#: src/big_trust_alt/cli.py:100 src/big_trust_alt/ui/window.py:587
 msgid "Downloaded from"
 msgstr "Baixado de"
 
@@ -84,7 +84,7 @@ msgstr "Recomendado"
 msgid "Not consulted (offline or unavailable): {names}"
 msgstr "Não consultados (sem rede ou indisponíveis): {names}"
 
-#: src/big_trust_alt/cli.py:138 src/big_trust_alt/ui/window.py:848
+#: src/big_trust_alt/cli.py:138 src/big_trust_alt/ui/window.py:874
 #, python-brace-format
 msgid "Nothing found for “{text}”."
 msgstr "Nada encontrado para “{text}”."
@@ -303,7 +303,7 @@ msgstr "cancelado"
 msgid "refused"
 msgstr "recusado"
 
-#: src/big_trust_alt/core/messages.py:90 src/big_trust_alt/ui/window.py:891
+#: src/big_trust_alt/core/messages.py:90 src/big_trust_alt/ui/window.py:917
 msgid "Same program"
 msgstr "Mesmo programa"
 
@@ -332,7 +332,7 @@ msgid "This file"
 msgstr "Este arquivo"
 
 #: src/big_trust_alt/core/messages.py:102
-#: src/big_trust_alt/core/messages.py:112 src/big_trust_alt/ui/window.py:725
+#: src/big_trust_alt/core/messages.py:112 src/big_trust_alt/ui/window.py:741
 msgid "Open"
 msgstr "Abrir"
 
@@ -459,61 +459,61 @@ msgstr "Documento do Office/OLE"
 msgid "Unknown file"
 msgstr "Arquivo desconhecido"
 
-#: src/big_trust_alt/installers/runner.py:109
+#: src/big_trust_alt/installers/runner.py:111
 #: src/big_trust_alt/resolvers/resolver.py:239
 msgid "Pamac is not installed."
 msgstr "O Pamac não está instalado."
 
-#: src/big_trust_alt/installers/runner.py:110
+#: src/big_trust_alt/installers/runner.py:112
 msgid "Review the changes in the Pamac window…"
 msgstr "Revise as mudanças na janela do Pamac…"
 
-#: src/big_trust_alt/installers/runner.py:112
+#: src/big_trust_alt/installers/runner.py:114
 msgid "Pamac did not apply the changes (cancelled or failed)."
 msgstr "O Pamac não aplicou as mudanças (cancelado ou com erro)."
 
-#: src/big_trust_alt/installers/runner.py:120
+#: src/big_trust_alt/installers/runner.py:124
 msgid "Pamac finished, but the package is not installed."
 msgstr "O Pamac terminou, mas o pacote não está instalado."
 
-#: src/big_trust_alt/installers/runner.py:124
+#: src/big_trust_alt/installers/runner.py:128
 #: src/big_trust_alt/resolvers/resolver.py:168
-#: src/big_trust_alt/resolvers/resolver.py:254
-#: src/big_trust_alt/resolvers/resolver.py:262
+#: src/big_trust_alt/resolvers/resolver.py:258
+#: src/big_trust_alt/resolvers/resolver.py:266
 msgid "Flatpak is not installed on this system."
 msgstr "O Flatpak não está instalado neste sistema."
 
-#: src/big_trust_alt/installers/runner.py:132
+#: src/big_trust_alt/installers/runner.py:136
 msgid "Flatpak finished without errors."
 msgstr "O Flatpak terminou sem erros."
 
-#: src/big_trust_alt/installers/runner.py:135
+#: src/big_trust_alt/installers/runner.py:139
 msgid "Flatpak finished, but the app is not installed."
 msgstr "O Flatpak terminou, mas o aplicativo não está instalado."
 
-#: src/big_trust_alt/installers/runner.py:137
+#: src/big_trust_alt/installers/runner.py:141
 msgid "Installation cancelled. Flatpak removes partial downloads."
 msgstr "Instalação cancelada. O Flatpak remove os downloads incompletos."
 
-#: src/big_trust_alt/installers/runner.py:138
+#: src/big_trust_alt/installers/runner.py:142
 #, python-brace-format
 msgid "Flatpak reported an error (code {code})."
 msgstr "O Flatpak informou um erro (código {code})."
 
-#: src/big_trust_alt/installers/runner.py:146
+#: src/big_trust_alt/installers/runner.py:150
 msgid "The file changed after it was analyzed. Analyze it again."
 msgstr "O arquivo mudou depois da análise. Analise-o de novo."
 
-#: src/big_trust_alt/installers/runner.py:192
+#: src/big_trust_alt/installers/runner.py:200
 msgid "The file is not executable. Allow it to be run first."
 msgstr "O arquivo não é executável. Permita a execução primeiro."
 
-#: src/big_trust_alt/installers/runner.py:195
+#: src/big_trust_alt/installers/runner.py:203
 #, python-brace-format
 msgid "{tool} is not installed."
 msgstr "{tool} não está instalado."
 
-#: src/big_trust_alt/installers/runner.py:199
+#: src/big_trust_alt/installers/runner.py:207
 msgid "No terminal emulator was found."
 msgstr "Nenhum emulador de terminal foi encontrado."
 
@@ -528,8 +528,8 @@ msgid "{file} could not be written: {error}"
 msgstr "Não foi possível gravar {file}: {error}"
 
 #: src/big_trust_alt/resolvers/resolver.py:120
-#: src/big_trust_alt/resolvers/resolver.py:330
-#: src/big_trust_alt/resolvers/resolver.py:332
+#: src/big_trust_alt/resolvers/resolver.py:334
+#: src/big_trust_alt/resolvers/resolver.py:336
 msgid "Installed on this computer"
 msgstr "Instalado neste computador"
 
@@ -538,7 +538,7 @@ msgid "Installed on this computer (Flatpak)"
 msgstr "Instalado neste computador (Flatpak)"
 
 #: src/big_trust_alt/resolvers/resolver.py:154
-#: src/big_trust_alt/resolvers/resolver.py:295
+#: src/big_trust_alt/resolvers/resolver.py:299
 #, python-brace-format
 msgid "BigLinux repositories ({repo})"
 msgstr "Repositórios do BigLinux ({repo})"
@@ -589,78 +589,85 @@ msgid ""
 "automatically."
 msgstr "Um pacote de fora dos repositórios: não receberá atualizações automaticamente."
 
-#: src/big_trust_alt/resolvers/resolver.py:260
+#: src/big_trust_alt/resolvers/resolver.py:252
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr "Ele vem de fora do Flathub. Quem mantém este repositório decide o que é instalado agora e em cada atualização: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py:264
 msgid ""
 "A Flatpak bundle does not come from a repository and will not be updated."
 msgstr "Um pacote Flatpak avulso não vem de um repositório e não será atualizado."
 
-#: src/big_trust_alt/resolvers/resolver.py:270
+#: src/big_trust_alt/resolvers/resolver.py:274
 msgid ""
 "Wine runs Windows programs, but it is not a security sandbox: the program "
 "can read and change your personal files."
 msgstr "O Wine executa programas do Windows, mas não é um isolamento de segurança: o programa pode ler e alterar seus arquivos pessoais."
 
-#: src/big_trust_alt/resolvers/resolver.py:282
+#: src/big_trust_alt/resolvers/resolver.py:286
 msgid "Run the Windows file with Wine"
 msgstr "Executar o arquivo do Windows com o Wine"
 
-#: src/big_trust_alt/resolvers/resolver.py:284
+#: src/big_trust_alt/resolvers/resolver.py:288
 msgid "Wine is not installed."
 msgstr "O Wine não está instalado."
 
-#: src/big_trust_alt/resolvers/resolver.py:296
+#: src/big_trust_alt/resolvers/resolver.py:300
 msgid "Needed only if you want to run the Windows file itself."
 msgstr "Necessário só se você quiser executar o próprio arquivo do Windows."
 
-#: src/big_trust_alt/resolvers/resolver.py:304
+#: src/big_trust_alt/resolvers/resolver.py:308
 msgid "Open with Bottles"
 msgstr "Abrir com o Bottles"
 
-#: src/big_trust_alt/resolvers/resolver.py:305
+#: src/big_trust_alt/resolvers/resolver.py:309
 msgid "Bottles keeps each Windows program in its own Wine prefix."
 msgstr "O Bottles mantém cada programa do Windows no seu próprio prefixo do Wine."
 
-#: src/big_trust_alt/resolvers/resolver.py:312
+#: src/big_trust_alt/resolvers/resolver.py:316
 msgid "Run this file"
 msgstr "Executar este arquivo"
 
-#: src/big_trust_alt/resolvers/resolver.py:316
+#: src/big_trust_alt/resolvers/resolver.py:320
 msgid "Run with Java"
 msgstr "Executar com o Java"
 
-#: src/big_trust_alt/resolvers/resolver.py:317
+#: src/big_trust_alt/resolvers/resolver.py:321
 msgid "No Java runtime is installed (package jre-openjdk)."
 msgstr "Nenhum Java está instalado (pacote jre-openjdk)."
 
-#: src/big_trust_alt/resolvers/resolver.py:333
+#: src/big_trust_alt/resolvers/resolver.py:337
 msgid ""
 "Already installed. It has no menu entry: use it from the terminal or from "
 "other programs."
 msgstr "Já está instalado. Não tem atalho no menu: use-o pelo terminal ou por outros programas."
 
-#: src/big_trust_alt/ui/app.py:94 src/big_trust_alt/ui/window.py:242
+#: src/big_trust_alt/ui/app.py:99 src/big_trust_alt/ui/window.py:243
 msgid "Only local files can be analyzed."
 msgstr "Só arquivos locais podem ser analisados."
 
-#: src/big_trust_alt/ui/app.py:102
+#: src/big_trust_alt/ui/app.py:107
 msgid ""
 "Identifies programs downloaded from the internet and shows the best way to "
 "use them on Linux: native packages first, without taking away your choice."
 msgstr "Identifica programas baixados da internet e mostra a melhor maneira de usá-los no Linux: pacotes nativos primeiro, sem tirar a sua liberdade de escolha."
 
-#: src/big_trust_alt/ui/app.py:111
+#: src/big_trust_alt/ui/app.py:116
 msgid "Based on ideas and data from"
 msgstr "Baseado em ideias e dados de"
 
-#: src/big_trust_alt/ui/app.py:115
+#: src/big_trust_alt/ui/app.py:120
 msgid "Works with"
 msgstr "Funciona com"
 
-#: src/big_trust_alt/ui/app.py:120
+#: src/big_trust_alt/ui/app.py:125
 msgid "Special thanks"
 msgstr "Agradecimentos especiais"
 
-#: src/big_trust_alt/ui/preferences.py:14 src/big_trust_alt/ui/window.py:181
+#: src/big_trust_alt/ui/preferences.py:14 src/big_trust_alt/ui/window.py:182
 msgid "Preferences"
 msgstr "Preferências"
 
@@ -729,437 +736,442 @@ msgstr "Não foi salvo: {error}"
 msgid "Experimental"
 msgstr "Experimental"
 
-#: src/big_trust_alt/ui/window.py:159
+#: src/big_trust_alt/ui/window.py:160
 msgid "Close during the installation?"
 msgstr "Fechar durante a instalação?"
 
-#: src/big_trust_alt/ui/window.py:160
+#: src/big_trust_alt/ui/window.py:161
 msgid "The installation may stop halfway."
 msgstr "A instalação pode parar no meio."
 
-#: src/big_trust_alt/ui/window.py:161
+#: src/big_trust_alt/ui/window.py:162
 msgid "Keep open"
 msgstr "Manter aberta"
 
-#: src/big_trust_alt/ui/window.py:162 src/big_trust_alt/ui/window.py:632
+#: src/big_trust_alt/ui/window.py:163 src/big_trust_alt/ui/window.py:648
 msgid "Close"
 msgstr "Fechar"
 
-#: src/big_trust_alt/ui/window.py:176
+#: src/big_trust_alt/ui/window.py:177
 msgid "Open file…"
 msgstr "Abrir arquivo…"
 
-#: src/big_trust_alt/ui/window.py:177
+#: src/big_trust_alt/ui/window.py:178
 msgid "Find an alternative…"
 msgstr "Procurar alternativa…"
 
-#: src/big_trust_alt/ui/window.py:178 src/big_trust_alt/ui/window.py:915
+#: src/big_trust_alt/ui/window.py:179 src/big_trust_alt/ui/window.py:941
 msgid "History"
 msgstr "Histórico"
 
-#: src/big_trust_alt/ui/window.py:182
+#: src/big_trust_alt/ui/window.py:183
 msgid "About Big Trust Alt"
 msgstr "Sobre o Big Trust Alt"
 
-#: src/big_trust_alt/ui/window.py:185
+#: src/big_trust_alt/ui/window.py:186
 msgid "Main menu"
 msgstr "Menu principal"
 
-#: src/big_trust_alt/ui/window.py:207
+#: src/big_trust_alt/ui/window.py:208
 msgid "Open a downloaded program"
 msgstr "Abra um programa baixado"
 
-#: src/big_trust_alt/ui/window.py:208
+#: src/big_trust_alt/ui/window.py:209
 msgid ""
 "Drop a file here or choose one. Big Trust Alt finds out what it is and the "
 "best way to use it on Linux. Nothing is run during the analysis."
 msgstr "Solte um arquivo aqui ou escolha um. O Big Trust Alt descobre o que ele é e a melhor maneira de usá-lo no Linux. Nada é executado durante a análise."
 
-#: src/big_trust_alt/ui/window.py:212
+#: src/big_trust_alt/ui/window.py:213
 msgid "Choose a file…"
 msgstr "Escolher arquivo…"
 
-#: src/big_trust_alt/ui/window.py:215
+#: src/big_trust_alt/ui/window.py:216
 msgid "Find a Linux alternative for a program"
 msgstr "Procurar alternativa Linux para um programa"
 
-#: src/big_trust_alt/ui/window.py:223
+#: src/big_trust_alt/ui/window.py:224
 msgid "Choose a downloaded file"
 msgstr "Escolha um arquivo baixado"
 
-#: src/big_trust_alt/ui/window.py:264
+#: src/big_trust_alt/ui/window.py:265
 msgid "Analyzing…"
 msgstr "Analisando…"
 
-#: src/big_trust_alt/ui/window.py:266 src/big_trust_alt/ui/window.py:673
-#: src/big_trust_alt/ui/window.py:720
+#: src/big_trust_alt/ui/window.py:267 src/big_trust_alt/ui/window.py:321
+#: src/big_trust_alt/ui/window.py:689 src/big_trust_alt/ui/window.py:736
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/big_trust_alt/ui/window.py:272
+#: src/big_trust_alt/ui/window.py:273
 msgid "Analyzing"
 msgstr "Analisando"
 
-#: src/big_trust_alt/ui/window.py:307
+#: src/big_trust_alt/ui/window.py:308
 #, python-brace-format
 msgid "Opening {name}…"
 msgstr "Abrindo {name}…"
 
-#: src/big_trust_alt/ui/window.py:307
+#: src/big_trust_alt/ui/window.py:308
 msgid "Could not open the program."
 msgstr "Não foi possível abrir o programa."
 
-#: src/big_trust_alt/ui/window.py:315
+#: src/big_trust_alt/ui/window.py:316
 msgid "Opened in big-pkg-installer."
 msgstr "Aberto no big-pkg-installer."
 
-#: src/big_trust_alt/ui/window.py:326
+#: src/big_trust_alt/ui/window.py:320
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Instalar “{name}”?"
+
+#: src/big_trust_alt/ui/window.py:342
 msgid "Could not run the file."
 msgstr "Não foi possível executar o arquivo."
 
-#: src/big_trust_alt/ui/window.py:368
+#: src/big_trust_alt/ui/window.py:384
 msgid "Could not analyze"
 msgstr "Não foi possível analisar"
 
-#: src/big_trust_alt/ui/window.py:371 src/big_trust_alt/ui/window.py:393
+#: src/big_trust_alt/ui/window.py:387 src/big_trust_alt/ui/window.py:409
 msgid "Result"
 msgstr "Resultado"
 
-#: src/big_trust_alt/ui/window.py:375
+#: src/big_trust_alt/ui/window.py:391
 msgid "Be careful with this file"
 msgstr "Cuidado com este arquivo"
 
-#: src/big_trust_alt/ui/window.py:376
+#: src/big_trust_alt/ui/window.py:392
 msgid "Worth a look"
 msgstr "Vale conferir"
 
-#: src/big_trust_alt/ui/window.py:412
+#: src/big_trust_alt/ui/window.py:428
 msgid "We found a better way to use this program on Linux."
 msgstr "Encontramos uma maneira melhor de usar este programa no Linux."
 
-#: src/big_trust_alt/ui/window.py:414
+#: src/big_trust_alt/ui/window.py:430
 msgid "We found the best way to install this program."
 msgstr "Encontramos a melhor maneira de instalar este programa."
 
-#: src/big_trust_alt/ui/window.py:418
+#: src/big_trust_alt/ui/window.py:434
 msgid "Choose which program this is"
 msgstr "Escolha qual programa é este"
 
-#: src/big_trust_alt/ui/window.py:419
+#: src/big_trust_alt/ui/window.py:435
 msgid "We could not identify this program"
 msgstr "Não conseguimos identificar este programa"
 
-#: src/big_trust_alt/ui/window.py:425
+#: src/big_trust_alt/ui/window.py:441
 msgid "Made for Windows"
 msgstr "Feito para Windows"
 
-#: src/big_trust_alt/ui/window.py:425
+#: src/big_trust_alt/ui/window.py:441
 msgid "Made for Linux"
 msgstr "Feito para Linux"
 
-#: src/big_trust_alt/ui/window.py:426
+#: src/big_trust_alt/ui/window.py:442
 msgid "Java"
 msgstr "Java"
 
-#: src/big_trust_alt/ui/window.py:433
+#: src/big_trust_alt/ui/window.py:449
 msgid "Identified by name and file details; it is not a guarantee of origin."
 msgstr "Identificado pelo nome e pelos detalhes do arquivo; não é garantia de origem."
 
-#: src/big_trust_alt/ui/window.py:450
+#: src/big_trust_alt/ui/window.py:466
 msgid "Which of these is it?"
 msgstr "Qual destes é?"
 
-#: src/big_trust_alt/ui/window.py:451
+#: src/big_trust_alt/ui/window.py:467
 msgid ""
 "The file matches more than one program. Choose one; nothing is installed yet."
 msgstr "O arquivo corresponde a mais de um programa. Escolha um; nada é instalado ainda."
 
-#: src/big_trust_alt/ui/window.py:467
+#: src/big_trust_alt/ui/window.py:483
 msgid "RECOMMENDED FOR BIGLINUX"
 msgstr "RECOMENDADO PARA O BIGLINUX"
 
-#: src/big_trust_alt/ui/window.py:496
+#: src/big_trust_alt/ui/window.py:512
 msgid "Open installed program"
 msgstr "Abrir programa instalado"
 
-#: src/big_trust_alt/ui/window.py:498
+#: src/big_trust_alt/ui/window.py:514
 msgid "Install Linux version"
 msgstr "Instalar versão Linux"
 
-#: src/big_trust_alt/ui/window.py:498
+#: src/big_trust_alt/ui/window.py:514
 #, python-brace-format
 msgid "Install {name}"
 msgstr "Instalar {name}"
 
-#: src/big_trust_alt/ui/window.py:504
+#: src/big_trust_alt/ui/window.py:520
 msgid "It is already installed: nothing to download."
 msgstr "Já está instalado: não há nada para baixar."
 
-#: src/big_trust_alt/ui/window.py:505
+#: src/big_trust_alt/ui/window.py:521
 msgid ""
 "Comes from the system repositories: tested with BigLinux and updated with "
 "the rest of the system."
 msgstr "Vem dos repositórios do sistema: testado com o BigLinux e atualizado junto com o resto do sistema."
 
-#: src/big_trust_alt/ui/window.py:507
+#: src/big_trust_alt/ui/window.py:523
 #, python-brace-format
 msgid ""
 "Flatpak from {source}: installed apart from the system packages, with its "
 "own updates."
 msgstr "Flatpak de {source}: instalado à parte dos pacotes do sistema, com atualizações próprias."
 
-#: src/big_trust_alt/ui/window.py:509
+#: src/big_trust_alt/ui/window.py:525
 msgid "Built from the AUR, the community repository."
 msgstr "Compilado a partir do AUR, o repositório da comunidade."
 
-#: src/big_trust_alt/ui/window.py:510
+#: src/big_trust_alt/ui/window.py:526
 msgid "The developer offers a Linux version on the official website."
 msgstr "O desenvolvedor oferece uma versão Linux no site oficial."
 
-#: src/big_trust_alt/ui/window.py:511
+#: src/big_trust_alt/ui/window.py:527
 msgid "Available on Steam, which runs it on Linux."
 msgstr "Disponível no Steam, que o executa no Linux."
 
-#: src/big_trust_alt/ui/window.py:512
+#: src/big_trust_alt/ui/window.py:528
 msgid "This file points to a Flatpak app."
 msgstr "Este arquivo aponta para um aplicativo Flatpak."
 
-#: src/big_trust_alt/ui/window.py:513
+#: src/big_trust_alt/ui/window.py:529
 msgid "An Arch package can be installed directly."
 msgstr "Um pacote do Arch pode ser instalado diretamente."
 
-#: src/big_trust_alt/ui/window.py:523
+#: src/big_trust_alt/ui/window.py:539
 msgid "Other options"
 msgstr "Outras opções"
 
-#: src/big_trust_alt/ui/window.py:523
+#: src/big_trust_alt/ui/window.py:539
 msgid "Options"
 msgstr "Opções"
 
-#: src/big_trust_alt/ui/window.py:534
+#: src/big_trust_alt/ui/window.py:550
 msgid "Original file"
 msgstr "Arquivo original"
 
-#: src/big_trust_alt/ui/window.py:535
+#: src/big_trust_alt/ui/window.py:551
 msgid "Run it only if you trust where it came from."
 msgstr "Execute somente se você confia na origem."
 
-#: src/big_trust_alt/ui/window.py:537
+#: src/big_trust_alt/ui/window.py:553
 msgid "View the content"
 msgstr "Ver o conteúdo"
 
-#: src/big_trust_alt/ui/window.py:538
+#: src/big_trust_alt/ui/window.py:554
 msgid "Read the script before deciding."
 msgstr "Leia o script antes de decidir."
 
-#: src/big_trust_alt/ui/window.py:549
+#: src/big_trust_alt/ui/window.py:565
 msgid "Details"
 msgstr "Detalhes"
 
-#: src/big_trust_alt/ui/window.py:550
+#: src/big_trust_alt/ui/window.py:566
 msgid "Technical details"
 msgstr "Detalhes técnicos"
 
-#: src/big_trust_alt/ui/window.py:551
+#: src/big_trust_alt/ui/window.py:567
 msgid "Type, hash, origin and file information"
 msgstr "Tipo, hash, origem e informações do arquivo"
 
-#: src/big_trust_alt/ui/window.py:561
+#: src/big_trust_alt/ui/window.py:577
 msgid "Copy"
 msgstr "Copiar"
 
-#: src/big_trust_alt/ui/window.py:567
+#: src/big_trust_alt/ui/window.py:583
 msgid "Size"
 msgstr "Tamanho"
 
-#: src/big_trust_alt/ui/window.py:572
+#: src/big_trust_alt/ui/window.py:588
 msgid "Location"
 msgstr "Local"
 
-#: src/big_trust_alt/ui/window.py:573
+#: src/big_trust_alt/ui/window.py:589
 msgid "Symbolic link to"
 msgstr "Link simbólico para"
 
-#: src/big_trust_alt/ui/window.py:574
+#: src/big_trust_alt/ui/window.py:590
 msgid "Executable permission"
 msgstr "Permissão de execução"
 
-#: src/big_trust_alt/ui/window.py:574
+#: src/big_trust_alt/ui/window.py:590
 msgid "Yes"
 msgstr "Sim"
 
-#: src/big_trust_alt/ui/window.py:574
+#: src/big_trust_alt/ui/window.py:590
 msgid "No"
 msgstr "Não"
 
-#: src/big_trust_alt/ui/window.py:579
+#: src/big_trust_alt/ui/window.py:595
 msgid "Note"
 msgstr "Observação"
 
-#: src/big_trust_alt/ui/window.py:581
+#: src/big_trust_alt/ui/window.py:597
 msgid "Candidate"
 msgstr "Candidato"
 
-#: src/big_trust_alt/ui/window.py:584
+#: src/big_trust_alt/ui/window.py:600
 #, python-brace-format
 msgid "Command for “{title}”"
 msgstr "Comando para “{title}”"
 
-#: src/big_trust_alt/ui/window.py:590
+#: src/big_trust_alt/ui/window.py:606
 msgid "Copied"
 msgstr "Copiado"
 
-#: src/big_trust_alt/ui/window.py:594
+#: src/big_trust_alt/ui/window.py:610
 msgid "Analyze another file"
 msgstr "Analisar outro arquivo"
 
-#: src/big_trust_alt/ui/window.py:596 src/big_trust_alt/ui/window.py:622
+#: src/big_trust_alt/ui/window.py:612 src/big_trust_alt/ui/window.py:638
 msgid "Report a wrong match"
 msgstr "Informar identificação errada"
 
-#: src/big_trust_alt/ui/window.py:623
+#: src/big_trust_alt/ui/window.py:639
 msgid ""
 "This report was copied to the clipboard. It has no folder names or personal "
 "data; check it before posting. Nothing is sent automatically."
 msgstr "Este relatório foi copiado para a área de transferência. Ele não tem nomes de pastas nem dados pessoais; confira antes de publicar. Nada é enviado automaticamente."
 
-#: src/big_trust_alt/ui/window.py:633
+#: src/big_trust_alt/ui/window.py:649
 msgid "Open the issue page"
 msgstr "Abrir a página de issues"
 
-#: src/big_trust_alt/ui/window.py:651
+#: src/big_trust_alt/ui/window.py:667
 msgid ""
 "Programs run with your permissions: they can read and change your files."
 msgstr "Programas rodam com as suas permissões: podem ler e alterar seus arquivos."
 
-#: src/big_trust_alt/ui/window.py:653
+#: src/big_trust_alt/ui/window.py:669
 msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
 msgstr "O Wine não é um isolamento de segurança. Prefira as opções para Linux quando houver."
 
-#: src/big_trust_alt/ui/window.py:657
+#: src/big_trust_alt/ui/window.py:673
 msgid "Notes about this file:"
 msgstr "Observações sobre este arquivo:"
 
-#: src/big_trust_alt/ui/window.py:658
+#: src/big_trust_alt/ui/window.py:674
 #, python-brace-format
 msgid "Run “{name}”?"
 msgstr "Executar “{name}”?"
 
-#: src/big_trust_alt/ui/window.py:664
+#: src/big_trust_alt/ui/window.py:680
 msgid "Allow this file to run (mark as executable)"
 msgstr "Permitir que este arquivo seja executado (marcar como executável)"
 
-#: src/big_trust_alt/ui/window.py:666
+#: src/big_trust_alt/ui/window.py:682
 msgid "Open in a terminal to see its messages"
 msgstr "Abrir em um terminal para ver as mensagens"
 
-#: src/big_trust_alt/ui/window.py:674
+#: src/big_trust_alt/ui/window.py:690
 msgid "Run"
 msgstr "Executar"
 
-#: src/big_trust_alt/ui/window.py:691
+#: src/big_trust_alt/ui/window.py:707
 msgid "Started."
 msgstr "Iniciado."
 
-#: src/big_trust_alt/ui/window.py:704
+#: src/big_trust_alt/ui/window.py:720
 #, python-brace-format
 msgid "Installing {name}"
 msgstr "Instalando {name}"
 
-#: src/big_trust_alt/ui/window.py:706
+#: src/big_trust_alt/ui/window.py:722
 msgid "Starting…"
 msgstr "Iniciando…"
 
-#: src/big_trust_alt/ui/window.py:714
+#: src/big_trust_alt/ui/window.py:730
 msgid "Show messages"
 msgstr "Mostrar mensagens"
 
-#: src/big_trust_alt/ui/window.py:724
+#: src/big_trust_alt/ui/window.py:740
 msgid "Cancel in the Pamac window."
 msgstr "Cancele na janela do Pamac."
 
-#: src/big_trust_alt/ui/window.py:732
+#: src/big_trust_alt/ui/window.py:748
 msgid "Installation"
 msgstr "Instalação"
 
-#: src/big_trust_alt/ui/window.py:743
+#: src/big_trust_alt/ui/window.py:759
 msgid "Cancelling…"
 msgstr "Cancelando…"
 
-#: src/big_trust_alt/ui/window.py:773
+#: src/big_trust_alt/ui/window.py:789
 #, python-brace-format
 msgid "{name} is installed"
 msgstr "{name} está instalado"
 
-#: src/big_trust_alt/ui/window.py:774
+#: src/big_trust_alt/ui/window.py:790
 msgid "Installed and verified."
 msgstr "Instalado e verificado."
 
-#: src/big_trust_alt/ui/window.py:788
+#: src/big_trust_alt/ui/window.py:801
 msgid "Installation cancelled"
 msgstr "Instalação cancelada"
 
-#: src/big_trust_alt/ui/window.py:789
+#: src/big_trust_alt/ui/window.py:802
 msgid "Installation not completed"
 msgstr "Instalação não concluída"
 
-#: src/big_trust_alt/ui/window.py:802
+#: src/big_trust_alt/ui/window.py:828
 msgid "Installed; find it in the applications menu."
 msgstr "Instalado; procure-o no menu de aplicativos."
 
-#: src/big_trust_alt/ui/window.py:814
+#: src/big_trust_alt/ui/window.py:840
 msgid "Worth a look (hints, not a verdict):"
 msgstr "Vale conferir (indícios, não um veredito):"
 
-#: src/big_trust_alt/ui/window.py:818
+#: src/big_trust_alt/ui/window.py:844
 msgid "First lines of the file, shown as text. Nothing was run."
 msgstr "Primeiras linhas do arquivo, mostradas como texto. Nada foi executado."
 
-#: src/big_trust_alt/ui/window.py:825
+#: src/big_trust_alt/ui/window.py:851
 msgid "Content"
 msgstr "Conteúdo"
 
-#: src/big_trust_alt/ui/window.py:835
+#: src/big_trust_alt/ui/window.py:861
 msgid "A Windows program, e.g. Photoshop"
 msgstr "Um programa do Windows, por exemplo Photoshop"
 
-#: src/big_trust_alt/ui/window.py:836 src/big_trust_alt/ui/window.py:844
+#: src/big_trust_alt/ui/window.py:862 src/big_trust_alt/ui/window.py:870
 msgid "Find an alternative"
 msgstr "Procurar alternativa"
 
-#: src/big_trust_alt/ui/window.py:850
+#: src/big_trust_alt/ui/window.py:876
 msgid "Type a program name to see its Linux options."
 msgstr "Digite o nome de um programa para ver as opções no Linux."
 
-#: src/big_trust_alt/ui/window.py:887
+#: src/big_trust_alt/ui/window.py:913
 msgid "No Linux option is known for this program yet."
 msgstr "Ainda não conhecemos uma opção Linux para este programa."
 
-#: src/big_trust_alt/ui/window.py:891
+#: src/big_trust_alt/ui/window.py:917
 msgid "Alternatives"
 msgstr "Alternativas"
 
-#: src/big_trust_alt/ui/window.py:898
+#: src/big_trust_alt/ui/window.py:924
 #, python-brace-format
 msgid ""
 "These are different programs with a similar purpose, not Linux versions of "
 "{name}."
 msgstr "São programas diferentes com finalidade parecida, não versões Linux do {name}."
 
-#: src/big_trust_alt/ui/window.py:912
+#: src/big_trust_alt/ui/window.py:938
 msgid "Clear history"
 msgstr "Limpar histórico"
 
-#: src/big_trust_alt/ui/window.py:923
+#: src/big_trust_alt/ui/window.py:949
 msgid "No history"
 msgstr "Sem histórico"
 
-#: src/big_trust_alt/ui/window.py:924
+#: src/big_trust_alt/ui/window.py:950
 msgid ""
 "Analyzed files and your choices appear here. Only file names are kept, never "
 "folders."
 msgstr "Os arquivos analisados e as suas escolhas aparecem aqui. Só os nomes dos arquivos são guardados, nunca as pastas."
 
-#: src/big_trust_alt/ui/window.py:943
+#: src/big_trust_alt/ui/window.py:969
 msgid "History cleared"
 msgstr "Histórico limpo"

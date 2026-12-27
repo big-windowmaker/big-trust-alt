@@ -9,6 +9,7 @@ from conftest import FakeAur, FakeDesktop, FakeFlatpak, FakeRepos, FakeSystem, F
 
 from big_trust_alt import providers
 from big_trust_alt.core.model import Level, OptionKind, Relation
+from big_trust_alt.database.catalog import load
 from big_trust_alt.detectors import analyze_file
 from big_trust_alt.resolvers.resolver import Preferences, Resolver
 
@@ -279,8 +280,10 @@ def test_packages_of_one_program_are_told_apart(catalog):
     assert [(o.kind, o.title) for o in options({"x-qt"})] == [(OptionKind.OPEN_INSTALLED, "X")]
 
 
-@pytest.mark.parametrize("product", ["Dolphin", "Ark", "Impression", "Spectacle", "Papers"])
-def test_linux_only_program_refuses_windows_file(catalog, write, product):
+@pytest.mark.parametrize("product", ["Dolphin", "Ark", "Spectacle"])
+def test_linux_only_program_refuses_windows_file(write, product):
+    catalog = load()
+    assert any(e["name"] == product for e in catalog.entries.values())
     a = resolve(catalog, write("setup.exe", build_pe({"ProductName": product, "CompanyName": "Someone Else"})))
     assert not a.entry_id and a.level == Level.UNKNOWN
 
@@ -313,3 +316,18 @@ def test_neglected_aur_package_is_never_recommended(catalog, write, maintainer, 
     a = resolve(catalog, write("ChromeSetup.exe", build_pe({})), aur=aur, flatpak=FakeFlatpak(), repos=FakeRepos())
     assert any(o.kind == OptionKind.INSTALL_AUR and o.experimental for o in a.options)
     assert a.recommended.kind != OptionKind.INSTALL_AUR
+
+
+def test_entry_formats_limit_the_match(catalog, write):
+    catalog.entries["google-chrome"]["match"]["formats"] = ["exe"]
+    assert resolve(catalog, write("ChromeSetup.exe", build_pe({}))).entry_id == "google-chrome"
+    assert not resolve(catalog, write("ChromeSetup.msi", build_msi("Other", "Other"))).entry_id
+
+
+@pytest.mark.parametrize("url,recommended", [("https://dl.flathub.org/repo/", True), ("https://evil.example/repo", False)])
+def test_third_party_flatpakref_needs_consent(catalog, write, url, recommended):
+    path = write("a.flatpakref", f"[Flatpak Ref]\nName=org.x.X\nTitle=X\nUrl={url}\n")
+    a = resolve(catalog, path)
+    (option,) = [o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAKREF]
+    assert (a.recommended is option) == recommended
+    assert ("evil.example" in option.confirm) != recommended

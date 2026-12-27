@@ -247,3 +247,48 @@ def test_warnings_are_on_the_page(win, write):
     win.analyze(write("install.sh", "#!/bin/sh\ncurl x | sudo sh\n"))
     until(lambda: titles(win) == ["Result"])
     assert "• Downloads and runs code from the internet." in labels(win.nav.get_visible_page())
+
+
+def test_third_party_remote_asks_first(win, monkeypatch):
+    started = threading.Event()
+    monkeypatch.setattr(runner.Job, "run", lambda _job: started.set() or runner.Result(runner.Outcome.FAILED, "x"))
+    option = Option(kind=OptionKind.INSTALL_FLATPAKREF, relation=Relation.ORIGINAL, app_id="", title="x",
+                    target="/a.flatpakref", confirm="It comes from evil.example")
+    for response, page in (("cancel", []), ("install", ["Installation"])):
+        win.activate_option(option, None)
+        dialog = win.get_visible_dialog()
+        assert "evil.example" in dialog.get_body() and dialog.get_default_response() == "cancel"
+        dialog.emit("response", response)
+        dialog.force_close()
+        assert titles(win) == page
+    assert started.wait(5)
+
+
+def test_result_returns_after_installing(win, write, monkeypatch):
+    from big_trust_alt.ui.window import ProgressPage
+    monkeypatch.setattr(runner.Job, "run", lambda _job: runner.Result(runner.Outcome.DONE))
+    win.analyze(write("a.exe", build_pe({})))
+    until(lambda: titles(win) == ["Result"])
+    old = win.nav.get_visible_page()
+    option = Option(kind=OptionKind.INSTALL_REPO, relation=Relation.COMPATIBILITY, app_id="", title="Wine", target="wine")
+    ProgressPage(win, option, detectors.analyze_file(write("a.exe", build_pe({})))).start()
+    until(lambda: titles(win) == ["Result", "Installation"] and old not in win.nav.get_navigation_stack(), 30)
+
+
+def test_quit_asks_while_installing(win):
+    from big_trust_alt.ui.window import ProgressPage
+    page = ProgressPage(win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x",
+                                    target="org.x.X"), None)
+    win.nav.push(page.page)
+    win.app.activate_action("quit", None)
+    assert win in win.app.get_windows() and win.get_visible_dialog() is not None
+
+
+def test_window_leaves_the_download_folder(tmp_path, monkeypatch):
+    from big_trust_alt.ui import app as app_module
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("PYTHONPATH", "x:")
+    monkeypatch.chdir("/usr")
+    monkeypatch.setattr(app_module.Application, "run", lambda _app, argv: argv[1:])
+    assert app_module.run(["a b.exe"]) == ["file:///usr/a%20b.exe"]
+    assert app_module.os.getcwd() == str(tmp_path) and "PYTHONPATH" not in app_module.os.environ

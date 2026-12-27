@@ -134,6 +134,7 @@ class Window(Adw.ApplicationWindow):
     def __init__(self, app) -> None:
         super().__init__(application=app, title="Big Trust Alt")
         self.app = app
+        self._handing_over = False
         self.set_default_size(720, 720)
         self.set_size_request(360, 420)
 
@@ -315,12 +316,27 @@ class Window(Adw.ApplicationWindow):
                            _("Opened in big-pkg-installer."))
         elif kind in RUN_KINDS:
             RunDialog(self, option, report).present(self)
+        elif option.confirm:
+            dialog = Adw.AlertDialog(heading=_("Install “{name}”?").format(name=option.title), body=option.confirm)
+            dialog.add_response("cancel", _("Cancel"))
+            dialog.add_response("install", action_text(kind))
+            dialog.set_response_appearance("install", Adw.ResponseAppearance.DESTRUCTIVE)
+            dialog.set_default_response("cancel")
+            dialog.set_close_response("cancel")
+            dialog.connect("response", lambda _dialog, response: ProgressPage(self, option, report).start()
+                           if response == "install" else None)
+            dialog.present(self)
         else:
             ProgressPage(self, option, report).start()
 
     def hand_over(self, option: Option, report: FileReport | None, start: Callable[[], Any], started: str) -> None:
         """Call start(), which hashes the whole file again before it hands it to another program."""
+        if self._handing_over:  # a second click while a large file is read
+            return
+        self._handing_over = True
+
         def done(result) -> None:
+            self._handing_over = False
             launched = result is not None and result.outcome == "launched"
             self.record(option, report, str(result.outcome) if result else "failed")
             self.toast(started if launched else (result and result.message) or _("Could not run the file."))
@@ -779,15 +795,25 @@ class ProgressPage:
             offer = self.win.nav.get_previous_page(self.page)
             if offer and offer.get_tag() != "home":
                 self.win.nav.replace([p for p in self.win._pages() if p is not offer])
-            system = self.win.app.resolver().system
-            # In a thread: another window may be reading the lists, which takes seconds.
-            _in_background(lambda: (system.repos.refresh_installed(), system.flatpak.refresh()),
-                           lambda _result: None, "refresh")
+            _in_background(self._resolve_again, self._show_again, "refresh")
         else:
             self.bar.set_fraction(0)
             self.title.set_text({Outcome.CANCELLED: _("Installation cancelled")}.get(
                 result.outcome, _("Installation not completed")))
             self.status.set_text(result.message)
+
+    def _resolve_again(self) -> Analysis | None:
+        resolver = self.win.app.resolver()
+        resolver.system.repos.refresh_installed()
+        resolver.system.flatpak.refresh()
+        return resolver.analyze(self.report) if self.report else None
+
+    def _show_again(self, analysis: Analysis | None) -> None:
+        """Put the result back under this page: after installing Wine, the file itself can run."""
+        pages = self.win._pages()
+        if analysis and self.page in pages:
+            pages.insert(pages.index(self.page), ResultPage(self.win, analysis).build())
+            self.win.nav.replace(pages)
 
     def _open(self, *_args) -> None:
         opt = self.option

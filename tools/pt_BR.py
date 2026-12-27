@@ -34,6 +34,8 @@ T = {
 'Opened through a symbolic link to {detail}.': 'Aberto por um link simbólico para {detail}.',
 'Other users can change this file.': 'Outros usuários podem alterar este arquivo.',
 'Adds packages from a third-party Flatpak remote ({detail}).': 'Adiciona pacotes de um repositório Flatpak de terceiros ({detail}).',
+'It comes from outside Flathub. Whoever keeps this repository decides what is installed now and in every update: {address}': 'Ele vem de fora do Flathub. Quem mantém este repositório decide o que é instalado agora e em cada atualização: {address}',
+'Install “{name}”?': 'Instalar “{name}”?',
 'Contains Windows libraries: may not work on Linux.': 'Contém bibliotecas do Windows: pode não funcionar no Linux.',
 'Contains Windows programs: {detail}.': 'Contém programas do Windows: {detail}.',
 'Downloads and runs code from the internet.': 'Baixa e executa código da internet.',

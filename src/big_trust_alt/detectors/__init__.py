@@ -198,7 +198,7 @@ def _flatpakref(fd: int, size: int, report: FileReport) -> None:
     for key in ("Url", "RuntimeRepo"):
         url = report.metadata.get(f"flatpakref.{key}", "")
         if url and not (url.startswith("https://") and fileinfo.host_of(url) in ("dl.flathub.org", "flathub.org")):
-            report.add("third-party-remote", Severity.WARNING, fileinfo.host_of(url) or url)
+            report.add("third-party-remote", Severity.WARNING, fileinfo.visible(fileinfo.host_of(url) or url))
 
 
 def _text(fd: int, size: int, head: bytes, sample: str, report: FileReport) -> None:

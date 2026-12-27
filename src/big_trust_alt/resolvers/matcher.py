@@ -78,7 +78,6 @@ _COMPANY_NOISE = {
     "foundation",
     "the",
 }
-_COUNTRY_SECOND_LEVEL = {"ac", "co", "com", "edu", "gov", "net", "or", "org"}  # example.com.br: "com.br" is no site
 _URL = re.compile(r"https?://\S*|www\.\S*", re.IGNORECASE)
 _EMAIL = re.compile(r"<[^>]*>|\S+@\S+")
 _PUBLISHER_CN = re.compile(r"(?:^|,)\s*(?:CN|O)=\"?([^,\"]+)")
@@ -221,7 +220,7 @@ class Index:
             origin = host_of(report.origin_url) or host_of(report.referrer_url)
             for eid in list(scores):
                 site = host_of(self.catalog.entries[eid].get("linux", {}).get("website", ""))
-                if origin and site and _same_site(origin, site):
+                if origin and site and _on_site(origin, site):
                     add(eid, 10, "origin")
 
         result = [Candidate(eid, self.catalog.entries[eid]["name"], score, reasons[eid]) for eid, score in scores.items()]
@@ -229,14 +228,10 @@ class Index:
         return result[:5]
 
 
-def _same_site(a: str, b: str) -> bool:
-    return _site(a) == _site(b)
-
-
-def _site(host: str) -> str:
-    labels = host.split(".")
-    shared = len(labels) > 2 and len(labels[-1]) == 2 and labels[-2] in _COUNTRY_SECOND_LEVEL
-    return ".".join(labels[-3 if shared else -2 :])
+def _on_site(host: str, site: str) -> bool:
+    """Whether a host is the site or under it. Two hosts side by side may be strangers: a.github.io, b.github.io."""
+    site = site.removeprefix("www.")
+    return host == site or host.endswith("." + site)
 
 
 def classify(candidates: list[Candidate]) -> Level:

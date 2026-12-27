@@ -391,10 +391,12 @@ def test_flatpak_bundle_needs_consent(catalog, write):
     [
         ("dl.example.com.br", "www.example.com.br", True),
         ("evil.com.br", "example.com.br", False),
+        ("evil.github.io", "example.github.io", False),
+        ("evilexample.com", "example.com", False),
         ("dl.example.com", "example.com", True),
         ("a.co", "b.co", False),
         ("get.example.io", "example.io", True),
     ],
 )
-def test_country_domains_are_no_site(origin, site, same):
-    assert matcher._same_site(origin, site) == same
+def test_neighbor_hosts_are_no_site(origin, site, same):
+    assert matcher._on_site(origin, site) == same

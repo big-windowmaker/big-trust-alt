@@ -3,9 +3,10 @@
 * Package changes go through Pamac (pamac-installer shows the transaction
   and asks Polkit) or Flatpak (its system helper asks Polkit). Big Trust Alt
   itself never runs as root.
-* Running the original file needs an explicit confirmation from the UI and
-  is refused if the file changed since it was analyzed.
-* The result is verified afterwards (pacman -Q / flatpak info).
+* Running the original file needs an explicit confirmation from the UI.
+* Running, installing or converting a file is refused if it changed since it
+  was analyzed.
+* An installation is verified afterwards (pacman -Q / flatpak info).
 """
 
 from __future__ import annotations
@@ -20,9 +21,9 @@ from dataclasses import dataclass
 from enum import StrEnum
 from collections.abc import Callable
 
-from ..core.model import FileIdentity, Option, OptionKind
+from ..core.model import FileReport, Option, OptionKind
 from ..i18n import _
-from ..security.fileinfo import verify_unchanged
+from ..security.fileinfo import verify_unchanged, visible
 
 TERMINALS = (
     ("xdg-terminal-exec", []), ("big-wm-terminal", ["-e"]), ("x-terminal-emulator", ["-e"]),
@@ -30,6 +31,7 @@ TERMINALS = (
     ("gnome-terminal", ["--"]), ("kgx", ["--"]), ("foot", ["--hold"]), ("alacritty", ["--hold", "-e"]),
     ("xterm", ["-hold", "-e"]),
 )
+FILE_INSTALLS = (OptionKind.INSTALL_PACKAGE_FILE, OptionKind.INSTALL_FLATPAKREF)
 
 
 class Outcome(StrEnum):
@@ -47,10 +49,12 @@ class Result:
 
 
 class Job:
-    """One running action. Callbacks are called from a worker thread."""
+    """One running installation. `on_line` is called from the thread that calls run()."""
 
-    def __init__(self, option: Option, on_line: Callable[[str], None] | None = None) -> None:
+    def __init__(self, option: Option, report: FileReport | None = None,
+                 on_line: Callable[[str], None] | None = None) -> None:
         self.option = option
+        self.report = report
         self.on_line = on_line or (lambda _line: None)
         self._proc: subprocess.Popen | None = None
         self._cancelled = threading.Event()
@@ -61,6 +65,9 @@ class Job:
 
     def cancel(self) -> None:
         self._cancelled.set()
+        self._interrupt()
+
+    def _interrupt(self) -> None:
         proc = self._proc
         if proc and proc.poll() is None:
             try:
@@ -69,76 +76,99 @@ class Job:
                 pass
 
     def _stream(self, cmd: list[str]) -> int:
-        env = dict(os.environ)
-        env.pop("PYTHONPATH", None)
         self._proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                      stdin=subprocess.DEVNULL, text=True, bufsize=1, env=env,
-                                      errors="replace")
+                                      stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
+                                      bufsize=1, env=_child_env(), cwd=os.path.expanduser("~"))
+        if self._cancelled.is_set():  # cancelled before there was a process to interrupt
+            self._interrupt()
         assert self._proc.stdout is not None
         for line in self._proc.stdout:
             line = line.rstrip()
             if line:
-                self.on_line(line[-300:])
+                self.on_line(visible(line[-300:]))
         return self._proc.wait()
 
     def run(self) -> Result:
-        kind, target = self.option.kind, self.option.target
+        kind = self.option.kind
         try:
+            if kind in FILE_INSTALLS and not _unchanged(self.option, self.report):
+                return Result(Outcome.REFUSED, _changed_text())
             if kind in (OptionKind.INSTALL_REPO, OptionKind.INSTALL_AUR, OptionKind.INSTALL_PACKAGE_FILE):
-                return self._pamac(kind, target)
+                return self._pamac()
             if kind in (OptionKind.INSTALL_FLATPAK, OptionKind.INSTALL_FLATPAKREF):
                 return self._flatpak()
         except OSError as exc:
             return Result(Outcome.FAILED, str(exc))
         return Result(Outcome.FAILED, f"not a background job: {kind}")
 
-    def _pamac(self, kind: OptionKind, target: str) -> Result:
+    def _metadata(self, key: str) -> str:
+        return self.report.metadata.get(key, "") if self.report else ""
+
+    def _pamac(self) -> Result:
         if not shutil.which("pamac-installer"):
             return Result(Outcome.FAILED, _("Pamac is not installed."))
-        cmd = ["pamac-installer"]
-        if kind == OptionKind.INSTALL_AUR:
-            cmd.append("--build")
-        cmd += ["--", target] if kind != OptionKind.INSTALL_AUR else [target]
         self.on_line(_("Review the changes in the Pamac window…"))
-        code = self._stream(cmd)
-        if kind == OptionKind.INSTALL_PACKAGE_FILE:
-            return Result(Outcome.DONE if code == 0 else Outcome.FAILED)
-        if code != 0:
-            return Result(Outcome.CANCELLED if code == 1 and self._cancelled.is_set() else Outcome.FAILED,
-                          _("Pamac did not apply the changes (cancelled or failed)."))
-        ok = subprocess.run(["pacman", "-Q", target], capture_output=True, check=False).returncode == 0
-        return Result(Outcome.DONE if ok else Outcome.FAILED,
-                      "" if ok else _("Pamac finished, but the package is not installed."))
+        if self._stream(self.option.command) != 0:
+            return Result(Outcome.FAILED, _("Pamac did not apply the changes (cancelled or failed)."))
+        name, version = self.option.target, ""
+        if self.option.kind == OptionKind.INSTALL_PACKAGE_FILE:
+            name, version = self._metadata("pkg.pkgname"), self._metadata("pkg.pkgver")
+        query = subprocess.run(["pacman", "-Q", "--", name], capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", check=False)
+        if query.returncode == 0 and (not version or query.stdout.split()[1:] == [version]):
+            return Result(Outcome.DONE)
+        return Result(Outcome.FAILED, _("Pamac finished, but the package is not installed."))
 
     def _flatpak(self) -> Result:
-        opt = self.option
         if not shutil.which("flatpak"):
             return Result(Outcome.FAILED, _("Flatpak is not installed on this system."))
-        if opt.kind == OptionKind.INSTALL_FLATPAKREF:
-            flag = "--bundle" if opt.target.endswith(".flatpak") else "--from"
-            cmd = ["flatpak", "install", "--system", "-y", "--noninteractive", flag, opt.target]
-            app_id = ""
-        else:
-            remote = opt.command[-2] if len(opt.command) >= 2 else "flathub"
-            app_id = opt.target
-            cmd = ["flatpak", "install", "--system", "-y", "--noninteractive", remote, app_id]
-        code = self._stream(cmd)
+        code = self._stream(self.option.command)
+        # The exit code speaks first: a cancel that arrives at the end does not undo an installation.
+        if code == 0:
+            app_id = self.option.target
+            if self.option.kind == OptionKind.INSTALL_FLATPAKREF:
+                app_id = self._metadata("flatpakref.Name")
+            if not app_id:
+                return Result(Outcome.DONE, _("Flatpak finished without errors."))
+            if subprocess.run(["flatpak", "info", app_id], capture_output=True, check=False).returncode == 0:
+                return Result(Outcome.DONE)
+            return Result(Outcome.FAILED, _("Flatpak finished, but the app is not installed."))
         if self._cancelled.is_set():
             return Result(Outcome.CANCELLED, _("Installation cancelled. Flatpak removes partial downloads."))
-        if code != 0:
-            return Result(Outcome.FAILED, _("Flatpak reported an error (code {code}).").format(code=code))
-        if app_id:
-            ok = subprocess.run(["flatpak", "info", app_id], capture_output=True, check=False).returncode == 0
-            if not ok:
-                return Result(Outcome.FAILED, _("Flatpak finished, but the app is not installed."))
-        return Result(Outcome.DONE)
+        return Result(Outcome.FAILED, _("Flatpak reported an error (code {code}).").format(code=code))
+
+
+def _unchanged(option: Option, report: FileReport | None) -> bool:
+    return bool(report and report.identity) and verify_unchanged(option.target, report.identity)
+
+
+def _changed_text() -> str:
+    return _("The file changed after it was analyzed. Analyze it again.")
+
+
+def _child_env() -> dict[str, str]:
+    env = dict(os.environ)
+    env.pop("PYTHONPATH", None)
+    return env
 
 
 def launch_detached(cmd: list[str], cwd: str | None = None) -> None:
-    env = dict(os.environ)
-    env.pop("PYTHONPATH", None)
-    subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                     stderr=subprocess.DEVNULL, start_new_session=True, env=env)
+    """Start a program and leave it. It starts in the home folder unless `cwd` says otherwise:
+    a tool written in Python would import modules planted in the folder of the download."""
+    subprocess.Popen(cmd, cwd=cwd or os.path.expanduser("~"), stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
+                     env=_child_env())
+
+
+def open_converter(option: Option, report: FileReport | None) -> Result:
+    """Hand the analyzed .deb or .rpm to big-pkg-installer, after re-checking it."""
+    if not _unchanged(option, report):
+        return Result(Outcome.REFUSED, _changed_text())
+    try:
+        launch_detached(option.command)
+    except OSError as exc:
+        return Result(Outcome.FAILED, str(exc))
+    return Result(Outcome.LAUNCHED)
 
 
 def find_terminal() -> list[str]:
@@ -148,30 +178,28 @@ def find_terminal() -> list[str]:
     return []
 
 
-def run_original(option: Option, identity: FileIdentity | None, make_executable: bool,
+def run_original(option: Option, report: FileReport | None, make_executable: bool,
                  in_terminal: bool) -> Result:
     """Run the analyzed file itself (native, Wine, Bottles, Java), after re-checking it."""
     path = option.target
-    if identity is None or not verify_unchanged(path, identity):
-        return Result(Outcome.REFUSED, _("The file changed after it was analyzed. Analyze it again."))
+    if not _unchanged(option, report):
+        return Result(Outcome.REFUSED, _changed_text())
     cmd = list(option.command)
-    if option.kind == OptionKind.RUN_NATIVE:
+    if cmd[0] == path:
         mode = os.stat(path).st_mode
         if not mode & stat.S_IXUSR:
             if not make_executable:
                 return Result(Outcome.REFUSED, _("The file is not executable. Allow it to be run first."))
             os.chmod(path, mode | stat.S_IXUSR)
-        cmd = [path]
-    tool = cmd[0]
-    if tool in ("wine", "java", "flatpak") and not shutil.which(tool):
-        return Result(Outcome.FAILED, _("{tool} is not installed.").format(tool=tool))
+    elif not shutil.which(cmd[0]):
+        return Result(Outcome.FAILED, _("{tool} is not installed.").format(tool=cmd[0]))
     if in_terminal:
         terminal = find_terminal()
         if not terminal:
             return Result(Outcome.FAILED, _("No terminal emulator was found."))
         cmd = [*terminal, *cmd]
     try:
-        launch_detached(cmd, cwd=os.path.dirname(path) or None)
+        launch_detached(cmd, cwd=os.path.dirname(path))
     except OSError as exc:
         return Result(Outcome.FAILED, str(exc))
     return Result(Outcome.LAUNCHED)

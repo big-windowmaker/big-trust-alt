@@ -8,12 +8,12 @@ Commands run with argument lists and LC_ALL=C; never through a shell.
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import shutil
 import subprocess
 import threading
-import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -58,10 +58,11 @@ class Repos:
     def available(self) -> bool:
         return shutil.which("pacman") is not None
 
-    def _load(self) -> None:
+    def _load(self) -> tuple[dict[str, RepoPackage], set[str]]:
+        """What pacman knows. Callers use the return value: refresh_installed() may run in between."""
         with self._lock:
-            if self._sync is not None:
-                return
+            if self._sync is not None and self._local is not None:
+                return self._sync, self._local
             if not self.available():
                 raise ProviderUnavailable("pacman not found")
             local = set(run(["pacman", "-Qq"]).split())
@@ -71,14 +72,13 @@ class Repos:
                 if len(parts) >= 3 and parts[1] not in sync:
                     sync[parts[1]] = RepoPackage(parts[1], parts[0], parts[2], parts[1] in local)
             self._sync, self._local = sync, local
+            return sync, local
 
     def get(self, name: str) -> RepoPackage | None:
-        self._load()
-        return self._sync.get(name)
+        return self._load()[0].get(name)
 
     def installed(self, name: str) -> bool:
-        self._load()
-        return name in self._local
+        return name in self._load()[1]
 
     def refresh_installed(self) -> None:
         with self._lock:
@@ -111,14 +111,16 @@ class Aur:
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     data = json.loads(resp.read(4 << 20))
-            except (urllib.error.URLError, OSError, ValueError, TimeoutError) as exc:
-                raise ProviderUnavailable(f"AUR: {exc}") from None
-            found = {}
-            for item in data.get("results", []):
-                found[item.get("Name")] = AurPackage(
-                    item.get("Name", ""), str(item.get("Version", "")), int(item.get("NumVotes") or 0),
+                if data["type"] == "error":
+                    raise ValueError(data.get("error"))
+                found = {item["Name"]: AurPackage(
+                    item["Name"], str(item.get("Version", "")), int(item.get("NumVotes") or 0),
                     float(item.get("Popularity") or 0), item.get("Maintainer") or "",
-                    bool(item.get("OutOfDate")), item.get("URL") or "")
+                    bool(item.get("OutOfDate")), item.get("URL") or "") for item in data["results"]}
+            except (OSError, http.client.HTTPException) as exc:
+                raise ProviderUnavailable(f"AUR: {exc}") from None
+            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                raise ProviderUnavailable(f"AUR: unexpected answer ({exc})") from None
             for name in missing:
                 self._cache[name] = found.get(name)
         return {n: self._cache.get(n) for n in names}
@@ -127,20 +129,20 @@ class Aur:
 class Flatpak:
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        self._remote: dict[str, str] | None = None
+        self._remote: dict[str, tuple[str, str]] | None = None
         self._installed: set[str] | None = None
         self._remote_failed = False
 
     def available(self) -> bool:
         return shutil.which("flatpak") is not None
 
-    def _load(self) -> None:
+    def _load(self) -> tuple[dict[str, tuple[str, str]], set[str]]:
         with self._lock:
-            if self._remote is not None:
-                return
+            if self._remote is not None and self._installed is not None:
+                return self._remote, self._installed
             if not self.available():
                 raise ProviderUnavailable("flatpak not installed")
-            remote: dict[str, str] = {}
+            remote: dict[str, tuple[str, str]] = {}
             answered = False
             for scope in ("--system", "--user"):
                 try:
@@ -161,7 +163,7 @@ class Flatpak:
                     for line in out.splitlines():
                         parts = line.split("\t")
                         if len(parts) >= 2:
-                            remote.setdefault(parts[0].strip(), parts[1].strip())
+                            remote.setdefault(parts[0].strip(), (parts[1].strip(), scope))
                     break
             self._remote_failed = not answered
             try:
@@ -169,17 +171,17 @@ class Flatpak:
             except ProviderUnavailable:
                 installed = set()
             self._remote, self._installed = remote, installed
+            return remote, installed
 
-    def remote_of(self, app_id: str) -> str:
-        """Remote that offers app_id ("" if none); raises if no remote could be read."""
-        self._load()
+    def remote_of(self, app_id: str) -> tuple[str, str]:
+        """Remote that offers app_id and its scope option (empty if none); raises if no remote could be read."""
+        remote, _installed = self._load()
         if self._remote_failed:
             raise ProviderUnavailable("flatpak remotes could not be listed")
-        return self._remote.get(app_id, "")
+        return remote.get(app_id, ("", ""))
 
     def installed(self, app_id: str) -> bool:
-        self._load()
-        return app_id in self._installed
+        return app_id in self._load()[1]
 
     def refresh(self) -> None:
         with self._lock:

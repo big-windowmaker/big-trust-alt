@@ -10,10 +10,9 @@ import tarfile
 import xml.etree.ElementTree as ET
 import zipfile
 
-from .compress import MAX_OUTPUT
+from .compress import MAX_OUTPUT, Bounded
 
 MAX_MEMBER = 1 << 20
-MAX_LIST = 2000
 
 
 class _FdFile:
@@ -51,13 +50,13 @@ def is_zip(head: bytes) -> bool:
 def parse_zip(fd: int, size: int) -> tuple[str, dict[str, str]]:
     """Return (format, metadata) for jar/msix/appx/zip."""
     with zipfile.ZipFile(_FdFile(fd, size)) as zf:
-        names = zf.namelist()[:MAX_LIST]
+        names = zf.namelist()
         lower = {n.lower(): n for n in names}
         if "appxmanifest.xml" in lower:
             return "msix", _appx(zf, lower["appxmanifest.xml"])
         if "appxmetadata/appxbundlemanifest.xml" in lower:
             return "msix", _appx(zf, lower["appxmetadata/appxbundlemanifest.xml"], bundle=True)
-        if "meta-inf/manifest.mf" in lower:
+        if "meta-inf/manifest.mf" in lower and "androidmanifest.xml" not in lower:
             return "jar", _jar(zf, lower["meta-inf/manifest.mf"], names)
         exes = [n for n in names if n.lower().endswith((".exe", ".msi"))]
         info = {"zip.entries": str(len(names))}
@@ -69,7 +68,11 @@ def parse_zip(fd: int, size: int) -> tuple[str, dict[str, str]]:
 def _member(zf: zipfile.ZipFile, name: str) -> bytes:
     if zf.getinfo(name).file_size > MAX_MEMBER:
         raise ValueError("member too large")
-    return zf.read(name)
+    with zf.open(name) as fh:
+        data = fh.read(MAX_MEMBER + 1)  # ZipFile.read() inflates whatever the header declares
+    if len(data) > MAX_MEMBER:
+        raise ValueError("member larger than it declares")
+    return data
 
 
 def _jar(zf, name, names) -> dict[str, str]:
@@ -89,7 +92,8 @@ def _jar(zf, name, names) -> dict[str, str]:
 
 def _appx(zf, name, bundle: bool = False) -> dict[str, str]:
     raw = _member(zf, name)
-    if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
+    # The NUL refuses UTF-16, where the two markers below would not be found.
+    if b"\0" in raw or b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
         raise ValueError("manifest with DTD refused")
     root = ET.fromstring(raw)  # noqa: S314 - DTDs and entities are refused above; size is capped
     info = {"msix.bundle": "yes" if bundle else "no"}
@@ -135,7 +139,8 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
     info: dict[str, str] = {}
     members: list[str] = []
     budget = MAX_OUTPUT
-    with tarfile.open(fileobj=stream, mode="r|") as tar:
+    # The member sizes below do not count the long-name and pax headers, which tarfile reads whole.
+    with tarfile.open(fileobj=Bounded(stream, MAX_OUTPUT + MAX_MEMBER), mode="r|") as tar:
         for count, member in enumerate(tar):
             if count >= 400:
                 info["tar.truncated"] = "yes"

@@ -2,20 +2,28 @@
 
 from __future__ import annotations
 
-import configparser
+import codecs
 import re
 
-MAX_PREVIEW = 64 * 1024
-PREVIEW_LINES = 200
+from ..security.fileinfo import visible
 
-# Patterns worth pointing out in a script. They are hints for the reader,
-# not a verdict: plenty of honest installers use sudo or curl.
+PREVIEW_LINES = 200
+MAX_FLATPAKREF = 1 << 20
+FLATPAKREF_KEYS = ("Name", "Branch", "Url", "RuntimeRepo", "Title", "IsRuntime", "Homepage", "SuggestRemoteName")
+_CONTROL = re.compile(rb"[\x00-\x08\x0e-\x1a\x1c-\x1f\x7f]")
+
+# Patterns worth pointing out in a script. They are hints for the reader:
+# plenty of honest installers use sudo or curl. The file chooses the text, so
+# every repetition that could overlap the next one is possessive (`*+`, `++`).
 RISKY = (
-    ("download-and-run", re.compile(r"(curl|wget)[^\n|;]*\|\s*(sudo\s+)?(ba|z|da)?sh\b")),
+    ("download-and-run", re.compile(
+        r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-\S++\s++)*+)?(/\S*/)?(ba|z|da)?sh\b"
+        r"|\b(ba|z|da)?sh\s++(-c\s++)?[\"']?[$<]\(\s*+(curl|wget)\b")),
     ("privilege", re.compile(r"(^|[\s;&|(])(sudo|pkexec|doas|su\s+-c)\s")),
-    ("recursive-delete", re.compile(r"\brm\s+-[a-zA-Z]*[rf][a-zA-Z]*\s+(/|~|\$HOME)")),
+    ("recursive-delete", re.compile(
+        r"\brm\s++(?=(?:-\S++\s++)*?-(?:-recursive\b|[a-zA-Z]*[rR]))(?:-\S++\s++)++[\"']?(/|~|\$\{?HOME)")),
     ("disk-write", re.compile(r"\b(dd\s+if=|mkfs(\.\w+)?\s|wipefs|fdisk|parted)\b")),
-    ("system-files", re.compile(r"(>|tee\s+-a?\s*)\s*/(etc|usr|boot|lib)/")),
+    ("system-files", re.compile(r"(>|\btee\s++(?:(?:-a|--append)\s++)?)\s*+/(etc|usr|boot|lib)/")),
     ("world-writable", re.compile(r"\bchmod\s+(-R\s+)?0?777\b")),
     ("obfuscation", re.compile(r"(base64\s+(-d|--decode)|\beval\s+\"?\$\(|\\x[0-9a-f]{2}\\x[0-9a-f]{2})", re.I)),
     ("persistence", re.compile(r"(crontab|systemctl\s+enable|/etc/rc\.local|\.bashrc|\.profile|autostart)")),
@@ -24,15 +32,21 @@ RISKY = (
 SHEBANG = re.compile(rb"^#!\s*(/\S+)(?:\s+(\S+))?")
 
 
-def is_text(sample: bytes) -> bool:
-    if b"\0" in sample[:8192]:
-        return False
+def decode(sample: bytes) -> str | None:
+    """The sample as text, or None for binary data: UTF-8, UTF-16 with a mark, or an 8-bit code page."""
+    if sample.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        text = sample.decode("utf-16", "replace")
+        return None if "\0" in text or "\ufffd" in text[:-1] else text
+    start = sample[:8192]
+    if b"\0" in start:
+        return None
     try:
-        sample[:8192].decode("utf-8")
+        start.decode("utf-8")
     except UnicodeDecodeError as exc:
-        # A multibyte sequence cut at the end of the sample is still text.
-        return exc.start >= len(sample[:8192]) - 4
-    return True
+        # A multibyte sequence cut at the end of the sample is still UTF-8.
+        if exc.start < len(start) - 4:
+            return None if _CONTROL.search(start) else sample.decode("cp1252", "replace")
+    return sample.decode("utf-8", "replace")
 
 
 def interpreter(head: bytes) -> str:
@@ -45,26 +59,29 @@ def interpreter(head: bytes) -> str:
     return prog[:40]
 
 
-def preview(sample: bytes) -> tuple[str, list[str]]:
-    text = sample[:MAX_PREVIEW].decode("utf-8", "replace")
-    lines = text.splitlines()[:PREVIEW_LINES]
-    shown = "\n".join(lines)
-    hints = [code for code, rx in RISKY if rx.search(text)]
-    return shown, hints
+def preview(text: str) -> tuple[str, list[str]]:
+    """The first lines, with control characters spelled out, and the codes of the hints found."""
+    lines = text.split("\n", PREVIEW_LINES)[:PREVIEW_LINES]
+    shown = "\n".join(visible(line.removesuffix("\r"), keep="\t") for line in lines)
+    return shown, [code for code, rx in RISKY if rx.search(text)]
 
 
 def is_makeself(sample: bytes) -> bool:
     return b"Makeself" in sample[:16384] or b"MS_dd_Progress" in sample[:16384]
 
 
-def parse_flatpakref(text: str) -> dict[str, str]:
-    parser = configparser.ConfigParser(interpolation=None, strict=False)
-    parser.read_string(text[:16384])
+def parse_flatpakref(data: bytes) -> dict[str, str]:
+    """Read the file with the parser Flatpak uses, so both see the same address."""
+    from gi.repository import GLib
+
     section = "Flatpak Ref"
-    if not parser.has_section(section):
-        raise ValueError("not a flatpakref")
-    info = {}
-    for key in ("Name", "Branch", "Url", "Title", "IsRuntime", "Homepage", "SuggestRemoteName"):
-        if parser.has_option(section, key):
-            info[f"flatpakref.{key}"] = parser.get(section, key).strip()[:300]
-    return info
+    ref = GLib.KeyFile()
+    try:
+        ref.load_from_bytes(GLib.Bytes.new(data), GLib.KeyFileFlags.NONE)
+        if not ref.has_group(section):
+            raise ValueError("not a flatpakref")
+        present = set(ref.get_keys(section)[0])
+        return {f"flatpakref.{key}": ref.get_string(section, key).strip()[:300]
+                for key in FLATPAKREF_KEYS if key in present}
+    except GLib.Error as exc:
+        raise ValueError(exc.message) from None

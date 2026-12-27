@@ -1,6 +1,13 @@
-from builders import build_appimage, build_deb, build_msi, build_pe, build_rpm
+import http.client
+import io
+import json
+import urllib.request
+
+import pytest
+from builders import build_appimage, build_deb, build_msi, build_pe, build_pkg, build_rpm
 from conftest import FakeAur, FakeDesktop, FakeFlatpak, FakeRepos, FakeSystem, FakeTools
 
+from big_trust_alt import providers
 from big_trust_alt.core.model import Level, OptionKind, Relation
 from big_trust_alt.detectors import analyze_file
 from big_trust_alt.resolvers.resolver import Preferences, Resolver
@@ -186,3 +193,69 @@ def test_known_deb_without_native_recommends_big_pkg_installer(catalog, write):
                 flatpak=FakeFlatpak(), aur=FakeAur())
     assert a.entry_id == "google-chrome"
     assert a.recommended.kind == OptionKind.CONVERT_PACKAGE
+
+
+@pytest.mark.parametrize("name,data", [
+    ("lib.dll", build_pe({"ProductName": "x"})), ("a.ps1", "Write-Host hi\r\n"),
+])
+def test_library_and_powershell_have_no_run(catalog, write, name, data):
+    path = write(name, data)
+    report = analyze_file(path)
+    if name == "lib.dll":
+        report.metadata["pe.type"] = "dll"
+    assert not Resolver(catalog, FakeSystem(**FULL)).analyze(report).options
+
+
+@pytest.mark.parametrize("first,command", [("#!/bin/sh\n", []), ("", ["sh"])])
+def test_script_without_shebang_uses_sh(catalog, write, first, command):
+    path = write("install.sh", first + "echo hi\n")
+    assert resolve(catalog, path).options[0].command == [*command, path]
+
+
+def test_package_file_needs_pamac_name(catalog, write):
+    good, bad = (resolve(catalog, write(n, build_pkg("thing"))).options[0] for n in ("a.pkg.tar.xz", "a.tar.xz"))
+    assert good.available and good.command[:2] == ["pamac-installer", "--"]
+    assert not bad.available and ".pkg.tar" in bad.unavailable_reason
+
+
+def test_vendor_alone_identifies_nothing(catalog, write):
+    a = resolve(catalog, write("tool.exe", build_pe({"ProductName": "Tool", "CompanyName": "Spotify Ltd"})))
+    assert a.level == Level.UNKNOWN and not a.candidates
+
+
+def test_user_remote_installs_for_user(catalog, write):
+    flatpak = FakeFlatpak()
+    flatpak.remote_of = lambda _app_id: ("flathub", "--user")
+    a = resolve(catalog, write("ChromeSetup.exe", build_pe({})), flatpak=flatpak)
+    assert "--user" in a.recommended.command and "--system" not in a.recommended.command
+
+
+class _Answer(io.BytesIO):
+    def __enter__(self):
+        return self
+
+
+@pytest.mark.parametrize("answer", [
+    b"<html>", b"[]", b'{"type": "error", "error": "x"}', b'{"type": "multiinfo", "results": [{"Name": "a", "NumVotes": "x"}]}',
+    b'{"type": "multiinfo", "results": [1]}', http.client.BadStatusLine("x"), OSError("offline"),
+])
+def test_odd_aur_answer_is_unavailable(monkeypatch, answer):
+    def urlopen(_request, timeout):
+        if isinstance(answer, Exception):
+            raise answer
+        return _Answer(answer)
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    with pytest.raises(providers.ProviderUnavailable):
+        providers.Aur().info(["a"])
+
+
+def test_aur_answer(monkeypatch):
+    answer = json.dumps({"type": "multiinfo", "results": [{"Name": "a", "Version": "1-1", "OutOfDate": 5}]}).encode()
+    monkeypatch.setattr(urllib.request, "urlopen", lambda _request, timeout: _Answer(answer))
+    found = providers.Aur().info(["a", "b"])
+    assert found["a"].out_of_date and not found["a"].maintainer and found["b"] is None
+
+
+def test_failed_command_is_unavailable():
+    with pytest.raises(providers.ProviderUnavailable):
+        providers.run(["false"])

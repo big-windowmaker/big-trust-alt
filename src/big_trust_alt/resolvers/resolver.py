@@ -10,6 +10,7 @@ Ranks (lower is better) implement the default preference order:
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 
 from ..core.model import (Analysis, FileReport, Level, Option, OptionKind, Platform,
@@ -17,6 +18,7 @@ from ..core.model import (Analysis, FileReport, Level, Option, OptionKind, Platf
 from ..database.catalog import Catalog
 from ..i18n import _, pick
 from ..providers import ProviderUnavailable, System
+from ..security.fileinfo import visible
 from .matcher import Index, classify
 
 WINDOWS_FORMATS = {"exe", "msi", "windows-script"}
@@ -150,13 +152,13 @@ class Resolver:
                 elif not info.installed:
                     opts.append(make(OptionKind.INSTALL_REPO, repo_rank, pkg,
                                      _("BigLinux repositories ({repo})").format(repo=info.repo),
-                                     command=["pamac-installer", pkg]))
+                                     command=["pamac-installer", "--", pkg]))
             else:
                 aur_names.append(pkg)
 
         for app_id in linux.get("flatpak", ()):
             try:
-                remote = self.system.flatpak.remote_of(app_id)
+                remote, scope = self.system.flatpak.remote_of(app_id)
             except ProviderUnavailable:
                 if self.system.flatpak.available():
                     offline.add("flatpak")
@@ -168,7 +170,7 @@ class Resolver:
             if remote and not installed:
                 opts.append(make(OptionKind.INSTALL_FLATPAK, flat_rank, app_id,
                                  "Flathub" if remote == "flathub" else remote,
-                                 command=["flatpak", "install", "--system", "-y", remote, app_id]))
+                                 command=["flatpak", "install", scope, "-y", "--noninteractive", remote, app_id]))
 
         if linux.get("steam") and not installed:
             available = bool(self.system.tools.steam)
@@ -214,7 +216,7 @@ class Resolver:
         opts: list[Option] = []
         fmt, path = report.format, report.path
         tools = self.system.tools
-        title = report.name
+        title = visible(report.name)
 
         def make(kind, relation, rank, source, **kw) -> Option:
             return Option(kind=kind, relation=relation, app_id="", title=kw.pop("title", title),
@@ -229,20 +231,23 @@ class Resolver:
                              unavailable_reason="" if ok else _("big-pkg-installer is not installed."),
                              command=["big-pkg-installer-gui", path]))
         elif fmt == "arch-package":
-            ok = bool(tools.pamac_installer)
+            reason = "" if tools.pamac_installer else _("Pamac is not installed.")
+            if ".pkg.tar" not in os.path.basename(path):
+                reason = _("Pamac installs a package file only when its name has .pkg.tar in it.")
             opts.append(make(OptionKind.INSTALL_PACKAGE_FILE, Relation.ORIGINAL, 45, "Pamac",
-                             available=ok,
+                             available=not reason,
                              note=_("A package file from outside the repositories: it will not "
                                     "receive updates automatically."),
-                             unavailable_reason="" if ok else _("Pamac is not installed."),
-                             command=["pamac-installer", path]))
+                             unavailable_reason=reason,
+                             command=["pamac-installer", "--", path]))
         elif fmt == "flatpakref":
             ok = self.system.flatpak.available()
+            meta = report.metadata
             opts.append(make(OptionKind.INSTALL_FLATPAKREF, Relation.ORIGINAL, 15, "Flatpak",
-                             title=report.metadata.get("flatpakref.Title") or report.metadata.get("flatpakref.Name", title),
+                             title=visible(meta.get("flatpakref.Title") or meta.get("flatpakref.Name", report.name)),
                              available=ok,
                              unavailable_reason="" if ok else _("Flatpak is not installed on this system."),
-                             command=["flatpak", "install", "--system", "-y", "--from", path]))
+                             command=["flatpak", "install", "--system", "-y", "--noninteractive", "--from", path]))
         elif fmt == "flatpak":
             ok = self.system.flatpak.available()
             opts.append(make(OptionKind.INSTALL_FLATPAKREF, Relation.ORIGINAL, 25, "Flatpak",
@@ -250,7 +255,7 @@ class Resolver:
                              note=_("A Flatpak bundle does not come from a repository and will not "
                                     "be updated."),
                              unavailable_reason="" if ok else _("Flatpak is not installed on this system."),
-                             command=["flatpak", "install", "--system", "-y", "--bundle", path]))
+                             command=["flatpak", "install", "--system", "-y", "--noninteractive", "--bundle", path]))
 
         if report.platform == Platform.WINDOWS and fmt in WINDOWS_FORMATS and report.format != "dos":
             if report.metadata.get("pe.type") == "dll":
@@ -284,7 +289,7 @@ class Resolver:
                                        title="Wine", target="wine", icon="wine",
                                        source_label=_("BigLinux repositories ({repo})").format(repo=wine_pkg.repo),
                                        note=_("Needed only if you want to run the Windows file itself."),
-                                       rank=205, command=["pamac-installer", "wine"]))
+                                       rank=205, command=["pamac-installer", "--", "wine"]))
             try:
                 bottles = self.system.flatpak.installed("com.usebottles.bottles")
             except ProviderUnavailable:
@@ -296,8 +301,10 @@ class Resolver:
                                  command=["flatpak", "run", "com.usebottles.bottles", path]))
 
         if fmt in NATIVE_RUNNABLE:
+            # The kernel refuses a script with no #! line; a shell runs it with sh.
+            command = ["sh", path] if report.metadata.get("script.shebang") == "no" else [path]
             opts.append(make(OptionKind.RUN_NATIVE, Relation.ORIGINAL, 300, "",
-                             title=_("Run this file"), command=[path]))
+                             title=_("Run this file"), command=command))
         elif fmt == "jar" and report.metadata.get("jar.runnable") == "yes":
             ok = bool(tools.java)
             opts.append(make(OptionKind.RUN_JAVA, Relation.ORIGINAL, 300, "Java",

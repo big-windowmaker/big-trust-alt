@@ -7,6 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
+os.environ["LANGUAGE"] = "en"  # the catalog is chosen when the program is imported
 
 from big_trust_alt.providers import (AurPackage, DesktopApp, ProviderUnavailable,  # noqa: E402
                                      RepoPackage)
@@ -17,7 +18,6 @@ def isolated_home(tmp_path, monkeypatch):
     """Never touch the real user's config, history or mimeapps.list."""
     for var, sub in (("XDG_CONFIG_HOME", "config"), ("XDG_STATE_HOME", "state"), ("XDG_DATA_HOME", "data")):
         monkeypatch.setenv(var, str(tmp_path / sub))
-    monkeypatch.setenv("LANGUAGE", "en")
     yield
 
 
@@ -79,7 +79,7 @@ class FakeFlatpak:
     def remote_of(self, app_id):
         if not self.present:
             raise ProviderUnavailable("flatpak")
-        return "flathub" if app_id in self.remote else ""
+        return ("flathub", "--system") if app_id in self.remote else ("", "")
 
     def installed(self, app_id):
         if not self.present:

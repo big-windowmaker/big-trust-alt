@@ -14,13 +14,6 @@ from urllib.parse import urlsplit
 from ..core.model import FileIdentity, FileReport, Severity
 
 CHUNK = 1 << 20
-# Bidirectional and invisible characters used to disguise extensions,
-# e.g. "invoice‮fdp.exe" is displayed as "invoiceexe.pdf".
-_DECEPTIVE = {
-    "‪", "‫", "‬", "‭", "‮",
-    "⁦", "⁧", "⁨", "⁩", "‎", "‏",
-    "​", "‌", "‍", "⁠", "﻿",
-}
 _DOCUMENT_EXTS = {
     "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "txt",
     "jpg", "jpeg", "png", "gif", "mp3", "mp4", "avi", "mkv", "zip", "rar",
@@ -115,12 +108,15 @@ def read_origin(path: str) -> tuple[str, str]:
 
 
 def _clean_url(url: str) -> str:
-    url = url.strip()[:2048]
-    parts = urlsplit(url)
+    try:
+        parts = urlsplit(url.strip()[:2048])
+        port = parts.port
+    except ValueError:  # any program can write the attribute: bad port, bad IPv6 host
+        return ""
     if parts.scheme not in ("http", "https", "ftp") or not parts.hostname:
         return ""
     # Drop credentials and query strings (they can carry tokens).
-    host = parts.hostname + (f":{parts.port}" if parts.port else "")
+    host = parts.hostname + (f":{port}" if port else "")
     return f"{parts.scheme}://{host}{parts.path}"
 
 
@@ -131,27 +127,36 @@ def host_of(url: str) -> str:
         return ""
 
 
+def _is_hidden(ch: str) -> bool:
+    """Bidirectional and invisible characters: "invoice\u202efdp.exe" is displayed as "invoiceexe.pdf"."""
+    return unicodedata.category(ch) == "Cf"
+
+
 def check_name(report: FileReport) -> None:
     """Findings about the file name itself."""
     name = report.name
-    if any(ch in _DECEPTIVE for ch in name):
-        report.add("deceptive-name", Severity.DANGER,
-                   "".join(f"U+{ord(c):04X} " for c in name if c in _DECEPTIVE).strip())
+    hidden = [ch for ch in name if _is_hidden(ch)]
+    if hidden:
+        report.add("deceptive-name", Severity.DANGER, " ".join(f"U+{ord(ch):04X}" for ch in hidden))
     if any(unicodedata.category(ch) == "Cc" for ch in name):
         report.add("control-chars-in-name", Severity.WARNING)
-    parts = name.lower().split(".")
+    # Spaces push the real extension out of sight: "invoice.pdf          .exe".
+    parts = [part.strip() for part in name.lower().split(".")]
     if len(parts) >= 3 and parts[-1] in _RUNNABLE_EXTS and parts[-2] in _DOCUMENT_EXTS:
         report.add("double-extension", Severity.DANGER, f".{parts[-2]}.{parts[-1]}")
     if len(name) > 200:
         report.add("long-name", Severity.WARNING)
 
 
-def display_name(name: str) -> str:
-    """A version of the name that is safe to show: deceptive characters made visible."""
+def visible(text: str, keep: str = "") -> str:
+    """Outside text that is safe to show: hidden and control characters spelled out, except `keep`."""
     out = []
-    for ch in name:
-        if ch in _DECEPTIVE or unicodedata.category(ch) in ("Cc", "Cf"):
-            out.append(f"<U+{ord(ch):04X}>")
-        else:
+    for ch in text:
+        category = unicodedata.category(ch)
+        if ch in keep or category not in ("Cc", "Cf", "Cs", "Zl", "Zp"):
             out.append(ch)
+        elif 0xDC80 <= ord(ch) <= 0xDCFF:  # a byte that is not UTF-8 (os.fsdecode)
+            out.append(f"<0x{ord(ch) - 0xDC00:02X}>")
+        else:
+            out.append(f"<U+{ord(ch):04X}>")
     return "".join(out)

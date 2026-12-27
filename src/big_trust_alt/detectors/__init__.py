@@ -20,7 +20,7 @@ from . import archive, deb, elf, msi, pe, rpm, text
 HEAD = 64 * 1024
 PARSE_ERRORS = (ValueError, struct.error, OSError, EOFError, tarfile.TarError,
                 zipfile.BadZipFile, lzma.LZMAError, zlib.error, ET.ParseError,
-                UnicodeError, KeyError, IndexError, OverflowError, MemoryError,
+                LookupError, OverflowError, MemoryError,
                 NotImplementedError, RuntimeError)
 try:
     from compression import zstd as _zstd
@@ -172,8 +172,8 @@ def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:
                 report.architecture = _pkg_arch(info.get("pkg.arch", ""))
             else:
                 report.format_label = "Compressed archive (tar)"
-        elif text.is_text(head):
-            _text(head, report)
+        elif (sample := text.decode(head)) is not None:
+            _text(fd, size, head, sample, report)
         elif report.declared_extension == ".flatpak" and head.startswith(b"flatpak"):
             report.format, report.platform = "flatpak", Platform.LINUX
             report.format_label = "Flatpak bundle"
@@ -185,18 +185,25 @@ def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:
             report.format_label = "Damaged or unsupported file"
 
 
-def _text(head: bytes, report: FileReport) -> None:
+def _flatpakref(fd: int, size: int, report: FileReport) -> None:
+    if size > text.MAX_FLATPAKREF:
+        raise ValueError("flatpakref too large")
+    report.metadata.update(text.parse_flatpakref(os.pread(fd, size, 0)))
+    report.format, report.platform = "flatpakref", Platform.LINUX
+    report.format_label = "Flatpak reference"
+    # Flatpak adds both addresses as sources: the app's and its runtime's.
+    for key in ("Url", "RuntimeRepo"):
+        url = report.metadata.get(f"flatpakref.{key}", "")
+        if url and not (url.startswith("https://") and fileinfo.host_of(url) in ("dl.flathub.org", "flathub.org")):
+            report.add("third-party-remote", Severity.WARNING, fileinfo.host_of(url) or url)
+
+
+def _text(fd: int, size: int, head: bytes, sample: str, report: FileReport) -> None:
     ext = report.declared_extension
-    sample = head.decode("utf-8", "replace")
     if ext == ".flatpakref" or sample.lstrip().startswith("[Flatpak Ref]"):
-        report.metadata.update(text.parse_flatpakref(sample))
-        report.format, report.platform = "flatpakref", Platform.LINUX
-        report.format_label = "Flatpak reference"
-        url = report.metadata.get("flatpakref.Url", "")
-        if url and fileinfo.host_of(url) not in ("dl.flathub.org", "flathub.org"):
-            report.add("third-party-remote", Severity.WARNING, fileinfo.host_of(url))
+        _flatpakref(fd, size, report)
         return
-    shown, hints = text.preview(head)
+    shown, hints = text.preview(sample)
     report.preview = shown
     if ext in (".bat", ".cmd", ".ps1"):
         report.format, report.platform = "windows-script", Platform.WINDOWS
@@ -210,6 +217,7 @@ def _text(head: bytes, report: FileReport) -> None:
         else:
             report.format, report.format_label = "script", f"Script ({interp or 'sh'})"
         report.metadata["script.interpreter"] = interp or "sh"
+        report.metadata["script.shebang"] = "yes" if interp else "no"
         for hint in hints:
             report.add(f"script-{hint}", Severity.WARNING)
         if "NVIDIA" in sample[:4096] and "driver" in sample[:4096].lower():

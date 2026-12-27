@@ -1,0 +1,156 @@
+"""The window's pages while analyses and installations run (needs a display)."""
+
+import threading
+import time
+
+import gi
+import pytest
+from builders import build_pe
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, GLib, Gtk  # noqa: E402
+
+from big_trust_alt import detectors  # noqa: E402
+from big_trust_alt.core import history  # noqa: E402
+from big_trust_alt.core.model import Option, OptionKind, Relation  # noqa: E402
+from big_trust_alt.installers import runner  # noqa: E402
+
+pytestmark = pytest.mark.skipif(not Gtk.init_check(), reason="no display")
+
+
+def until(condition, seconds=5):
+    end = time.monotonic() + seconds
+    while not condition():
+        assert time.monotonic() < end, "timed out"
+        if not GLib.MainContext.default().iteration(False):
+            time.sleep(0.002)
+
+
+@pytest.fixture(scope="module")
+def app():
+    from big_trust_alt.ui.app import Application
+    application = Application()
+    application.set_application_id(None)
+    application.register(None)
+    return application
+
+
+@pytest.fixture
+def win(app):
+    from big_trust_alt.ui.window import Window
+    app.resolver().prefs.query_aur = False
+    window = Window(app)
+    window.present()
+    yield window
+    for other in app.get_windows():
+        other.destroy()
+
+
+@pytest.fixture
+def slow(monkeypatch):
+    """Files named slow* are analyzed only when the event is set."""
+    gate, real = threading.Event(), detectors.analyze_file
+
+    def analyze(path, cancel=None):
+        if "slow" in path:
+            gate.wait(5)
+        return real(path, cancel=cancel)
+    monkeypatch.setattr(detectors, "analyze_file", analyze)
+    yield gate
+    gate.set()
+
+
+def titles(window):
+    return [page.get_title() for page in window.nav.get_navigation_stack()][1:]
+
+
+def labels(widget):
+    found = [widget.get_label()] if isinstance(widget, Gtk.Label) else []
+    child = widget.get_first_child()
+    while child:
+        found += labels(child)
+        child = child.get_next_sibling()
+    return found
+
+
+def test_result_replaces_analysis_below(win, write, slow):
+    win.analyze(write("slow.exe", build_pe({})))
+    win.show_search()
+    slow.set()
+    until(lambda: "Analyzing" not in titles(win))
+    assert titles(win) == ["Result", "Find an alternative"]
+
+
+def test_cancelled_analysis_stays_away(win, write, slow):
+    win.analyze(write("slow.exe", build_pe({})))
+    win.nav.pop_to_tag("home")
+    win.analyze(write("second.exe", build_pe({})))
+    until(lambda: titles(win) == ["Result"])
+    slow.set()
+    until(lambda: not any(t.name == "analyze" for t in threading.enumerate()))
+    until(lambda: not GLib.MainContext.default().pending())
+    assert titles(win) == ["Result"] and "second.exe" in labels(win.nav.get_visible_page())
+    assert [item["file"] for item in history.entries()] == ["second.exe"]
+
+
+def test_failed_analysis_says_so(win, write, monkeypatch):
+    monkeypatch.setattr(detectors, "analyze_file", lambda path, cancel=None: 1 / 0)
+    win.analyze(write("a.exe", build_pe({})))
+    until(lambda: titles(win) == ["Result"])
+    assert "Could not analyze" in labels(win.nav.get_visible_page())
+
+
+def test_search_page_is_unique(win):
+    for show in (win.show_search, win.show_history, win.show_search):
+        show()
+    assert titles(win) == ["History", "Find an alternative"]
+
+
+def test_markup_in_name_is_shown(win, write):
+    win.analyze(write("a<b>&c.exe", build_pe({"ProductName": "<i>x</i>"})))
+    assert "a&lt;b&gt;&amp;c.exe" in labels(win.nav.get_visible_page())
+    until(lambda: titles(win) == ["Result"])
+    assert "a<b>&c.exe" in labels(win.nav.get_visible_page())
+
+
+def test_installation_keeps_its_page(win, write, monkeypatch):
+    from big_trust_alt.ui.window import ProgressPage
+    release = threading.Event()
+
+    def run(_job):
+        release.wait(5)
+        return runner.Result(runner.Outcome.DONE, "Flatpak finished without errors.")
+    monkeypatch.setattr(runner.Job, "run", run)
+    option = Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="gimp", title="GIMP", target="org.gimp.GIMP")
+    page = ProgressPage(win, option, None)
+    page.start()
+    win.analyze(write("a.exe", build_pe({})))
+    assert titles(win) == ["Installation"] and len(win.app.get_windows()) == 2
+    release.set()
+    until(page.page.get_can_pop)
+    assert page.status.get_label() == "Flatpak finished without errors."
+    assert "GIMP" in [item["file"] for item in history.entries()]
+
+
+def test_run_waits_for_consent(win, write):
+    from big_trust_alt.ui.window import RunDialog
+    path = write("a.run", "#!/bin/sh\n")
+    report = detectors.analyze_file(path)
+    dialog = RunDialog(win, Option(kind=OptionKind.RUN_NATIVE, relation=Relation.ORIGINAL, app_id="", title="x",
+                                   target=path, command=[path]), report)
+    assert dialog.get_default_response() == dialog.get_close_response() == "cancel"
+    assert not dialog.get_response_enabled("run")
+    dialog.make_exec.set_active(True)
+    assert dialog.get_response_enabled("run")
+    assert isinstance(dialog, Adw.AlertDialog)
+
+
+def test_broken_mimeapps_disables_the_switch(win):
+    from big_trust_alt.integrations import mime
+    from big_trust_alt.ui.preferences import PreferencesDialog
+    path = mime.mimeapps_path()
+    path.parent.mkdir(parents=True)
+    path.write_text("broken\n")
+    row = PreferencesDialog(win).assoc
+    assert not row.get_sensitive() and "mimeapps.list" in row.get_subtitle()

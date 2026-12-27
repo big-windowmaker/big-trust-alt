@@ -66,29 +66,6 @@ EXPECTED = {
     ".tgz": {"tarball"},
     ".zip": {"zip", "jar", "msix"},
 }
-DOCUMENT_EXTS = {
-    ".pdf",
-    ".doc",
-    ".docx",
-    ".xls",
-    ".xlsx",
-    ".odt",
-    ".txt",
-    ".jpg",
-    ".jpeg",
-    ".png",
-    ".gif",
-    ".mp3",
-    ".mp4",
-    ".mkv",
-    ".avi",
-    ".ppt",
-    ".pptx",
-    ".html",
-    ".htm",
-    ".rtf",
-    ".csv",
-}
 RUNNABLE = {
     "exe",
     "dos",
@@ -113,7 +90,7 @@ _HOST_ARCH = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "aarch64", "arm6
 
 def declared_extension(name: str) -> str:
     lower = name.lower()
-    for suffix in sorted(set(EXPECTED) | set(KNOWN_SUFFIXES) | DOCUMENT_EXTS, key=len, reverse=True):
+    for suffix in sorted(set(EXPECTED) | set(KNOWN_SUFFIXES) | fileinfo.DOCUMENT_EXTS, key=len, reverse=True):
         if lower.endswith(suffix) and len(lower) > len(suffix):
             return suffix
     return os.path.splitext(lower)[1]
@@ -132,7 +109,7 @@ def analyze_file(path: str, cancel=None, hash_file: bool = True) -> FileReport:
         report.path = os.path.realpath(path)
         report.symlink_target = target
         report.size = st.st_size
-        report.executable_bit = bool(st.st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH))
+        report.executable_bit = bool(st.st_mode & stat.S_IXUSR)
         head = os.pread(fd, HEAD, 0)
         _sniff(fd, st.st_size, head, report)
         _check_extension(report)
@@ -180,16 +157,14 @@ def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:
             else:
                 report.add("signature-unverified", Severity.INFO)
         elif msi.is_cfb(head):
-            meta.update(msi.parse(fd, size))
-            if meta.get("msi.summary") == "missing" and report.declared_extension != ".msi":
+            summary = msi.parse(fd, size)
+            if summary is None:
                 report.format, report.format_label = "ole-document", "Office/OLE document"
                 return
+            meta.update(summary)
             report.format, report.platform = "msi", Platform.WINDOWS
             report.format_label = "Windows Installer package (MSI)"
-            template = meta.get("msi.Template", "").split(";", 1)[0].lower()
-            report.architecture = {"intel": "x86", "x64": "x86_64", "amd64": "x86_64", "arm64": "aarch64", "intel64": "ia64"}.get(
-                template, template
-            )
+            report.architecture = _pkg_arch(meta.get("msi.Template", "").split(";", 1)[0])
         elif elf.is_elf(head):
             meta.update(elf.parse(fd, size))
             report.platform = Platform.LINUX
@@ -223,7 +198,7 @@ def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:
             elif fmt == "msix":
                 report.platform = Platform.WINDOWS
                 report.format_label = "Windows app package (MSIX/AppX)"
-                report.architecture = _pkg_arch(info.get("msix.Architecture", "").lower())
+                report.architecture = _pkg_arch(info.get("msix.Architecture", ""))
             else:
                 report.format_label = "ZIP archive"
                 if info.get("zip.windows_programs"):
@@ -260,7 +235,7 @@ def _flatpakref(fd: int, size: int, report: FileReport) -> None:
     # Flatpak adds both addresses as sources: the app's and its runtime's.
     for key in ("Url", "RuntimeRepo"):
         url = report.metadata.get(f"flatpakref.{key}", "")
-        if url and not (url.startswith("https://") and fileinfo.host_of(url) in ("dl.flathub.org", "flathub.org")):
+        if url and not url.startswith(("https://dl.flathub.org/", "https://flathub.org/")):
             report.add("third-party-remote", Severity.WARNING, fileinfo.visible(fileinfo.host_of(url) or url))
 
 
@@ -271,14 +246,14 @@ def _text(fd: int, size: int, head: bytes, sample: str, report: FileReport) -> N
         return
     shown, hints = text.preview(sample)
     report.preview = shown
-    is_script = ext in (".bat", ".cmd", ".ps1", ".sh") or bool(text.interpreter(head))
+    interp = text.interpreter(head)
+    is_script = ext in (".bat", ".cmd", ".ps1", ".sh") or bool(interp)
     if size > len(head) and is_script and not text.is_makeself(head):
         report.add("script-partly-read", Severity.WARNING, f"{len(head) // 1024} KiB")
     if ext in (".bat", ".cmd", ".ps1"):
         report.format, report.platform = "windows-script", Platform.WINDOWS
         report.format_label = "Windows PowerShell script" if ext == ".ps1" else "Windows batch script"
         return
-    interp = text.interpreter(head)
     if interp or ext in (".sh", ".run", ".bin"):
         report.platform = Platform.LINUX
         if text.is_makeself(head):
@@ -296,6 +271,7 @@ def _text(fd: int, size: int, head: bytes, sample: str, report: FileReport) -> N
 
 
 def _pkg_arch(value: str) -> str:
+    """The processor a package names, in this program's words; a name it does not know comes from the file."""
     value = value.lower()
     return {
         "amd64": "x86_64",
@@ -304,6 +280,8 @@ def _pkg_arch(value: str) -> str:
         "i386": "x86",
         "i686": "x86",
         "x86": "x86",
+        "intel": "x86",
+        "intel64": "ia64",
         "arm64": "aarch64",
         "aarch64": "aarch64",
         "armhf": "arm",
@@ -312,18 +290,16 @@ def _pkg_arch(value: str) -> str:
         "noarch": "any",
         "any": "any",
         "neutral": "any",
-    }.get(value, value)
+    }.get(value) or fileinfo.visible(value)[:20]
 
 
 def _check_extension(report: FileReport) -> None:
     ext = report.declared_extension
     fmt = report.format
-    if ext in DOCUMENT_EXTS and fmt in RUNNABLE:
+    if ext in fileinfo.DOCUMENT_EXTS and fmt in RUNNABLE:
         report.add("disguised-executable", Severity.DANGER, f"{ext} → {fmt}")
-    elif ext in EXPECTED and fmt not in EXPECTED[ext] and fmt not in ("unknown",):
-        report.add("extension-mismatch", Severity.WARNING, f"{ext} → {fmt}")
-    elif ext in EXPECTED and fmt == "unknown":
-        report.add("extension-mismatch", Severity.WARNING, f"{ext} → ?")
+    elif ext in EXPECTED and fmt not in EXPECTED[ext]:
+        report.add("extension-mismatch", Severity.WARNING, f"{ext} → {'?' if fmt == 'unknown' else fmt}")
 
 
 def _check_architecture(report: FileReport) -> None:

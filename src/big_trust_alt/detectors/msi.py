@@ -18,6 +18,7 @@ MAX_DIFAT = 256  # sectors listing the sector table: enough for the 2 GiB an MSI
 ENDOFCHAIN = 0xFFFFFFFE
 FREESECT = 0xFFFFFFFF
 SUMMARY = "\x05SummaryInformation"
+CLSID = bytes.fromhex("84100C0000000000C000000000000046")  # msiexec opens nothing else; Word files have a summary too
 PIDS = {2: "Title", 3: "Subject", 4: "Author", 5: "Keywords", 6: "Comments", 7: "Template"}
 
 
@@ -94,6 +95,7 @@ class _CFB:
         return bytes(out[:limit])
 
     def summary_stream(self) -> bytes | None:
+        """The stream, empty when there is none; None when the file is not an installer."""
         directory = self._read_chain(self.dir_start, 128 * 4096)
         root_start = root_size = None
         target = None
@@ -106,17 +108,19 @@ class _CFB:
             name = entry[: name_len - 2].decode("utf-16-le", "replace")
             start, size = struct.unpack_from("<IQ", entry, 0x74)
             if kind == 5:
+                if entry[80:96] != CLSID:
+                    return None
                 root_start, root_size = start, size
             elif name == SUMMARY and kind == 2:
                 target = (start, size)
-        if target is None:
+        if root_start is None:
             return None
+        if target is None:
+            return b""
         start, size = target
         size = min(size, MAX_STREAM)
         if size >= self.cutoff:
             return self._read_chain(start, size)
-        if root_start is None:
-            return None
         ministream = self._read_chain(root_start, min(root_size or 0, 64 << 20))
         minifat = []
         for s in self._chain(self.minifat_start, self.fat):
@@ -129,11 +133,10 @@ class _CFB:
         return bytes(out[:size])
 
 
-def parse(fd: int, size: int) -> dict[str, str]:
+def parse(fd: int, size: int) -> dict[str, str] | None:
+    """What the installer says about itself, or None for another kind of compound file."""
     stream = _CFB(fd, size).summary_stream()
-    if not stream:
-        return {"msi.summary": "missing"}
-    return parse_summary(stream)
+    return None if stream is None else parse_summary(stream)
 
 
 def parse_summary(stream: bytes) -> dict[str, str]:

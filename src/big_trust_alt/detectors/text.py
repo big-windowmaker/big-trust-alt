@@ -10,16 +10,16 @@ from ..security.fileinfo import visible
 PREVIEW_LINES = 200
 MAX_FLATPAKREF = 1 << 20
 FLATPAKREF_KEYS = ("Name", "Branch", "Url", "RuntimeRepo", "Title", "IsRuntime", "Homepage", "SuggestRemoteName")
+MAX_ADDRESS = 300
 _CONTROL = re.compile(rb"[\x00-\x08\x0e-\x1a\x1c-\x1f\x7f]")
 
-# Patterns worth pointing out in a script. They are hints for the reader:
-# plenty of honest installers use sudo or curl. The file chooses the text, so
-# every repetition that could overlap the next one is possessive (`*+`, `++`).
+# Hints for the reader of a script: many installers need sudo or curl. The file chooses the
+# text, so every repetition that could overlap the next one is possessive (`*+`, `++`).
 RISKY = (
     (
         "download-and-run",
         re.compile(
-            r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-\S++\s++)*+)?(/\S*/)?(ba|z|da)?sh\b"
+            r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-\S++\s++([^-\s|;]\S*+\s++)??)*?)?(/\S*/)?(ba|z|da)?sh\b"
             r"|\b(ba|z|da)?sh\s++(-c\s++)?[\"']?[$<]\(\s*+(curl|wget)\b"
         ),
     ),
@@ -62,7 +62,7 @@ def interpreter(head: bytes) -> str:
     prog = m.group(1).decode("utf-8", "replace").rsplit("/", 1)[-1]
     if prog == "env" and m.group(2):
         prog = m.group(2).decode("utf-8", "replace")
-    return prog[:40]
+    return visible(prog)[:40]
 
 
 def preview(text: str) -> tuple[str, list[str]]:
@@ -87,6 +87,10 @@ def parse_flatpakref(data: bytes) -> dict[str, str]:
         if not ref.has_group(section):
             raise ValueError("not a flatpakref")
         present = set(ref.get_keys(section)[0])
-        return {f"flatpakref.{key}": ref.get_string(section, key).strip()[:300] for key in FLATPAKREF_KEYS if key in present}
+        info = {f"flatpakref.{key}": ref.get_string(section, key).strip() for key in FLATPAKREF_KEYS if key in present}
     except GLib.Error as exc:
         raise ValueError(exc.message) from None
+    # Cut short, "https://flathub.org:aaa…@evil.example/" would name another host.
+    if any(len(info.get(f"flatpakref.{key}", "")) > MAX_ADDRESS for key in ("Url", "RuntimeRepo")):
+        raise ValueError("address too long")
+    return {key: value[:300] for key, value in info.items()}

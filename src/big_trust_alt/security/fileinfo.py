@@ -15,31 +15,29 @@ from urllib.parse import urlsplit
 from ..core.model import FileIdentity, FileReport, Severity
 
 CHUNK = 1 << 20
-_DOCUMENT_EXTS = {
-    "pdf",
-    "doc",
-    "docx",
-    "xls",
-    "xlsx",
-    "ppt",
-    "pptx",
-    "odt",
-    "ods",
-    "txt",
-    "jpg",
-    "jpeg",
-    "png",
-    "gif",
-    "mp3",
-    "mp4",
-    "avi",
-    "mkv",
-    "zip",
-    "rar",
-    "html",
-    "htm",
-    "rtf",
-    "csv",
+DOCUMENT_EXTS = {
+    ".pdf",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
+    ".odt",
+    ".ods",
+    ".txt",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".gif",
+    ".mp3",
+    ".mp4",
+    ".avi",
+    ".mkv",
+    ".html",
+    ".htm",
+    ".rtf",
+    ".csv",
 }
 _RUNNABLE_EXTS = {
     "exe",
@@ -195,7 +193,7 @@ def check_name(report: FileReport) -> None:
     # is not hidden by itself, since emoji use them.
     shown = "".join(ch for ch in name if not _is_hidden(ch) and unicodedata.category(ch) != "Mn").rstrip(". ")
     parts = [part.strip() for part in re.sub(r"\.tar\.\w+$", "", shown.lower()).split(".")]
-    if len(parts) >= 3 and parts[-1] in _RUNNABLE_EXTS and parts[-2] in _DOCUMENT_EXTS:
+    if len(parts) >= 3 and parts[-1] in _RUNNABLE_EXTS and f".{parts[-2]}" in DOCUMENT_EXTS | {".zip", ".rar"}:
         report.add("double-extension", Severity.DANGER, f".{parts[-2]}.{parts[-1]}")
     if len(name) > 200:
         report.add("long-name", Severity.WARNING)

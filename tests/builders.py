@@ -8,7 +8,7 @@ import tarfile
 import time
 
 
-# -- Windows PE with a VS_VERSIONINFO resource --------------------------------------------
+# Windows PE with a VS_VERSIONINFO resource
 def _align(data: bytes, n: int = 4) -> bytes:
     return data + b"\0" * (-len(data) % n)
 
@@ -68,8 +68,7 @@ def build_pe(
         rsrc += blob + b"\0" * (-len(blob) % 4)
     rsrc = bytes(rsrc) + b"\0" * (-len(rsrc) % 0x200)
 
-    dos = bytearray(0x80)
-    dos[0:2] = b"MZ"
+    dos = bytearray(b"MZ" + b"\0" * 0x7E)
     struct.pack_into("<I", dos, 0x3C, 0x80)
     coff = struct.pack("<HHIIIHH", machine, 1, int(time.time()), 0, 0, 224, 0x0102)
     opt = bytearray(224)
@@ -91,7 +90,7 @@ def build_pe(
     return image
 
 
-# -- MSI (compound file with a SummaryInformation stream) --------------------------------------
+# MSI (compound file with a SummaryInformation stream)
 def summary_stream(props: dict[int, str]) -> bytes:
     values = b""
     entries = []
@@ -107,7 +106,10 @@ def summary_stream(props: dict[int, str]) -> bytes:
     return header + section
 
 
-def build_msi(subject: str, author: str, template: str = "x64;1033") -> bytes:
+MSI_CLSID = bytes.fromhex("84100C0000000000C000000000000046")
+
+
+def build_msi(subject: str, author: str, template: str = "x64;1033", clsid: bytes = MSI_CLSID) -> bytes:
     stream = summary_stream({3: subject, 4: author, 7: template})
     sector = 512
     hdr = bytearray(512)
@@ -132,6 +134,8 @@ def build_msi(subject: str, author: str, template: str = "x64;1033") -> bytes:
         e[0 : len(raw)] = raw
         struct.pack_into("<H", e, 64, len(raw))
         e[66] = kind
+        if kind == 5:
+            e[80:96] = clsid
         struct.pack_into("<III", e, 68, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF)
         struct.pack_into("<IQ", e, 0x74, start, size)
         return bytes(e)
@@ -142,7 +146,7 @@ def build_msi(subject: str, author: str, template: str = "x64;1033") -> bytes:
     return bytes(hdr) + fat_sector + directory + body
 
 
-# -- Debian package --------------------------------------------------------------------
+# Debian package
 def _tar(files: dict[str, bytes], mode: str = "w:gz") -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode=mode) as tar:
@@ -171,7 +175,7 @@ def build_deb(package: str, version: str = "1.0", arch: str = "amd64", descripti
     )
 
 
-# -- RPM --------------------------------------------------------------------------------
+# RPM
 def build_rpm(name: str, version: str = "1.0", summary: str = "test", arch: str = "x86_64") -> bytes:
     lead = b"\xed\xab\xee\xdb\x03\x00" + b"\0" * 90
     sig = b"\x8e\xad\xe8\x01" + b"\0" * 4 + struct.pack(">II", 0, 0)
@@ -184,7 +188,7 @@ def build_rpm(name: str, version: str = "1.0", summary: str = "test", arch: str 
     return lead + sig + main + b"payload"
 
 
-# -- AppImage (ELF64 with AI\x02 and an .upd_info section) --------------------------------------
+# AppImage (ELF64 with AI\x02 and an .upd_info section)
 def build_appimage(update: str = "gh-releases-zsync|owner|repo|latest|App-*x86_64.AppImage.zsync", machine: int = 0x3E) -> bytes:
     shstr = b"\0.shstrtab\0.upd_info\0"
     upd = update.encode() + b"\0"

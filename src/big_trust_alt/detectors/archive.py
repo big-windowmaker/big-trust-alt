@@ -19,6 +19,19 @@ from .compress import MAX_OUTPUT, Bounded
 
 MAX_MEMBER = 1 << 20
 MAX_READ = 16 << 20
+HOW_TO_INSTALL = (
+    "install.sh",
+    "install",
+    "configure",
+    "makefile",
+    "cmakelists.txt",
+    "setup.py",
+    "meson.build",
+    "pkgbuild",
+    "readme",
+    "readme.md",
+    "install.md",
+)
 
 
 class _FdFile:
@@ -163,24 +176,7 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
     if "pkg.pkgname" in info:
         return "arch-package", info
     info["tar.members"] = str(len(members))
-    hints = [
-        m
-        for m in members
-        if m.rsplit("/", 1)[-1].lower()
-        in (
-            "install.sh",
-            "install",
-            "configure",
-            "makefile",
-            "cmakelists.txt",
-            "setup.py",
-            "meson.build",
-            "pkgbuild",
-            "readme",
-            "readme.md",
-            "install.md",
-        )
-    ]
+    hints = [m for m in members if m.rsplit("/", 1)[-1].lower() in HOW_TO_INSTALL]
     if hints:
         info["tar.hints"] = ", ".join(sorted({h.rsplit("/", 1)[-1] for h in hints})[:6])
     desktop = [m for m in members if m.endswith(".desktop")]

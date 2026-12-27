@@ -294,6 +294,22 @@ def test_refusal_names_the_file_left_behind(win, write):
     assert win.nav.get_visible_page().answer.get_title() == "a.exe: It changed."
 
 
+def test_second_click_starts_nothing(win):
+    release, started = threading.Event(), []
+    option = Option(kind=OptionKind.RUN_WINE, relation=Relation.ORIGINAL, app_id="", title="x", target="x")
+
+    def start():
+        started.append(release.wait(5))
+        return runner.Result(runner.Outcome.LAUNCHED)
+
+    for _ in range(2):
+        win.hand_over(option, None, start, "Started.")
+    release.set()
+    until(win.nav.get_visible_page().answer.get_revealed)
+    until(lambda: not any(t.name == "hand-over" for t in threading.enumerate()))
+    assert len(started) == 1
+
+
 def test_uncleared_history_says_why(win, monkeypatch):
     from big_trust_alt.ui.window import HistoryPage
 

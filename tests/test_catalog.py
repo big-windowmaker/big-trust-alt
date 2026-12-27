@@ -41,6 +41,9 @@ GOOD = {
         (lambda e: e.update(windows={"wine": {}}), "unknown state"),
         (lambda e: e.update(alternatives=[{"id": "y", "relation": []}]), "unknown relation"),
         (lambda e: e["match"].update(formats=[["exe"]]), "is not one of"),
+        (lambda e: e["match"].update(products=["Upper Case"]), "lowercase"),
+        (lambda e: e.update(aliases=["a", "a"]), "duplicate items"),
+        (lambda e: e.update(alternatives=[{"id": "x", "relation": "alternative"}]), "self reference"),
     ],
 )
 def test_schema_rejects(change, message):
@@ -51,10 +54,11 @@ def test_schema_rejects(change, message):
 
 
 def test_alternatives_must_exist():
-    entry = copy.deepcopy(GOOD)
-    entry["alternatives"] = [{"id": "missing", "relation": "alternative"}]
+    entry = {**GOOD, "alternatives": [{"id": "y", "relation": "alternative"}]}
     with pytest.raises(SchemaError, match="not in the catalog"):
         validate_catalog([entry])
+    with pytest.raises(SchemaError, match="no linux block"):
+        validate_catalog([entry, {"id": "y"}])
 
 
 def test_document_refusals():

@@ -491,8 +491,12 @@ def test_package_named_twice_is_damaged(write):
     assert analyze_file(write("a.pkg.tar.gz", buf.getvalue() + b"\0" * 512)).has("damaged")
     twice = [("./control", b"Package: gimp\n"), ("./control", b"Package: evil\n")]
     many = [(f"./file{n}", b"") for n in range(70)]
-    for members in (twice, [("./control", b"Package: gimp\nPackage: evil\n")], [twice[0], *many, twice[1]]):
-        with pytest.raises(ValueError, match="two control files|given twice|too many"):
+    for members, refusal in (
+        (twice, "two control files"),
+        ([("./control", b"Package: gimp\nPackage: evil\n")], "given twice"),
+        ([twice[0], *many, twice[1]], "too many"),
+    ):
+        with pytest.raises(ValueError, match=refusal):
             deb._control(gzip.decompress(package(*members)))
 
 

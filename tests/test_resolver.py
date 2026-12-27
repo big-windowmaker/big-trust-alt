@@ -252,6 +252,8 @@ def test_package_file_needs_pamac_name(catalog, write):
 def test_vendor_alone_identifies_nothing(catalog, write):
     a = resolve(catalog, write("tool.exe", build_pe({"ProductName": "Tool", "CompanyName": "Spotify Ltd"})))
     assert a.level == Level.UNKNOWN and not a.candidates
+    a = resolve(catalog, write("ChromeSetup.exe", build_pe({"CompanyName": "Spotify Ltd"})))
+    assert [c.entry_id for c in a.candidates] == ["google-chrome"]
 
 
 def test_user_remote_installs_for_user(catalog, write):

@@ -326,7 +326,7 @@ def test_association_is_reported_on_the_switch(win):
     assert dialog.assoc.get_subtitle() == f"File types associated: {len(mime.ALL_TYPES)}"
 
 
-def test_type_of_new_version_keeps_the_switch(win, monkeypatch):
+def test_new_type_keeps_the_switch(win, monkeypatch):
     from big_trust_alt.integrations import mime
     from big_trust_alt.ui.preferences import PreferencesDialog
 

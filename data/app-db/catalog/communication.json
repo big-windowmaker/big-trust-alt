@@ -131,8 +131,7 @@
       },
       "linux": {
         "packages": [
-          "evolution",
-          "evolution-ews"
+          "evolution"
         ],
         "flatpak": [
           "org.gnome.Evolution"
@@ -181,7 +180,7 @@
           "Mailspring.desktop",
           "com.getmailspring.Mailspring.desktop"
         ],
-        "website": "https://getmailspring.com/download"
+        "website": "https://www.getmailspring.com/download"
       },
       "windows": {
         "wine": "not-needed",
@@ -559,8 +558,7 @@
       ],
       "match": {
         "filenames": [
-          "element setup*",
-          "element * setup*"
+          "element setup*"
         ],
         "packages": [
           "element-desktop"
@@ -789,7 +787,14 @@
       ],
       "match": {
         "filenames": [
-          "webex*"
+          "webex",
+          "webex [0-9]*",
+          "webex x86*",
+          "webex amd64*",
+          "webexapp*",
+          "webexbundle*",
+          "webex setup*",
+          "webexsetup*"
         ],
         "packages": [
           "webex"
@@ -833,7 +838,9 @@
       ],
       "match": {
         "filenames": [
-          "protonmail*"
+          "protonmailsetup*",
+          "protonmail setup*",
+          "protonmail desktop*"
         ],
         "packages": [
           "proton-mail"

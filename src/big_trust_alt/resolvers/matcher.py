@@ -39,6 +39,8 @@ FORMAT_MAP = {"exe": "exe", "dos": "exe", "msi": "msi", "msix": "msix", "deb": "
               "flatpakref": "flatpakref", "flatpak": "flatpak", "arch-package": "arch-package",
               "tarball": "tarball"}
 
+WINDOWS_FORMATS = {"exe", "dos", "msi", "msix", "windows-script"}
+
 
 def product_key(text: str) -> str:
     text = _URL.sub(" ", text)
@@ -84,7 +86,10 @@ class Index:
                 self.globs.append((_glob(glob), eid))
 
     def _allowed(self, eid: str, fmt: str) -> bool:
-        formats = self.catalog.entries[eid]["match"].get("formats")
+        entry = self.catalog.entries[eid]
+        if fmt in WINDOWS_FORMATS and "windows" not in entry.get("platforms", ("windows",)):
+            return False
+        formats = entry["match"].get("formats")
         target = FORMAT_MAP.get(fmt)
         if fmt == "windows-script":
             return True if not formats else bool({"bat", "cmd", "ps1"} & set(formats))

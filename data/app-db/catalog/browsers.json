@@ -147,6 +147,7 @@
       "category": "browser",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -479,7 +480,8 @@
       ],
       "match": {
         "filenames": [
-          "vivaldi *"
+          "vivaldi [0-9]*",
+          "vivaldi stable *"
         ],
         "products": [
           "vivaldi"

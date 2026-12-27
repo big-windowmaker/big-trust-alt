@@ -101,7 +101,8 @@
    "SketchBook_8_7_1_0_x64.exe"
   ],
   "avast": [
-   "avast_free_antivirus_setup_online.exe"
+   "avast_free_antivirus_setup_online.exe",
+   "avast_premium_security_setup_online.exe"
   ],
   "avg": [
    "avg_antivirus_free_setup.exe"
@@ -134,7 +135,8 @@
   ],
   "bitdefender": [
    "bitdefender_avfree.exe",
-   "bitdefender_tsecurity.exe"
+   "bitdefender_tsecurity.exe",
+   "bitdefender_windows_1a2b.exe"
   ],
   "bittorrent": [
    "BitTorrent.exe",
@@ -256,9 +258,7 @@
    "dotNetFx35setup.exe"
   ],
   "dotnet-runtime": [
-   "dotnet-runtime-8.0.11-win-x64.exe",
-   "aspnetcore-runtime-8.0.11-win-x64.exe",
-   "dotnet-hosting-8.0.11-win.exe"
+   "dotnet-runtime-8.0.11-win-x64.exe"
   ],
   "dotnet-sdk": [
    "dotnet-sdk-8.0.404-win-x64.exe"
@@ -558,7 +558,8 @@
    "naps2-7.5.3-win-x64.exe"
   ],
   "nextcloud": [
-   "Nextcloud-3.15.2-x64.msi"
+   "Nextcloud-3.15.2-x64.msi",
+   "Nextcloud-3.15.2-x86_64.AppImage"
   ],
   "nitro-pdf": [
    "nitro_pro14_x64.msi"
@@ -930,7 +931,9 @@
   ],
   "webex": [
    "Webex.msi",
-   "WebexApp.msi"
+   "WebexApp.msi",
+   "Webex_x86.msi",
+   "Webex.deb"
   ],
   "webstorm": [
    "WebStorm-2024.3.1.exe"
@@ -954,7 +957,8 @@
    "Win11_24H2_BrazilianPortuguese_x64.iso",
    "MediaCreationTool22H2.exe",
    "Windows11InstallationAssistant.exe",
-   "Win10_22H2_English_x64v1.iso"
+   "Win10_22H2_English_x64v1.iso",
+   "Win10_1909_English_x64.iso"
   ],
   "windsurf": [
    "WindsurfUserSetup-x64-1.1.0.exe"
@@ -964,7 +968,8 @@
   ],
   "winrar": [
    "winrar-x64-711br.exe",
-   "wrar711.exe"
+   "wrar711.exe",
+   "winrar-x32-701.exe"
   ],
   "winscp": [
    "WinSCP-6.3.6-Setup.exe",
@@ -1017,6 +1022,10 @@
    "ZoomInstallerFull.exe",
    "ZoomInstallerFull.msi",
    "zoom_x64.msi"
+  ],
+  "aspnet-runtime": [
+   "dotnet-hosting-9.0.0-win.exe",
+   "aspnetcore-runtime-9.0.0-win-x64.exe"
   ]
  },
  "negatives": {
@@ -1032,9 +1041,7 @@
   "driver.exe": [],
   "python-docs-html.zip": [],
   "node.exe": [],
-  "gimp-help-2.10.0-en-setup.exe": [
-   "gimp"
-  ],
+  "gimp-help-2.10.0-en-setup.exe": [],
   "WhatsApp Image 2024-01-01 at 10.00.00.jpeg": [],
   "teams-for-linux_1.12.0_amd64.deb": [],
   "MicrosoftEdgeWebview2Setup.exe": [
@@ -1172,6 +1179,43 @@
   "ide.exe": [],
   "idea64.exe": [],
   "pycharm64.exe": [],
-  "rider64.exe": []
+  "rider64.exe": [],
+  "Notion Calendar Setup 1.130.0.exe": [],
+  "Notion Mail Setup 1.0.0.exe": [],
+  "ProtonMail-Bridge-3.15.0.exe": [],
+  "Nextcloud.Talk-windows-x64.msi": [],
+  "WebExperienceHostSetup.exe": [],
+  "Adobe Photoshop Elements Installer.exe": [],
+  "Adobe Premiere Elements Installer.exe": [],
+  "Adobe Premiere Rush Installer.exe": [],
+  "Flash Player Recorder.exe": [],
+  "win10 network driver.exe": [],
+  "win11 debloat tool.exe": [],
+  "avast_secureline_setup.exe": [],
+  "avast_secure_browser_setup.exe": [],
+  "avira_en_vpn__ws.exe": [],
+  "kaspersky_vpn_secure_connection.exe": [],
+  "kaspersky_password_manager.exe": [],
+  "McAfee Safe Connect.exe": [],
+  "Norton Password Manager Setup.exe": [],
+  "Norton Secure VPN Setup.exe": [],
+  "SophosConnect_2.3.1.msi": [],
+  "bitdefender_vpn.exe": [],
+  "code-server_4.96.2_amd64.deb": [],
+  "dolphin-anty-win-x64-latest.exe": [],
+  "Element 3D v2 Setup.exe": [],
+  "long-distance-calculator-windows-setup.exe": [],
+  "flux setup wizard.exe": [],
+  "winrar password remover.exe": [],
+  "rufus manual.exe": [],
+  "vivaldi concerts.exe": [],
+  "kdenlive templates.exe": [],
+  "overwatch wallpapers.exe": [],
+  "antigravity game.exe": [],
+  "python 3 course.exe": [],
+  "kodi addons x64.exe": [],
+  "musescore sheets.exe": [],
+  "blender addons windows.exe": [],
+  "audacity windows guide.exe": []
  }
 }

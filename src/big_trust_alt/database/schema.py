@@ -40,7 +40,7 @@ FLATPAK_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}")
 DESKTOP_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.desktop")
 # Globs are matched against the normalized file name (see matcher.normalize):
 # lowercase letters, digits, single spaces and the wildcards * and ?.
-GLOB_RE = re.compile(r"[a-z0-9 *?+]{2,64}")
+GLOB_RE = re.compile(r"(?:[a-z0-9 *?+]|\[0-9\]){2,64}")
 TEXT_RE = re.compile(r"[^\x00-\x1f\x7f]{1,160}")
 LANGS = frozenset({"en", "pt_BR"})
 
@@ -134,7 +134,7 @@ def validate_entry(entry, path: str = "entry") -> None:
     if "filenames" in match:
         _list(match["filenames"], f"{path}.match.filenames", GLOB_RE)
         for i, glob in enumerate(match["filenames"]):
-            if len(glob.replace("*", "").replace("?", "").replace(" ", "")) < 3:
+            if len(re.sub(r"\[0-9\]|[*? ]", "", glob)) < 3:
                 raise _err(f"{path}.match.filenames[{i}]", "too generic (fewer than 3 literal chars)")
             if glob.count("*") > 4:
                 raise _err(f"{path}.match.filenames[{i}]", "more than 4 wildcards")

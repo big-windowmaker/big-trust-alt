@@ -5,7 +5,7 @@ from __future__ import annotations
 import threading
 import traceback
 from collections.abc import Callable
-from typing import Any, TYPE_CHECKING
+from typing import Any, TYPE_CHECKING, cast
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
@@ -56,7 +56,7 @@ def text_button(text: str, *classes: str, **properties: Any) -> Gtk.Button:
     button = Gtk.Button(label=text, **properties)
     for css in classes:
         button.add_css_class(css)
-    text_label = button.get_child()
+    text_label = cast(Gtk.Label, button.get_child())
     text_label.set_wrap(len(text) > 12)  # a short one stays whole: Japanese breaks between any two characters
     text_label.set_justify(Gtk.Justification.CENTER)
     return button

@@ -26,7 +26,7 @@ def is_cfb(head: bytes) -> bool:
     return head[:8] == MAGIC
 
 
-class _Fat(Sequence):
+class _Fat:
     """The sector table, read where a chain passes: in a large package it takes megabytes."""
 
     def __init__(self, cfb: _CFB, sectors: list[int]) -> None:
@@ -76,7 +76,7 @@ class _CFB:
             raise ValueError("sector out of bounds")
         return os.pread(self.fd, self.sector, offset)
 
-    def _chain(self, start: int, fat: Sequence[int]) -> list[int]:
+    def _chain(self, start: int, fat: _Fat | Sequence[int]) -> list[int]:
         chain, seen = [], set()
         while start not in (ENDOFCHAIN, FREESECT):
             if start in seen or start >= len(fat) or len(chain) >= MAX_SECTORS:

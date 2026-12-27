@@ -187,7 +187,7 @@ def test_same_size_and_time_is_refused(write, launches):
 
 @pytest.mark.parametrize("inherited", ["", "/nonexistent:"])
 def test_launcher_ignores_planted_modules(tmp_path, inherited):
-    (tmp_path / "json.py").write_text("print('PLANTED')\n")
+    (tmp_path / "json.py").write_text("raise SystemExit('PLANTED')\n")
     env = dict(os.environ, BIG_TRUST_ALT_APPDIR=str(ROOT / "src"), PYTHONPATH=inherited)
     out = subprocess.run(
         [ROOT / "bin/big-trust-alt", "--search", "gimp", "--json"],
@@ -197,7 +197,7 @@ def test_launcher_ignores_planted_modules(tmp_path, inherited):
         env=env,
         check=False,
     )
-    assert out.returncode == 0 and "PLANTED" not in out.stdout
+    assert out.returncode == 0 and "PLANTED" not in out.stderr
 
 
 def _cli(*args):

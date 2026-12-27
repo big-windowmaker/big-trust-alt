@@ -13,7 +13,7 @@ from ..security.fileinfo import host_of, visible
 from .widgets import RUN_KINDS, add_not_consulted, badge, focus_shown, icon, label, option_row, text_button
 
 if TYPE_CHECKING:
-    from .window import Window
+    from .window import Page, Window
 
 RELATION_CLASS = {
     Relation.SAME: "same",
@@ -41,7 +41,7 @@ class ResultPage:
         self.win = win
         self.analysis = analysis
 
-    def build(self) -> Adw.NavigationPage:
+    def build(self) -> Page:
         """The page owns the widgets. Handlers hold `self`, so a widget kept here would never be freed."""
         win, analysis = self.win, self.analysis
         report = analysis.report
@@ -337,7 +337,7 @@ class ResultPage:
         dialog.present(self.win)
 
 
-def _script_page(win: Window, report: FileReport) -> Adw.NavigationPage:
+def _script_page(win: Window, report: FileReport) -> Page:
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16, margin_bottom=16, margin_start=16, margin_end=16)
     hints = [f for f in report.findings if f.code.startswith("script-")]
     if hints:

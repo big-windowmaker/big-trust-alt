@@ -38,7 +38,7 @@ def run(*command: str, text: str | None = None) -> str:
 
 
 def extract() -> str:
-    version = re.search(r'__version__ = "(.+)"', (ROOT / "src/big_trust_alt/__init__.py").read_text(encoding="utf-8"))[1]
+    version = re.findall(r'__version__ = "(.+)"', (ROOT / "src/big_trust_alt/__init__.py").read_text(encoding="utf-8"))[0]
     build = ROOT / "build"
     build.mkdir(exist_ok=True)
     names = build / "names.po"

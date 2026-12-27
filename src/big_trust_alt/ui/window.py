@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import threading
 from collections.abc import Callable
-from typing import Any
+from typing import Any, cast
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
@@ -118,11 +118,11 @@ class Window(Adw.ApplicationWindow):
 
     def tell(self, text: str, page: Page | None = None) -> None:
         """Say what an action did, on the page it was started from, until it is closed."""
-        (page or self.nav.get_visible_page()).tell(text)
+        (page or self.pages()[-1]).tell(text)
         self.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
 
     # home
-    def _home_page(self) -> Adw.NavigationPage:
+    def _home_page(self) -> Page:
         status = Adw.StatusPage(
             margin_start=16,
             margin_end=16,
@@ -169,8 +169,8 @@ class Window(Adw.ApplicationWindow):
             self._analyze_in_new_window(extra)
         return True
 
-    def pages(self) -> list[Adw.NavigationPage]:
-        return list(self.nav.get_navigation_stack())
+    def pages(self) -> list[Page]:
+        return cast(list[Page], list(self.nav.get_navigation_stack()))
 
     # analysis
     def _analyze_in_new_window(self, path: str) -> None:
@@ -268,7 +268,7 @@ class Window(Adw.ApplicationWindow):
         if self._handing_over:  # a second click while a large file is read
             return
         self._handing_over = True
-        page = self.nav.get_visible_page()
+        page = self.pages()[-1]
 
         def done(result) -> None:
             self._handing_over = False
@@ -295,11 +295,12 @@ class Window(Adw.ApplicationWindow):
         )
 
     # other pages
-    def _push_only(self, page: Adw.NavigationPage) -> None:
+    def _push_only(self, page: Page) -> None:
         """Push a page of which the window holds one: an older one in the stack goes away."""
-        tag = page.get_tag()
-        if self.nav.find_page(tag):
-            self.nav.replace([p for p in self.pages() if p.get_tag() != tag] + [page])
+        pages = self.pages()
+        others = [p for p in pages if p.get_tag() != page.get_tag()]
+        if len(others) < len(pages):
+            self.nav.replace([*others, page])
         else:
             self.nav.push(page)
 
@@ -366,14 +367,14 @@ class RunDialog(Adw.AlertDialog):
 
 
 def _consent(check: Gtk.CheckButton) -> None:
-    check.get_ancestor(RunDialog).set_response_enabled("run", check.get_active())
+    cast(RunDialog, check.get_ancestor(RunDialog)).set_response_enabled("run", check.get_active())
 
 
 class SearchPage:
     def __init__(self, win: Window) -> None:
         self.win = win
 
-    def build(self) -> Adw.NavigationPage:
+    def build(self) -> Page:
         box = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16, margin_bottom=16, margin_start=16, margin_end=16
         )
@@ -461,7 +462,7 @@ class HistoryPage:
     def __init__(self, win: Window) -> None:
         self.win = win
 
-    def build(self) -> Adw.NavigationPage:
+    def build(self) -> Page:
         self.box = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16, margin_bottom=16, margin_start=16, margin_end=16
         )
@@ -487,7 +488,7 @@ class HistoryPage:
         listbox.add_css_class("boxed-list")
         catalog = self.win.app.resolver().catalog
         for item in items[:200]:
-            when = GLib.DateTime.new_from_unix_local(int(item.get("time", 0))).format("%x %H:%M")
+            when = cast(GLib.DateTime, GLib.DateTime.new_from_unix_local(int(item.get("time", 0)))).format("%x %H:%M")
             app = catalog.get(item.get("app", "")) if item.get("app") else None
             event = history_text(str(item.get("action", "")), str(item.get("result", "")))
             sub = " · ".join(x for x in (when, app["name"] if app else "", event) if x)

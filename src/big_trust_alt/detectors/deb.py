@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import os
 import tarfile
+from typing import IO, cast
 
 from .compress import open_compressed
 
@@ -43,7 +44,7 @@ def _control(raw: bytes) -> dict[str, str]:
             if member.isfile() and member.name.lstrip("./") == "control" and member.size <= 1 << 20:
                 if text is not None:  # dpkg would use the last one
                     raise ValueError("two control files")
-                text = tar.extractfile(member).read().decode("utf-8", "replace")
+                text = cast(IO[bytes], tar.extractfile(member)).read().decode("utf-8", "replace")
     if text is None:
         raise ValueError("control file not found")
     return parse_fields(text, "deb")

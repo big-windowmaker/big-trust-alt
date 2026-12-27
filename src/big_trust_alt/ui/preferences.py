@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from gi.repository import Adw, GLib, Gtk
 
 from ..core.settings import load_settings, save_settings
@@ -62,13 +64,13 @@ class PreferencesDialog(Adw.PreferencesDialog):
 
 # The handlers find the dialog from their row: one that held the dialog would keep it alive after it closes.
 def _dialog(row: Gtk.Widget) -> PreferencesDialog:
-    return row.get_ancestor(PreferencesDialog)
+    return cast(PreferencesDialog, row.get_ancestor(PreferencesDialog))
 
 
 def _refused(row: Adw.SwitchRow, handler, error: Exception) -> None:
     """Say why nothing was saved and put the switch back, without calling its `handler` again."""
     banner = Adw.Banner(title=_("Not saved: {error}").format(error=error), use_markup=False, revealed=True)
-    _dialog(row).get_visible_page().set_banner(banner)
+    cast(Adw.PreferencesPage, _dialog(row).get_visible_page()).set_banner(banner)
 
     def put_back() -> bool:
         row.handler_block_by_func(handler)

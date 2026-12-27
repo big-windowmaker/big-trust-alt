@@ -59,7 +59,7 @@ class Result:
 class Job:
     """One running installation. `on_line` is called from the thread that calls run()."""
 
-    def __init__(self, option: Option, report: FileReport | None = None, on_line: Callable[[str], None] | None = None) -> None:
+    def __init__(self, option: Option, report: FileReport | None = None, on_line: Callable[[str], object] | None = None) -> None:
         self.option = option
         self.report = report
         self.on_line = on_line or (lambda _line: None)
@@ -162,7 +162,8 @@ def _pacman(query: str, target: str) -> list[str]:
 
 
 def _unchanged(option: Option, report: FileReport | None) -> bool:
-    return bool(report and report.identity) and verify_unchanged(option.target, report.identity)
+    identity = report.identity if report else None
+    return identity is not None and verify_unchanged(option.target, identity)
 
 
 def _changed_text() -> str:
@@ -228,12 +229,11 @@ def run_original(option: Option, report: FileReport | None, make_executable: boo
             os.chmod(path, mode | stat.S_IXUSR)
     elif not shutil.which(cmd[0]):
         return Result(Outcome.FAILED, _("{tool} is not installed.").format(tool=cmd[0]))
-    if in_terminal:
-        terminal = find_terminal()
-        if not terminal:
-            return Result(Outcome.FAILED, _("No terminal emulator was found."))
+    terminal = find_terminal() if in_terminal else None
+    if in_terminal and not terminal:
+        return Result(Outcome.FAILED, _("No terminal emulator was found."))
     try:
-        if in_terminal:
+        if terminal:
             launch_detached(_in_terminal(terminal, cmd, os.path.dirname(path)))
         else:
             launch_detached(cmd, cwd=os.path.dirname(path))

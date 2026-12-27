@@ -159,9 +159,10 @@ def _read_resources(r: Reader, root: int, rva_to_offset, info: dict[str, str]) -
             if depth > 3:
                 raise ValueError("resource tree too deep")
             sub = root + (target & 0x7FFFFFFF)
-            target = next((t for _, t in entries(sub)), None)
-            if target is None:
+            child = next((t for _, t in entries(sub)), None)
+            if child is None:
                 return None
+            target = child
             depth += 1
         rva, length, _, _ = r.unpack("<IIII", root + target)
         if not 0 < length <= MAX_RESOURCE_BYTES:

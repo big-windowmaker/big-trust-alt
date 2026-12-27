@@ -14,6 +14,7 @@ import tarfile
 import xml.etree.ElementTree as ET
 import zipfile
 from compression import zstd
+from typing import IO, cast
 
 from .compress import MAX_OUTPUT, Bounded
 
@@ -130,8 +131,8 @@ def _appx(zf, name, bundle: bool = False) -> dict[str, str]:
             info["msix.Name"] = el.get("Name", "")[:200]
             info["msix.Publisher"] = el.get("Publisher", "")[:300]
             info["msix.Version"] = el.get("Version", "")[:50]
-            if el.get("ProcessorArchitecture"):
-                info["msix.Architecture"] = el.get("ProcessorArchitecture")[:20]
+            if architecture := el.get("ProcessorArchitecture"):
+                info["msix.Architecture"] = architecture[:20]
         elif tag in ("DisplayName", "PublisherDisplayName") and el.text and f"msix.{tag}" not in info:
             info[f"msix.{tag}"] = el.text.strip()[:200]
     return {k: v for k, v in info.items() if v}
@@ -152,7 +153,10 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
     members: list[str] = []
     budget = MAX_OUTPUT
     # The member sizes below do not count the long-name and pax headers, which tarfile reads whole.
-    with opener(_FdFile(fd, size)) as stream, tarfile.open(fileobj=Bounded(stream, MAX_OUTPUT + MAX_MEMBER), mode="r|") as tar:
+    with (
+        opener(_FdFile(fd, size)) as stream,
+        tarfile.open(fileobj=cast(IO[bytes], Bounded(stream, MAX_OUTPUT + MAX_MEMBER)), mode="r|") as tar,
+    ):
         for count, member in enumerate(tar):
             if count >= 400:
                 info["tar.truncated"] = "yes"
@@ -165,7 +169,7 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
             if member.name == ".PKGINFO":
                 if not member.isfile() or member.size > MAX_MEMBER:
                     raise ValueError("unusual .PKGINFO")
-                text = tar.extractfile(member).read().decode("utf-8", "replace")
+                text = cast(IO[bytes], tar.extractfile(member)).read().decode("utf-8", "replace")
                 for line in text.splitlines():
                     key, _, value = line.partition(" = ")
                     if key in ("pkgname", "pkgver", "pkgdesc", "url", "arch", "packager") and value:

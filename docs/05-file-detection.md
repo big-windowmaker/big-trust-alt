@@ -16,7 +16,7 @@ Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores
 | `.jar` | ZIP com `META-INF/MANIFEST.MF` | Main-Class, título, fabricante, DLLs do Windows embutidas |
 | `.pkg.tar.*` | tar com `.PKGINFO` | pkgname, pkgver, arch |
 | `.tar.*`, `.zip` | magia gzip/xz/zstd/bzip2/zip | primeiros membros: install.sh, Makefile, .desktop, programas do Windows |
-| `.flatpakref` / `.flatpak` | `[Flatpak Ref]` / extensão | Name, Url (avisa se o repositório não é o Flathub; nesse caso a opção nunca é a recomendada e pede confirmação) |
+| `.flatpakref` / `.flatpak` | `[Flatpak Ref]` / extensão | Name, Url (avisa se o repositório não é o Flathub; nesse caso a opção nunca é a recomendada e pede confirmação). Um `.flatpak` pode trazer o próprio repositório: sempre pede confirmação |
 
 **Avisos sobre o arquivo:**
 

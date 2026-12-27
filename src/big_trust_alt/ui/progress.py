@@ -141,4 +141,4 @@ class ProgressPage:
         for desktop_id in entry.get("linux", {}).get("desktop", ()):
             if launch_desktop(self.win, desktop_id):
                 return
-        self.win.toast(_("Installed; find it in the applications menu."))
+        self.win.tell(_("Installed; find it in the applications menu."))

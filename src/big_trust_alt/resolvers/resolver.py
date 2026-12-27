@@ -336,6 +336,7 @@ class Resolver:
             )
         elif fmt == "flatpak":
             ok = self.system.flatpak.available()
+            origin = _("This bundle did not come through Flathub. It can add its own repository, which then decides the updates.")
             opts.append(
                 make(
                     OptionKind.INSTALL_FLATPAKREF,
@@ -344,9 +345,8 @@ class Resolver:
                     "Flatpak",
                     available=ok,
                     experimental=True,
-                    note=_(
-                        "This bundle did not come through Flathub. It can add its own repository, which then decides the updates."
-                    ),
+                    note=origin,
+                    confirm=origin,
                     unavailable_reason="" if ok else _("Flatpak is not installed on this system."),
                     command=["flatpak", "install", "--system", "-y", "--noninteractive", "--bundle", path],
                 )

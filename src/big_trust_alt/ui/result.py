@@ -281,9 +281,11 @@ class ResultPage:
         group.add(expander)
         self.box.append(group)
 
-    def _copy(self, _button, text: str) -> None:
+    def _copy(self, button: Gtk.Button, text: str) -> None:
         self.win.get_clipboard().set(text)
-        self.win.toast(_("Copied"))
+        button.set_icon_name("object-select-symbolic")
+        button.set_tooltip_text(_("Copied"))
+        self.win.announce(_("Copied"), Gtk.AccessibleAnnouncementPriority.MEDIUM)
 
     def _footer(self) -> None:
         box = Adw.WrapBox(child_spacing=8, line_spacing=8, halign=Gtk.Align.CENTER)

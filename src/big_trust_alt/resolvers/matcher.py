@@ -78,6 +78,7 @@ _COMPANY_NOISE = {
     "foundation",
     "the",
 }
+_COUNTRY_SECOND_LEVEL = {"ac", "co", "com", "edu", "gov", "net", "or", "org"}  # example.com.br: "com.br" is no site
 _URL = re.compile(r"https?://\S*|www\.\S*", re.IGNORECASE)
 _EMAIL = re.compile(r"<[^>]*>|\S+@\S+")
 _PUBLISHER_CN = re.compile(r"(?:^|,)\s*(?:CN|O)=\"?([^,\"]+)")
@@ -229,10 +230,13 @@ class Index:
 
 
 def _same_site(a: str, b: str) -> bool:
-    def base(host: str) -> str:
-        return ".".join(host.split(".")[-2:])
+    return _site(a) == _site(b)
 
-    return base(a) == base(b)
+
+def _site(host: str) -> str:
+    labels = host.split(".")
+    shared = len(labels) > 2 and len(labels[-1]) == 2 and labels[-2] in _COUNTRY_SECOND_LEVEL
+    return ".".join(labels[-3 if shared else -2 :])
 
 
 def classify(candidates: list[Candidate]) -> Level:

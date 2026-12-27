@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.associations or args.associate or args.dissociate:
         return _associations(args)
     if args.diagnostics:
-        from .core.diagnostics import report
+        from .diagnostics import report
 
         print(report())
         return 0
@@ -57,9 +57,9 @@ def _associations(args: argparse.Namespace) -> int:
 
     try:
         if args.associate:
-            print(_("Associated: {n} file types.").format(n=len(mime.associate())))
+            print(_("File types associated: {n}").format(n=len(mime.associate())))
         elif args.dissociate:
-            print(_("Restored: {n} file types.").format(n=len(mime.dissociate())))
+            print(_("File types restored: {n}").format(n=len(mime.dissociate())))
         for mime_type, current, ours in mime.status():
             mark = "*" if ours else " "
             print(f"{mark} {mime_type:48} {current or '-'}")

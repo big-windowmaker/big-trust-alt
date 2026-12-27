@@ -92,7 +92,7 @@ def test_shipped_catalog_is_valid():
     assert len(cat) > 100
 
 
-def test_catalog_globs_do_not_collide():
+def test_catalog_globs_match_one_entry():
     """Every sample installer name matches only its own entry; tricky names match what is expected."""
     import fnmatch
 

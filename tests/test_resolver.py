@@ -11,6 +11,7 @@ from big_trust_alt import providers
 from big_trust_alt.core.model import Level, OptionKind, Relation
 from big_trust_alt.database.catalog import load
 from big_trust_alt.detectors import analyze_file
+from big_trust_alt.resolvers import matcher
 from big_trust_alt.resolvers.resolver import Preferences, Resolver
 
 FULL = {
@@ -147,7 +148,7 @@ def test_offline_aur_still_answers(catalog, write):
     assert a.recommended.kind == OptionKind.INSTALL_FLATPAK
 
 
-def test_ambiguous_does_not_choose(catalog, write):
+def test_ambiguous_match_chooses_nothing(catalog, write):
     a = resolve(catalog, write("TwinSetup.exe", build_pe({})))
     assert a.level == Level.AMBIGUOUS and a.recommended is None
     assert {c.entry_id for c in a.candidates} == {"twin-a", "twin-b"}
@@ -197,7 +198,7 @@ def test_search(catalog):
     assert opts and opts[0].app_id == "gimp"
 
 
-def test_installed_cli_tool_is_recommended_not_an_alternative(catalog, write):
+def test_installed_cli_tool_is_recommended(catalog, write):
     repos = FakeRepos({"7zip": "extra", "kate": "extra"}, installed={"7zip"})
     a = resolve(catalog, write("7z2501-x64.msi", build_msi("7-Zip (x64 edition) Package", "Igor Pavlov")), repos=repos)
     assert a.recommended.kind == OptionKind.OPEN_INSTALLED and a.recommended.relation == Relation.SAME
@@ -210,7 +211,7 @@ def test_unknown_deb_recommends_big_pkg_installer(catalog, write):
     assert a.recommended.kind == OptionKind.CONVERT_PACKAGE
 
 
-def test_known_deb_without_native_recommends_big_pkg_installer(catalog, write):
+def test_deb_without_native_is_converted(catalog, write):
     a = resolve(
         catalog,
         write("google-chrome-stable_current_amd64.deb", build_deb("google-chrome-stable")),
@@ -377,3 +378,23 @@ def test_third_party_flatpakref_needs_consent(catalog, write, url, recommended):
     (option,) = [o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAKREF]
     assert (a.recommended is option) == recommended
     assert ("evil.example" in option.confirm) != recommended
+
+
+def test_flatpak_bundle_needs_consent(catalog, write):
+    a = resolve(catalog, write("a.flatpak", b"flatpak\x00\x00\x00\x90\x01"))
+    (option,) = [o for o in a.options if o.kind == OptionKind.INSTALL_FLATPAKREF]
+    assert "repository" in option.confirm and a.recommended is None
+
+
+@pytest.mark.parametrize(
+    "origin,site,same",
+    [
+        ("dl.example.com.br", "www.example.com.br", True),
+        ("evil.com.br", "example.com.br", False),
+        ("dl.example.com", "example.com", True),
+        ("a.co", "b.co", False),
+        ("get.example.io", "example.io", True),
+    ],
+)
+def test_country_domains_are_no_site(origin, site, same):
+    assert matcher._same_site(origin, site) == same

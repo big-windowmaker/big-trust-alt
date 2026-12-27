@@ -38,7 +38,7 @@ def test_changed_file_is_refused(write, launches):
     assert result.outcome == runner.Outcome.REFUSED and not launches
 
 
-def test_replaced_file_same_content_other_inode_is_refused(write, launches):
+def test_same_content_other_inode_refused(write, launches):
     path = write("App.AppImage", build_appimage(), mode=0o755)
     report = analyze_file(path)
     data = Path(path).read_bytes()
@@ -113,7 +113,7 @@ def test_flatpak_result_is_verified(stub, script, outcome):
 
 
 @pytest.mark.parametrize("on_interrupt,outcome", [("exit 130", "cancelled"), ("exit 0", "done")])
-def test_cancel_reports_what_happened(stub, on_interrupt, outcome):
+def test_flatpak_job_cancel_reports_real_state(stub, on_interrupt, outcome):
     stub("flatpak", INSTALLED + f"trap '{on_interrupt}' INT\necho 'Installing 10%'\nwhile :; do sleep 0.05; done")
     lines = []
     job = runner.Job(_install(OptionKind.INSTALL_FLATPAK), on_line=lambda line: (lines.append(line), job.cancel()))

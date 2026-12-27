@@ -8,9 +8,10 @@ import gi
 import pytest
 from builders import build_pe
 
+gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gdk, GLib, Gtk  # noqa: E402
+from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from big_trust_alt import detectors  # noqa: E402
 from big_trust_alt.core import history  # noqa: E402
@@ -156,6 +157,7 @@ def test_run_waits_for_consent(win, write):
         report,
     )
     assert dialog.get_default_response() == dialog.get_close_response() == "cancel"
+    dialog.present(win)
     assert not dialog.get_response_enabled("run")
     dialog.make_exec.set_active(True)
     assert dialog.get_response_enabled("run")
@@ -213,6 +215,7 @@ def test_refused_association_goes_back(win):
 
 def test_closed_pages_are_freed(win, write):
     from big_trust_alt.ui.preferences import PreferencesDialog
+    from big_trust_alt.ui.window import RunDialog
 
     def freed(ref):
         gc.collect()
@@ -230,27 +233,64 @@ def test_closed_pages_are_freed(win, write):
         until(ref().get_mapped)
         win.nav.pop()
         until(lambda ref=ref: freed(ref))
-    dialog = PreferencesDialog(win)
-    ref = dialog.weak_ref()
-    dialog.present(win)
-    until(dialog.get_mapped)
-    dialog.close()
-    del dialog
-    until(lambda: freed(ref))
+    script = detectors.analyze_file(path)
+    run = Option(kind=OptionKind.RUN_NATIVE, relation=Relation.ORIGINAL, app_id="", title="x", target=path, command=[path])
+    for build in (lambda: PreferencesDialog(win), lambda: RunDialog(win, run, script)):
+        dialog = build()
+        ref = dialog.weak_ref()
+        dialog.present(win)
+        until(dialog.get_mapped)
+        dialog.force_close()
+        del dialog
+        until(lambda ref=ref: freed(ref))
 
 
 def test_copy_and_cancel_say_so(win):
     from big_trust_alt.ui.progress import ProgressPage
     from big_trust_alt.ui.result import ResultPage
 
-    shown = []
-    win.toast = shown.append
-    ResultPage(win, None)._copy(None, "text")
+    button = Gtk.Button()
+    ResultPage(win, None)._copy(button, "text")
     page = ProgressPage(
         win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x", target="org.x.X"), None
     )
     page.cancel.emit("clicked")
-    assert shown == ["Copied"] and page.status.get_label() == "Cancelling…"
+    assert button.get_tooltip_text() == "Copied" and page.status.get_label() == "Cancelling…"
+
+
+def test_answers_stay_until_closed(win, write, monkeypatch):
+    monkeypatch.setattr(runner, "run_original", lambda *_args: runner.Result(runner.Outcome.REFUSED, "It changed."))
+    win.analyze(write("a.exe", build_pe({})))
+    until(lambda: titles(win) == ["Result"])
+    page = win.nav.get_visible_page()
+    win.hand_over(
+        Option(kind=OptionKind.RUN_WINE, relation=Relation.ORIGINAL, app_id="", title="x", target="x"),
+        None,
+        lambda: runner.run_original(),
+        "Started.",
+    )
+    until(page.answer.get_revealed)
+    assert page.answer.get_title() == "It changed."
+    page.answer.emit("button-clicked")
+    assert not page.answer.get_revealed()
+
+
+def test_many_dropped_files_are_counted(win, write):
+    files = [Gio.File.new_for_path(write(f"{n}.exe", build_pe({}))) for n in range(6)]
+    win._on_drop(None, Gdk.FileList.new_from_list(files), 0, 0)
+    until(lambda: titles(win) == ["Result"])
+    assert len(win.app.get_windows()) == 4
+    assert win.nav.get_visible_page().answer.get_title() == "Files opened: 4 of 6."
+
+
+def test_association_is_reported_on_the_switch(win):
+    from big_trust_alt.integrations import mime
+    from big_trust_alt.ui.preferences import PreferencesDialog
+
+    dialog = PreferencesDialog(win)
+    dialog.present(win)
+    dialog.assoc.set_active(True)
+    assert dialog.assoc.get_subtitle() == f"File types associated: {len(mime.ALL_TYPES)}"
 
 
 def test_search_says_nothing_found(win):

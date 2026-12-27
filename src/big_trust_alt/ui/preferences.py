@@ -95,10 +95,11 @@ def _associated() -> bool:
 def _associate(row: Adw.SwitchRow, _pspec) -> None:
     try:
         if row.get_active():
-            text = _("Associated: {n} file types.").format(n=len(mime.associate()))
+            text = _("File types associated: {n}").format(n=len(mime.associate()))
         else:
-            text = _("Restored: {n} file types.").format(n=len(mime.dissociate()))
+            text = _("File types restored: {n}").format(n=len(mime.dissociate()))
     except (mime.AssociationError, OSError) as exc:
         _refused(row, _associate, exc)
         return
-    _dialog(row).add_toast(Adw.Toast(title=text))
+    row.set_subtitle(text)
+    _dialog(row).announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)

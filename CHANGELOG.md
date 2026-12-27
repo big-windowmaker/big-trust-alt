@@ -6,7 +6,7 @@ Segurança:
 
 - O nome do arquivo não vira comando no terminal, e módulos Python plantados na pasta do download não são carregados.
 - Um pacote, `.flatpakref` ou conversão só segue se o arquivo ainda é o que foi analisado.
-- Um `.flatpakref` de fora do Flathub nunca é a opção recomendada e pede confirmação com o nome do repositório.
+- Um `.flatpakref` de fora do Flathub nunca é a opção recomendada e pede confirmação com o nome do repositório. Um `.flatpak` avulso, que pode trazer o próprio repositório, também pede.
 - Um pacote do Arch que se descreve duas vezes só é instalado se o Pacman lê o mesmo que foi mostrado.
 - Arquivos feitos para gastar memória ou tempo (`.tar`, MSIX, RPM, scripts) são lidos dentro de um limite.
 - Avisos novos ou corrigidos: extensão escondida por espaços ou caracteres sem desenho, assinatura do Windows forjada, script lido só em parte, comandos perigosos que passavam sem aviso. Um documento do Word ou do Excel não é mais chamado de programa disfarçado.
@@ -16,6 +16,9 @@ Interface:
 - Os avisos sobre o arquivo aparecem na página do resultado, antes das opções.
 - A página cabe em 360 px, a de instalação é percorrida pelo teclado, e fechar a janela durante uma instalação pede confirmação.
 - Depois de instalar, o resultado volta atualizado.
+- A resposta de cada ação fica na tela até ser fechada, em vez de sumir em segundos.
+- 29 idiomas, incluindo as notas do catálogo e a entrada no menu.
+- Ao soltar mais de 4 arquivos, o programa diz quantos abriu. Scripts do PowerShell (`.ps1`) entram na associação de arquivos.
 - O terminal espera um Enter antes de fechar, para dar tempo de ler as mensagens do programa.
 - Uma instalação só é dada como verificada quando o pacote certo está instalado, e cancelar tarde demais não esconde que ela terminou.
 

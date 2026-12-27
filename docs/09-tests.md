@@ -22,22 +22,22 @@
 | Sem Wine | não oferece como disponível | `test_without_wine`, `test_missing_wine` | este computador não tem Wine: opção desativada + "Instalar Wine" |
 | Sem Flatpak | explica | `test_without_flatpak` | — |
 | Sem internet | funciona com dados locais | `test_offline_aur_still_answers` | `--offline` |
-| Já instalado | abre direto | `test_firefox_installed_opens_directly`, `test_installed_cli_tool_*` | Chrome, Firefox, Kate, 7zip |
-| Duas correspondências | não escolhe | `test_ambiguous_does_not_choose`, `test_choosing_a_candidate` | — |
-| Cancelar instalação | estado real | `test_cancel_reports_what_happened` | — |
+| Já instalado | abre direto | `test_firefox_installed_opens_directly`, `test_installed_cli_tool_is_recommended` | Chrome, Firefox, Kate, 7zip |
+| Duas correspondências | não escolhe | `test_ambiguous_match_chooses_nothing`, `test_choosing_a_candidate` | — |
+| Cancelar instalação | estado real | `test_flatpak_job_cancel_reports_real_state` | — |
 | Claro e escuro | sem falhas | — | BigWindowMaker, OneStepBack-Dark, Adwaita escuro (capturas) |
 | Wayland e X11 | fluxo correto | — | Window Maker (Xvfb) e wlmaker 35 aninhado |
 
 ## Outros testes
 
 - **Robustez dos leitores:** `test_mutations_never_crash` faz 150 mutações em cada um de 6 formatos. Pegou um `NotImplementedError` do `zipfile`, já corrigido.
-- **Arquivo trocado depois da análise:** `test_changed_file_is_refused` (conteúdo) e `test_replaced_file_same_content_other_inode_is_refused` (inode).
+- **Arquivo trocado depois da análise:** `test_changed_file_is_refused` (conteúdo) e `test_same_content_other_inode_refused` (inode).
 - **Catálogo:**
   - `test_schema_rejects`, `test_alternatives_must_exist`, `test_overlay_invalid_is_ignored`, `test_shipped_catalog_is_valid`;
-  - `test_catalog_globs_do_not_collide`: 429 nomes reais e 130 difíceis.
+  - `test_catalog_globs_match_one_entry`: 429 nomes reais e 130 difíceis.
 - **Associação:** `test_mime_associate_and_restore`, com um `mimeapps.list` que já tinha o Wine e o big-pkg-installer.
-- **Privacidade:** `test_history_keeps_names_not_paths` (permissão 0600, sem `/home`).
-- **Interface:** `test_idle_callbacks_are_not_bool_returning_methods`, regressão do laço de CPU 100% descrito abaixo.
+- **Privacidade:** `test_history_keeps_names_only` (permissão 0600, sem `/home`).
+- **Interface:** `test_idle_callbacks_run_once`, regressão do laço de CPU 100% descrito abaixo.
 
 ## Laboratórios (nunca a tela real)
 

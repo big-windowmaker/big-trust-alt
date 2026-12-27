@@ -6,12 +6,12 @@ import os
 import platform
 import shutil
 
-from .. import __version__
+from . import __version__
 
 
 def report() -> str:
-    from ..database.catalog import load
-    from ..providers import System
+    from .database.catalog import load
+    from .providers import System
 
     lines = [f"big-trust-alt {__version__}", f"python {platform.python_version()}", f"machine {platform.machine()}"]
     lines.append(f"session {os.environ.get('XDG_SESSION_TYPE', '?')} / desktop {os.environ.get('XDG_CURRENT_DESKTOP', '?')}")

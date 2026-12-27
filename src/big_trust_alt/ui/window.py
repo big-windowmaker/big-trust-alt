@@ -19,6 +19,25 @@ from .result import ResultPage
 from .widgets import RUN_KINDS, add_not_consulted, check_button, focus_shown, icon, in_background, label, launch_desktop, option_row
 
 
+MAX_DROPPED = 4  # each file opens a window
+
+
+class Page(Adw.NavigationPage):
+    """A page of the window, with room under its header for what an action answers."""
+
+    def __init__(self, title: str, content: Gtk.Widget, header: Adw.HeaderBar) -> None:
+        self.answer = Adw.Banner(use_markup=False, button_label=_("Close"))
+        self.answer.connect("button-clicked", lambda banner: banner.set_revealed(False))
+        view = Adw.ToolbarView(content=content)
+        view.add_top_bar(header)
+        view.add_top_bar(self.answer)
+        super().__init__(title=title, child=view)
+
+    def tell(self, text: str) -> None:
+        self.answer.set_title(text)
+        self.answer.set_revealed(True)
+
+
 class Window(Adw.ApplicationWindow):
     def __init__(self, app) -> None:
         super().__init__(application=app, title="Big Trust Alt")
@@ -27,10 +46,8 @@ class Window(Adw.ApplicationWindow):
         self.set_default_size(720, 720)
         self.set_size_request(360, 420)
 
-        self.toasts = Adw.ToastOverlay()
         self.nav = Adw.NavigationView()
-        self.toasts.set_child(self.nav)
-        self.set_content(self.toasts)
+        self.set_content(self.nav)
         self.nav.add(self._home_page())
 
         drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
@@ -64,7 +81,7 @@ class Window(Adw.ApplicationWindow):
         tag: str | None = None,
         scroll: bool = True,
         header_end: list[Gtk.Widget] | None = None,
-    ) -> Adw.NavigationPage:
+    ) -> Page:
         header = Adw.HeaderBar()
         menu = Gio.Menu()
         section = Gio.Menu()
@@ -80,18 +97,18 @@ class Window(Adw.ApplicationWindow):
         header.pack_end(menu_button)
         for widget in header_end or ():
             header.pack_end(widget)
-        view = Adw.ToolbarView()
-        view.add_top_bar(header)
         if scroll:
             clamp = Adw.Clamp(maximum_size=680, tightening_threshold=480, child=content)
-            scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True, child=clamp)
-            view.set_content(scroller)
-        else:
-            view.set_content(content)
-        return Adw.NavigationPage(title=title, tag=tag, child=view)
+            content = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True, child=clamp)
+        page = Page(title, content, header)
+        if tag:
+            page.set_tag(tag)
+        return page
 
-    def toast(self, text: str) -> None:
-        self.toasts.add_toast(Adw.Toast(title=text, timeout=4, use_markup=False))
+    def tell(self, text: str) -> None:
+        """Say what an action did, on the page it was started from, until it is closed."""
+        self.nav.get_visible_page().tell(text)
+        self.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
 
     # home
     def _home_page(self) -> Adw.NavigationPage:
@@ -135,10 +152,12 @@ class Window(Adw.ApplicationWindow):
         files = value.get_files() if value else []
         paths = [f.get_path() for f in files if f.get_path()]
         if not paths:
-            self.toast(_("Only local files can be analyzed."))
+            self.tell(_("Only local files can be analyzed."))
             return False
         self.analyze(paths[0])
-        for extra in paths[1:4]:
+        if len(paths) > MAX_DROPPED:
+            self.tell(_("Files opened: {n} of {total}.").format(n=MAX_DROPPED, total=len(paths)))
+        for extra in paths[1:MAX_DROPPED]:
             self._analyze_in_new_window(extra)
         return True
 
@@ -182,7 +201,9 @@ class Window(Adw.ApplicationWindow):
                 return
             if analysis is None:
                 analysis = Analysis(FileReport(path=path, name=name, error="unexpected"), Level.UNKNOWN)
-            pages[pages.index(page)] = ResultPage(self, analysis).build()
+            shown = pages[pages.index(page)] = ResultPage(self, analysis).build()
+            if page.answer.get_revealed():
+                shown.tell(page.answer.get_title())
             self.nav.replace(pages)
             report = analysis.report
             if not report.error:
@@ -210,7 +231,7 @@ class Window(Adw.ApplicationWindow):
                 ok = True
             else:
                 ok = launch_desktop(self, option.target)
-            self.toast(_("Opening {name}…").format(name=option.title) if ok else _("Could not open the program."))
+            self.tell(_("Opening {name}…").format(name=option.title) if ok else _("Could not open the program."))
             self.record(option, report, "launched" if ok else "failed")
         elif kind in (OptionKind.OPEN_WEBSITE, OptionKind.OPEN_STEAM):
             uri = option.target if kind == OptionKind.OPEN_WEBSITE else f"steam://store/{option.target}"
@@ -245,7 +266,7 @@ class Window(Adw.ApplicationWindow):
             self._handing_over = False
             launched = result is not None and result.outcome == "launched"
             self.record(option, report, str(result.outcome) if result else "failed")
-            self.toast(started if launched else (result and result.message) or _("Could not run the file."))
+            self.tell(started if launched else (result and result.message) or _("Could not run the file."))
 
         in_background(start, done, "hand-over")
 
@@ -315,7 +336,7 @@ class RunDialog(Adw.AlertDialog):
         self.set_close_response("cancel")
         if self.make_exec:
             self.set_response_enabled("run", False)
-            self.make_exec.connect("toggled", lambda b: self.set_response_enabled("run", b.get_active()))
+            self.make_exec.connect("toggled", _consent)
         self.connect("response", self._on_response)
 
     def _on_response(self, _d, response) -> None:
@@ -328,6 +349,10 @@ class RunDialog(Adw.AlertDialog):
         self.win.hand_over(
             self.option, self.report, lambda: run_original(self.option, self.report, make_executable, in_terminal), _("Started.")
         )
+
+
+def _consent(check: Gtk.CheckButton) -> None:
+    check.get_ancestor(RunDialog).set_response_enabled("run", check.get_active())
 
 
 class SearchPage:
@@ -461,4 +486,4 @@ class HistoryPage:
     def _clear(self, *_args) -> None:
         history.clear()
         self._fill()
-        self.win.toast(_("History cleared"))
+        self.win.announce(_("History cleared"), Gtk.AccessibleAnnouncementPriority.MEDIUM)

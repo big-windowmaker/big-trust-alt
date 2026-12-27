@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import sys
@@ -34,10 +35,16 @@ def record(name: str, sha256: str, file_format: str, app_id: str, action: str, r
     try:
         path = history_path()
         path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW, 0o600)
-        with os.fdopen(fd, "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(item) + "\n")
-        _trim(path)
+        folder = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            # On the folder: _trim() replaces the file, and with it any lock held on it.
+            fcntl.flock(folder, fcntl.LOCK_EX)
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(item) + "\n")
+            _trim(path)
+        finally:
+            os.close(folder)
     except OSError as exc:
         print(f"big-trust-alt: history not written: {exc}", file=sys.stderr)
 

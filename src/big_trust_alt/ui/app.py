@@ -98,7 +98,7 @@ class Application(Adw.Application):
             if gfile.get_path():
                 win.analyze(gfile.get_path())
             else:
-                win.toast(_("Only local files can be analyzed."))
+                win.tell(_("Only local files can be analyzed."))
 
     def _about(self) -> None:
         about = Adw.AboutDialog(

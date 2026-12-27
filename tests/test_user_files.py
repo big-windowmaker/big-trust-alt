@@ -1,5 +1,8 @@
 """Files of the user that the program writes: mimeapps.list, settings and history."""
 
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -92,12 +95,12 @@ def test_restored_types_despite_full_disk(monkeypatch):
 
 
 def test_desktop_file_declares_every_associated_type():
-    desktop = ROOT / "data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop"
+    desktop = ROOT / "data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in"
     line = next(x for x in desktop.read_text().splitlines() if x.startswith("MimeType="))
     assert set(line[9:].strip(";").split(";")) == set(mime.ALL_TYPES)
 
 
-def test_history_keeps_names_not_paths(tmp_path):
+def test_history_keeps_names_only(tmp_path):
     history.record("/home/someone/Downloads/ChromeSetup.exe", "ab" * 32, "exe", "google-chrome", "analyze", "probable")
     items = history.entries()
     assert items[0]["file"] == "ChromeSetup.exe"
@@ -136,3 +139,14 @@ def test_settings_of_wrong_type_are_ignored():
     assert settings.load_settings()["show_aur"] is False and oct(path.stat().st_mode & 0o777) == "0o600"
     path.write_text('{"show_aur": "no", "mime_backup": [], "other": 1}')
     assert settings.load_settings() == settings.DEFAULTS
+
+
+def test_history_trimmed_by_two_processes(tmp_path):
+    """Each writer trims the file: without a lock, one replaces it while the other appends."""
+    history.history_path().parent.mkdir(parents=True)
+    history.history_path().write_text('{"file": "old"}\n' * history.MAX_ENTRIES)
+    code = "from big_trust_alt.core import history\nfor n in range(60): history.record(f'{n}.exe', '', 'exe', '', 'analyze', 'x')"
+    env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+    writers = [subprocess.Popen([sys.executable, "-c", code], env=env) for _ in range(4)]
+    assert [writer.wait(30) for writer in writers] == [0] * 4
+    assert sum(item["file"] != "old" for item in history.entries()) == 240

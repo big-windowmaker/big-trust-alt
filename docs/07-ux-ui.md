@@ -25,6 +25,8 @@
 - **Preferências:** preferir Flatpak, mostrar o AUR, histórico, associação de arquivos.
 - **Sobre.**
 
+**Respostas:** o resultado de uma ação aparece numa faixa abaixo do cabeçalho e fica até ser fechado; nas Preferências, na própria opção.
+
 **Acessibilidade:**
 
 - tudo pelo teclado (Ctrl+O, Ctrl+F, Ctrl+H, Ctrl+vírgula, Ctrl+W);

@@ -116,9 +116,9 @@ class Window(Adw.ApplicationWindow):
             page.set_tag(tag)
         return page
 
-    def tell(self, text: str) -> None:
+    def tell(self, text: str, page: Page | None = None) -> None:
         """Say what an action did, on the page it was started from, until it is closed."""
-        self.nav.get_visible_page().tell(text)
+        (page or self.nav.get_visible_page()).tell(text)
         self.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
 
     # home
@@ -268,12 +268,13 @@ class Window(Adw.ApplicationWindow):
         if self._handing_over:  # a second click while a large file is read
             return
         self._handing_over = True
+        page = self.nav.get_visible_page()
 
         def done(result) -> None:
             self._handing_over = False
             launched = result is not None and result.outcome == "launched"
             self.record(option, report, str(result.outcome) if result else "failed")
-            self.tell(started if launched else (result and result.message) or _("Could not run the file."))
+            self.tell(started if launched else (result and result.message) or _("Could not run the file."), page)
 
         in_background(start, done, "hand-over")
 

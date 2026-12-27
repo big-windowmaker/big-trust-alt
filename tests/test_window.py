@@ -274,7 +274,9 @@ def test_answers_stay_until_closed(win, write, monkeypatch):
         lambda: runner.run_original(),
         "Started.",
     )
+    win.show_history()  # while the file is read again
     until(page.answer.get_revealed)
+    assert not win.nav.get_visible_page().answer.get_revealed()
     assert page.answer.get_title() == "It changed."
     page.answer.emit("button-clicked")
     assert not page.answer.get_revealed()
@@ -296,6 +298,16 @@ def test_association_is_reported_on_the_switch(win):
     dialog.present(win)
     dialog.assoc.set_active(True)
     assert dialog.assoc.get_subtitle() == f"File types associated: {len(mime.ALL_TYPES)}"
+
+
+def test_type_of_new_version_keeps_the_switch(win, monkeypatch):
+    from big_trust_alt.integrations import mime
+    from big_trust_alt.ui.preferences import PreferencesDialog
+
+    assert not PreferencesDialog(win).assoc.get_active()
+    mime.associate()
+    monkeypatch.setattr(mime, "ALL_TYPES", (*mime.ALL_TYPES, "application/x-new"))
+    assert PreferencesDialog(win).assoc.get_active()
 
 
 def test_search_says_nothing_found(win):

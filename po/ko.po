@@ -1,0 +1,2318 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"다운로드한 프로그램을 식별하고 Linux에서 사용하는 가장 좋은 방법을 찾습니다."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "창에서 열 파일"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "파일을 분석하고 결과 출력"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "카탈로그에서 프로그램 검색"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "기계가 읽을 수 있는 출력"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "네트워크로 AUR을 조회하지 않음"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "파일 연결 표시"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"다운로드한 프로그램과 패키지의 기본 앱을 Big Trust Alt로 설정(이전 설정은 저"
+"장됨)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "이전 파일 연결 복원"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "개인 데이터 없이 진단 보고서 출력"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "연결한 파일 형식: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "복원한 파일 형식: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "유형"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "다운로드 출처"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "식별"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "권장"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "조회하지 않음(오프라인 또는 사용 불가): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "“{text}” 검색 결과가 없습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"이름에 표시 방식을 바꾸는 문자가 숨어 있습니다. 실제 확장자는 보이는 것과 다"
+"를 수 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "이름에 보이지 않는 제어 문자가 들어 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "이중 확장자({detail}): 문서로 위장한 프로그램은 아닐까요?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "파일 이름이 매우 깁니다."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "확장자는 문서이지만 내용은 프로그램입니다({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "확장자가 내용과 일치하지 않습니다({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "다른 프로세서용으로 빌드되었습니다({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "디지털 서명이 없습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "디지털 서명이 있지만 여기에서는 검증하지 않았습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "실행할 때 Windows 관리자 권한을 요청합니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+".NET을 사용합니다(Wine에서 실행하려면 Mono 또는 wine-mono가 필요합니다)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "파일이 손상되었거나 잘린 것 같습니다({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "파일이 비어 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "다음 대상을 가리키는 심볼릭 링크를 통해 열었습니다: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "다른 사용자가 이 파일을 변경할 수 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "서드파티 Flatpak 원격 저장소에서 패키지를 추가합니다({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Windows 라이브러리가 들어 있어 Linux에서 작동하지 않을 수 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Windows 프로그램이 들어 있습니다: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "스크립트의 처음 {detail}만 읽었습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "인터넷에서 코드를 다운로드해 실행합니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "관리자 권한을 요청합니다(sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "폴더를 하위 내용까지 삭제합니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "디스크나 파티션에 직접 씁니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "시스템 파일을 변경합니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "모든 사용자가 파일에 쓸 수 있게 만듭니다(chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "숨겨지거나 인코딩된 코드가 들어 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "어떤 항목이 자동으로 시작되도록 설정합니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "내장된 바이너리 데이터가 들어 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "파일이 없습니다(이동하거나 삭제했을 수 있습니다)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "이 파일을 읽을 권한이 없습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "일반 파일이 아닙니다(폴더, 장치 또는 파이프)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "파일을 읽을 수 없습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "분석을 취소했습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"프로그램에서 문제가 발생했습니다. 자세한 내용은 프로그램 메시지(터미널 또는 "
+"저널)에 있습니다."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "일치 확인됨"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "일치 가능성 높음"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "가능한 프로그램이 여러 개"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "프로그램을 식별하지 못함"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "패키지 이름"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "제품 이름"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "파일 이름"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "공급업체"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "다운로드 사이트"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "업데이트 주소"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "분석함: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "완료"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "시작됨"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "실패"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "취소됨"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "거부됨"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "같은 프로그램"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "후속 프로그램"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "기능상 대체 프로그램"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "웹 버전"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "게임 런처"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "호환성 계층"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "이 파일"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "열기"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "설치"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "빌드 후 설치"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "변환 후 설치"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "웹사이트 열기"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Steam에서 열기"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "실행…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windows 라이브러리(DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windows 설치 프로그램({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windows 설치 프로그램"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windows 프로그램"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "스크립트({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS 프로그램"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Windows Installer 패키지(MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Windows 앱 패키지(MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windows 스크립트"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linux 프로그램"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debian/Ubuntu 패키지(.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE 패키지(.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linux 패키지"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java 응용 프로그램(.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpak 참조 파일"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Flatpak 번들"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "자동 압축 해제 설치 프로그램(셸)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "압축 아카이브(tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP 아카이브"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "텍스트 파일"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office/OLE 문서"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "알 수 없는 파일"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac이 설치되어 있지 않습니다."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman이 이 파일에서 여기에 표시된 패키지를 찾지 못합니다."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Pamac 창에서 변경 사항을 검토하십시오…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac이 변경 사항을 적용하지 않았습니다(취소 또는 실패)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac 작업이 끝났지만 패키지가 설치되지 않았습니다."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "이 시스템에는 Flatpak이 설치되어 있지 않습니다."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak 작업이 오류 없이 끝났습니다."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak 작업이 끝났지만 앱이 설치되지 않았습니다."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "설치를 취소했습니다. 부분 다운로드는 Flatpak이 제거합니다."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak에서 오류를 보고했습니다(코드 {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "분석한 후에 파일이 변경되었습니다. 다시 분석하십시오."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "닫으려면 Enter 키를 누르십시오."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "파일에 실행 권한이 없습니다. 먼저 실행을 허용하십시오."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} 도구가 설치되어 있지 않습니다."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "터미널 에뮬레이터를 찾을 수 없습니다."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "{file} 파일을 읽을 수 없어 아무것도 변경하지 않았습니다: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "{file} 파일에 쓸 수 없습니다: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "이 컴퓨터에 설치됨"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "이 컴퓨터에 설치됨(Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "BigLinux 저장소({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam이 설치되어 있지 않습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"커뮤니티 패키지: 빌드 스크립트를 BigLinux에서 검토하지 않았습니다. 빌드하기 "
+"전에 읽어 보십시오."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "오래된 것으로 표시되었습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "관리자가 없습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "공식 웹사이트"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "설치 안내"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"패키지를 Arch 형식으로 변환해 설치합니다. 네이티브 패키지가 있으면 그것을 사"
+"용하는 편이 좋습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer가 설치되어 있지 않습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "Pamac은 이름에 .pkg.tar가 들어 있는 패키지 파일만 설치합니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr "저장소 외부의 패키지 파일이므로 업데이트를 자동으로 받지 않습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Flathub 외부에서 제공됩니다. 지금 설치되는 내용과 이후 모든 업데이트의 내용"
+"은 이 저장소를 관리하는 사람이 결정합니다: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"이 번들은 Flathub를 거치지 않았습니다. 번들이 자체 저장소를 추가할 수 있으"
+"며, 그러면 그 저장소가 업데이트를 결정합니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine은 Windows 프로그램을 실행하지만 보안 샌드박스는 아닙니다. 프로그램이 개"
+"인 파일을 읽고 변경할 수 있습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Wine으로 Windows 파일 실행"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine이 설치되어 있지 않습니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Windows 파일 자체를 실행하려는 경우에만 필요합니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Bottles로 열기"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles는 Windows 프로그램마다 별도의 Wine 프리픽스를 사용합니다."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "이 파일 실행"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Java로 실행"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Java 런타임이 설치되어 있지 않습니다(jre-openjdk 패키지)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"이미 설치되어 있습니다. 메뉴 항목이 없으므로 터미널이나 다른 프로그램에서 사"
+"용하십시오."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "로컬 파일만 분석할 수 있습니다."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"인터넷에서 다운로드한 프로그램을 식별하고 Linux에서 사용하는 가장 좋은 방법"
+"을 보여 줍니다. 선택권은 그대로 두고 네이티브 패키지를 우선합니다."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "아이디어와 데이터 제공"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "함께 작동하는 프로그램"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "특별히 감사드립니다"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "기본 설정"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "일반"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "설치 출처"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "무엇을 선택하든 안전 검사는 동일합니다."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Flatpak 우선"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "시스템 저장소보다 Flathub를 먼저 권장"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "AUR 패키지 표시"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "내 컴퓨터에서 빌드하는 커뮤니티 패키지"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "개인 정보"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "기록 보관"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr "파일 이름, 해시, 선택 내용을 이 컴퓨터에만 저장"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "파일 연결"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"파일 관리자에서 다운로드한 프로그램이나 패키지(.exe, .msi, .deb, .rpm, "
+"AppImage, 스크립트 등)를 열면 Big Trust Alt가 먼저 나타납니다. Big "
+"WindowMaker 세션에서는 이미 기본값입니다. 이전 설정은 저장되며 이 옵션을 끄"
+"면 되돌아옵니다."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "다운로드한 프로그램과 패키지를 Big Trust Alt로 열기"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "저장하지 못함: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "{name} 설치 중"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "시작하는 중…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "메시지 보기"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "취소"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Pamac 창에서 취소하십시오."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "설치"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "취소하는 중…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} 설치됨"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "설치하고 확인했습니다."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "설치 취소됨"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "설치를 완료하지 못함"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "설치했습니다. 프로그램 메뉴에서 찾을 수 있습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "분석할 수 없음"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "결과"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "이 파일에 주의하십시오"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "확인해 볼 사항"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Linux에서 이 프로그램을 사용하는 더 좋은 방법을 찾았습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "이 프로그램을 설치하는 가장 좋은 방법을 찾았습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "어떤 프로그램인지 선택하십시오"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "이 프로그램을 식별하지 못했습니다"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Windows용"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Linux용"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr "이름과 파일 정보로 식별했으며, 출처를 보증하지는 않습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "다음 중 어느 것입니까?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"파일이 여러 프로그램과 일치합니다. 하나를 선택하십시오. 아직 아무것도 설치되"
+"지 않습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "BIGLINUX에 권장"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "설치된 프로그램 열기"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Linux 버전 설치"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "{name} 설치"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "이미 설치되어 있어 다운로드할 것이 없습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"시스템 저장소에서 제공합니다. BigLinux에서 시험했으며 시스템의 나머지 부분과 "
+"함께 업데이트됩니다."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"{source}의 Flatpak: 시스템 패키지와 분리해 설치되며 자체적으로 업데이트됩니"
+"다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "커뮤니티 저장소인 AUR에서 빌드합니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "개발자가 공식 웹사이트에서 Linux 버전을 제공합니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Steam에서 이용할 수 있으며, Steam이 Linux에서 실행합니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "이 파일은 Flatpak 앱을 가리킵니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Arch 패키지는 바로 설치할 수 있습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "다른 방법"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "선택할 수 있는 방법"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "원본 파일"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "출처를 신뢰하는 경우에만 실행하십시오."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "내용 보기"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "결정하기 전에 스크립트를 읽어 보십시오."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "자세한 정보"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "기술 세부 정보"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "유형, 해시, 출처 및 파일 정보"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "복사"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "크기"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "위치"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "심볼릭 링크 대상"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "실행 권한"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "예"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "아니요"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "참고"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "후보"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "“{title}” 명령"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "복사함"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "잘못된 식별 신고"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "다른 파일 분석"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"이 보고서를 클립보드에 복사했습니다. 폴더 이름이나 개인 데이터는 없지만 게시"
+"하기 전에 확인하십시오. 자동으로 전송되는 것은 없습니다."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "닫기"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "이슈 페이지 열기"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "확인해 볼 사항(판정이 아닌 단서):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "파일의 처음 몇 줄을 텍스트로 표시합니다. 아무것도 실행하지 않았습니다."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "내용"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "실험적"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "설치 중에 닫으시겠습니까?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "설치가 중간에 멈출 수 있습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "열어 두기"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "파일 열기…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "대체 프로그램 찾기…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "기록"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "Big Trust Alt 정보"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "주 메뉴"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "다운로드한 프로그램 열기"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"여기에 파일을 놓거나 파일을 선택하십시오. Big Trust Alt가 어떤 파일인지, "
+"Linux에서 어떻게 사용하는 것이 가장 좋은지 알아냅니다. 분석 중에는 아무것도 "
+"실행하지 않습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "파일 선택…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "프로그램의 Linux용 대체 프로그램 찾기"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "다운로드한 파일 선택"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "연 파일: {total}개 중 {n}개."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "분석하는 중…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "분석 중"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "{name} 여는 중…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "프로그램을 열 수 없습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "big-pkg-installer에서 열었습니다."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "“{name}” 프로그램을 설치하시겠습니까?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "파일을 실행할 수 없습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr "프로그램은 사용자 권한으로 실행되므로 파일을 읽고 변경할 수 있습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr ""
+"Wine은 샌드박스가 아닙니다. Linux용 방법이 있으면 그것을 사용하는 편이 좋습니"
+"다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "이 파일에 대한 참고 사항:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "“{name}” 파일을 실행하시겠습니까?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "이 파일 실행 허용(실행 파일로 표시)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "터미널에서 열어 메시지 확인"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "실행"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "시작했습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Windows 프로그램(예: Photoshop)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "대체 프로그램 찾기"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "프로그램 이름을 입력하면 Linux에서 사용할 수 있는 방법이 표시됩니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "이 프로그램은 아직 알려진 Linux용 방법이 없습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "대체 프로그램"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr "목적이 비슷한 다른 프로그램이며, {name}의 Linux 버전이 아닙니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "기록 지우기"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "기록 없음"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"분석한 파일과 선택 내용이 여기에 표시됩니다. 파일 이름만 보관하며 폴더는 보관"
+"하지 않습니다."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "기록을 지웠습니다"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "프로그램 호환성 도우미"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "다운로드한 프로그램을 Linux에서 사용하는 가장 좋은 방법 찾기"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;설치;대체;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"인터넷에서 다운로드한 파일(Windows 설치 프로그램, .deb, .rpm, AppImage)을 열"
+"면 Big Trust Alt가 어떤 파일인지, BigLinux에서 어떻게 사용하는지 알려 줍니"
+"다. 네이티브 패키지, Flatpak, AUR, 공식 Linux 다운로드, 기능상 대체 프로그"
+"램, 그리고 직접 선택하는 경우 Wine이 있습니다."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"분석 중에는 아무것도 실행하지 않습니다. 원본 파일을 실행하려면 항상 사용자의 "
+"확인이 필요합니다."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"네이티브 Linux 버전이 있으므로 Windows 설치 프로그램 대신 사용하십시오."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Linux 버전을 사용하십시오."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Chrome, Edge 등의 기반이 되는 오픈 소스 브라우저로, 공급업체 서비스가 없습니"
+"다."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "Mozilla가 만든 독립 오픈 소스 브라우저로, 자체 엔진을 사용합니다."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Internet Explorer는 지원이 종료되었으며 예전 Windows 버전에 포함되던 구성 요"
+"소입니다."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft는 Internet Explorer를 Edge로 대체했으며, Edge에는 Linux 버전이 있습"
+"니다."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"세로 탭 배치와 작업 공간을 갖춘 Firefox 기반 브라우저로, 지향점이 비슷합니다."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "탭 스택과 사이드 패널을 갖춘 Chromium 기반 브라우저입니다."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr "광고 및 추적기 차단 기능이 내장된 Chromium 기반 브라우저입니다."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook은 브라우저에서도 사용할 수 있습니다."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Microsoft Exchange/365 계정에 연결할 수 있는 전자 메일 및 일정 프로그램 모음"
+"입니다."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Mozilla의 종합 전자 메일, 일정, 연락처 클라이언트입니다."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Skype는 2025년 5월에 Microsoft에서 서비스를 종료했습니다."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr "Microsoft는 2025년에 Skype를 종료하고 사용자를 Teams로 옮겼습니다."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "무료 암호화 메시지와 통화입니다."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft는 Linux용 Teams를 브라우저에서만 제공합니다."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"알림과 트레이 아이콘을 지원하는 Teams 웹 앱의 비공식 데스크톱 래퍼입니다."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr ""
+"WhatsApp에는 Linux 앱이 없으며, WhatsApp Web은 어느 브라우저에서나 작동합니"
+"다."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"알림과 트레이 아이콘을 지원하는 WhatsApp Web용 비공식 데스크톱 앱입니다."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr "Microsoft 원격 측정 없이 오픈 소스 코드로 빌드한 VS Code입니다."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr "Microsoft의 오픈 소스 VS Code 빌드이며, 확장은 Open VSX에서 받습니다."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Linux를 네이티브로 지원하는 Microsoft의 코드 편집기입니다."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++는 Wine에서 실행되지만, 네이티브 대체 프로그램이 시스템과 더 잘 어울"
+"립니다."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Notepad++를 크로스 플랫폼으로 다시 구현한 프로그램입니다."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr "탭, 세션, 구문 강조를 지원하는 KDE의 고급 텍스트 편집기입니다."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "가볍고 빠른 텍스트 편집기 겸 IDE입니다."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git은 Linux 네이티브 도구이며 보통 이미 설치되어 있습니다."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "추가 기능이 있는 GitHub Desktop 커뮤니티 버전입니다."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine은 가상 머신 없이 Linux에서 네이티브로 실행됩니다."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "컨테이너(Podman 및 Docker)용 오픈 소스 그래픽 도구입니다."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python은 BigLinux에 이미 포함되어 있습니다. 추가 패키지는 pacman이나 가상 환"
+"경(python -m venv)을 사용하십시오."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "대신 저장소에서 Linux용 Node.js를 설치하십시오."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"Linux를 네이티브로 지원하는 SSH 및 Telnet 클라이언트이며, 터미널의 ssh 명령"
+"도 사용할 수 있습니다."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "SSH와 SFTP도 지원하는 원격 데스크톱 클라이언트입니다."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "두 개의 창 인터페이스를 갖춘 FTP, FTPS, SFTP 클라이언트입니다."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "KDE 파일 관리자는 sftp:// 주소를 바로 엽니다."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "JetBrains의 크로스 플랫폼 .NET 및 C# IDE입니다."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "CMake를 지원하는 C 및 C++ IDE입니다."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "파일과 폴더를 위한 시각적 비교 및 병합 도구입니다."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "파일이나 폴더를 최대 세 개까지 비교하고 병합합니다."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets는 더 이상 활발하게 유지 보수되지 않습니다."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr ""
+"Steam은 Linux를 네이티브로 지원하며 Proton을 통해 Windows 게임을 실행합니다."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic은 Epic 라이브러리를 위한 네이티브 프런트엔드를 제공합니다."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Epic, GOG, Amazon 게임용 네이티브 런처로, 게임을 Wine/Proton으로 실행합니다."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "여러 Windows 런처의 설치 스크립트를 갖춘 게임 관리자입니다."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "GOG 게임용 간단한 네이티브 클라이언트입니다."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "관리되는 Wine 프리픽스에서 Windows 프로그램과 런처를 실행합니다."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr "설치 프로그램을 Steam 외부 게임으로 추가해 Proton으로 실행하십시오."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Steam에서 게임을 보유하고 있으면 Proton이 바로 실행합니다."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA는 2022년에 Origin을 EA app으로 대체했습니다."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Bethesda.net Launcher는 2022년에 종료되었고, 게임은 Steam으로 옮겨졌습니다."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW는 클라우드 서비스입니다. NVIDIA의 Linux용 방법이나 브라우저를 사"
+"용하십시오."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"모드와 인스턴스 관리를 지원하는 Minecraft: Java Edition용 오픈 소스 런처입니"
+"다."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Roblox의 안티치트가 Wine을 차단합니다."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Roblox Android 클라이언트를 위한 비공식 Linux 런타임입니다."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Wine을 통해 Linux에서 Roblox Studio를 실행합니다."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends는 Linux를 허용하지 않는 Riot Vanguard를 사용합니다. Linux에"
+"서는 플레이할 수 없습니다."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "안티치트가 Linux와 Wine/Proton을 차단합니다."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance는 Steam에 네이티브 Linux 버전이 있습니다."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "컨테이너에서 전체 Android 시스템을 실행합니다(Wayland 필요)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Linux 버전이 있는 상용 Android 에뮬레이터입니다."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "게임패드 버튼을 키보드와 마우스에 매핑합니다."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "다양한 코어를 갖춘 멀티 시스템 에뮬레이터 프런트엔드입니다."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "mupen64plus 기반 Nintendo 64 에뮬레이터입니다."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "yuzu는 2024년에 개발이 중단되었습니다."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "커뮤니티가 유지 보수하는 Switch 에뮬레이터(Ryubing 포크)입니다."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "yuzu의 코드를 이어 가는 커뮤니티 포크입니다."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Citra는 2024년에 개발이 중단되었습니다."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar가 Citra 프로젝트를 이어 갑니다."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "Flash Player는 2020년에 지원이 종료되었으므로 설치해서는 안 됩니다."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"오래된 SWF 콘텐츠 대부분을 안전하게 실행하는 Flash Player 에뮬레이터입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Paint.NET을 본뜬 간단한 이미지 편집기입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr ""
+"브러시와 레이어를 갖춘 그림 및 일러스트 프로그램으로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr ""
+"레이어, 마스크, 필터를 갖춘 래스터 이미지 편집기로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr "Linux에서 네이티브로 실행되는 빠른 이미지 뷰어 겸 일괄 변환기입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "기본 편집 기능이 있는 KDE 이미지 뷰어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "간단한 GNOME 이미지 뷰어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "주석과 업로드를 지원하는 스크린샷 도구입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "KDE의 스크린샷 및 화면 녹화 도구입니다."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "현재의 Adobe Creative Cloud 앱은 Wine에서 실행되지 않습니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"레이어, 마스크, 필터를 갖춘 자유 소프트웨어 래스터 이미지 편집기로, Photoshop"
+"으로 하는 작업에 쓸 수 있습니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"대부분의 작업에서 Illustrator에 견줄 만한 벡터 그래픽 편집기(SVG)로, 자유 소"
+"프트웨어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"레이어, 마스크, 필터를 갖춘 자유 소프트웨어 래스터 이미지 편집기이며, 작업 방"
+"식은 Photoshop과 다릅니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe는 일부 앱(Photoshop, Express)을 브라우저에서 제공합니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"이 프로그램의 예전 Windows용 버전을 Wine 프리픽스에서 실행해 볼 수 있으며, 결"
+"과는 다를 수 있습니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Lightroom과 비슷한 RAW 사진 현상 및 관리 프로그램으로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "RAW 사진 처리 프로그램으로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"커뮤니티 스크립트가 패치된 Wine에서 Affinity를 실행합니다. 공식 지원은 없습니"
+"다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "벡터 그래픽 편집기(SVG)로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr ""
+"Affinity Publisher에 견줄 만한 전자 출판 프로그램으로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma는 Linux의 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr "Figma에 견줄 만한 오픈 소스 디자인 및 프로토타이핑 도구입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva는 Linux의 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr "브라우저에서 실행되는 오픈 소스 디자인 및 프로토타이핑 도구입니다."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr ""
+"모델링, 애니메이션, 렌더링을 위한 3D 프로그램 모음으로, 자유 소프트웨어입니"
+"다."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr ""
+"mpv를 바탕으로 Media Player Classic 인터페이스를 재현한 플레이어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "추가 코덱 없이 거의 모든 오디오 및 비디오 형식을 재생합니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "mpv 기반의 간단한 GTK 비디오 플레이어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "mpv 기반의 KDE 비디오 플레이어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux는 Windows 코덱 팩을 사용하지 않습니다. 코덱은 시스템(FFmpeg/GStreamer)"
+"과 VLC 같은 플레이어에 포함되어 있습니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "키보드로 조작하는 가벼운 비디오 플레이어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music에는 Linux 앱이 없으며, 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes는 Linux용이 없으며, 대체 프로그램은 iPhone 동기화를 지원하지 않습니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music은 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "로컬 음악 모음을 위한 음악 재생기 겸 라이브러리 관리자입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music에는 Linux 앱이 없으며, 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Winamp 2 스킨을 사용할 수 있는 가벼운 오디오 플레이어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr ""
+"foobar2000과 비슷한, 가볍고 사용자 지정이 가능한 오디오 플레이어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "자유 오픈 소스 미디어 서버입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "무료 화면 녹화 및 실시간 방송 프로그램입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr "Blackmagic은 공식 Linux 버전을 배포하며, 지원되는 GPU가 필요합니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "멀티 트랙 비디오 편집기로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "공식 Linux 버전이 있는 전문가용 비디오 편집기입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "크로스 플랫폼 비디오 편집기로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"FL Studio처럼 패턴 기반 시퀀싱을 사용하는 음악 제작 프로그램으로, 자유 소프트"
+"웨어입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "Ableton Live에 가까운, 네이티브 Linux 버전이 있는 상용 DAW입니다."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "전문가용 디지털 오디오 워크스테이션(DAW)입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice는 OpenOffice의 코드를 이어받아 활발히 개발되고 있습니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Microsoft Office와 비슷한 인터페이스와 뛰어난 DOCX/XLSX/PPTX 호환성을 갖춘 오"
+"피스 프로그램 모음입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"최신 Office 버전은 Wine에서 지원되지 않으며, 웹 버전은 브라우저에서 작동합니"
+"다."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Word, Excel, PowerPoint 파일을 열고 저장하는 오피스 프로그램 모음으로, 자유 "
+"소프트웨어입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr ""
+"Microsoft Office와 비슷한 인터페이스를 가진 독점 오피스 프로그램 모음입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Microsoft 계정으로 웹에서 사용하는 Word, Excel, PowerPoint입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr "네이티브 PDF 뷰어로 읽기, 양식 작성, 주석 달기를 할 수 있습니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "PDF, 주석, 양식, 서명을 지원하는 KDE 문서 뷰어입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "PDF 파일용 간단한 GNOME 문서 뷰어입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr "PDF에 내용을 채우고 서명할 수 있는 필기 및 주석 앱입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"텍스트 편집을 지원하는 독점 PDF 편집기이며, 무료판에는 제한이 있습니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "PDF 페이지를 병합, 분할, 회전하고 순서를 바꿉니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw는 간단한 PDF를 열고 편집할 수 있습니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "문서를 스캔하고 OCR로 검색 가능한 PDF를 만듭니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"DRM이 없는 전자책을 관리하고 읽으며, DRM이 걸린 Kindle 책은 열지 않습니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "EPUB 등 DRM 없는 형식을 위한 깔끔한 전자책 리더입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion은 Linux의 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr "페이지, 데이터베이스, 노트를 위한 로컬 우선 작업 공간입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr "문서, 위키, 칸반 보드를 위한 오픈 소스 작업 공간입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr "링크와 플러그인을 지원하며 로컬 파일로 저장하는 Markdown 노트입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote는 Linux의 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"동기화와 암호화를 지원하는 오픈 소스 노트 앱으로, Evernote 파일을 가져올 수 "
+"있습니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trello에는 Linux 앱이 없으며, 브라우저에서 모든 기능이 작동합니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly에는 Linux 앱이 없으므로 웹 편집기나 브라우저 확장을 사용하십시오."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"업계 표준 대본 서식을 지원하는 시나리오 작성 프로그램으로, 자유 소프트웨어입"
+"니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "소설을 구상하고 집필하는 오픈 소스 도구입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "시나리오 작성 프로그램으로, 자유 소프트웨어입니다."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "집중을 방해하지 않는 Markdown 편집기입니다."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"네이티브 Linux 버전이 있는 Scratch 호환 편집기로, 더 빠르고 추가 기능이 있습"
+"니다."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "이 서비스는 Linux의 브라우저에서 작동합니다."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "Ollama를 통해 로컬 AI 모델을 사용하는 데스크톱 채팅 앱입니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+".jar 프로그램에는 저장소에서 OpenJDK를 설치하십시오. Wine에서는 Java가 필요"
+"한 프로그램과 같은 프리픽스에 Java를 설치해야 합니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"저장소에서 OpenJDK를 설치하십시오. Linux의 IDE와 빌드 도구가 바로 사용합니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"최신 .NET은 Linux에서 네이티브로 실행됩니다. Wine에서는 프리픽스마다 설치하십"
+"시오(예: winetricks 사용). 네이티브 앱에는 Windows 설치 프로그램이 필요하지 "
+"않습니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime(WPF/Windows Forms)은 Windows 전용입니다. Wine 안에서 이"
+"를 요구한 프로그램에만 쓸모가 있습니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"프로그램의 Wine 프리픽스에 설치하거나(winetricks에 dotnetdesktop 항목이 있습"
+"니다) Bottles/Lutris에 맡기십시오."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "저장소에서 Linux용 .NET SDK를 설치하십시오."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+".NET Framework는 Windows 전용이며 Linux 프로그램에는 필요하지 않습니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Wine에서는 winetricks로 프리픽스마다 설치하십시오(예: dotnet48). Wine은 많은 "
+"앱을 위한 wine-mono도 함께 제공합니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Visual C++ 런타임은 Windows 라이브러리이며 Linux 프로그램에는 필요하지 않습니"
+"다."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Wine의 Windows 프로그램에 필요하면 해당 프리픽스에 설치하십시오: winetricks "
+"vcrun2022(Steam/Proton은 게임별로 알아서 처리합니다)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"DirectX는 Linux 프로그램에서 사용하지 않습니다. Wine과 Proton이 DirectX를 "
+"Vulkan으로 변환합니다(DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"오래된 게임은 프리픽스에 추가 DLL이 필요할 수 있습니다: winetricks d3dx9 / "
+"d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA는 Windows 게임 런타임이며, Wine 안에서 이를 필요로 하는 게임에만 쓸모가 "
+"있습니다."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "winetricks xna40으로 게임의 프리픽스에 설치하십시오."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2는 일부 Windows 앱이 사용하는 Windows 구성 요소이며, Linux 프로그램에"
+"는 필요하지 않습니다."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Windows 백신 소프트웨어는 Linux에서 실행되지 않으며 Linux를 보호할 수 없습니"
+"다. BigLinux를 최신 상태로 유지하고, 공식 저장소에서 소프트웨어를 설치하며, "
+"파일 검사가 필요하면(예: Windows 사용자와 공유할 파일) ClamAV/ClamTk를 사용하"
+"십시오."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "백신 소프트웨어는 Wine을 통해서는 작동할 수 없습니다."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"필요할 때 파일과 USB 드라이브를 검사하는 ClamAV 검사기의 그래픽 프런트엔드입"
+"니다."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr "KeePass .kdbx 데이터베이스와 호환되는 오프라인 암호 관리자입니다."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPass에는 Linux 데스크톱 앱이 없으므로 브라우저 확장을 사용하십시오."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "클라우드 동기화를 지원하는 오픈 소스 암호 관리자입니다."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr "공급자의 OpenVPN 파일을 시스템 네트워크 설정으로 가져오십시오."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip에는 공식 Linux 명령줄 버전(7z)이 있으며, 그래픽 압축 관리자도 .7z를 처"
+"리합니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr ""
+"WinRAR/7-Zip 방식의 인터페이스를 갖춘 크로스 플랫폼 압축 프로그램입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "zip, 7z, rar(풀기), tar 등을 지원하는 KDE 압축 관리자입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "zip, 7z, tar 등을 위한 GNOME 압축 관리자입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB은 Linux용 명령줄 rar/unrar를 제공하며, 그래픽 압축 프로그램은 이를 사"
+"용해 .rar 파일을 엽니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr "TeamViewer 및 AnyDesk와 비슷한 오픈 소스 원격 지원 도구입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys는 Windows 전용입니다. 그 기능 중 다수(창 맞춤, 런처, 바로 가기 키)"
+"는 Linux 데스크톱에 내장되어 있습니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "PowerToys Run과 비슷한, 키보드로 조작하는 런처입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "PowerToys의 Color Picker와 비슷한 색상 선택기입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "PowerRename과 비슷한 파일 이름 일괄 변경 프로그램입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux에는 정리할 레지스트리가 없습니다. BleachBit은 캐시와 임시 파일을 제거합"
+"니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr "캐시와 임시 파일을 제거해 디스크 공간을 확보합니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr "CPU-Z처럼 CPU, 메인보드, 메모리, GPU의 세부 정보를 보여 줍니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "시스템 정보 및 벤치마크 도구입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "고리형 차트로 보여 주는 KDE 디스크 사용량 분석기입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "GNOME 디스크 사용량 분석기입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr ""
+"KDE Plasma와 GNOME은 디스플레이 설정에 야간 조명 기능이 내장되어 있습니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "시간대에 따라 화면 색온도를 조정합니다(X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Wayland에서도 작동하는 화면 색온도 도구입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "디스크 이미지(ISO)를 USB 드라이브에 씁니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "ISO 이미지를 USB 드라이브에 쓰는 KDE 도구입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "여러 ISO 파일로 부팅하는 USB 드라이브를 만듭니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "KVM/QEMU 기반의 본격적인 가상 머신 관리자입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "가상 머신을 만들고 실행하는 간단한 앱입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "KDE의 파일 관리자(Dolphin) 안에서 Google Drive를 보여 줍니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Google Drive를 비롯한 여러 클라우드를 동기화하고 마운트하는 명령줄 도구입니"
+"다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Linux용 비공식 OneDrive 동기화 클라이언트입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "명령줄에서 OneDrive를 동기화하고 마운트할 수 있습니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "명령줄에서 Proton Drive를 지원합니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "광고 없는 오픈 소스 BitTorrent 클라이언트입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "간단하고 가벼운 BitTorrent 클라이언트입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "KDE BitTorrent 클라이언트입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"BigLinux와 함께 Windows를 사용하려면 가상 머신(GNOME Boxes, virt-manager 또"
+"는 VirtualBox)에 설치하십시오."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Linux에서도 사용할 수 있는 Oracle의 가상 머신 프로그램입니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"NVIDIA의 Windows 드라이버는 Linux에서 작동하지 않습니다. BigLinux 드라이버 관"
+"리자로 NVIDIA 드라이버를 설치하십시오."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Wine을 통해서는 드라이버를 설치할 수 없습니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "하드웨어에 맞는 드라이버를 설치하고 그 드라이버로 전환합니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"AMD 그래픽 드라이버는 이미 Linux 커널과 Mesa에 포함되어 있으므로 따로 설치할 "
+"것이 없습니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Windows 드라이버는 Linux에서 작동하지 않습니다. 대부분의 하드웨어는 커널이 지"
+"원하며, 나머지는 BigLinux 드라이버 관리자나 패키지 관리자를 사용하십시오."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "OpenRazer를 사용해 Razer 장치를 설정합니다."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "여러 제조사의 RGB 조명을 제어합니다."

@@ -1,0 +1,2332 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Identifiera hämtade program och hitta det bästa sättet att använda dem i "
+"Linux."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "filer att öppna i fönstret"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "analysera en fil och skriv ut resultatet"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "sök efter ett program i katalogen"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "maskinläsbar utdata"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "fråga inte AUR över nätverket"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "visa filassociationerna"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"gör Big Trust Alt till standard för hämtade program och paket (tidigare val "
+"sparas)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "återställ de tidigare filassociationerna"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "skriv ut en diagnostikrapport utan personuppgifter"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Associerade filtyper: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Återställda filtyper: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Typ"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Hämtad från"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Identifiering"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Rekommenderas"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Inte tillfrågade (offline eller otillgängliga): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Inget hittades för ”{text}”."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Namnet döljer tecken som ändrar hur det visas. Den verkliga filändelsen "
+"kanske inte är den du ser."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Namnet innehåller osynliga styrtecken."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Dubbel filändelse ({detail}): ett program förklätt till dokument?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Mycket långt filnamn."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "Filändelsen säger dokument, men innehållet är ett program ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Filändelsen stämmer inte med innehållet ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Byggd för en annan processor ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Ingen digital signatur."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Har en digital signatur; den har inte verifierats här."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Begär administratörsrättigheter av Windows när det körs."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+"Använder .NET (Mono eller wine-mono behövs för att köra det under Wine)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Filen verkar vara skadad eller ofullständig ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Filen är tom."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Öppnad via en symbolisk länk till {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Andra användare kan ändra den här filen."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr ""
+"Lägger till paket från ett Flatpak-fjärrförråd från tredje part ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Innehåller Windows-bibliotek: fungerar kanske inte i Linux."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Innehåller Windows-program: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Endast de första {detail} av skriptet lästes."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Hämtar och kör kod från internet."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Begär administratörsrättigheter (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Tar bort mappar rekursivt."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Skriver direkt till diskar eller partitioner."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Ändrar systemfiler."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Gör filer skrivbara för alla (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Innehåller dold eller kodad kod."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Ställer in att något ska starta automatiskt."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Innehåller inbäddade binärdata."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Filen finns inte (den kan ha flyttats eller tagits bort)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Du har inte behörighet att läsa den här filen."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Detta är inte en vanlig fil (mapp, enhet eller rör)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Filen kunde inte läsas."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Analysen avbröts."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Något gick fel i programmet. Detaljerna finns i dess meddelanden (terminal "
+"eller journal)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Bekräftad träff"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Trolig träff"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Mer än ett möjligt program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Programmet kunde inte identifieras"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "paketnamn"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "produktnamn"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "filnamn"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "utgivare"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "hämtningsplats"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "uppdateringsadress"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Analyserad: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "slutförd"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "startad"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "misslyckades"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "avbruten"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "nekad"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Samma program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Efterföljare"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Funktionellt alternativ"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Webbversion"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Spelstartare"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Kompatibilitetslager"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Den här filen"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Öppna"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Installera"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Bygg och installera"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Konvertera och installera"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Öppna webbplatsen"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Öppna i Steam"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Kör…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windows-bibliotek (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windows-installationsprogram ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windows-installationsprogram"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windows-program"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Skript ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS-program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Windows Installer-paket (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Windows-app-paket (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windows-skript"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linux-program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debian/Ubuntu-paket (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE-paket (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linux-paket"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java-program (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpak-referens"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Flatpak-bunt"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Självuppackande installationsprogram (skal)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Komprimerat arkiv (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP-arkiv"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Textfil"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office/OLE-dokument"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Okänd fil"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac är inte installerat."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman hittar inte paketet som visas här i den här filen."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Granska ändringarna i Pamac-fönstret…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac tillämpade inte ändringarna (avbrutet eller misslyckat)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac blev klart, men paketet är inte installerat."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak är inte installerat på det här systemet."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak blev klart utan fel."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak blev klart, men appen är inte installerad."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Installationen avbröts. Flatpak tar bort ofullständiga hämtningar."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak rapporterade ett fel (kod {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Filen ändrades efter att den analyserats. Analysera den igen."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Tryck på Retur för att stänga."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Filen är inte körbar. Tillåt först att den körs."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} är inte installerat."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Ingen terminalemulator hittades."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "{file} kunde inte läsas, så ingenting ändrades: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "{file} kunde inte skrivas: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Installerat på den här datorn"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Installerat på den här datorn (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "BigLinux programförråd ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam är inte installerat."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Gemenskapspaket: dess byggskript granskas inte av BigLinux. Läs det innan du "
+"bygger."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Markerat som inaktuellt."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Utan paketansvarig."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Officiell webbplats"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Installationsanvisningar"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Konverterar paketet till Arch-formatet och installerar det. Föredra ett "
+"nativt paket när det finns ett."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer är inte installerat."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr ""
+"Pamac installerar en paketfil endast när dess namn innehåller .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"En paketfil utanför programförråden: den får inga automatiska uppdateringar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Det kommer inte från Flathub. Den som sköter det här förrådet avgör vad som "
+"installeras nu och vid varje uppdatering: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Den här bunten kom inte via Flathub. Den kan lägga till sitt eget förråd, "
+"som sedan styr uppdateringarna."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine kör Windows-program, men det är inte en säkerhetssandlåda: programmet "
+"kan läsa och ändra dina personliga filer."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Kör Windows-filen med Wine"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine är inte installerat."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Behövs bara om du vill köra själva Windows-filen."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Öppna med Bottles"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles håller varje Windows-program i ett eget Wine-prefix."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Kör den här filen"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Kör med Java"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Ingen Java-körmiljö är installerad (paketet jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Redan installerat. Det har ingen menypost: använd det från terminalen eller "
+"från andra program."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Endast lokala filer kan analyseras."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Identifierar program som hämtats från internet och visar det bästa sättet "
+"att använda dem i Linux: nativa paket först, utan att ta ifrån dig valet."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Bygger på idéer och data från"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Fungerar med"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Särskilt tack"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Inställningar"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Allmänt"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Källor"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Säkerhetskontrollerna är desamma vad du än väljer."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Föredra Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Rekommendera Flathub före systemets programförråd"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Visa AUR-paket"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Gemenskapspaket, byggda på din dator"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Integritet"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Spara en historik"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr "Filnamn, hashsummor och val; sparas endast på den här datorn"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Filassociationer"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"När du öppnar ett hämtat program eller paket (.exe, .msi, .deb, .rpm, "
+"AppImage, skript…) i filhanteraren visas Big Trust Alt först. I Big "
+"WindowMaker-sessionerna är detta redan standard. Dina tidigare val sparas "
+"och kommer tillbaka när du stänger av detta."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Öppna hämtade program och paket med Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Inte sparat: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Installerar {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Startar…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Visa meddelanden"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Avbryt i Pamac-fönstret."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Installation"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Avbryter…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} är installerat"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Installerat och verifierat."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Installationen avbröts"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Installationen slutfördes inte"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Installerat; du hittar det i programmenyn."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Kunde inte analysera"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Resultat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Var försiktig med den här filen"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Värt att kontrollera"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Vi har hittat ett bättre sätt att använda det här programmet i Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Vi har hittat det bästa sättet att installera det här programmet."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Välj vilket program det här är"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Vi kunde inte identifiera det här programmet"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Gjort för Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Gjort för Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr ""
+"Identifierat utifrån namn och filuppgifter; det är ingen garanti för "
+"ursprunget."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Vilket av dessa är det?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr "Filen matchar mer än ett program. Välj ett; inget installeras ännu."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "REKOMMENDERAS FÖR BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Öppna installerat program"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Installera Linux-versionen"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Installera {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Det är redan installerat: inget behöver hämtas."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Kommer från systemets programförråd: testat med BigLinux och uppdateras "
+"tillsammans med resten av systemet."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak från {source}: installeras skilt från systempaketen, med egna "
+"uppdateringar."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Byggt från AUR, gemenskapens förråd."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Utvecklaren erbjuder en Linux-version på den officiella webbplatsen."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Finns på Steam, som kör det i Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Den här filen pekar på en Flatpak-app."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Ett Arch-paket kan installeras direkt."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Andra alternativ"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Alternativ"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Originalfil"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Kör den bara om du litar på var den kommer ifrån."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Visa innehållet"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Läs skriptet innan du bestämmer dig."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Detaljer"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Tekniska detaljer"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Typ, hashsumma, ursprung och filinformation"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Kopiera"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Storlek"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Plats"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Symbolisk länk till"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Körrättighet"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Ja"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Nej"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Anmärkning"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Kandidat"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Kommando för ”{title}”"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Kopierat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Rapportera en felaktig träff"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Analysera en annan fil"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Den här rapporten har kopierats till urklipp. Den innehåller inga mappnamn "
+"eller personuppgifter; kontrollera den innan du publicerar den. Inget "
+"skickas automatiskt."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Stäng"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Öppna sidan för felrapporter"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Värt att kontrollera (ledtrådar, inte en dom):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "De första raderna i filen, visade som text. Inget har körts."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Innehåll"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Experimentell"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Stänga under installationen?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Installationen kan stanna halvvägs."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Håll öppet"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Öppna fil…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Hitta ett alternativ…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Historik"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "Om Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Huvudmeny"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Öppna ett hämtat program"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Släpp en fil här eller välj en. Big Trust Alt tar reda på vad den är och hur "
+"den bäst används i Linux. Inget körs under analysen."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Välj en fil…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Hitta ett Linux-alternativ till ett program"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Välj en hämtad fil"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Öppnade filer: {n} av {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Analyserar…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Analyserar"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Öppnar {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Kunde inte öppna programmet."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Öppnad i big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Installera ”{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Kunde inte köra filen."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr "Program körs med dina rättigheter: de kan läsa och ändra dina filer."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr ""
+"Wine är ingen sandlåda. Föredra Linux-alternativen när det finns sådana."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Anmärkningar om den här filen:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Köra ”{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Tillåt att den här filen körs (markera som körbar)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Öppna i en terminal för att se dess meddelanden"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Kör"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Startat."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Ett Windows-program, t.ex. Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Hitta ett alternativ"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Skriv namnet på ett program för att se Linux-alternativen."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Inget Linux-alternativ är känt för det här programmet ännu."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Alternativa program"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Detta är andra program med liknande syfte, inte Linux-versioner av {name}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Rensa historiken"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Ingen historik"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Analyserade filer och dina val visas här. Endast filnamn sparas, aldrig "
+"mappar."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Historiken har rensats"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Assistent för programkompatibilitet"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "Hitta det bästa sättet att använda ett hämtat program i Linux"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;installera;alternativ;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Öppna en fil som hämtats från internet – ett Windows-installationsprogram, "
+"en .deb, en .rpm, en AppImage – så berättar Big Trust Alt vad den är och hur "
+"du använder den i BigLinux: det nativa paketet, Flatpak, AUR, den officiella "
+"Linux-hämtningen, ett funktionellt alternativ eller, om du väljer det, Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Inget körs under analysen. Att köra originalfilen kräver alltid din "
+"bekräftelse."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Det finns en nativ Linux-version; använd den i stället för Windows-"
+"installationsprogrammet."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Använd Linux-versionen."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Webbläsare med öppen källkod som Chrome, Edge och andra bygger på, utan "
+"leverantörens tjänster."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr ""
+"Fristående webbläsare med öppen källkod från Mozilla, med en egen motor."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr "Internet Explorer har lagts ner och hör till gamla Windows-versioner."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft har ersatt Internet Explorer med Edge, som finns i en Linux-"
+"version."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Firefox-baserad webbläsare med lodräta flikar och arbetsytor, med liknande "
+"inriktning."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "Chromium-baserad webbläsare med flikstaplar och sidopaneler."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Chromium-baserad webbläsare med inbyggd blockering av annonser och spårare."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook finns också i webbläsaren."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Svit för e-post och kalender som kan ansluta till Microsoft Exchange/365-"
+"konton."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Komplett klient för e-post, kalender och kontakter från Mozilla."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Skype lades ner av Microsoft i maj 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr "Microsoft lade ner Skype 2025 och flyttade användarna till Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Gratis, krypterade meddelanden och samtal."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft erbjuder Teams för Linux endast i webbläsaren."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Inofficiell skrivbordsapp som kapslar in Teams webbapp, med aviseringar och "
+"ikon i systemfältet."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr "WhatsApp har ingen Linux-app; WhatsApp Web fungerar i alla webbläsare."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Inofficiell skrivbordsapp för WhatsApp Web, med aviseringar och ikon i "
+"systemfältet."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr "VS Code byggt från den öppna källkoden, utan Microsofts telemetri."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Microsofts bygge av VS Code med öppen källkod; tilläggen kommer från Open "
+"VSX."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Microsofts kodredigerare, som finns i en nativ Linux-version."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ går att köra i Wine, men de nativa alternativen passar bättre in i "
+"systemet."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Plattformsoberoende nyimplementation av Notepad++."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"KDE:s avancerade textredigerare med flikar, sessioner och syntaxfärgning."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Lätt och snabb textredigerare och IDE."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git är ett nativt Linux-verktyg och är oftast redan installerat."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "Gemenskapsversion av GitHub Desktop med extra funktioner."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine körs direkt i Linux, utan virtuell maskin."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Grafiskt verktyg med öppen källkod för behållare (Podman och Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python ingår redan i BigLinux; använd pacman eller en virtuell miljö (python "
+"-m venv) för fler paket."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Installera i stället Node.js för Linux från programförråden."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"SSH- och Telnet-klient, nativ i Linux; kommandot ssh i terminalen fungerar "
+"också."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Klient för fjärrskrivbord som även hanterar SSH och SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "FTP-, FTPS- och SFTP-klient med ett gränssnitt med två rutor."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "KDE:s filhanterare öppnar sftp://-adresser direkt."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "Plattformsoberoende IDE för .NET och C# från JetBrains."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "IDE för C och C++ med stöd för CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Visuellt verktyg för att jämföra och slå samman filer och mappar."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Jämför och slår samman upp till tre filer eller mappar."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets underhålls inte längre aktivt."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "Steam finns för Linux och kör Windows-spel genom Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic ger ett nativt gränssnitt till Epic-biblioteket."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Nativ startare för spel från Epic, GOG och Amazon, som kör dem med Wine/"
+"Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "Spelhanterare med installationsskript för många Windows-startare."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Enkel nativ klient för GOG-spel."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "Kör Windows-program och startare i hanterade Wine-prefix."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr ""
+"Lägg till installationsprogrammet som ett icke-Steam-spel och kör det med "
+"Proton."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Om du äger spelet på Steam kör Proton det direkt."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA ersatte Origin med EA-appen 2022."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr "Bethesda.net Launcher stängdes 2022; spelen flyttades till Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW är en molntjänst; använd NVIDIA:s Linux-alternativ eller "
+"webbläsaren."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Startare med öppen källkod för Minecraft: Java Edition med hantering av "
+"moddar och instanser."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Roblox fuskskydd blockerar Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Inofficiell Linux-körmiljö för Roblox Android-klient."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Kör Roblox Studio i Linux genom Wine."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends använder Riot Vanguard, som inte tillåter Linux. Det går "
+"inte att spela i Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Spelets fuskskydd blockerar Linux och Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance har en nativ Linux-version på Steam."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "Kör ett komplett Android-system i en behållare (kräver Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Kommersiell Android-emulator med en Linux-version."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Kopplar knappar på en handkontroll till tangentbord och mus."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Gränssnitt för emulatorer för flera system, med många emulatorkärnor."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Nintendo 64-emulator baserad på mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "yuzu lades ner 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Switch-emulator som underhålls av gemenskapen (förgreningen Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Gemenskapens förgrening som för yuzus kod vidare."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Citra lades ner 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar för Citra-projektet vidare."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr ""
+"Flash Player nådde slutet av sin livstid 2020 och bör inte installeras."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr "Flash Player-emulator som kör det mesta gamla SWF-innehållet säkert."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Enkel bildredigerare med Paint.NET som förebild."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Fritt program för målning och illustration med penslar och lager."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "Fri redigerare för rastergrafik med lager, masker och filter."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr "Snabb bildvisare och satskonverterare som körs direkt i Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "KDE:s bildvisare med enkel redigering."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Enkel bildvisare från GNOME."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Verktyg för skärmbilder med anteckningar och uppladdning."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "KDE:s verktyg för skärmbilder och skärminspelning."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "Aktuella appar i Adobe Creative Cloud går inte att köra under Wine."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Fri redigerare för rastergrafik med lager, masker och filter, för det "
+"Photoshop används till."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Fri redigerare för vektorgrafik (SVG), jämförbar med Illustrator för de "
+"flesta uppgifter."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Fri redigerare för rastergrafik med lager, masker och filter; annat "
+"arbetsflöde än Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe erbjuder vissa appar (Photoshop, Express) i webbläsaren."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Kan försöka köra gamla versioner för Windows i ett Wine-prefix; resultaten "
+"varierar."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Fritt program för framkallning och hantering av RAW-foton, liknande "
+"Lightroom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Fritt program för bearbetning av RAW-foton."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Gemenskapens skript kör Affinity under en patchad Wine; stöds inte "
+"officiellt."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Fri redigerare för vektorgrafik (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "Fritt DTP-program, jämförbart med Affinity Publisher."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma fungerar i webbläsaren i Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Verktyg med öppen källkod för design och prototyper, jämförbart med Figma."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva fungerar i webbläsaren i Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Verktyg med öppen källkod som körs i webbläsaren, för design och prototyper."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "Fri 3D-svit för modellering, animering och rendering."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "Spelare som återskapar gränssnittet i Media Player Classic ovanpå mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "Spelar upp nästan alla ljud- och videoformat utan extra kodekar."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Enkel GTK-videospelare byggd på mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "KDE:s videospelare byggd på mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux använder inte kodekpaket för Windows: kodekar följer med systemet "
+"(FFmpeg/GStreamer) och spelare som VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Lätt videospelare som styrs med tangentbordet."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music har ingen Linux-app; det fungerar i webbläsaren."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes finns inte för Linux; synkronisering med iPhone stöds inte av "
+"alternativen."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music fungerar i webbläsaren."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Musikspelare och bibliotekshanterare för lokala samlingar."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music har ingen Linux-app; det fungerar i webbläsaren."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Lätt ljudspelare; kan använda skal från Winamp 2."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Lätt, anpassningsbar ljudspelare som liknar foobar2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Fri medieserver med öppen källkod."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Gratis skärminspelning och direktsändning."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic ger ut en officiell Linux-version; den kräver en GPU som stöds."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Fri videoredigerare med flera spår."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Professionell videoredigerare med en officiell Linux-version."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Fri, plattformsoberoende videoredigerare."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Fritt program för musikproduktion med mönsterbaserad sekvensering, som FL "
+"Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "Kommersiell DAW med en nativ Linux-version, liknande Ableton Live."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Professionell digital ljudarbetsstation (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice tog över OpenOffices kod och utvecklas aktivt."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Kontorssvit med ett gränssnitt nära Microsoft Office och god kompatibilitet "
+"med DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Nyare versioner av Office stöds inte av Wine; webbversionen fungerar i "
+"webbläsaren."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Fri kontorssvit som öppnar och sparar Word-, Excel- och PowerPoint-filer."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr "Proprietär kontorssvit med ett gränssnitt som liknar Microsoft Office."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel och PowerPoint på webben med ett Microsoft-konto."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr "Nativa PDF-visare klarar läsning, formulär och anteckningar."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "KDE:s dokumentvisare: PDF, anteckningar, formulär och signaturer."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Enkel dokumentvisare från GNOME för PDF-filer."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"App för handskrift och anteckningar som kan fylla i och signera PDF-filer."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Proprietär PDF-redigerare med textredigering; gratisutgåvan har "
+"begränsningar."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "Slå samman, dela, rotera och ordna om PDF-sidor."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw kan öppna och redigera enkla PDF-filer."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "Skanna dokument och gör dem till sökbara PDF-filer med OCR."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr "Hantera och läs e-böcker utan DRM; öppnar inte Kindle-böcker med DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "Avskalad e-bokläsare för EPUB och andra format utan DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion fungerar i webbläsaren i Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Arbetsyta med sidor, databaser och anteckningar som i första hand sparas "
+"lokalt."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr "Arbetsyta med öppen källkod för dokument, wikier och kanbantavlor."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Markdown-anteckningar som sparas som lokala filer, med länkar och "
+"insticksmoduler."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote fungerar i webbläsaren i Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Anteckningsprogram med öppen källkod, synkronisering och kryptering; "
+"importerar Evernote-filer."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trello har ingen Linux-app; det fungerar fullt ut i webbläsaren."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly har ingen Linux-app; använd webbredigeraren eller "
+"webbläsartillägget."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr "Fritt manusprogram med branschens standardformatering för manus."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Verktyg med öppen källkod för att planera och skriva romaner."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Fritt manusprogram."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Markdown-redigerare utan distraktioner."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Scratch-kompatibel redigerare med en nativ Linux-version, snabbare och med "
+"extrafunktioner."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Den här tjänsten fungerar i webbläsaren i Linux."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "Skrivbordsapp för chatt med lokala AI-modeller genom Ollama."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"Installera OpenJDK från programförråden för .jar-program. Inuti Wine måste "
+"Java installeras i samma prefix som programmet som behöver det."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Installera OpenJDK från programförråden; IDE:er och byggverktyg för Linux "
+"använder det direkt."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Modernt .NET körs direkt i Linux. Inuti Wine installeras det per prefix "
+"(till exempel med winetricks); nativa appar behöver inte Windows-"
+"installationsprogrammet."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime (WPF/Windows Forms) finns bara för Windows. Den är bara "
+"till nytta inuti Wine, för programmet som bad om den."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Installera den i programmets Wine-prefix (winetricks har dotnetdesktop-verb) "
+"eller låt Bottles/Lutris sköta det."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Installera .NET SDK för Linux från programförråden."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+".NET Framework finns bara för Windows och behövs inte av Linux-program."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Inuti Wine installeras det per prefix med winetricks (t.ex. dotnet48); Wine "
+"levereras även med wine-mono för många appar."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Körmiljöerna för Visual C++ är Windows-bibliotek och behövs inte av Linux-"
+"program."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Om ett Windows-program i Wine behöver det, installera det i det prefixet: "
+"winetricks vcrun2022 (Steam/Proton sköter detta för varje spel)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"DirectX används inte av Linux-program. Wine och Proton översätter DirectX "
+"till Vulkan (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Gamla spel kan behöva extra DLL-filer i sitt prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA är en körmiljö för Windows-spel; den är bara till nytta inuti Wine för "
+"spelet som behöver den."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Installera den i spelets prefix med winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 är en Windows-komponent som används av vissa Windows-appar; Linux-"
+"program behöver den inte."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Antivirusprogram för Windows går inte att köra i Linux och kan inte skydda "
+"det. Håll BigLinux uppdaterat, installera programvara från de officiella "
+"programförråden och använd ClamAV/ClamTk om du behöver skanna filer (till "
+"exempel filer som du ska dela med Windows-användare)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Antivirusprogram kan inte fungera genom Wine."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Grafiskt gränssnitt för ClamAV-skannern, för att kontrollera filer och USB-"
+"minnen vid behov."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr ""
+"Lösenordshanterare som fungerar frånkopplat och är kompatibel med "
+"KeePass .kdbx-databaser."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr "LastPass har ingen skrivbordsapp för Linux; använd webbläsartillägget."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Lösenordshanterare med öppen källkod och molnsynkronisering."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr ""
+"Importera leverantörens OpenVPN-filer i systemets nätverksinställningar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip har en officiell kommandoradsversion för Linux (7z); grafiska "
+"arkivhanterare klarar också .7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr ""
+"Plattformsoberoende arkivprogram med ett gränssnitt i stil med WinRAR/7-Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "KDE:s arkivhanterare: zip, 7z, rar (uppackning), tar och mer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "GNOME:s arkivhanterare för zip, 7z, tar och mer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB erbjuder rar/unrar för Linux på kommandoraden; grafiska arkivprogram "
+"använder dem för att öppna .rar-filer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Verktyg med öppen källkod för fjärrsupport, liknande TeamViewer och AnyDesk."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys finns bara för Windows. Många av funktionerna (fästning av "
+"fönster, programstartare, kortkommandon) är inbyggda i Linux-skrivbord."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Programstartare för tangentbordet, liknande PowerToys Run."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Färgväljare, liknande PowerToys Color Picker."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Verktyg för att byta namn på många filer, liknande PowerRename."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux har inget register att rensa; BleachBit tar bort cachar och temporära "
+"filer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr "Frigör diskutrymme genom att ta bort cachar och temporära filer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr "Visar uppgifter om processor, moderkort, minne och GPU, som CPU-Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Verktyg för systeminformation och prestandatester."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "KDE:s verktyg för analys av diskanvändning, med ett ringdiagram."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "GNOME:s verktyg för analys av diskanvändning."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr "KDE Plasma och GNOME har ett inbyggt nattljus i skärminställningarna."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "Justerar skärmens färgtemperatur efter tid på dygnet (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Verktyg för skärmens färgtemperatur som även fungerar under Wayland."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Skriver skivavbilder (ISO) till USB-minnen."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "KDE:s verktyg för att skriva ISO-avbilder till USB-minnen."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Förbereder ett USB-minne som kan starta många ISO-filer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Fullständig hanterare för virtuella maskiner baserad på KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Enkel app för att skapa och köra virtuella maskiner."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "Visar Google Drive i KDE:s filhanterare (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Kommandoradsverktyg för att synkronisera och montera Google Drive och många "
+"andra molntjänster."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Inofficiell synkroniseringsklient för OneDrive i Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Kan synkronisera och montera OneDrive från kommandoraden."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Stöder Proton Drive från kommandoraden."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Reklamfri BitTorrent-klient med öppen källkod."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Enkel och lätt BitTorrent-klient."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "KDE:s BitTorrent-klient."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Om du vill använda Windows vid sidan av BigLinux, installera det i en "
+"virtuell maskin (GNOME Boxes, virt-manager eller VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Oracles program för virtuella maskiner, även tillgängligt för Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"NVIDIA:s drivrutin för Windows fungerar inte i Linux. Installera NVIDIA-"
+"drivrutinen med BigLinux drivrutinshanterare."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Drivrutiner kan inte installeras genom Wine."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "Installerar och byter till rätt drivrutin för din maskinvara."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"AMD:s grafikdrivrutiner ingår redan i Linux-kärnan och Mesa; inget behöver "
+"installeras."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Windows-drivrutiner fungerar inte i Linux. Den mesta maskinvaran stöds av "
+"kärnan; för resten använder du BigLinux drivrutinshanterare eller "
+"pakethanteraren."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Konfigurerar Razer-enheter med hjälp av OpenRazer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Styr RGB-belysning från många märken."

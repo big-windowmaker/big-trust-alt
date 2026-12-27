@@ -1,0 +1,2335 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Slovak\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Rozpozná stiahnuté programy a nájde najlepší spôsob, ako ich používať v "
+"Linuxe."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "súbory na otvorenie v okne"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "analyzovať súbor a vypísať výsledok"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "vyhľadať program v katalógu"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "strojovo čitateľný výstup"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "neposielať dopyty do AUR cez sieť"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "zobraziť priradenia súborov"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"nastaviť Big Trust Alt ako predvolený pre stiahnuté programy a balíky "
+"(predchádzajúce voľby sa uložia)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "obnoviť predchádzajúce priradenia súborov"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "vypísať diagnostickú správu bez osobných údajov"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Priradené typy súborov: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Obnovené typy súborov: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Typ"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Stiahnuté z"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Identifikácia"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Odporúčané"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Neoverené (bez pripojenia alebo nedostupné): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Pre „{text}“ sa nič nenašlo."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Názov skrýva znaky, ktoré menia spôsob jeho zobrazenia. Skutočná prípona "
+"nemusí byť tá, ktorú vidíte."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Názov obsahuje neviditeľné riadiace znaky."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Dvojitá prípona ({detail}): program vydávajúci sa za dokument?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Veľmi dlhý názov súboru."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "Podľa prípony ide o dokument, ale obsahom je program ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Prípona nezodpovedá obsahu ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Zostavené pre iný procesor ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Bez digitálneho podpisu."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Má digitálny podpis; tu nebol overený."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Pri spustení žiada od Windows správcovské oprávnenia."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr "Používa .NET (na spustenie vo Wine treba Mono alebo wine-mono)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Súbor vyzerá poškodený alebo skrátený ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Súbor je prázdny."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Otvorené cez symbolický odkaz na {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Tento súbor môžu meniť iní používatelia."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr ""
+"Pridáva balíky zo vzdialeného repozitára Flatpak tretej strany ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Obsahuje knižnice Windows: v Linuxe nemusí fungovať."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Obsahuje programy pre Windows: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Prečítalo sa len prvých {detail} skriptu."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Sťahuje a spúšťa kód z internetu."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Žiada správcovské oprávnenia (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Rekurzívne maže priečinky."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Zapisuje priamo na disky alebo oddiely."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Mení systémové súbory."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Umožňuje zapisovať do súborov komukoľvek (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Obsahuje skrytý alebo zakódovaný kód."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Nastavuje automatické spúšťanie."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Obsahuje vložené binárne údaje."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Súbor neexistuje (mohol byť presunutý alebo odstránený)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Nemáte oprávnenie čítať tento súbor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Nie je to bežný súbor (priečinok, zariadenie alebo rúra)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Súbor sa nepodarilo prečítať."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Analýza bola zrušená."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"V programe sa niečo pokazilo. Podrobnosti nájdete v jeho hláseniach "
+"(terminál alebo žurnál)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Potvrdená zhoda"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Pravdepodobná zhoda"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Viac možných programov"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Program nerozpoznaný"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "názov balíka"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "názov produktu"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "názov súboru"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "výrobca"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "stránka stiahnutia"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "adresa aktualizácií"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Analyzované: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "dokončené"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "spustené"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "zlyhalo"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "zrušené"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "odmietnuté"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Ten istý program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Nástupca"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Funkčná alternatíva"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Webová verzia"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Spúšťač hier"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Vrstva kompatibility"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Tento súbor"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Otvoriť"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Nainštalovať"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Zostaviť a nainštalovať"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Previesť a nainštalovať"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Otvoriť stránku"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Otvoriť v Steame"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Spustiť…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Knižnica Windows (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Inštalátor pre Windows ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Inštalátor pre Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Program pre Windows"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Skript ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "Program pre DOS"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Balík služby Windows Installer (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Balík aplikácie pre Windows (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Skript pre Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Program pre Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Balík pre Debian/Ubuntu (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Balík pre Fedora/openSUSE (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Balík pre Arch Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Aplikácia Java (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Odkaz Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Samostatný balík Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Samorozbaľovací inštalátor (shell)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Komprimovaný archív (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "Archív ZIP"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Textový súbor"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Dokument Office/OLE"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Neznámy súbor"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac nie je nainštalovaný."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman v tomto súbore nenachádza tu zobrazený balík."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Skontrolujte zmeny v okne Pamac…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac zmeny nevykonal (zrušené alebo zlyhalo)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac skončil, ale balík nie je nainštalovaný."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak nie je v tomto systéme nainštalovaný."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak skončil bez chýb."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak skončil, ale aplikácia nie je nainštalovaná."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Inštalácia bola zrušená. Flatpak odstraňuje čiastočne stiahnuté údaje."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak ohlásil chybu (kód {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Súbor sa po analýze zmenil. Analyzujte ho znova."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Zatvorte stlačením klávesu Enter."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Súbor nie je spustiteľný. Najprv povoľte jeho spúšťanie."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "Nástroj {tool} nie je nainštalovaný."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Nenašiel sa žiadny emulátor terminálu."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "{file} sa nepodarilo prečítať, takže sa nič nezmenilo: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "{file} sa nepodarilo zapísať: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Nainštalované v tomto počítači"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Nainštalované v tomto počítači (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "Repozitáre BigLinux ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam nie je nainštalovaný."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Komunitný balík: jeho skript zostavenia BigLinux nekontroluje. Pred "
+"zostavením si ho prečítajte."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Označené ako zastarané."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Bez správcu."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Oficiálna stránka"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Pokyny na inštaláciu"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Prevedie balík do formátu Arch a nainštaluje ho. Ak existuje natívny balík, "
+"uprednostnite ho."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer nie je nainštalovaný."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "Pamac nainštaluje súbor balíka, len ak má v názve .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr "Súbor balíka mimo repozitárov: nebude sa automaticky aktualizovať."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Pochádza odinakiaľ než z Flathubu. Kto tento repozitár spravuje, rozhoduje o "
+"tom, čo sa nainštaluje teraz aj pri každej aktualizácii: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Tento samostatný balík nepochádza z Flathubu. Môže pridať vlastný repozitár, "
+"ktorý potom bude rozhodovať o aktualizáciách."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine spúšťa programy pre Windows, ale nie je to bezpečnostný sandbox: "
+"program môže čítať a meniť vaše osobné súbory."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Spustiť súbor pre Windows pomocou Wine"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine nie je nainštalovaný."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Potrebné len vtedy, ak chcete spustiť samotný súbor pre Windows."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Otvoriť v Bottles"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles uchováva každý program pre Windows vo vlastnom prefixe Wine."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Spustiť tento súbor"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Spustiť pomocou Javy"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Nie je nainštalované behové prostredie Java (balík jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Už nainštalované. Nemá položku v ponuke: používajte ho z terminálu alebo z "
+"iných programov."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Analyzovať sa dajú len miestne súbory."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Rozpoznáva programy stiahnuté z internetu a ukazuje najlepší spôsob, ako ich "
+"používať v Linuxe: najprv natívne balíky, bez toho, aby vám bral možnosť "
+"voľby."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Vychádza z nápadov a údajov od"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Spolupracuje s"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Osobitné poďakovanie"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Nastavenia"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Všeobecné"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Zdroje"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Bezpečnostné kontroly sú rovnaké, nech si zvolíte čokoľvek."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Uprednostňovať Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Odporúčať Flathub pred systémovými repozitármi"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Zobrazovať balíky z AUR"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Komunitné balíky zostavované vo vašom počítači"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Súkromie"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Uchovávať históriu"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr "Názvy súborov, haše a voľby; ukladajú sa len v tomto počítači"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Priradenia súborov"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Pri otvorení stiahnutého programu alebo balíka (.exe, .msi, .deb, .rpm, "
+"AppImage, skripty…) v správcovi súborov sa najprv zobrazí Big Trust Alt. V "
+"reláciách Big WindowMaker je to už predvolené. Vaše predchádzajúce voľby sa "
+"uložia a vrátia sa, keď túto možnosť vypnete."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Otvárať stiahnuté programy a balíky v Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Neuložené: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Inštalácia: {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Spúšťa sa…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Zobraziť hlásenia"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Zrušte v okne Pamac."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Inštalácia"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Ruší sa…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "Program {name} je nainštalovaný"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Nainštalované a overené."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Inštalácia zrušená"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Inštalácia nedokončená"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Nainštalované; nájdete ho v ponuke aplikácií."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Nepodarilo sa analyzovať"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Výsledok"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "S týmto súborom buďte opatrní"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Čo je dobré overiť"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Našli sme lepší spôsob, ako tento program používať v Linuxe."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Našli sme najlepší spôsob, ako tento program nainštalovať."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Vyberte, o ktorý program ide"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Tento program sa nám nepodarilo rozpoznať"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Vytvorené pre Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Vytvorené pre Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr "Rozpoznané podľa názvu a údajov o súbore; nezaručuje to jeho pôvod."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Ktorý z nich to je?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"Súbor zodpovedá viacerým programom. Vyberte jeden; zatiaľ sa nič neinštaluje."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "ODPORÚČANÉ PRE BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Otvoriť nainštalovaný program"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Nainštalovať verziu pre Linux"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Nainštalovať {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Už je nainštalované: nie je čo sťahovať."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Pochádza zo systémových repozitárov: otestované s BigLinuxom a aktualizuje "
+"sa spolu so zvyškom systému."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak zo zdroja {source}: inštaluje sa oddelene od systémových balíkov a "
+"má vlastné aktualizácie."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Zostavuje sa z AUR, komunitného repozitára."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Vývojár ponúka na oficiálnej stránke verziu pre Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Dostupné v Steame, ktorý ho v Linuxe spustí."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Tento súbor odkazuje na aplikáciu Flatpak."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Balík pre Arch možno nainštalovať priamo."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Ďalšie možnosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Možnosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Pôvodný súbor"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Spúšťajte ho, len ak dôverujete jeho zdroju."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Zobraziť obsah"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Skôr než sa rozhodnete, prečítajte si skript."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Technické podrobnosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Typ, haš, pôvod a informácie o súbore"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Kopírovať"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Veľkosť"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Umiestnenie"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Symbolický odkaz na"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Právo na spúšťanie"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Áno"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Nie"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Poznámka"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Kandidát"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Príkaz pre „{title}“"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Skopírované"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Nahlásiť nesprávnu zhodu"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Analyzovať iný súbor"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Toto hlásenie sa skopírovalo do schránky. Neobsahuje názvy priečinkov ani "
+"osobné údaje; pred zverejnením ho skontrolujte. Nič sa neodosiela "
+"automaticky."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Zavrieť"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Otvoriť stránku s hláseniami"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Čo je dobré overiť (náznaky, nie verdikt):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "Prvé riadky súboru zobrazené ako text. Nič sa nespustilo."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Obsah"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Experimentálne"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Zavrieť počas inštalácie?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Inštalácia sa môže zastaviť v polovici."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Nechať otvorené"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Otvoriť súbor…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Nájsť alternatívu…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "História"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "O aplikácii Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Hlavná ponuka"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Otvorte stiahnutý program"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Pretiahnite sem súbor alebo ho vyberte. Big Trust Alt zistí, o čo ide a ako "
+"to najlepšie používať v Linuxe. Počas analýzy sa nič nespúšťa."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Vybrať súbor…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Nájsť linuxovú alternatívu programu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Vyberte stiahnutý súbor"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Otvorené súbory: {n} z {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Analyzuje sa…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Analýza"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Otvára sa {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Program sa nepodarilo otvoriť."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Otvorené v big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Nainštalovať „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Súbor sa nepodarilo spustiť."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr "Programy bežia s vašimi oprávneniami: môžu čítať a meniť vaše súbory."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr "Wine nie je sandbox. Ak existuje možnosť pre Linux, uprednostnite ju."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Poznámky k tomuto súboru:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Spustiť „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Povoliť spustenie tohto súboru (označiť ako spustiteľný)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Otvoriť v termináli, aby ste videli hlásenia"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Spustiť"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Spustené."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Program pre Windows, napr. Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Nájsť alternatívu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Zadaním názvu programu zobrazíte možnosti pre Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Pre tento program zatiaľ žiadnu možnosť pre Linux nepoznáme."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Alternatívy"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Ide o iné programy s podobným účelom, nie o linuxové verzie programu {name}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Vymazať históriu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Žiadna história"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Tu sa zobrazujú analyzované súbory a vaše voľby. Uchovávajú sa len názvy "
+"súborov, nikdy priečinky."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "História vymazaná"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Pomocník s kompatibilitou programov"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "Nájdite najlepší spôsob, ako v Linuxe používať stiahnutý program"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;inštalovať;alternatíva;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Otvorte súbor stiahnutý z internetu (inštalátor pre Windows, .deb, .rpm, "
+"AppImage) a Big Trust Alt vám povie, čo to je a ako to používať v BigLinuxe: "
+"natívny balík, Flatpak, AUR, oficiálny súbor na stiahnutie pre Linux, "
+"funkčná alternatíva alebo, ak sa tak rozhodnete, Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Počas analýzy sa nič nespúšťa. Spustenie pôvodného súboru vždy vyžaduje vaše "
+"potvrdenie."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Existuje natívna verzia pre Linux; použite ju namiesto inštalátora pre "
+"Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Použite verziu pre Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Prehliadač s otvoreným kódom, na ktorom stoja Chrome, Edge a ďalšie, bez "
+"služieb výrobcu."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "Nezávislý prehliadač od Mozilly s otvoreným kódom a vlastným jadrom."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr "Internet Explorer bol ukončený a bol súčasťou starých verzií Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft nahradil Internet Explorer prehliadačom Edge, ktorý má verziu pre "
+"Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Prehliadač založený na Firefoxe so zvislými kartami a pracovnými priestormi, "
+"v podobnom duchu."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr ""
+"Prehliadač založený na Chromium so zoskupovaním kariet a bočnými panelmi."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Prehliadač založený na Chromium so zabudovaným blokovaním reklám a "
+"sledovacích prvkov."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook je dostupný aj v prehliadači."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Balík pre e-mail a kalendár, ktorý sa dokáže pripojiť k účtom Microsoft "
+"Exchange/365."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Plnohodnotný klient pre e-mail, kalendár a kontakty od Mozilly."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft ukončil Skype v máji 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr "Microsoft v roku 2025 Skype zrušil a používateľov presunul do Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Bezplatné šifrované správy a hovory."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft ponúka Teams pre Linux len v prehliadači."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Neoficiálna desktopová nadstavba webovej aplikácie Teams s upozorneniami a "
+"ikonou v lište."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr ""
+"WhatsApp nemá aplikáciu pre Linux; WhatsApp Web funguje v každom prehliadači."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Neoficiálna desktopová aplikácia pre WhatsApp Web s upozorneniami a ikonou v "
+"lište."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr ""
+"VS Code zostavený z otvoreného zdrojového kódu, bez telemetrie Microsoftu."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Zostavenie VS Code s otvoreným kódom od Microsoftu; rozšírenia pochádzajú z "
+"Open VSX."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Editor kódu od Microsoftu, natívne dostupný pre Linux."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ beží vo Wine, ale natívne alternatívy sa lepšie začleňujú do "
+"systému."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Multiplatformová nová implementácia Notepad++."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"Pokročilý textový editor KDE s kartami, reláciami a zvýrazňovaním syntaxe."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Ľahký a rýchly textový editor a IDE."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git je natívny linuxový nástroj a zvyčajne je už nainštalovaný."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "Komunitná verzia GitHub Desktop s funkciami navyše."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine beží v Linuxe natívne, bez virtuálneho stroja."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Grafický nástroj s otvoreným kódom pre kontajnery (Podman a Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python je už súčasťou BigLinuxu; na ďalšie balíky použite pacman alebo "
+"virtuálne prostredie (python -m venv)."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Namiesto toho nainštalujte linuxový Node.js z repozitárov."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"Klient SSH a Telnet, natívny v Linuxe; funguje aj príkaz ssh v termináli."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Klient vzdialenej plochy, ktorý zvláda aj SSH a SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "Klient FTP, FTPS a SFTP s dvoma panelmi."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "Správca súborov KDE otvára adresy sftp:// priamo."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "Multiplatformové IDE pre .NET a C# od JetBrains."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "IDE pre C a C++ s podporou CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Vizuálny nástroj na porovnávanie a zlučovanie súborov a priečinkov."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Porovnáva a zlučuje až tri súbory alebo priečinky."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets sa už aktívne neudržiava."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "Steam je v Linuxe natívny a hry pre Windows spúšťa cez Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic poskytuje natívne rozhranie pre knižnicu Epic."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Natívny spúšťač hier z Epic, GOG a Amazon, ktoré spúšťa pomocou Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "Správca hier s inštalačnými skriptmi pre mnoho spúšťačov z Windows."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Jednoduchý natívny klient pre hry z GOG."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "Spúšťa programy a spúšťače pre Windows v spravovaných prefixoch Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr "Pridajte inštalátor ako hru mimo Steamu a spustite ho cez Proton."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Ak hru vlastníte na Steame, Proton ju spustí priamo."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA v roku 2022 nahradila Origin aplikáciou EA app."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Bethesda.net Launcher v roku 2022 vypli; jeho hry sa presunuli na Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW je cloudová služba; použite linuxovú možnosť od NVIDIA alebo "
+"prehliadač."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Spúšťač s otvoreným kódom pre Minecraft: Java Edition so správou modov a "
+"inštancií."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Ochrana proti podvádzaniu v Robloxe blokuje Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Neoficiálne linuxové prostredie pre androidového klienta Roblox."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Spúšťa Roblox Studio v Linuxe cez Wine."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends používa Riot Vanguard, ktorý neumožňuje beh v Linuxe. V "
+"Linuxe sa nedá hrať."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Ochrana proti podvádzaniu tejto hry blokuje Linux aj Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance má na Steame natívnu verziu pre Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "Spúšťa celý systém Android v kontajneri (vyžaduje Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Komerčný emulátor Androidu s verziou pre Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Mapuje tlačidlá gamepadu na klávesnicu a myš."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Rozhranie pre emulátory mnohých systémov s veľkým výberom jadier."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Emulátor Nintendo 64 založený na mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "Vývoj yuzu sa skončil v roku 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Emulátor Switch udržiavaný komunitou (fork Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Komunitný fork pokračujúci v kóde yuzu."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Vývoj emulátora Citra sa skončil v roku 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar pokračuje v projekte Citra."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "Podpora Flash Playeru sa skončila v roku 2020; nemal by sa inštalovať."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Emulátor Flash Playeru, ktorý bezpečne spustí väčšinu starého obsahu SWF."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Jednoduchý editor obrázkov podľa vzoru Paint.NET."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Slobodný program na maľovanie a ilustráciu so štetcami a vrstvami."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "Slobodný editor rastrovej grafiky s vrstvami, maskami a filtrami."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr ""
+"Rýchly prehliadač obrázkov a dávkový prevodník, ktorý beží natívne v Linuxe."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "Prehliadač obrázkov KDE so základnými úpravami."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Jednoduchý prehliadač obrázkov GNOME."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Nástroj na snímky obrazovky s anotáciami a nahrávaním na web."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "Nástroj KDE na snímky a nahrávanie obrazovky."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "Súčasné aplikácie Adobe Creative Cloud vo Wine nebežia."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Slobodný editor rastrovej grafiky s vrstvami, maskami a filtrami; na rovnaké "
+"úlohy ako Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Slobodný editor vektorovej grafiky (SVG), vo väčšine úloh porovnateľný s "
+"Illustratorom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Slobodný editor rastrovej grafiky s vrstvami, maskami a filtrami; pracovný "
+"postup sa od Photoshopu líši."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe ponúka niektoré aplikácie (Photoshop, Express) v prehliadači."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Možno skúsiť spustiť staré verzie programu pre Windows v prefixe Wine; "
+"výsledky sa líšia."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Slobodný program na vyvolávanie a katalogizáciu fotografií RAW, podobný "
+"Lightroomu."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Slobodný program na spracovanie fotografií RAW."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Komunitné skripty spúšťajú Affinity v upravenom Wine; bez oficiálnej podpory."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Slobodný editor vektorovej grafiky (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "Slobodný program na sadzbu (DTP), porovnateľný s Affinity Publisher."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma v Linuxe funguje v prehliadači."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Nástroj s otvoreným kódom na dizajn a prototypy, porovnateľný s Figmou."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva v Linuxe funguje v prehliadači."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Nástroj s otvoreným kódom na dizajn a prototypy, ktorý beží v prehliadači."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "Slobodný 3D balík na modelovanie, animáciu a renderovanie."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "Prehrávač, ktorý napodobňuje rozhranie Media Player Classic nad mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "Prehrá takmer každý zvukový aj video formát bez ďalších kodekov."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Jednoduchý prehrávač videa v GTK postavený na mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "Prehrávač videa KDE postavený na mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux nepoužíva balíky kodekov pre Windows: kodeky sú súčasťou systému "
+"(FFmpeg/GStreamer) a prehrávačov ako VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Ľahký prehrávač videa ovládaný klávesnicou."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music nemá aplikáciu pre Linux; funguje v prehliadači."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes nie je pre Linux dostupný; alternatívy nepodporujú synchronizáciu s "
+"iPhonom."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music funguje v prehliadači."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Prehrávač hudby a správca miestnej zbierky."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music nemá aplikáciu pre Linux; funguje v prehliadači."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Ľahký prehrávač zvuku; vie používať vzhľady z Winampu 2."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Ľahký prispôsobiteľný prehrávač zvuku podobný foobar2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Slobodný mediálny server s otvoreným kódom."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Bezplatné nahrávanie obrazovky a živé vysielanie."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic vydáva oficiálnu verziu pre Linux; potrebuje podporovanú grafickú "
+"kartu."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Slobodný viacstopový editor videa."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Profesionálny editor videa s oficiálnou verziou pre Linux."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Slobodný multiplatformový editor videa."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Slobodný program na tvorbu hudby so sekvencovaním pomocou patternov, ako vo "
+"FL Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "Komerčný DAW s natívnou verziou pre Linux, blízky Ableton Live."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Profesionálna digitálna zvuková pracovná stanica (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice pokračuje v kóde OpenOffice a aktívne sa vyvíja."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Kancelársky balík s rozhraním podobným Microsoft Office a dobrou "
+"kompatibilitou s DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Wine novšie verzie Office nepodporuje; webová verzia funguje v prehliadači."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Slobodný kancelársky balík, ktorý otvára a ukladá súbory Word, Excel a "
+"PowerPoint."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr "Proprietárny kancelársky balík s rozhraním podobným Microsoft Office."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel a PowerPoint na webe s účtom Microsoft."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr "Natívne prehliadače PDF zvládajú čítanie, formuláre aj anotácie."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "Prehliadač dokumentov KDE: PDF, anotácie, formuláre a podpisy."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Jednoduchý prehliadač dokumentov GNOME pre súbory PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Aplikácia na rukou písané poznámky a anotácie, ktorá vie vypĺňať a "
+"podpisovať PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Proprietárny editor PDF s úpravou textu; bezplatná verzia má obmedzenia."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "Zlučuje, rozdeľuje, otáča a preusporadúva strany PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw otvorí a upraví jednoduché súbory PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "Skenuje dokumenty a pomocou OCR z nich vytvára prehľadávateľné PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr "Správa a čítanie e-kníh bez DRM; knihy pre Kindle s DRM neotvorí."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "Prehľadná čítačka e-kníh pre EPUB a ďalšie formáty bez DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion v Linuxe funguje v prehliadači."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Pracovný priestor so stránkami, databázami a poznámkami, s údajmi uloženými "
+"predovšetkým miestne."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr ""
+"Pracovný priestor s otvoreným kódom pre dokumenty, wiki a nástenky kanban."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Poznámky v Markdowne ukladané ako miestne súbory, s odkazmi a zásuvnými "
+"modulmi."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote v Linuxe funguje v prehliadači."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Poznámkový program s otvoreným kódom, synchronizáciou a šifrovaním; "
+"importuje súbory z Evernote."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trello nemá aplikáciu pre Linux; plne funguje v prehliadači."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly nemá aplikáciu pre Linux; použite jeho webový editor alebo "
+"rozšírenie prehliadača."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"Slobodný program na písanie scenárov s formátovaním podľa odborového "
+"štandardu."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Nástroj s otvoreným kódom na plánovanie a písanie románov."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Slobodný program na písanie scenárov."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Editor Markdownu bez rozptyľovania."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Editor kompatibilný so Scratchom s natívnou verziou pre Linux, rýchlejší a s "
+"doplnkami navyše."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Táto služba v Linuxe funguje v prehliadači."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "Desktopová aplikácia na chat s miestnymi modelmi AI cez Ollamu."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"Pre programy .jar nainštalujte OpenJDK z repozitárov. Vo Wine musí byť Java "
+"nainštalovaná do rovnakého prefixu ako program, ktorý ju potrebuje."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Nainštalujte OpenJDK z repozitárov; linuxové IDE a nástroje na zostavovanie "
+"ho používajú priamo."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Moderný .NET beží v Linuxe natívne. Vo Wine ho inštalujte pre každý prefix "
+"zvlášť (napríklad pomocou winetricks); natívne aplikácie inštalátor pre "
+"Windows nepotrebujú."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime (WPF/Windows Forms) existuje len pre Windows. Hodí sa "
+"iba vo Wine pre program, ktorý si ho vyžiadal."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Nainštalujte ho do prefixu Wine daného programu (winetricks má príkazy "
+"dotnetdesktop) alebo to nechajte na Bottles/Lutris."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Nainštalujte linuxový .NET SDK z repozitárov."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ".NET Framework je len pre Windows a programy pre Linux ho nepotrebujú."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Vo Wine ho inštalujte pre každý prefix zvlášť pomocou winetricks (napr. "
+"dotnet48); Wine navyše pre mnohé aplikácie dodáva wine-mono."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Behové knižnice Visual C++ patria k Windows a programy pre Linux ich "
+"nepotrebujú."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Ak ich potrebuje program pre Windows vo Wine, nainštalujte ich do jeho "
+"prefixu: winetricks vcrun2022 (Steam/Proton to rieši pre každú hru)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"Programy pre Linux DirectX nepoužívajú. Wine a Proton prekladajú DirectX do "
+"Vulkanu (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Staré hry môžu v prefixe potrebovať ďalšie knižnice DLL: winetricks d3dx9 / "
+"d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA je behové prostredie hier pre Windows; hodí sa len vo Wine pre hru, "
+"ktorá ho potrebuje."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Nainštalujte ho do prefixu hry pomocou winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 je súčasť Windows, ktorú používajú niektoré aplikácie pre Windows; "
+"programy pre Linux ju nepotrebujú."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Antivírusy pre Windows v Linuxe nebežia a nemôžu ho chrániť. Udržiavajte "
+"BigLinux aktualizovaný, inštalujte softvér z oficiálnych repozitárov a ak "
+"potrebujete súbory skontrolovať, použite ClamAV/ClamTk (napríklad pri "
+"súboroch, ktoré budete zdieľať s používateľmi Windows)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Antivírus nemôže cez Wine fungovať."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Grafické rozhranie skenera ClamAV na kontrolu súborov a USB diskov na "
+"požiadanie."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr "Offline správca hesiel kompatibilný s databázami KeePass .kdbx."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPass nemá desktopovú aplikáciu pre Linux; použite jeho rozšírenie "
+"prehliadača."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Správca hesiel s otvoreným kódom a synchronizáciou v cloude."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr ""
+"Súbory OpenVPN od poskytovateľa importujte v nastaveniach siete systému."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip má oficiálnu linuxovú verziu pre príkazový riadok (7z); grafické "
+"archivátory si poradia aj s .7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "Multiplatformový archivátor s rozhraním v štýle WinRAR/7-Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "Správca archívov KDE: zip, 7z, rar (rozbalenie), tar a ďalšie."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "Správca archívov GNOME pre zip, 7z, tar a ďalšie."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB ponúka rar/unrar pre Linux v príkazovom riadku; grafické archivátory "
+"ich používajú na otváranie súborov .rar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Nástroj s otvoreným kódom na vzdialenú podporu, podobný TeamVieweru a "
+"AnyDesku."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys je len pre Windows. Mnohé z jeho funkcií (prichytávanie okien, "
+"spúšťač, skratky) sú súčasťou linuxových prostredí."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Spúšťač ovládaný klávesnicou, podobný PowerToys Run."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Kvapkadlo na farby, podobné nástroju Color Picker z PowerToys."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Hromadné premenovanie súborov, podobné PowerRename."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux nemá register, ktorý by bolo treba čistiť; BleachBit odstraňuje "
+"vyrovnávaciu pamäť a dočasné súbory."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr ""
+"Uvoľňuje miesto na disku odstránením vyrovnávacej pamäte a dočasných súborov."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"Zobrazuje údaje o procesore, základnej doske, pamäti a grafickej karte ako "
+"CPU-Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Nástroj na informácie o systéme a testy výkonu."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "Nástroj KDE na analýzu využitia disku s prstencovým grafom."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "Nástroj GNOME na analýzu využitia disku."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr ""
+"KDE Plasma a GNOME majú nočné svetlo zabudované v nastaveniach obrazovky."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "Upravuje farebnú teplotu obrazovky podľa dennej doby (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Nástroj na farebnú teplotu obrazovky, ktorý funguje aj na Waylande."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Zapisuje obrazy diskov (ISO) na USB disky."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "Nástroj KDE na zápis obrazov ISO na USB disky."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Pripraví USB disk, z ktorého sa dá spúšťať množstvo súborov ISO."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Plnohodnotný správca virtuálnych strojov založený na KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Jednoduchá aplikácia na vytváranie a spúšťanie virtuálnych strojov."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "Zobrazuje Disk Google v správcovi súborov KDE (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Nástroj pre príkazový riadok na synchronizáciu a pripájanie Disku Google a "
+"mnohých ďalších cloudov."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Neoficiálny klient synchronizácie OneDrive pre Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Vie synchronizovať a pripojiť OneDrive z príkazového riadka."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Podporuje Proton Drive z príkazového riadka."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Klient BitTorrent s otvoreným kódom a bez reklám."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Jednoduchý a ľahký klient BitTorrent."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "Klient BitTorrent pre KDE."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Ak chcete používať Windows popri BigLinuxe, nainštalujte ho do virtuálneho "
+"stroja (GNOME Boxes, virt-manager alebo VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr ""
+"Program na virtuálne stroje od spoločnosti Oracle, dostupný aj pre Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"Ovládač NVIDIA pre Windows v Linuxe nefunguje. Nainštalujte ovládač NVIDIA "
+"pomocou Správcu ovládačov BigLinux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Ovládače sa cez Wine nedajú nainštalovať."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "Nainštaluje správny ovládač pre váš hardvér a prepne naň."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"Grafické ovládače AMD sú už súčasťou linuxového jadra aj knižnice Mesa; "
+"netreba nič inštalovať."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Ovládače pre Windows v Linuxe nefungujú. Väčšinu hardvéru podporuje jadro; "
+"na zvyšok použite Správcu ovládačov BigLinux alebo správcu balíkov."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Nastavuje zariadenia Razer pomocou OpenRazer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Ovláda podsvietenie RGB zariadení mnohých značiek."

@@ -1,0 +1,2387 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2);\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Identificați programele descărcate și găsiți cea mai bună cale de a le "
+"folosi pe Linux."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "fișiere de deschis în fereastră"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "analizează un fișier și afișează rezultatul"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "caută un program în catalog"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "ieșire care poate fi citită de programe"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "nu interoghează AUR prin rețea"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "afișează asocierile de fișiere"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"face din Big Trust Alt aplicația implicită pentru programele și pachetele "
+"descărcate (alegerile anterioare sunt salvate)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "restaurează asocierile de fișiere anterioare"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "afișează un raport de diagnostic fără date personale"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Tipuri de fișiere asociate: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Tipuri de fișiere restaurate: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Tip"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Descărcat de pe"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Identificare"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Recomandat"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Neconsultate (fără conexiune sau indisponibile): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Nu s-a găsit nimic pentru „{text}”."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Numele ascunde caractere care schimbă modul în care este afișat. Extensia "
+"reală poate să nu fie cea pe care o vedeți."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Numele conține caractere de control invizibile."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Extensie dublă ({detail}): un program deghizat în document?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Nume de fișier foarte lung."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr ""
+"Extensia indică un document, dar conținutul este un program ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Extensia nu corespunde conținutului ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Creat pentru alt procesor ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Fără semnătură digitală."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Are semnătură digitală; aceasta nu a fost verificată aici."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Cere de la Windows drepturi de administrator când rulează."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+"Folosește .NET (este nevoie de Mono sau wine-mono pentru a-l rula cu Wine)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Fișierul pare deteriorat sau trunchiat ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Fișierul este gol."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Deschis printr-o legătură simbolică spre {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Alți utilizatori pot modifica acest fișier."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "Adaugă pachete dintr-un depozit Flatpak terț ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Conține biblioteci Windows: este posibil să nu funcționeze pe Linux."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Conține programe Windows: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Au fost citiți doar primii {detail} din script."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Descarcă și execută cod de pe internet."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Cere drepturi de administrator (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Șterge dosare în mod recursiv."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Scrie direct pe discuri sau partiții."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Modifică fișiere de sistem."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Permite oricui să scrie în fișiere (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Conține cod ascuns sau codificat."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Configurează ceva să pornească automat."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Conține o încărcătură binară încorporată."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Fișierul nu există (poate a fost mutat sau șters)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Nu aveți permisiunea de a citi acest fișier."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Acesta nu este un fișier obișnuit (dosar, dispozitiv sau pipe)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Fișierul nu a putut fi citit."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Analiză anulată."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Ceva nu a funcționat în program. Detaliile se găsesc în mesajele lui "
+"(terminal sau jurnal)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Potrivire confirmată"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Potrivire probabilă"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Mai multe programe posibile"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Program neidentificat"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "numele pachetului"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "numele produsului"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "numele fișierului"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "producător"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "site de descărcare"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "adresă de actualizare"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Analizat: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "încheiat"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "pornit"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "eșuat"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "anulat"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "refuzat"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Același program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Succesor"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Alternativă funcțională"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Versiune web"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Lansator de jocuri"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Strat de compatibilitate"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Acest fișier"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Deschide"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Instalează"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Compilează și instalează"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Convertește și instalează"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Deschide site-ul web"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Deschide în Steam"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Rulează…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Bibliotecă Windows (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Program de instalare Windows ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Program de instalare Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Program Windows"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Script ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "Program DOS"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Pachet Windows Installer (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Pachet de aplicație Windows (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Script Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Program Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Pachet Debian/Ubuntu (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Pachet Fedora/openSUSE (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Pachet Arch Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Aplicație Java (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Referință Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Pachet Flatpak de sine stătător"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Program de instalare autoextractibil (shell)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Arhivă comprimată (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "Arhivă ZIP"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Fișier text"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Document Office/OLE"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Fișier necunoscut"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac nu este instalat."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman nu găsește în acest fișier pachetul afișat aici."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Revizuiți modificările în fereastra Pamac…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac nu a aplicat modificările (anulat sau eșuat)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac a terminat, dar pachetul nu este instalat."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak nu este instalat pe acest sistem."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak a terminat fără erori."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak a terminat, dar aplicația nu este instalată."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Instalare anulată. Flatpak elimină descărcările parțiale."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak a raportat o eroare (codul {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Fișierul s-a modificat după analiză. Analizați-l din nou."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Apăsați Enter pentru a închide."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Fișierul nu este executabil. Permiteți mai întâi rularea lui."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} nu este instalat."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Nu s-a găsit niciun emulator de terminal."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "{file} nu a putut fi citit, așa că nu s-a modificat nimic: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "{file} nu a putut fi scris: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Instalat pe acest calculator"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Instalat pe acest calculator (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "Depozitele BigLinux ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam nu este instalat."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Pachet al comunității: scriptul lui de compilare nu este verificat de "
+"BigLinux. Citiți-l înainte de a compila."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Marcat ca învechit."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Fără responsabil de întreținere."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Site web oficial"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Instrucțiuni de instalare"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Convertește pachetul în formatul Arch și îl instalează. Preferați un pachet "
+"nativ atunci când există."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer nu este instalat."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr ""
+"Pamac instalează un fișier de pachet numai dacă numele lui conține .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"Un fișier de pachet din afara depozitelor: nu va primi actualizări automat."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Provine din afara Flathub. Cine întreține acest depozit decide ce se "
+"instalează acum și la fiecare actualizare: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Acest pachet de sine stătător nu a venit prin Flathub. Își poate adăuga "
+"propriul depozit, care va decide apoi actualizările."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine rulează programe Windows, dar nu este un mediu izolat de securitate: "
+"programul vă poate citi și modifica fișierele personale."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Rulează fișierul Windows cu Wine"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine nu este instalat."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Necesar numai dacă doriți să rulați chiar fișierul Windows."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Deschide cu Bottles"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles păstrează fiecare program Windows în propriul prefix Wine."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Rulează acest fișier"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Rulează cu Java"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Nu este instalat niciun mediu de execuție Java (pachetul jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Deja instalat. Nu are intrare în meniu: folosiți-l din terminal sau din alte "
+"programe."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Pot fi analizate numai fișiere locale."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Identifică programele descărcate de pe internet și arată cea mai bună cale "
+"de a le folosi pe Linux: mai întâi pachetele native, fără să vă ia "
+"libertatea de a alege."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Bazat pe idei și date de la"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Funcționează cu"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Mulțumiri speciale"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Preferințe"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "General"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Surse"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Verificările de securitate rămân aceleași, orice ați alege."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Preferă Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Recomandă Flathub înaintea depozitelor de sistem"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Afișează pachetele AUR"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Pachete ale comunității, compilate pe calculatorul dumneavoastră"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Confidențialitate"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Păstrează un istoric"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr ""
+"Nume de fișiere, hash-uri și alegeri; păstrate numai pe acest calculator"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Asocieri de fișiere"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"La deschiderea în gestionarul de fișiere a unui program sau pachet descărcat "
+"(.exe, .msi, .deb, .rpm, AppImage, scripturi…), se afișează mai întâi Big "
+"Trust Alt. În sesiunile Big WindowMaker aceasta este deja opțiunea "
+"implicită. Alegerile anterioare sunt salvate și revin când dezactivați "
+"această opțiune."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Deschide programele și pachetele descărcate cu Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Nu s-a salvat: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Se instalează {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Se pornește…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Afișează mesajele"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Anulează"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Anulați în fereastra Pamac."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Instalare"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Se anulează…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} este instalat"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Instalat și verificat."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Instalare anulată"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Instalare neterminată"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Instalat; îl găsiți în meniul de aplicații."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Analiza nu a reușit"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Rezultat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Aveți grijă cu acest fișier"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Merită verificat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Am găsit o cale mai bună de a folosi acest program pe Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Am găsit cea mai bună cale de a instala acest program."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Alegeți ce program este acesta"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Nu am putut identifica acest program"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Creat pentru Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Creat pentru Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr ""
+"Identificat după nume și detaliile fișierului; nu este o garanție a originii."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Care dintre acestea este?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"Fișierul corespunde mai multor programe. Alegeți unul; deocamdată nu se "
+"instalează nimic."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "RECOMANDAT PENTRU BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Deschide programul instalat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Instalează versiunea Linux"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Instalează {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Este deja instalat: nu este nimic de descărcat."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Vine din depozitele de sistem: testat cu BigLinux și actualizat odată cu "
+"restul sistemului."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak de la {source}: instalat separat de pachetele de sistem, cu "
+"actualizări proprii."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Compilat din AUR, depozitul comunității."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Dezvoltatorul oferă o versiune Linux pe site-ul web oficial."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Disponibil pe Steam, care îl rulează pe Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Acest fișier trimite la o aplicație Flatpak."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Un pachet Arch poate fi instalat direct."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Alte opțiuni"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Opțiuni"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Fișierul original"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Rulați-l numai dacă aveți încredere în sursa lui."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Vezi conținutul"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Citiți scriptul înainte de a decide."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Detalii"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Detalii tehnice"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Tip, hash, origine și informații despre fișier"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Copiază"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Dimensiune"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Locație"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Legătură simbolică spre"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Permisiune de execuție"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Da"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Nu"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Notă"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Candidat"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Comandă pentru „{title}”"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Copiat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Raportează o identificare greșită"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Analizează alt fișier"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Acest raport a fost copiat în clipboard. Nu conține nume de dosare sau date "
+"personale; verificați-l înainte de publicare. Nimic nu este trimis automat."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Închide"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Deschide pagina de probleme"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Merită verificat (indicii, nu un verdict):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "Primele rânduri ale fișierului, afișate ca text. Nu s-a rulat nimic."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Conținut"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Experimental"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Închideți în timpul instalării?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Instalarea se poate opri la jumătate."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Păstrează deschisă"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Deschide un fișier…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Caută o alternativă…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Istoric"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "Despre Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Meniu principal"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Deschideți un program descărcat"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Trageți un fișier aici sau alegeți unul. Big Trust Alt află ce este și care "
+"e cea mai bună cale de a-l folosi pe Linux. Nimic nu este rulat în timpul "
+"analizei."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Alege un fișier…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Caută o alternativă Linux pentru un program"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Alegeți un fișier descărcat"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Fișiere deschise: {n} din {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Se analizează…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Se analizează"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Se deschide {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Programul nu a putut fi deschis."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Deschis în big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Instalați „{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Fișierul nu a putut fi rulat."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"Programele rulează cu permisiunile dumneavoastră: vă pot citi și modifica "
+"fișierele."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr ""
+"Wine nu este un mediu izolat. Preferați opțiunile pentru Linux atunci când "
+"există."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Note despre acest fișier:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Rulați „{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Permite rularea acestui fișier (marchează-l ca executabil)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Deschide într-un terminal pentru a-i vedea mesajele"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Rulează"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Pornit."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Un program Windows, de exemplu Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Caută o alternativă"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Scrieți numele unui program pentru a vedea opțiunile lui pe Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Încă nu se cunoaște nicio opțiune Linux pentru acest program."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Alternative"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Acestea sunt programe diferite, cu un scop asemănător, nu versiuni Linux ale "
+"{name}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Șterge istoricul"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Fără istoric"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Aici apar fișierele analizate și alegerile dumneavoastră. Se păstrează numai "
+"numele fișierelor, niciodată dosarele."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Istoric șters"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Asistent pentru compatibilitatea programelor"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "Găsiți cea mai bună cale de a folosi pe Linux un program descărcat"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;instalare;alternativă;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Deschideți un fișier descărcat de pe internet (un program de instalare "
+"Windows, un .deb, un .rpm, un AppImage), iar Big Trust Alt vă spune ce este "
+"și cum să-l folosiți pe BigLinux: pachetul nativ, Flatpak, AUR, descărcarea "
+"oficială pentru Linux, o alternativă funcțională sau, dacă alegeți, Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Nimic nu este executat în timpul analizei. Rularea fișierului original "
+"necesită întotdeauna confirmarea dumneavoastră."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Există o versiune Linux nativă; folosiți-o în locul programului de instalare "
+"Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Folosiți versiunea Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Navigator cu sursă deschisă pe care se bazează Chrome, Edge și altele, fără "
+"serviciile producătorului."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr ""
+"Navigator independent cu sursă deschisă de la Mozilla, cu motor propriu."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Internet Explorer a fost retras și făcea parte din versiuni vechi de Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft a înlocuit Internet Explorer cu Edge, care are o versiune pentru "
+"Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Navigator bazat pe Firefox, cu file verticale și spații de lucru, asemănător "
+"ca spirit."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "Navigator bazat pe Chromium, cu file stivuite și panouri laterale."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Navigator bazat pe Chromium, cu blocare integrată a reclamelor și a "
+"elementelor de urmărire."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook este disponibil și în navigator."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Suită de e-mail și calendar care se poate conecta la conturi Microsoft "
+"Exchange/365."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Client complet de e-mail, calendar și contacte de la Mozilla."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft a închis Skype în mai 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr "Microsoft a retras Skype în 2025 și i-a mutat pe utilizatori în Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Mesagerie și apeluri gratuite și criptate."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft oferă Teams pentru Linux numai în navigator."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Aplicație desktop neoficială pentru versiunea web Teams, cu notificări și "
+"pictogramă în zona de notificare."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr ""
+"WhatsApp nu are aplicație pentru Linux; WhatsApp Web funcționează în orice "
+"navigator."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Aplicație desktop neoficială pentru WhatsApp Web, cu notificări și "
+"pictogramă în zona de notificare."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr ""
+"VS Code compilat din codul cu sursă deschisă, fără telemetria Microsoft."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Compilarea cu sursă deschisă a VS Code făcută de Microsoft; extensiile vin "
+"din Open VSX."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Editorul de cod de la Microsoft, disponibil nativ pentru Linux."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ rulează în Wine, dar alternativele native se integrează mai bine "
+"cu sistemul."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Reimplementare multiplatformă a Notepad++."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"Editorul de text avansat din KDE, cu file, sesiuni și evidențierea sintaxei."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Editor de text și IDE ușor și rapid."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git este un instrument nativ Linux și de obicei este deja instalat."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "Versiune comunitară a GitHub Desktop, cu funcții suplimentare."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine rulează nativ pe Linux, fără mașină virtuală."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr ""
+"Instrument grafic cu sursă deschisă pentru containere (Podman și Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python face deja parte din BigLinux; folosiți pacman sau un mediu virtual "
+"(python -m venv) pentru pachete suplimentare."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Instalați în schimb Node.js pentru Linux din depozite."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"Client SSH și Telnet, nativ pe Linux; funcționează și comanda ssh din "
+"terminal."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Client de desktop la distanță care gestionează și SSH și SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "Client FTP, FTPS și SFTP cu interfață în două panouri."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "Gestionarul de fișiere din KDE deschide direct adresele sftp://."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "IDE multiplatformă de la JetBrains pentru .NET și C#."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "IDE pentru C și C++ cu suport CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Instrument vizual de comparare și îmbinare a fișierelor și dosarelor."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Compară și îmbină până la trei fișiere sau dosare."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets nu mai este întreținut activ."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "Steam este nativ pe Linux și rulează jocurile Windows prin Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic oferă o interfață nativă pentru biblioteca Epic."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Lansator nativ pentru jocurile Epic, GOG și Amazon, pe care le rulează cu "
+"Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr ""
+"Gestionar de jocuri cu scripturi de instalare pentru multe lansatoare "
+"Windows."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Client nativ simplu pentru jocurile GOG."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "Rulează programe și lansatoare Windows în prefixe Wine gestionate."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr ""
+"Adăugați programul de instalare ca joc din afara Steam și rulați-l cu Proton."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Dacă aveți jocul pe Steam, Proton îl rulează direct."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA a înlocuit Origin cu EA app în 2022."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Bethesda.net Launcher a fost închis în 2022; jocurile lui s-au mutat pe "
+"Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW este un serviciu în cloud; folosiți opțiunea NVIDIA pentru Linux "
+"sau navigatorul."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Lansator cu sursă deschisă pentru Minecraft: Java Edition, cu gestionare de "
+"mod-uri și instanțe."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Sistemul anti-trișare al Roblox blochează Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr ""
+"Mediu de execuție neoficial pe Linux pentru clientul Roblox de Android."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Rulează Roblox Studio pe Linux prin Wine."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends folosește Riot Vanguard, care nu permite Linux. Nu poate "
+"fi jucat pe Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Sistemul lui anti-trișare blochează Linux și Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance are o versiune Linux nativă pe Steam."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr ""
+"Rulează un sistem Android complet într-un container (necesită Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Emulator Android comercial cu versiune pentru Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Asociază butoanele gamepadului cu tastatura și mausul."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr ""
+"Interfață de emulare pentru mai multe sisteme, cu multe nuclee de emulare."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Emulator Nintendo 64 bazat pe mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "yuzu a fost abandonat în 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Emulator Switch întreținut de comunitate (fork-ul Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Fork al comunității care continuă dezvoltarea codului yuzu."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Citra a fost abandonat în 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar continuă proiectul Citra."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr ""
+"Flash Player a ajuns la sfârșitul duratei de viață în 2020 și nu trebuie "
+"instalat."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Emulator de Flash Player care rulează în siguranță cea mai mare parte a "
+"conținutului SWF vechi."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Editor de imagini simplu, inspirat din Paint.NET."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Program liber de pictură și ilustrație, cu pensule și straturi."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "Editor liber de imagini raster, cu straturi, măști și filtre."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr ""
+"Vizualizator de imagini rapid, cu conversie în serie, care rulează nativ pe "
+"Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "Vizualizatorul de imagini din KDE, cu editare de bază."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Vizualizator de imagini simplu din GNOME."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Instrument de capturi de ecran, cu adnotare și încărcare."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "Instrumentul KDE pentru capturi și înregistrare de ecran."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "Aplicațiile actuale Adobe Creative Cloud nu rulează în Wine."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Editor liber de imagini raster, cu straturi, măști și filtre, pentru ceea ce "
+"face Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Editor liber de grafică vectorială (SVG), comparabil cu Illustrator pentru "
+"majoritatea sarcinilor."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Editor liber de imagini raster, cu straturi, măști și filtre; flux de lucru "
+"diferit de cel din Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe oferă unele aplicații (Photoshop, Express) în navigator."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Poate încerca să ruleze versiuni vechi pentru Windows într-un prefix Wine; "
+"rezultatele variază."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Program liber pentru developarea și organizarea fotografiilor RAW, "
+"asemănător cu Lightroom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Program liber de prelucrare a fotografiilor RAW."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Scripturi ale comunității rulează Affinity într-un Wine modificat; fără "
+"suport oficial."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Editor liber de grafică vectorială (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "Program liber de tehnoredactare, comparabil cu Affinity Publisher."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma funcționează în navigator pe Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Instrument cu sursă deschisă de design și prototipare, comparabil cu Figma."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva funcționează în navigator pe Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Instrument cu sursă deschisă de design și prototipare care rulează în "
+"navigator."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "Suită 3D liberă pentru modelare, animație și randare."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "Player bazat pe mpv care reproduce interfața Media Player Classic."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "Redă aproape orice format audio sau video fără codecuri suplimentare."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Player video GTK simplu, bazat pe mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "Player video KDE bazat pe mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux nu folosește pachete de codecuri Windows: codecurile vin odată cu "
+"sistemul (FFmpeg/GStreamer) și cu playere precum VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Player video ușor, controlat de la tastatură."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music nu are aplicație pentru Linux; funcționează în navigator."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes nu este disponibil pentru Linux; alternativele nu permit "
+"sincronizarea iPhone."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music funcționează în navigator."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr ""
+"Player de muzică și organizator de bibliotecă pentru colecțiile locale."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music nu are aplicație pentru Linux; funcționează în navigator."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Player audio ușor; poate folosi temele Winamp 2."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Player audio ușor și personalizabil, asemănător cu foobar2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Server multimedia liber și cu sursă deschisă."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Înregistrare de ecran și transmisie în direct gratuite."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic publică o versiune Linux oficială; necesită o placă grafică "
+"compatibilă."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Editor video liber cu mai multe piste."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Editor video profesional cu versiune Linux oficială."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Editor video liber și multiplatformă."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Program liber de producție muzicală, cu secvențiere pe tipare, în stilul FL "
+"Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "DAW comercial cu versiune Linux nativă, apropiat de Ableton Live."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Stație de lucru audio digitală (DAW) profesională."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice a preluat codul OpenOffice și este dezvoltat activ."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Suită de birou cu o interfață apropiată de Microsoft Office și "
+"compatibilitate bună cu DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Wine nu este compatibil cu versiunile recente de Office; versiunea web "
+"funcționează în navigator."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Suită de birou liberă care deschide și salvează fișiere Word, Excel și "
+"PowerPoint."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr ""
+"Suită de birou proprietară, cu o interfață asemănătoare cu Microsoft Office."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel și PowerPoint pe web, cu un cont Microsoft."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr ""
+"Vizualizatoarele PDF native acoperă citirea, formularele și adnotările."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr ""
+"Vizualizatorul de documente din KDE: PDF, adnotări, formulare și semnături."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Vizualizator simplu de documente din GNOME pentru fișiere PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Aplicație de scriere de mână și adnotare care poate completa și semna PDF-"
+"uri."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Editor PDF proprietar cu editare de text; ediția gratuită are limitări."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "Îmbină, împarte, rotește și reordonează pagini PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw poate deschide și edita PDF-uri simple."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr ""
+"Scanează documente și le transformă în PDF-uri în care se poate căuta, cu "
+"OCR."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"Gestionează și citește cărți electronice fără DRM; nu deschide cărțile "
+"Kindle cu DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr ""
+"Cititor simplu de cărți electronice pentru EPUB și alte formate fără DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion funcționează în navigator pe Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Spațiu de lucru pentru pagini, baze de date și note, păstrate în primul rând "
+"local."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr ""
+"Spațiu de lucru cu sursă deschisă pentru documente, wiki-uri și panouri "
+"kanban."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr "Note în Markdown păstrate ca fișiere locale, cu legături și module."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote funcționează în navigator pe Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Aplicație de note cu sursă deschisă, cu sincronizare și criptare; importă "
+"fișiere Evernote."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr ""
+"Trello nu are aplicație pentru Linux; funcționează pe deplin în navigator."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly nu are aplicație pentru Linux; folosiți editorul web sau extensia "
+"de navigator."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"Program liber de scenaristică, cu formatarea de scenariu standard în domeniu."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr ""
+"Instrument cu sursă deschisă pentru planificarea și scrierea de romane."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Program liber de scenaristică."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Editor Markdown fără distrageri."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Editor compatibil cu Scratch, cu versiune Linux nativă, mai rapid și cu "
+"funcții suplimentare."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Acest serviciu funcționează în navigator pe Linux."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "Aplicație desktop de conversație cu modele de IA locale prin Ollama."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"Instalați OpenJDK din depozite pentru programele .jar. În Wine, Java trebuie "
+"instalat în același prefix ca programul care are nevoie de el."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Instalați OpenJDK din depozite; IDE-urile și instrumentele de compilare din "
+"Linux îl folosesc direct."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Versiunile moderne de .NET rulează nativ pe Linux. În Wine, instalați-l "
+"pentru fiecare prefix (de exemplu cu winetricks); aplicațiile native nu au "
+"nevoie de programul de instalare Windows."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime (WPF/Windows Forms) există numai pentru Windows. Este "
+"util doar în Wine, pentru programul care l-a cerut."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Instalați-l în prefixul Wine al programului (winetricks are opțiunile "
+"dotnetdesktop) sau lăsați Bottles/Lutris să se ocupe."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Instalați .NET SDK pentru Linux din depozite."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+".NET Framework există numai pentru Windows și nu este necesar programelor "
+"Linux."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"În Wine, instalați-l pentru fiecare prefix cu winetricks (de ex. dotnet48); "
+"Wine include și wine-mono pentru multe aplicații."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Mediile de execuție Visual C++ sunt biblioteci Windows și nu sunt necesare "
+"programelor Linux."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Dacă un program Windows din Wine are nevoie de el, instalați-l în acel "
+"prefix: winetricks vcrun2022 (Steam/Proton se ocupă de asta pentru fiecare "
+"joc)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"DirectX nu este folosit de programele Linux. Wine și Proton traduc DirectX "
+"în Vulkan (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Jocurile vechi pot avea nevoie de DLL-uri suplimentare în prefixul lor: "
+"winetricks d3dx9 / d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA este un mediu de execuție pentru jocuri Windows; este util doar în Wine, "
+"pentru jocul care are nevoie de el."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Instalați-l în prefixul jocului cu winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 este o componentă Windows folosită de unele aplicații Windows; "
+"programele Linux nu au nevoie de ea."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Antivirusurile pentru Windows nu rulează pe Linux și nu îl pot proteja. "
+"Țineți BigLinux actualizat, instalați programe din depozitele oficiale și "
+"folosiți ClamAV/ClamTk dacă trebuie să scanați fișiere (de exemplu, fișiere "
+"pe care le veți partaja cu utilizatori de Windows)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Programele antivirus nu pot funcționa prin Wine."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Interfață grafică pentru scanerul ClamAV, pentru a verifica la cerere "
+"fișiere și unități USB."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr ""
+"Gestionar de parole fără conexiune, compatibil cu bazele de date .kdbx "
+"KeePass."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPass nu are aplicație desktop pentru Linux; folosiți extensia lui de "
+"navigator."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Gestionar de parole cu sursă deschisă, cu sincronizare în cloud."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr ""
+"Importați fișierele OpenVPN ale furnizorului în configurările de rețea ale "
+"sistemului."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip are o versiune Linux oficială în linie de comandă (7z); gestionarele "
+"grafice deschid și ele .7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "Arhivator multiplatformă cu o interfață în stil WinRAR/7-Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "Gestionarul de arhive KDE: zip, 7z, rar (extragere), tar și altele."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "Gestionarul de arhive GNOME pentru zip, 7z, tar și altele."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB oferă rar/unrar pentru Linux în linie de comandă; arhivatoarele "
+"grafice le folosesc pentru a deschide fișiere .rar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Instrument de asistență la distanță cu sursă deschisă, asemănător cu "
+"TeamViewer și AnyDesk."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys există numai pentru Windows. Multe dintre funcțiile lui (alinierea "
+"ferestrelor, lansator, scurtături) sunt integrate în mediile desktop Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Lansator de la tastatură, asemănător cu PowerToys Run."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Selector de culori, asemănător cu Color Picker din PowerToys."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr ""
+"Instrument de redenumire în serie a fișierelor, asemănător cu PowerRename."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux nu are un registru de curățat; BleachBit elimină memoriile cache și "
+"fișierele temporare."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr ""
+"Eliberează spațiu pe disc eliminând memoriile cache și fișierele temporare."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"Afișează detalii despre procesor, placa de bază, memorie și placa grafică, "
+"ca CPU-Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Instrument de informații despre sistem și de testare a performanței."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "Analizorul KDE de utilizare a discului, cu grafic în inele."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "Analizorul GNOME de utilizare a discului."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr ""
+"KDE Plasma și GNOME includ o lumină de noapte în configurările ecranului."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr ""
+"Ajustează temperatura de culoare a ecranului în funcție de ora din zi (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr ""
+"Instrument pentru temperatura de culoare a ecranului care funcționează și pe "
+"Wayland."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Scrie imagini de disc (ISO) pe unități USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "Instrumentul KDE pentru scrierea imaginilor ISO pe unități USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Pregătește o unitate USB de pe care pornesc mai multe fișiere ISO."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Gestionar complet de mașini virtuale bazat pe KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Aplicație simplă pentru crearea și rularea mașinilor virtuale."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "Afișează Google Drive în gestionarul de fișiere KDE (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Instrument în linie de comandă pentru sincronizarea și montarea Google Drive "
+"și a multor altor servicii cloud."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Client neoficial de sincronizare OneDrive pentru Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Poate sincroniza și monta OneDrive din linia de comandă."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Oferă acces la Proton Drive din linia de comandă."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Client BitTorrent cu sursă deschisă, fără reclame."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Client BitTorrent simplu și ușor."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "Client BitTorrent KDE."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Pentru a folosi Windows alături de BigLinux, instalați-l într-o mașină "
+"virtuală (GNOME Boxes, virt-manager sau VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Programul de mașini virtuale de la Oracle, disponibil și pentru Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"Driverul NVIDIA pentru Windows nu funcționează pe Linux. Instalați driverul "
+"NVIDIA cu gestionarul de drivere BigLinux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Driverele nu pot fi instalate prin Wine."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr ""
+"Instalează și activează driverul potrivit pentru hardware-ul dumneavoastră."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"Driverele grafice AMD fac deja parte din nucleul Linux și din Mesa; nu "
+"trebuie instalat nimic."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Driverele Windows nu funcționează pe Linux. Cea mai mare parte a hardware-"
+"ului este recunoscută de nucleu; pentru rest, folosiți gestionarul de "
+"drivere BigLinux sau gestionarul de pachete."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Configurează dispozitive Razer folosind OpenRazer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Controlează iluminarea RGB a multor mărci."

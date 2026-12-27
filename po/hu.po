@@ -1,0 +1,2370 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Letöltött programok azonosítása és a legjobb linuxos használati mód "
+"megkeresése."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "az ablakban megnyitandó fájlok"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "fájl elemzése és az eredmény kiírása"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "program keresése a katalógusban"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "géppel olvasható kimenet"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "ne kérdezze le az AUR-t a hálózaton keresztül"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "fájltársítások megjelenítése"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"a Big Trust Alt legyen a letöltött programok és csomagok alapértelmezett "
+"alkalmazása (a korábbi választások mentésre kerülnek)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "korábbi fájltársítások visszaállítása"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "személyes adatok nélküli diagnosztikai jelentés kiírása"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Társított fájltípusok: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Visszaállított fájltípusok: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Típus"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Letöltés forrása"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Azonosítás"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Ajánlott"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Nem lett lekérdezve (nincs kapcsolat vagy nem elérhető): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Nincs találat erre: „{text}”."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"A név olyan karaktereket rejt, amelyek megváltoztatják a megjelenését. A "
+"valódi kiterjesztés eltérhet attól, amit lát."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "A név láthatatlan vezérlőkaraktereket tartalmaz."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Kettős kiterjesztés ({detail}): dokumentumnak álcázott program?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Nagyon hosszú fájlnév."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "A kiterjesztés szerint dokumentum, de a tartalma program ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "A kiterjesztés nem egyezik a tartalommal ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Más processzorra készült ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Nincs digitális aláírás."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Van digitális aláírása; itt nem lett ellenőrizve."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Futtatáskor windowsos rendszergazdai jogosultságot kér."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+".NET-et használ (a Wine alatti futtatáshoz Mono vagy wine-mono szükséges)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "A fájl sérültnek vagy csonkának tűnik ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "A fájl üres."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Szimbolikus linken keresztül megnyitva, a link célja: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Más felhasználók is módosíthatják ezt a fájlt."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr ""
+"Csomagokat ad hozzá egy harmadik féltől származó távoli Flatpak-tárolóból "
+"({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr ""
+"Windowsos programkönyvtárakat tartalmaz: lehet, hogy nem működik Linuxon."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Windowsos programokat tartalmaz: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "A parancsfájlnak csak az eleje lett beolvasva, ennyi: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Kódot tölt le az internetről és futtatja."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Rendszergazdai jogosultságot kér (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Mappákat töröl a teljes tartalmukkal együtt."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Közvetlenül lemezekre vagy partíciókra ír."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Rendszerfájlokat módosít."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Mindenki számára írhatóvá teszi a fájlokat (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Rejtett vagy kódolt kódot tartalmaz."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Beállít valamit, hogy automatikusan elinduljon."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Beágyazott bináris adatokat tartalmaz."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "A fájl nem létezik (lehet, hogy áthelyezték vagy törölték)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Nincs jogosultsága a fájl olvasásához."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Ez nem közönséges fájl (mappa, eszköz vagy csővezeték)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "A fájlt nem sikerült beolvasni."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Az elemzés megszakítva."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Hiba történt a programban. A részletek az üzeneteiben találhatók (terminál "
+"vagy rendszernapló)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Megerősített egyezés"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Valószínű egyezés"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Több lehetséges program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Nem azonosított program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "csomagnév"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "terméknév"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "fájlnév"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "gyártó"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "letöltési weboldal"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "frissítési cím"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Elemezve: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "befejezve"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "elindítva"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "sikertelen"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "megszakítva"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "elutasítva"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Ugyanaz a program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Utód"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Funkcionális alternatíva"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Webes változat"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Játékindító"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Kompatibilitási réteg"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Ez a fájl"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Megnyitás"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Telepítés"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Fordítás és telepítés"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Átalakítás és telepítés"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Weboldal megnyitása"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Megnyitás Steamben"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Futtatás…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windowsos programkönyvtár (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windowsos telepítő ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windowsos telepítő"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windowsos program"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Parancsfájl ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS-program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Windows Installer-csomag (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Windowsos alkalmazáscsomag (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windowsos parancsfájl"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linuxos program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debian/Ubuntu-csomag (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE-csomag (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linux-csomag"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java-alkalmazás (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpak-hivatkozás"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Flatpak-köteg"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Önkicsomagoló telepítő (parancsértelmező)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Tömörített archívum (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP-archívum"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Szövegfájl"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office-/OLE-dokumentum"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Ismeretlen fájl"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "A Pamac nincs telepítve."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "A Pacman nem találja ebben a fájlban az itt látható csomagot."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Tekintse át a módosításokat a Pamac ablakában…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr ""
+"A Pamac nem hajtotta végre a módosításokat (megszakítva vagy sikertelen)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "A Pamac végzett, de a csomag nincs telepítve."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "A Flatpak nincs telepítve ezen a rendszeren."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "A Flatpak hiba nélkül végzett."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "A Flatpak végzett, de az alkalmazás nincs telepítve."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr ""
+"A telepítés megszakítva. A Flatpak eltávolítja a félbemaradt letöltéseket."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "A Flatpak hibát jelzett (kód: {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "A fájl megváltozott az elemzés óta. Elemezze újra."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "A bezáráshoz nyomja meg az Enter billentyűt."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "A fájl nem futtatható. Először engedélyezze a futtatását."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} nincs telepítve."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Nem található terminálemulátor."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr ""
+"Nem sikerült beolvasni a fájlt ({file}), ezért semmi sem módosult: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "Nem sikerült írni a fájlt ({file}): {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Telepítve ezen a számítógépen"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Telepítve ezen a számítógépen (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "BigLinux-tárolók ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "A Steam nincs telepítve."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Közösségi csomag: a fordítási parancsfájlját a BigLinux nem ellenőrzi. "
+"Fordítás előtt olvassa el."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Elavultnak jelölve."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Nincs karbantartója."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Hivatalos weboldal"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Telepítési útmutató"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Arch formátumúra alakítja a csomagot, majd telepíti. Ha van natív csomag, "
+"inkább azt válassza."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "A big-pkg-installer nincs telepítve."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr ""
+"A Pamac csak akkor telepít csomagfájlt, ha a nevében szerepel a .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"Tárolókon kívülről származó csomagfájl: nem fog automatikusan frissítéseket "
+"kapni."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"A Flathubon kívülről származik. A tároló karbantartója dönti el, mi települ "
+"most és minden frissítéskor: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Ez a köteg nem a Flathubon keresztül érkezett. A köteg saját tárolót adhat "
+"hozzá a rendszerhez, és azután az dönt a frissítésekről."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"A Wine windowsos programokat futtat, de nem biztonsági homokozó: a program "
+"olvashatja és módosíthatja a személyes fájljait."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Windowsos fájl futtatása Wine-nal"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "A Wine nincs telepítve."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Csak akkor szükséges, ha magát a windowsos fájlt szeretné futtatni."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Megnyitás Bottles-szel"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "A Bottles minden windowsos programot külön Wine-prefixben tart."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "A fájl futtatása"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Futtatás Javával"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Nincs telepítve Java-futtatókörnyezet (jre-openjdk csomag)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Már telepítve van. Nincs menübejegyzése: használja terminálból vagy más "
+"programokból."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Csak helyi fájlok elemezhetők."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Azonosítja az internetről letöltött programokat, és megmutatja a legjobb "
+"linuxos használati módot: elsőként a natív csomagokat, de a választás az Öné "
+"marad."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Ötletek és adatok forrása"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Együttműködik ezekkel"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Külön köszönet"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Beállítások"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Általános"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Források"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "A biztonsági ellenőrzések ugyanazok maradnak, bármit is választ."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Flatpak előnyben részesítése"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "A Flathub ajánlása a rendszertárolók előtt"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "AUR-csomagok megjelenítése"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Közösségi csomagok, a saját számítógépén fordítva"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Adatvédelem"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Előzmények megőrzése"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr ""
+"Fájlnevek, ujjlenyomatok és választások; csak ezen a számítógépen tárolva"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Fájltársítások"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Ha a fájlkezelőben letöltött programot vagy csomagot "
+"(.exe, .msi, .deb, .rpm, AppImage, parancsfájlok…) nyit meg, először a Big "
+"Trust Alt jelenik meg. A Big WindowMaker-munkamenetekben ez már "
+"alapértelmezett. A korábbi választásai mentésre kerülnek, és visszaállnak, "
+"ha ezt kikapcsolja."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Letöltött programok és csomagok megnyitása a Big Trust Alttal"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Nem lett mentve: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "{name} telepítése"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Indítás…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Üzenetek megjelenítése"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Mégse"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Szakítsa meg a Pamac ablakában."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Telepítés"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Megszakítás…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} telepítve"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Telepítve és ellenőrizve."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "A telepítés megszakítva"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "A telepítés nem fejeződött be"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Telepítve; az alkalmazásmenüben találja."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Az elemzés nem sikerült"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Eredmény"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Legyen óvatos ezzel a fájllal"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Érdemes megnézni"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Jobb módot találtunk a program linuxos használatára."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Megtaláltuk a program telepítésének legjobb módját."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Válassza ki, melyik program ez"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Nem sikerült azonosítani ezt a programot"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Windowsra készült"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Linuxra készült"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr ""
+"A név és a fájl adatai alapján azonosítva; ez nem garantálja az eredetét."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Ezek közül melyik?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"A fájl több programra is illik. Válasszon egyet; még semmi sem települ."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "BIGLINUXHOZ AJÁNLOTT"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Telepített program megnyitása"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Linuxos változat telepítése"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "{name} telepítése"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Már telepítve van: nincs mit letölteni."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"A rendszertárolókból származik: BigLinuxszal tesztelve, és a rendszer többi "
+"részével együtt frissül."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak (forrás: {source}): a rendszercsomagoktól elkülönítve települ, saját "
+"frissítésekkel."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Az AUR közösségi tárolóból fordítva."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "A fejlesztő linuxos változatot kínál a hivatalos weboldalon."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Elérhető a Steamen, amely Linuxon futtatja."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Ez a fájl egy Flatpak-alkalmazásra mutat."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Az Arch-csomag közvetlenül telepíthető."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "További lehetőségek"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Lehetőségek"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Eredeti fájl"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Csak akkor futtassa, ha megbízik a forrásában."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Tartalom megtekintése"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Döntés előtt olvassa el a parancsfájlt."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Részletek"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Műszaki részletek"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Típus, ujjlenyomat, eredet és fájlinformációk"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Másolás"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Méret"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Hely"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Szimbolikus link célja"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Futtatási jogosultság"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Igen"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Nem"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Megjegyzés"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Jelölt"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "„{title}” parancsa"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Másolva"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Hibás egyezés jelentése"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Másik fájl elemzése"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"A jelentés a vágólapra került. Nem tartalmaz mappaneveket vagy személyes "
+"adatokat; közzététel előtt ellenőrizze. Semmi sem kerül automatikusan "
+"elküldésre."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Bezárás"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Hibajegyoldal megnyitása"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Érdemes megnézni (támpontok, nem ítélet):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "A fájl első sorai szövegként. Semmi sem futott le."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Tartalom"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Kísérleti"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Bezárja telepítés közben?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "A telepítés félbeszakadhat."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Maradjon nyitva"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Fájl megnyitása…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Alternatíva keresése…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Előzmények"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "A Big Trust Alt névjegye"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Főmenü"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Letöltött program megnyitása"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Húzzon ide egy fájlt, vagy válasszon egyet. A Big Trust Alt kideríti, mi az, "
+"és hogyan használható a legjobban Linuxon. Az elemzés közben semmi sem fut "
+"le."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Fájl kiválasztása…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Linuxos alternatíva keresése egy programhoz"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Válasszon egy letöltött fájlt"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Megnyitott fájlok: {n}/{total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Elemzés…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Elemzés"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "{name} megnyitása…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Nem sikerült megnyitni a programot."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Megnyitva a big-pkg-installer programban."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Telepíti: „{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Nem sikerült futtatni a fájlt."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"A programok az Ön jogosultságaival futnak: olvashatják és módosíthatják a "
+"fájljait."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr "A Wine nem homokozó. Ha van linuxos lehetőség, inkább azt válassza."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Megjegyzések ehhez a fájlhoz:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Futtatja: „{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "A fájl futtatásának engedélyezése (megjelölés futtathatóként)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Megnyitás terminálban az üzenetek megtekintéséhez"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Futtatás"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Elindítva."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Egy windowsos program, például Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Alternatíva keresése"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Írjon be egy programnevet a linuxos lehetőségek megtekintéséhez."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Ehhez a programhoz még nem ismert linuxos lehetőség."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Alternatívák"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Ezek más, hasonló célú programok, nem ennek a programnak a linuxos "
+"változatai: {name}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Előzmények törlése"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Nincsenek előzmények"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Itt jelennek meg az elemzett fájlok és a választásai. Csak a fájlneveket "
+"őrizzük meg, a mappákat soha."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Előzmények törölve"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Programkompatibilitási segéd"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "A letöltött programok legjobb linuxos használati módjának megkeresése"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;telepítés;alternatíva;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Nyisson meg egy internetről letöltött fájlt (windowsos telepítőt, .deb, .rpm "
+"vagy AppImage fájlt), és a Big Trust Alt megmondja, mi az, és hogyan "
+"használhatja BigLinuxon: a natív csomag, Flatpak, AUR, a hivatalos linuxos "
+"letöltés, egy funkcionális alternatíva vagy, ha Ön ezt választja, a Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Az elemzés közben semmi sem hajtódik végre. Az eredeti fájl futtatásához "
+"mindig az Ön megerősítése szükséges."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Létezik natív linuxos változat; használja azt a windowsos telepítő helyett."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Használja a linuxos változatot."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Nyílt forráskódú böngésző, amelyre a Chrome, az Edge és mások épülnek, a "
+"gyártó szolgáltatásai nélkül."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "A Mozilla független, nyílt forráskódú böngészője saját motorral."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Az Internet Explorert kivezették, a Windows régi változatainak része volt."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"A Microsoft az Internet Explorert az Edge-re cserélte, amelynek van linuxos "
+"változata."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Firefox-alapú böngésző függőleges lapelrendezéssel és munkaterületekkel, "
+"hasonló szellemben."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "Chromium-alapú böngésző lapcsoportokkal és oldalpanelekkel."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr "Chromium-alapú böngésző beépített hirdetés- és nyomkövetőblokkolóval."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Az Outlook böngészőben is elérhető."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Levelező- és naptárcsomag, amely Microsoft Exchange/365-fiókokhoz is tud "
+"csatlakozni."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "A Mozilla teljes értékű levelező-, naptár- és névjegykezelője."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "A Microsoft 2025 májusában megszüntette a Skype-ot."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr ""
+"A Microsoft 2025-ben kivezette a Skype-ot, és a felhasználóit átirányította "
+"a Teamsre."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Ingyenes, titkosított üzenetküldés és hívások."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "A Microsoft a Teamst Linuxra csak böngészőben kínálja."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"A Teams webalkalmazás nem hivatalos asztali burkolója értesítésekkel és "
+"tálcaikonnal."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr ""
+"A WhatsAppnak nincs linuxos alkalmazása; a WhatsApp Web bármely böngészőben "
+"működik."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Nem hivatalos asztali alkalmazás a WhatsApp Webhez, értesítésekkel és "
+"tálcaikonnal."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr ""
+"A nyílt forráskódból fordított VS Code, a Microsoft telemetriája nélkül."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"A VS Code Microsoft-féle nyílt forráskódú kiadása; a bővítményei az Open VSX-"
+"ből származnak."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "A Microsoft kódszerkesztője, Linuxra natívan elérhető."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"A Notepad++ fut Wine alatt, de a natív alternatívák jobban illeszkednek a "
+"rendszerbe."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "A Notepad++ többplatformos újraírása."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"A KDE fejlett szövegszerkesztője lapokkal, munkamenetekkel és "
+"szintaxiskiemeléssel."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Könnyű és gyors szövegszerkesztő és fejlesztőkörnyezet."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "A Git natív linuxos eszköz, és általában már telepítve van."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "A GitHub Desktop közösségi változata további funkciókkal."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "A Docker Engine natívan fut Linuxon, virtuális gép nélkül."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Nyílt forráskódú grafikus eszköz konténerekhez (Podman és Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"A Python már része a BigLinuxnak; további csomagokhoz használja a pacmant "
+"vagy egy virtuális környezetet (python -m venv)."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Telepítse helyette a linuxos Node.js-t a tárolókból."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"SSH- és Telnet-kliens, Linuxon natív; a terminál ssh parancsa is működik."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Távoli asztali kliens, amely az SSH-t és az SFTP-t is kezeli."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "Kétpaneles FTP-, FTPS- és SFTP-kliens."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "A KDE fájlkezelője közvetlenül megnyitja az sftp:// címeket."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "A JetBrains többplatformos .NET- és C#-fejlesztőkörnyezete."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "C- és C++-fejlesztőkörnyezet CMake-támogatással."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Vizuális összehasonlító és egyesítő eszköz fájlokhoz és mappákhoz."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Legfeljebb három fájlt vagy mappát hasonlít össze és egyesít."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "A Bracketset már nem tartják aktívan karban."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "A Steam natív Linuxon, és a Protonnal windowsos játékokat futtat."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "A Heroic natív felületet ad az Epic játékkönyvtárához."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Natív indító Epic-, GOG- és Amazon-játékokhoz, amelyeket Wine/Proton "
+"segítségével futtat."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "Játékkezelő telepítő-parancsfájlokkal számos windowsos indítóhoz."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Egyszerű natív kliens GOG-játékokhoz."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "Windowsos programokat és indítókat futtat kezelt Wine-prefixekben."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr "Adja hozzá a telepítőt nem Steam-es játékként, és futtassa Protonnal."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Ha a játék megvan Steamen, a Proton közvetlenül futtatja."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "Az EA 2022-ben az Origint az EA app alkalmazásra cserélte."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"A Bethesda.net Launchert 2022-ben leállították; a játékai átkerültek a "
+"Steamre."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"A GeForce NOW felhőszolgáltatás; használja az NVIDIA linuxos megoldását vagy "
+"a böngészőt."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Nyílt forráskódú indító a Minecraft: Java Editionhöz, mod- és "
+"példánykezeléssel."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "A Roblox csalás elleni védelme blokkolja a Wine-t."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Nem hivatalos linuxos futtatókörnyezet a Roblox androidos kliensének."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "A Roblox Studiót Wine segítségével futtatja Linuxon."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"A League of Legends a Riot Vanguardot használja, amely nem engedi a Linuxot. "
+"Linuxon nem játszható."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "A csalás elleni védelme blokkolja a Linuxot és a Wine/Protont."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "A Distance natív linuxos változata elérhető Steamen."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "Teljes Android-rendszert futtat konténerben (Wayland szükséges)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Kereskedelmi Android-emulátor linuxos változattal."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "A játékvezérlő gombjait billentyűzetre és egérre képezi le."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Többrendszeres emulátorfelület számos emulátormaggal."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Nintendo 64-emulátor a mupen64plus alapján."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "A yuzu fejlesztését 2024-ben leállították."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Közösség által karbantartott Switch-emulátor (Ryubing-elágazás)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Közösségi elágazás, amely folytatja a yuzu kódját."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "A Citra fejlesztését 2024-ben leállították."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Az Azahar a Citra projekt folytatása."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "A Flash Player támogatása 2020-ban megszűnt, és nem szabad telepíteni."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Flash Player-emulátor, amely a legtöbb régi SWF-tartalmat biztonságosan "
+"futtatja."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "A Paint.NET mintájára készült egyszerű képszerkesztő."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Szabad festő- és illusztrációs program ecsetekkel és rétegekkel."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr ""
+"Szabad rasztergrafikus képszerkesztő rétegekkel, maszkokkal és szűrőkkel."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr "Gyors képnézegető és kötegelt átalakító, amely natívan fut Linuxon."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "A KDE képnézegetője alapvető szerkesztési funkciókkal."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Egyszerű GNOME-képnézegető."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Képernyőkép-készítő eszköz megjegyzésekkel és feltöltéssel."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "A KDE képernyőkép- és képernyőfelvevő eszköze."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "A jelenlegi Adobe Creative Cloud-alkalmazások nem futnak Wine alatt."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Szabad rasztergrafikus képszerkesztő rétegekkel, maszkokkal és szűrőkkel, a "
+"Photoshop feladataihoz."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Szabad vektorgrafikus szerkesztő (SVG), a legtöbb feladatban az "
+"Illustratorhoz mérhető."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Szabad rasztergrafikus képszerkesztő rétegekkel, maszkokkal és szűrőkkel; a "
+"munkafolyamata eltér a Photoshopétól."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr ""
+"Az Adobe egyes alkalmazásait (Photoshop, Express) böngészőben is kínálja."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Megkísérelheti futtatni a program régi windowsos változatait Wine-prefixben; "
+"az eredmény változó."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr "A Lightroomhoz hasonló, szabad RAW-fotó-előhívó és -könyvtár."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Szabad RAW-fotó-feldolgozó program."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Közösségi parancsfájlok futtatják az Affinityt javított Wine alatt; "
+"hivatalosan nem támogatott."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Szabad vektorgrafikus szerkesztő (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "Szabad kiadványszerkesztő program, az Affinity Publisherhez mérhető."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "A Figma Linuxon böngészőben működik."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Nyílt forráskódú tervező- és prototípuskészítő eszköz, a Figmához mérhető."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "A Canva Linuxon böngészőben működik."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Böngészőben futó, nyílt forráskódú tervező- és prototípuskészítő eszköz."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "Szabad 3D-csomag modellezéshez, animációhoz és rendereléshez."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr ""
+"Lejátszó, amely mpv-re építve idézi fel a Media Player Classic felületét."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr ""
+"Szinte bármilyen hang- vagy videoformátumot lejátszik további kodekek nélkül."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Egyszerű, mpv-re épülő GTK-videolejátszó."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "A KDE mpv-re épülő videolejátszója."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"A Linux nem használ windowsos kodekcsomagokat: a kodekek a rendszerrel "
+"(FFmpeg/GStreamer) és a VLC-hez hasonló lejátszókkal érkeznek."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Könnyű, billentyűzettel vezérelhető videolejátszó."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Az Apple Musicnak nincs linuxos alkalmazása; böngészőben működik."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"Az iTunes nem érhető el Linuxra; az alternatívák nem támogatják az iPhone "
+"szinkronizálását."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Az Apple Music böngészőben működik."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Zenelejátszó és könyvtárrendező helyi gyűjteményekhez."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Az Amazon Musicnak nincs linuxos alkalmazása; böngészőben működik."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Könnyű hanglejátszó; Winamp 2-skineket is tud használni."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Könnyű, testre szabható hanglejátszó a foobar2000-hez hasonlóan."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Szabad és nyílt forráskódú médiakiszolgáló."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Ingyenes képernyőfelvétel és élő közvetítés."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"A Blackmagic hivatalos linuxos változatot ad ki; támogatott GPU szükséges "
+"hozzá."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Szabad, többsávos videoszerkesztő."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Professzionális videoszerkesztő hivatalos linuxos változattal."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Szabad, többplatformos videoszerkesztő."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Szabad zenekészítő program patternalapú szekvenszerrel, mint az FL Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr ""
+"Kereskedelmi DAW natív linuxos változattal, az Ableton Live-hoz közel álló."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Professzionális digitális audio-munkaállomás (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr ""
+"A LibreOffice az OpenOffice kódját vitte tovább, és aktívan fejlesztik."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Irodai programcsomag a Microsoft Office-hoz közeli felülettel és jó DOCX/"
+"XLSX/PPTX-kompatibilitással."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Az újabb Office-verziókat a Wine nem támogatja; a webes változat böngészőben "
+"működik."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Szabad irodai programcsomag, amely megnyitja és menti a Word-, Excel- és "
+"PowerPoint-fájlokat."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr ""
+"Zárt forráskódú irodai programcsomag a Microsoft Office-éhoz hasonló "
+"felülettel."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel és PowerPoint a weben, Microsoft-fiókkal."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr ""
+"A natív PDF-nézegetők alkalmasak olvasásra, űrlapkitöltésre és megjegyzések "
+"hozzáadására."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr ""
+"A KDE dokumentummegjelenítője: PDF, megjegyzések, űrlapok és aláírások."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Egyszerű GNOME-dokumentummegjelenítő PDF-fájlokhoz."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Kézírásos jegyzetelő alkalmazás, amellyel PDF-ek is kitölthetők és "
+"aláírhatók."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Zárt forráskódú PDF-szerkesztő szövegszerkesztéssel; az ingyenes kiadásnak "
+"korlátai vannak."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "PDF-oldalak egyesítése, felosztása, forgatása és átrendezése."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "A LibreOffice Draw meg tud nyitni és szerkeszteni egyszerű PDF-eket."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "Dokumentumok beolvasása és OCR-rel kereshető PDF-ekké alakítása."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"DRM-mentes e-könyvek kezelése és olvasása; a DRM-es Kindle-könyveket nem "
+"nyitja meg."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "Letisztult e-könyv-olvasó EPUB és más DRM-mentes formátumokhoz."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "A Notion Linuxon böngészőben működik."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Elsősorban helyben tároló munkaterület oldalakhoz, adatbázisokhoz és "
+"jegyzetekhez."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr ""
+"Nyílt forráskódú munkaterület dokumentumokhoz, wikikhez és kanban táblákhoz."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Helyi fájlokban tárolt Markdown-jegyzetek hivatkozásokkal és bővítményekkel."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Az Evernote Linuxon böngészőben működik."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Nyílt forráskódú jegyzetalkalmazás szinkronizálással és titkosítással; "
+"importálja az Evernote-fájlokat."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr ""
+"A Trellónak nincs linuxos alkalmazása; böngészőben teljes körűen működik."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"A Grammarlynak nincs linuxos alkalmazása; használja a webes szerkesztőjét "
+"vagy a böngészőbővítményét."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr "Szabad forgatókönyvíró program az iparágban szokásos formázással."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Nyílt forráskódú eszköz regények tervezéséhez és írásához."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Szabad forgatókönyvíró program."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Zavaró elemektől mentes Markdown-szerkesztő."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Scratch-kompatibilis szerkesztő natív linuxos változattal, gyorsabb és "
+"extrákkal bővített."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Ez a szolgáltatás Linuxon böngészőben működik."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "Asztali csevegőalkalmazás helyi MI-modellekhez az Ollamán keresztül."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"A .jar programokhoz telepítse az OpenJDK-t a tárolókból. Wine alatt a Javát "
+"ugyanabba a prefixbe kell telepíteni, mint az azt igénylő programot."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Telepítse az OpenJDK-t a tárolókból; a linuxos fejlesztőkörnyezetek és "
+"fordítóeszközök közvetlenül használják."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"A modern .NET natívan fut Linuxon. Wine alatt prefixenként telepítse "
+"(például winetricks segítségével); a natív alkalmazásoknak nincs szükségük a "
+"windowsos telepítőre."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+"A .NET Desktop Runtime (WPF/Windows Forms) csak Windowsra létezik. Csak Wine "
+"alatt hasznos, annak a programnak, amelyik kérte."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Telepítse a program Wine-prefixébe (a winetricks kínál dotnetdesktop "
+"csomagokat), vagy bízza a Bottles/Lutris programra."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Telepítse a linuxos .NET SDK-t a tárolókból."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+"A .NET Framework csak Windowsra való, a linuxos programoknak nincs szükségük "
+"rá."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Wine alatt prefixenként telepítse a winetricks segítségével (pl. dotnet48); "
+"a Wine sok alkalmazáshoz a wine-monót is tartalmazza."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"A Visual C++ futtatókörnyezetek windowsos programkönyvtárak, a linuxos "
+"programoknak nincs szükségük rájuk."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Ha egy Wine alatti windowsos programnak szüksége van rá, telepítse a program "
+"prefixébe: winetricks vcrun2022 (a Steam/Proton ezt játékonként kezeli)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"A linuxos programok nem használnak DirectX-et. A Wine és a Proton a DirectX-"
+"et Vulkanra fordítja (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"A régi játékoknak további DLL-ekre lehet szükségük a prefixükben: winetricks "
+"d3dx9 / d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"Az XNA windowsos játék-futtatókörnyezet; csak Wine alatt hasznos, annak a "
+"játéknak, amelyiknek kell."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Telepítse a játék prefixébe a winetricks xna40 paranccsal."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"A WebView2 egyes windowsos alkalmazások által használt windowsos összetevő; "
+"a linuxos programoknak nincs szükségük rá."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"A windowsos vírusirtók nem futnak Linuxon, és nem is tudják megvédeni. "
+"Tartsa naprakészen a BigLinuxot, a hivatalos tárolókból telepítsen "
+"szoftvert, és ha fájlokat kell átvizsgálnia (például windowsos "
+"felhasználókkal megosztandókat), használja a ClamAV/ClamTk programot."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "A vírusirtók nem tudnak működni Wine-on keresztül."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Grafikus felület a ClamAV víruskeresőhöz, fájlok és pendrive-ok igény "
+"szerinti ellenőrzésére."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr ""
+"Kapcsolat nélküli jelszókezelő, amely kompatibilis a KeePass .kdbx "
+"adatbázisaival."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"A LastPassnak nincs linuxos asztali alkalmazása; használja a "
+"böngészőbővítményét."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Nyílt forráskódú jelszókezelő felhőszinkronizálással."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr ""
+"Importálja a szolgáltató OpenVPN-fájljait a rendszer hálózati beállításaiba."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"A 7-Zipnek van hivatalos linuxos parancssori változata (7z); a grafikus "
+"archívumkezelők is kezelik a .7z fájlokat."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "Többplatformos tömörítő WinRAR/7-Zip stílusú felülettel."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "A KDE archívumkezelője: zip, 7z, rar (kibontás), tar és egyebek."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "GNOME-archívumkezelő zip, 7z, tar és más formátumokhoz."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"A RARLAB parancssori rar/unrar programot kínál Linuxra; a grafikus tömörítők "
+"ezeket használják a .rar fájlok megnyitásához."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Nyílt forráskódú távsegítség-eszköz, a TeamViewerhez és az AnyDeskhez "
+"hasonló."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"A PowerToys csak Windowsra való. Sok funkciója (ablakillesztés, indító, "
+"gyorsbillentyűk) be van építve a linuxos asztali környezetekbe."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Billentyűzettel vezérelhető indító, a PowerToys Runhoz hasonló."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Színválasztó, a PowerToys Color Pickeréhez hasonló."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Kötegelt fájlátnevező, a PowerRename-hez hasonló."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linuxon nincs tisztítandó rendszerleíró adatbázis; a BleachBit a "
+"gyorsítótárakat és az ideiglenes fájlokat távolítja el."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr ""
+"Lemezterületet szabadít fel a gyorsítótárak és ideiglenes fájlok "
+"eltávolításával."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"A processzor, az alaplap, a memória és a GPU adatait mutatja, mint a CPU-Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Rendszerinformációs és teljesítménymérő eszköz."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "A KDE lemezhasználat-elemzője gyűrűdiagrammal."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "A GNOME lemezhasználat-elemzője."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr ""
+"A KDE Plasma és a GNOME a kijelzőbeállításokban beépített éjszakai fényt "
+"tartalmaz."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "A képernyő színhőmérsékletét a napszakhoz igazítja (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Képernyő-színhőmérséklet-állító eszköz, amely Waylanden is működik."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Lemezképeket (ISO) ír pendrive-ra."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "A KDE eszköze ISO-lemezképek pendrive-ra írásához."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Olyan pendrive-ot készít, amelyről több ISO-fájl is indítható."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Teljes körű, KVM/QEMU-alapú virtuálisgép-kezelő."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Egyszerű alkalmazás virtuális gépek létrehozásához és futtatásához."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "A Google Drive-ot a KDE fájlkezelőjében (Dolphin) jeleníti meg."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Parancssori szinkronizáló és csatoló eszköz a Google Drive-hoz és sok más "
+"felhőhöz."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Nem hivatalos OneDrive-szinkronizáló kliens Linuxra."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Parancssorból tudja szinkronizálni és csatolni a OneDrive-ot."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Parancssorból támogatja a Proton Drive-ot."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Reklámmentes, nyílt forráskódú BitTorrent-kliens."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Egyszerű, könnyű BitTorrent-kliens."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "A KDE BitTorrent-kliense."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Ha a BigLinux mellett Windowst szeretne használni, telepítse virtuális gépbe "
+"(GNOME Boxes, virt-manager vagy VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Az Oracle virtuálisgép-programja, Linuxra is elérhető."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"Az NVIDIA windowsos illesztőprogramja nem működik Linuxon. Telepítse az "
+"NVIDIA-illesztőprogramot a BigLinux illesztőprogram-kezelőjével."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Wine-on keresztül nem telepíthetők illesztőprogramok."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "A hardverének megfelelő illesztőprogramot telepíti, és átvált rá."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"Az AMD grafikus illesztőprogramjai már a Linux kernel és a Mesa részei; "
+"semmit sem kell telepíteni."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"A windowsos illesztőprogramok nem működnek Linuxon. A legtöbb hardvert a "
+"kernel támogatja; a többihez használja a BigLinux illesztőprogram-kezelőjét "
+"vagy a csomagkezelőt."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Razer-eszközöket állít be az OpenRazer segítségével."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Számos márka RGB-világítását vezérli."

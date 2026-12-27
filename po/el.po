@@ -1,0 +1,2433 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Greek\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Αναγνωρίστε προγράμματα που έχετε κατεβάσει και βρείτε τον καλύτερο τρόπο να "
+"τα χρησιμοποιήσετε στο Linux."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "αρχεία για άνοιγμα στο παράθυρο"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "ανάλυση αρχείου και εμφάνιση του αποτελέσματος"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "αναζήτηση προγράμματος στον κατάλογο"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "έξοδος αναγνώσιμη από μηχανή"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "να μη γίνεται αναζήτηση στο AUR μέσω δικτύου"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "εμφάνιση των συσχετίσεων αρχείων"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"ορισμός του Big Trust Alt ως προεπιλογής για ληφθέντα προγράμματα και πακέτα "
+"(οι προηγούμενες επιλογές αποθηκεύονται)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "επαναφορά των προηγούμενων συσχετίσεων αρχείων"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "εμφάνιση διαγνωστικής αναφοράς χωρίς προσωπικά δεδομένα"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Τύποι αρχείων που συσχετίστηκαν: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Τύποι αρχείων που επανήλθαν: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Τύπος"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Λήφθηκε από"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Αναγνώριση"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Προτεινόμενο"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Δεν ερωτήθηκαν (εκτός σύνδεσης ή μη διαθέσιμες): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Δεν βρέθηκε τίποτα για «{text}»."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Το όνομα κρύβει χαρακτήρες που αλλάζουν τον τρόπο εμφάνισής του. Η "
+"πραγματική επέκταση μπορεί να μην είναι αυτή που βλέπετε."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Το όνομα περιέχει αόρατους χαρακτήρες ελέγχου."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Διπλή επέκταση ({detail}): πρόγραμμα μεταμφιεσμένο σε έγγραφο;"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Πολύ μεγάλο όνομα αρχείου."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr ""
+"Η επέκταση δηλώνει έγγραφο, αλλά το περιεχόμενο είναι πρόγραμμα ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Η επέκταση δεν αντιστοιχεί στο περιεχόμενο ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Δημιουργήθηκε για άλλον επεξεργαστή ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Χωρίς ψηφιακή υπογραφή."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Έχει ψηφιακή υπογραφή· δεν επαληθεύτηκε εδώ."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Ζητά από τα Windows δικαιώματα διαχειριστή κατά την εκτέλεση."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+"Χρησιμοποιεί .NET (χρειάζεται Mono ή wine-mono για να εκτελεστεί με το Wine)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Το αρχείο φαίνεται κατεστραμμένο ή ημιτελές ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Το αρχείο είναι κενό."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Ανοίχτηκε μέσω συμβολικού συνδέσμου προς {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Άλλοι χρήστες μπορούν να αλλάξουν αυτό το αρχείο."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "Προσθέτει πακέτα από αποθετήριο Flatpak τρίτων ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Περιέχει βιβλιοθήκες των Windows: ίσως να μη λειτουργεί στο Linux."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Περιέχει προγράμματα των Windows: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Διαβάστηκαν μόνο τα πρώτα {detail} του σεναρίου."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Κατεβάζει και εκτελεί κώδικα από το διαδίκτυο."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Ζητά δικαιώματα διαχειριστή (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Διαγράφει φακέλους αναδρομικά."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Γράφει απευθείας σε δίσκους ή κατατμήσεις."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Αλλάζει αρχεία του συστήματος."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Κάνει αρχεία εγγράψιμα από όλους (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Περιέχει κρυφό ή κωδικοποιημένο κώδικα."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Ρυθμίζει κάτι ώστε να εκκινείται αυτόματα."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Μεταφέρει ενσωματωμένο δυαδικό φορτίο."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Το αρχείο δεν υπάρχει (ίσως μετακινήθηκε ή διαγράφηκε)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Δεν έχετε δικαίωμα ανάγνωσης αυτού του αρχείου."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Αυτό δεν είναι κανονικό αρχείο (φάκελος, συσκευή ή διοχέτευση)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Η ανάλυση ακυρώθηκε."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Κάτι πήγε στραβά στο πρόγραμμα. Οι λεπτομέρειες βρίσκονται στα μηνύματά του "
+"(τερματικό ή journal)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Επιβεβαιωμένη αντιστοιχία"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Πιθανή αντιστοιχία"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Περισσότερα από ένα πιθανά προγράμματα"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Το πρόγραμμα δεν αναγνωρίστηκε"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "όνομα πακέτου"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "όνομα προϊόντος"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "όνομα αρχείου"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "κατασκευαστής"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "ιστότοπος λήψης"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "διεύθυνση ενημέρωσης"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Αναλύθηκε: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "ολοκληρώθηκε"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "ξεκίνησε"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "απέτυχε"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "ακυρώθηκε"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "απορρίφθηκε"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Ίδιο πρόγραμμα"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Διάδοχος"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Λειτουργική εναλλακτική"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Έκδοση ιστού"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Εκκινητής παιχνιδιών"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Στρώμα συμβατότητας"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Αυτό το αρχείο"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Άνοιγμα"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Μεταγλώττιση και εγκατάσταση"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Μετατροπή και εγκατάσταση"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Άνοιγμα ιστοτόπου"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Άνοιγμα στο Steam"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Εκτέλεση…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Βιβλιοθήκη των Windows (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Πρόγραμμα εγκατάστασης των Windows ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Πρόγραμμα εγκατάστασης των Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Πρόγραμμα των Windows"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Σενάριο ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "Πρόγραμμα DOS"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Πακέτο Windows Installer (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Πακέτο εφαρμογής των Windows (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Σενάριο των Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Πρόγραμμα Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Πακέτο Debian/Ubuntu (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Πακέτο Fedora/openSUSE (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Πακέτο Arch Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Εφαρμογή Java (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Αναφορά Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Αυτόνομο πακέτο Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Αυτοεξαγόμενο πρόγραμμα εγκατάστασης (shell)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Συμπιεσμένη αρχειοθήκη (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "Αρχειοθήκη ZIP"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Αρχείο κειμένου"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Έγγραφο Office/OLE"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Άγνωστο αρχείο"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Το Pamac δεν είναι εγκατεστημένο."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Το Pacman δεν βρίσκει σε αυτό το αρχείο το πακέτο που εμφανίζεται εδώ."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Ελέγξτε τις αλλαγές στο παράθυρο του Pamac…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Το Pamac δεν εφάρμοσε τις αλλαγές (ακυρώθηκε ή απέτυχε)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Το Pamac τελείωσε, αλλά το πακέτο δεν είναι εγκατεστημένο."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Το Flatpak δεν είναι εγκατεστημένο σε αυτό το σύστημα."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Το Flatpak τελείωσε χωρίς σφάλματα."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Το Flatpak τελείωσε, αλλά η εφαρμογή δεν είναι εγκατεστημένη."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Η εγκατάσταση ακυρώθηκε. Το Flatpak αφαιρεί τις μερικές λήψεις."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Το Flatpak ανέφερε σφάλμα (κωδικός {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Το αρχείο άλλαξε μετά την ανάλυσή του. Αναλύστε το ξανά."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Πατήστε Enter για κλείσιμο."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Το αρχείο δεν είναι εκτελέσιμο. Επιτρέψτε πρώτα την εκτέλεσή του."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "Το {tool} δεν είναι εγκατεστημένο."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Δεν βρέθηκε κανένας εξομοιωτής τερματικού."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr ""
+"Δεν ήταν δυνατή η ανάγνωση του {file}, οπότε δεν άλλαξε τίποτα: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "Δεν ήταν δυνατή η εγγραφή του {file}: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Εγκατεστημένο σε αυτόν τον υπολογιστή"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Εγκατεστημένο σε αυτόν τον υπολογιστή (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "Αποθετήρια του BigLinux ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Το Steam δεν είναι εγκατεστημένο."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Πακέτο της κοινότητας: το σενάριο μεταγλώττισής του δεν ελέγχεται από το "
+"BigLinux. Διαβάστε το πριν από τη μεταγλώττιση."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Έχει σημειωθεί ως παρωχημένο."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Χωρίς συντηρητή."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Επίσημος ιστότοπος"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Οδηγίες εγκατάστασης"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Μετατρέπει το πακέτο στη μορφή του Arch και το εγκαθιστά. Προτιμήστε ένα "
+"εγγενές πακέτο όταν υπάρχει."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "Το big-pkg-installer δεν είναι εγκατεστημένο."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr ""
+"Το Pamac εγκαθιστά ένα αρχείο πακέτου μόνο όταν το όνομά του "
+"περιέχει .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"Αρχείο πακέτου εκτός των αποθετηρίων: δεν θα λαμβάνει αυτόματα ενημερώσεις."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Προέρχεται από πηγή εκτός του Flathub. Όποιος διατηρεί αυτό το αποθετήριο "
+"αποφασίζει τι εγκαθίσταται τώρα και σε κάθε ενημέρωση: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Αυτό το αυτόνομο πακέτο δεν ήρθε μέσω του Flathub. Μπορεί να προσθέσει δικό "
+"του αποθετήριο, το οποίο στη συνέχεια αποφασίζει τις ενημερώσεις."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Το Wine εκτελεί προγράμματα των Windows, αλλά δεν είναι περιβάλλον "
+"απομόνωσης ασφαλείας: το πρόγραμμα μπορεί να διαβάσει και να αλλάξει τα "
+"προσωπικά σας αρχεία."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Εκτέλεση του αρχείου των Windows με το Wine"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Το Wine δεν είναι εγκατεστημένο."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Χρειάζεται μόνο αν θέλετε να εκτελέσετε το ίδιο το αρχείο των Windows."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Άνοιγμα με το Bottles"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr ""
+"Το Bottles διατηρεί κάθε πρόγραμμα των Windows στο δικό του πρόθεμα του Wine."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Εκτέλεση αυτού του αρχείου"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Εκτέλεση με Java"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr ""
+"Δεν είναι εγκατεστημένο περιβάλλον εκτέλεσης Java (πακέτο jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Είναι ήδη εγκατεστημένο. Δεν έχει καταχώριση στο μενού: χρησιμοποιήστε το "
+"από το τερματικό ή από άλλα προγράμματα."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Μόνο τοπικά αρχεία μπορούν να αναλυθούν."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Αναγνωρίζει προγράμματα που λήφθηκαν από το διαδίκτυο και δείχνει τον "
+"καλύτερο τρόπο χρήσης τους στο Linux: πρώτα τα εγγενή πακέτα, χωρίς να σας "
+"στερεί τη δυνατότητα επιλογής."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Βασίζεται σε ιδέες και δεδομένα από"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Λειτουργεί με"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Ιδιαίτερες ευχαριστίες"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Προτιμήσεις"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Γενικά"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Πηγές"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Οι έλεγχοι ασφαλείας παραμένουν ίδιοι, ό,τι κι αν επιλέξετε."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Προτίμηση Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Να προτείνεται το Flathub πριν από τα αποθετήρια του συστήματος"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Εμφάνιση πακέτων AUR"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Πακέτα της κοινότητας, μεταγλωττισμένα στον υπολογιστή σας"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Ιδιωτικότητα"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Διατήρηση ιστορικού"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr ""
+"Ονόματα αρχείων, κατακερματισμοί και επιλογές· αποθηκεύονται μόνο σε αυτόν "
+"τον υπολογιστή"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Συσχετίσεις αρχείων"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Όταν ανοίγετε στον διαχειριστή αρχείων ένα ληφθέν πρόγραμμα ή πακέτο "
+"(.exe, .msi, .deb, .rpm, AppImage, σενάρια…), εμφανίζεται πρώτα το Big Trust "
+"Alt. Στις συνεδρίες Big WindowMaker αυτό είναι ήδη η προεπιλογή. Οι "
+"προηγούμενες επιλογές σας αποθηκεύονται και επανέρχονται όταν "
+"απενεργοποιήσετε αυτή τη ρύθμιση."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Άνοιγμα ληφθέντων προγραμμάτων και πακέτων με το Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Δεν αποθηκεύτηκε: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Εγκατάσταση του {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Έναρξη…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Εμφάνιση μηνυμάτων"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Ακυρώστε από το παράθυρο του Pamac."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Εγκατάσταση"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Ακύρωση σε εξέλιξη…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "Το {name} εγκαταστάθηκε"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Εγκαταστάθηκε και επαληθεύτηκε."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Η εγκατάσταση ακυρώθηκε"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Η εγκατάσταση δεν ολοκληρώθηκε"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Εγκαταστάθηκε· θα το βρείτε στο μενού εφαρμογών."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Δεν ήταν δυνατή η ανάλυση"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Αποτέλεσμα"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Προσοχή με αυτό το αρχείο"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Αξίζει να το ελέγξετε"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Βρήκαμε καλύτερο τρόπο να χρησιμοποιήσετε αυτό το πρόγραμμα στο Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Βρήκαμε τον καλύτερο τρόπο εγκατάστασης αυτού του προγράμματος."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Επιλέξτε ποιο πρόγραμμα είναι"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Δεν μπορέσαμε να αναγνωρίσουμε αυτό το πρόγραμμα"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Φτιαγμένο για Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Φτιαγμένο για Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr ""
+"Αναγνωρίστηκε από το όνομα και τα στοιχεία του αρχείου· δεν αποτελεί εγγύηση "
+"προέλευσης."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Ποιο από αυτά είναι;"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"Το αρχείο αντιστοιχεί σε περισσότερα από ένα προγράμματα. Επιλέξτε ένα· δεν "
+"εγκαθίσταται τίποτα ακόμα."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "ΠΡΟΤΕΙΝΟΜΕΝΟ ΓΙΑ ΤΟ BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Άνοιγμα του εγκατεστημένου προγράμματος"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Εγκατάσταση της έκδοσης Linux"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Εγκατάσταση του {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Είναι ήδη εγκατεστημένο: δεν χρειάζεται καμία λήψη."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Προέρχεται από τα αποθετήρια του συστήματος: δοκιμασμένο με το BigLinux και "
+"ενημερώνεται μαζί με το υπόλοιπο σύστημα."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak από {source}: εγκαθίσταται χωριστά από τα πακέτα του συστήματος, με "
+"δικές του ενημερώσεις."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Μεταγλώττιση από πακέτο του AUR, του αποθετηρίου της κοινότητας."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Ο δημιουργός προσφέρει έκδοση για Linux στον επίσημο ιστότοπο."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Διαθέσιμο στο Steam, το οποίο το εκτελεί σε Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Αυτό το αρχείο παραπέμπει σε εφαρμογή Flatpak."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Ένα πακέτο Arch μπορεί να εγκατασταθεί απευθείας."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Άλλες επιλογές"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Επιλογές"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Αρχικό αρχείο"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Εκτελέστε το μόνο αν εμπιστεύεστε την προέλευσή του."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Προβολή του περιεχομένου"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Διαβάστε το σενάριο πριν αποφασίσετε."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Τεχνικές λεπτομέρειες"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Τύπος, κατακερματισμός, προέλευση και πληροφορίες αρχείου"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Μέγεθος"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Τοποθεσία"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Συμβολικός σύνδεσμος προς"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Δικαίωμα εκτέλεσης"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Ναι"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Όχι"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Σημείωση"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Υποψήφιο"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Εντολή για «{title}»"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Αναφορά λανθασμένης αναγνώρισης"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Ανάλυση άλλου αρχείου"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Η αναφορά αντιγράφηκε στο πρόχειρο. Δεν περιέχει ονόματα φακέλων ή προσωπικά "
+"δεδομένα· ελέγξτε την πριν τη δημοσιεύσετε. Τίποτα δεν αποστέλλεται αυτόματα."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Άνοιγμα της σελίδας προβλημάτων"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Αξίζει να το ελέγξετε (ενδείξεις, όχι ετυμηγορία):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "Οι πρώτες γραμμές του αρχείου, ως κείμενο. Δεν εκτελέστηκε τίποτα."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Περιεχόμενο"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Πειραματικό"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Κλείσιμο κατά την εγκατάσταση;"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Η εγκατάσταση μπορεί να σταματήσει στη μέση."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Να παραμείνει ανοιχτό"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Άνοιγμα αρχείου…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Εύρεση εναλλακτικής…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Ιστορικό"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "Περί του Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Κύριο μενού"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Ανοίξτε ένα πρόγραμμα που κατεβάσατε"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Αποθέστε εδώ ένα αρχείο ή επιλέξτε ένα. Το Big Trust Alt εξακριβώνει τι "
+"είναι και τον καλύτερο τρόπο χρήσης του στο Linux. Δεν εκτελείται τίποτα "
+"κατά την ανάλυση."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Επιλογή αρχείου…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Εύρεση εναλλακτικής ενός προγράμματος στο Linux"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Επιλέξτε ένα ληφθέν αρχείο"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Αρχεία που ανοίχτηκαν: {n} από {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Ανάλυση σε εξέλιξη…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Ανάλυση σε εξέλιξη"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Άνοιγμα του {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του προγράμματος."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Ανοίχτηκε στο big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Εγκατάσταση του «{name}»;"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Δεν ήταν δυνατή η εκτέλεση του αρχείου."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"Τα προγράμματα εκτελούνται με τα δικαιώματά σας: μπορούν να διαβάσουν και να "
+"αλλάξουν τα αρχεία σας."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr ""
+"Το Wine δεν είναι περιβάλλον απομόνωσης. Προτιμήστε τις επιλογές για Linux "
+"όταν υπάρχουν."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Σημειώσεις για αυτό το αρχείο:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Εκτέλεση του «{name}»;"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Να επιτραπεί η εκτέλεση αυτού του αρχείου (σήμανση ως εκτελέσιμου)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Άνοιγμα σε τερματικό για να δείτε τα μηνύματά του"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Εκτέλεση"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Ξεκίνησε."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Ένα πρόγραμμα των Windows, π.χ. Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Εύρεση εναλλακτικής"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr ""
+"Πληκτρολογήστε το όνομα ενός προγράμματος για να δείτε τις επιλογές του στο "
+"Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Δεν είναι ακόμα γνωστή καμία επιλογή στο Linux για αυτό το πρόγραμμα."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Εναλλακτικές"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Αυτά είναι διαφορετικά προγράμματα με παρόμοιο σκοπό, όχι εκδόσεις του "
+"{name} για Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Εκκαθάριση ιστορικού"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Δεν υπάρχει ιστορικό"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Εδώ εμφανίζονται τα αρχεία που αναλύθηκαν και οι επιλογές σας. Διατηρούνται "
+"μόνο τα ονόματα αρχείων, ποτέ οι φάκελοι."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Το ιστορικό εκκαθαρίστηκε"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Βοηθός συμβατότητας προγραμμάτων"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr ""
+"Βρείτε τον καλύτερο τρόπο να χρησιμοποιήσετε στο Linux ένα πρόγραμμα που "
+"κατεβάσατε"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;εγκατάσταση;εναλλακτική;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Ανοίξτε ένα αρχείο που κατεβάσατε από το διαδίκτυο (ένα πρόγραμμα "
+"εγκατάστασης των Windows, ένα .deb, ένα .rpm, ένα AppImage) και το Big Trust "
+"Alt σάς λέει τι είναι και πώς να το χρησιμοποιήσετε στο BigLinux: το εγγενές "
+"πακέτο, Flatpak, AUR, την επίσημη λήψη για Linux, μια λειτουργική "
+"εναλλακτική ή, αν το επιλέξετε, το Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Δεν εκτελείται τίποτα κατά την ανάλυση. Η εκτέλεση του αρχικού αρχείου "
+"απαιτεί πάντα την επιβεβαίωσή σας."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Υπάρχει εγγενής έκδοση για Linux· χρησιμοποιήστε την αντί για το πρόγραμμα "
+"εγκατάστασης των Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Χρησιμοποιήστε την έκδοση για Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Περιηγητής ανοιχτού κώδικα πάνω στον οποίο βασίζονται το Chrome, το Edge και "
+"άλλοι, χωρίς υπηρεσίες του κατασκευαστή."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr ""
+"Ανεξάρτητος περιηγητής ανοιχτού κώδικα της Mozilla, με δική του μηχανή."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Το Internet Explorer έχει αποσυρθεί και αποτελούσε μέρος παλαιών εκδόσεων "
+"των Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Η Microsoft αντικατέστησε το Internet Explorer με το Edge, το οποίο έχει "
+"έκδοση για Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Περιηγητής βασισμένος στο Firefox με κάθετες καρτέλες και χώρους εργασίας, "
+"με παρόμοια φιλοσοφία."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr ""
+"Περιηγητής βασισμένος στο Chromium με στοίβες καρτελών και πλευρικούς "
+"πίνακες."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Περιηγητής βασισμένος στο Chromium με ενσωματωμένο αποκλεισμό διαφημίσεων "
+"και ιχνηλατών."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Το Outlook διατίθεται και στον περιηγητή."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Σουίτα αλληλογραφίας και ημερολογίου που μπορεί να συνδεθεί με λογαριασμούς "
+"Microsoft Exchange/365."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Πλήρης εφαρμογή αλληλογραφίας, ημερολογίου και επαφών της Mozilla."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Η Microsoft κατάργησε το Skype τον Μάιο του 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr ""
+"Η Microsoft απέσυρε το Skype το 2025 και μετέφερε τους χρήστες του στο Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Δωρεάν, κρυπτογραφημένα μηνύματα και κλήσεις."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Η Microsoft προσφέρει το Teams για Linux μόνο στον περιηγητή."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Ανεπίσημη εφαρμογή επιφάνειας εργασίας για την έκδοση ιστού του Teams, με "
+"ειδοποιήσεις και εικονίδιο στο πλαίσιο συστήματος."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr ""
+"Το WhatsApp δεν έχει εφαρμογή για Linux· το WhatsApp Web λειτουργεί σε κάθε "
+"περιηγητή."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Ανεπίσημη εφαρμογή επιφάνειας εργασίας για το WhatsApp Web, με ειδοποιήσεις "
+"και εικονίδιο στο πλαίσιο συστήματος."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr ""
+"Το VS Code μεταγλωττισμένο από τον ανοιχτό κώδικα, χωρίς την τηλεμετρία της "
+"Microsoft."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Η έκδοση ανοιχτού κώδικα του VS Code από τη Microsoft· οι επεκτάσεις της "
+"προέρχονται από το Open VSX."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Ο επεξεργαστής κώδικα της Microsoft, διαθέσιμος εγγενώς για Linux."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Το Notepad++ εκτελείται στο Wine, αλλά οι εγγενείς εναλλακτικές "
+"ενσωματώνονται καλύτερα στο σύστημα."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Επανυλοποίηση του Notepad++ για πολλές πλατφόρμες."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"Ο προηγμένος επεξεργαστής κειμένου του KDE με καρτέλες, συνεδρίες και "
+"επισήμανση σύνταξης."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Ελαφρύς και γρήγορος επεξεργαστής κειμένου και IDE."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr ""
+"Το Git είναι εγγενές εργαλείο του Linux και συνήθως είναι ήδη εγκατεστημένο."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "Έκδοση της κοινότητας του GitHub Desktop με πρόσθετες δυνατότητες."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Το Docker Engine εκτελείται εγγενώς στο Linux, χωρίς εικονική μηχανή."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Γραφικό εργαλείο ανοιχτού κώδικα για περιέκτες (Podman και Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Η Python είναι ήδη μέρος του BigLinux· χρησιμοποιήστε το pacman ή ένα "
+"εικονικό περιβάλλον (python -m venv) για επιπλέον πακέτα."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Εγκαταστήστε αντ’ αυτού το Node.js για Linux από τα αποθετήρια."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"Πελάτης SSH και Telnet, εγγενής στο Linux· λειτουργεί και η εντολή ssh του "
+"τερματικού."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr ""
+"Πελάτης απομακρυσμένης επιφάνειας εργασίας που χειρίζεται και SSH και SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "Πελάτης FTP, FTPS και SFTP με διεπαφή δύο τμημάτων."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "Ο διαχειριστής αρχείων του KDE ανοίγει απευθείας διευθύνσεις sftp://."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "IDE της JetBrains για .NET και C# σε πολλές πλατφόρμες."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "IDE για C και C++ με υποστήριξη CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Οπτικό εργαλείο σύγκρισης και συγχώνευσης αρχείων και φακέλων."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Συγκρίνει και συγχωνεύει έως τρία αρχεία ή φακέλους."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Το Brackets δεν συντηρείται πλέον ενεργά."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr ""
+"Το Steam είναι εγγενές στο Linux και εκτελεί παιχνίδια των Windows μέσω του "
+"Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Το Heroic προσφέρει εγγενή διεπαφή για τη βιβλιοθήκη της Epic."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Εγγενής εκκινητής για παιχνίδια των Epic, GOG και Amazon, που τα εκτελεί με "
+"Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr ""
+"Διαχειριστής παιχνιδιών με σενάρια εγκατάστασης για πολλούς εκκινητές των "
+"Windows."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Απλός εγγενής πελάτης για παιχνίδια της GOG."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr ""
+"Εκτελεί προγράμματα και εκκινητές των Windows σε διαχειριζόμενα προθέματα "
+"του Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr ""
+"Προσθέστε το πρόγραμμα εγκατάστασης ως παιχνίδι εκτός Steam και εκτελέστε το "
+"με το Proton."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Αν έχετε το παιχνίδι στο Steam, το Proton το εκτελεί απευθείας."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "Η EA αντικατέστησε το Origin με την EA app το 2022."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Το Bethesda.net Launcher τερματίστηκε το 2022· τα παιχνίδια του μεταφέρθηκαν "
+"στο Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"Το GeForce NOW είναι υπηρεσία νέφους· χρησιμοποιήστε την επιλογή της NVIDIA "
+"για Linux ή τον περιηγητή."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Εκκινητής ανοιχτού κώδικα για το Minecraft: Java Edition με διαχείριση mods "
+"και εγκαταστάσεων."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Το σύστημα anti-cheat του Roblox μπλοκάρει το Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr ""
+"Ανεπίσημο περιβάλλον εκτέλεσης σε Linux για τον πελάτη Android του Roblox."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Εκτελεί το Roblox Studio στο Linux μέσω του Wine."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"Το League of Legends χρησιμοποιεί το Riot Vanguard, το οποίο δεν επιτρέπει "
+"το Linux. Δεν μπορεί να παιχτεί στο Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr ""
+"Το σύστημα anti-cheat που χρησιμοποιεί μπλοκάρει το Linux και το Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Το Distance έχει εγγενή έκδοση για Linux στο Steam."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "Εκτελεί ένα πλήρες σύστημα Android σε περιέκτη (απαιτεί Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Εμπορικός εξομοιωτής Android με έκδοση για Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Αντιστοιχίζει τα κουμπιά του χειριστηρίου σε πληκτρολόγιο και ποντίκι."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Περιβάλλον εξομοίωσης πολλών συστημάτων με πολλούς πυρήνες εξομοίωσης."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Εξομοιωτής Nintendo 64 βασισμένος στο mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "Η ανάπτυξη του yuzu διακόπηκε το 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Εξομοιωτής Switch που συντηρείται από την κοινότητα (fork Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Fork της κοινότητας που συνεχίζει την ανάπτυξη του κώδικα του yuzu."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Η ανάπτυξη του Citra διακόπηκε το 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Το Azahar συνεχίζει το έργο Citra."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr ""
+"Το Flash Player έφτασε στο τέλος της ζωής του το 2020 και δεν πρέπει να "
+"εγκαθίσταται."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Εξομοιωτής του Flash Player που εκτελεί με ασφάλεια το μεγαλύτερο μέρος του "
+"παλαιού περιεχομένου SWF."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Απλός επεξεργαστής εικόνων στο πρότυπο του Paint.NET."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr ""
+"Ελεύθερο πρόγραμμα ζωγραφικής και εικονογράφησης με πινέλα και στρώματα."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr ""
+"Ελεύθερος επεξεργαστής ψηφιδωτών εικόνων με στρώματα, μάσκες και φίλτρα."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr ""
+"Γρήγορος προβολέας εικόνων με μαζική μετατροπή, που εκτελείται εγγενώς στο "
+"Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "Προβολέας εικόνων του KDE με βασική επεξεργασία."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Απλός προβολέας εικόνων του GNOME."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Εργαλείο στιγμιοτύπων οθόνης με σχολιασμό και αποστολή."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "Εργαλείο του KDE για στιγμιότυπα και εγγραφή οθόνης."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr ""
+"Οι τρέχουσες εφαρμογές του Adobe Creative Cloud δεν εκτελούνται στο Wine."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Ελεύθερος επεξεργαστής ψηφιδωτών εικόνων με στρώματα, μάσκες και φίλτρα, για "
+"όσα κάνει το Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Ελεύθερος επεξεργαστής διανυσματικών γραφικών (SVG), συγκρίσιμος με το "
+"Illustrator στις περισσότερες εργασίες."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Ελεύθερος επεξεργαστής ψηφιδωτών εικόνων με στρώματα, μάσκες και φίλτρα· ο "
+"τρόπος εργασίας διαφέρει από του Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr ""
+"Η Adobe προσφέρει ορισμένες εφαρμογές (Photoshop, Express) στον περιηγητή."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Μπορεί να δοκιμάσει να εκτελέσει παλαιές εκδόσεις για Windows σε πρόθεμα του "
+"Wine· τα αποτελέσματα ποικίλλουν."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Ελεύθερο πρόγραμμα επεξεργασίας και οργάνωσης φωτογραφιών RAW, παρόμοιο με "
+"το Lightroom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Ελεύθερο πρόγραμμα επεξεργασίας φωτογραφιών RAW."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Σενάρια της κοινότητας εκτελούν το Affinity σε τροποποιημένο Wine· χωρίς "
+"επίσημη υποστήριξη."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Ελεύθερος επεξεργαστής διανυσματικών γραφικών (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "Ελεύθερο πρόγραμμα σελιδοποίησης, συγκρίσιμο με το Affinity Publisher."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Το Figma λειτουργεί στον περιηγητή στο Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Εργαλείο ανοιχτού κώδικα για σχεδίαση και πρωτότυπα, συγκρίσιμο με το Figma."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Το Canva λειτουργεί στον περιηγητή στο Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Εργαλείο ανοιχτού κώδικα για σχεδίαση και πρωτότυπα που εκτελείται στον "
+"περιηγητή."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr ""
+"Ελεύθερη σουίτα 3D για μοντελοποίηση, δημιουργία κίνησης (animation) και "
+"απόδοση."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr ""
+"Αναπαραγωγέας βασισμένος στο mpv που μιμείται τη διεπαφή του Media Player "
+"Classic."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr ""
+"Αναπαράγει σχεδόν κάθε μορφή ήχου ή βίντεο χωρίς επιπλέον κωδικοποιητές."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Απλός αναπαραγωγέας βίντεο GTK βασισμένος στο mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "Αναπαραγωγέας βίντεο του KDE βασισμένος στο mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Το Linux δεν χρησιμοποιεί πακέτα κωδικοποιητών των Windows: οι κωδικοποιητές "
+"παρέχονται με το σύστημα (FFmpeg/GStreamer) και με αναπαραγωγείς όπως το VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Ελαφρύς αναπαραγωγέας βίντεο με χειρισμό από το πληκτρολόγιο."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Το Apple Music δεν έχει εφαρμογή για Linux· λειτουργεί στον περιηγητή."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"Το iTunes δεν διατίθεται για Linux· οι εναλλακτικές δεν υποστηρίζουν τον "
+"συγχρονισμό iPhone."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Το Apple Music λειτουργεί στον περιηγητή."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Αναπαραγωγέας μουσικής και οργανωτής βιβλιοθήκης για τοπικές συλλογές."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr ""
+"Το Amazon Music δεν έχει εφαρμογή για Linux· λειτουργεί στον περιηγητή."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr ""
+"Ελαφρύς αναπαραγωγέας ήχου· μπορεί να χρησιμοποιεί θέματα του Winamp 2."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Ελαφρύς, προσαρμόσιμος αναπαραγωγέας ήχου παρόμοιος με το foobar2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Ελεύθερος διακομιστής πολυμέσων ανοιχτού κώδικα."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Δωρεάν εγγραφή οθόνης και ζωντανή μετάδοση."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Η Blackmagic δημοσιεύει επίσημη έκδοση για Linux· χρειάζεται υποστηριζόμενη "
+"κάρτα γραφικών."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Ελεύθερος επεξεργαστής βίντεο πολλαπλών κομματιών."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Επαγγελματικός επεξεργαστής βίντεο με επίσημη έκδοση για Linux."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Ελεύθερος επεξεργαστής βίντεο για πολλές πλατφόρμες."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Ελεύθερο πρόγραμμα μουσικής παραγωγής με ακολουθίες βασισμένες σε μοτίβα, "
+"στο ύφος του FL Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "Εμπορικό DAW με εγγενή έκδοση για Linux, κοντά στο Ableton Live."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Επαγγελματικός ψηφιακός σταθμός εργασίας ήχου (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr ""
+"Το LibreOffice συνέχισε την ανάπτυξη του κώδικα του OpenOffice και "
+"αναπτύσσεται ενεργά."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Σουίτα γραφείου με διεπαφή κοντά σε αυτή του Microsoft Office και καλή "
+"συμβατότητα με DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Οι πρόσφατες εκδόσεις του Office δεν υποστηρίζονται από το Wine· η έκδοση "
+"ιστού λειτουργεί στον περιηγητή."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Ελεύθερη σουίτα γραφείου που ανοίγει και αποθηκεύει αρχεία Word, Excel και "
+"PowerPoint."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr "Ιδιόκτητη σουίτα γραφείου με διεπαφή παρόμοια με του Microsoft Office."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel και PowerPoint στον ιστό με λογαριασμό Microsoft."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr ""
+"Οι εγγενείς προβολείς PDF καλύπτουν την ανάγνωση, τις φόρμες και τους "
+"σχολιασμούς."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "Προβολέας εγγράφων του KDE: PDF, σχολιασμοί, φόρμες και υπογραφές."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Απλός προβολέας εγγράφων του GNOME για αρχεία PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Εφαρμογή γραφής με το χέρι και σχολιασμού που μπορεί να συμπληρώνει και να "
+"υπογράφει PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Ιδιόκτητος επεξεργαστής PDF με επεξεργασία κειμένου· η δωρεάν έκδοση έχει "
+"περιορισμούς."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "Συγχώνευση, διαίρεση, περιστροφή και αναδιάταξη σελίδων PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "Το LibreOffice Draw μπορεί να ανοίξει και να επεξεργαστεί απλά PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr ""
+"Σαρώνει έγγραφα και τα μετατρέπει σε PDF με δυνατότητα αναζήτησης μέσω OCR."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"Διαχειρίζεται και διαβάζει ηλεκτρονικά βιβλία χωρίς DRM· δεν ανοίγει βιβλία "
+"Kindle με DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr ""
+"Λιτή εφαρμογή ανάγνωσης ηλεκτρονικών βιβλίων για EPUB και άλλες μορφές χωρίς "
+"DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Το Notion λειτουργεί στον περιηγητή στο Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Χώρος εργασίας με σελίδες, βάσεις δεδομένων και σημειώσεις, με προτεραιότητα "
+"την τοπική αποθήκευση."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr "Χώρος εργασίας ανοιχτού κώδικα για έγγραφα, wiki και πίνακες kanban."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Σημειώσεις Markdown αποθηκευμένες ως τοπικά αρχεία, με συνδέσμους και "
+"πρόσθετα."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Το Evernote λειτουργεί στον περιηγητή στο Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Εφαρμογή σημειώσεων ανοιχτού κώδικα με συγχρονισμό και κρυπτογράφηση· "
+"εισάγει αρχεία του Evernote."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr ""
+"Το Trello δεν έχει εφαρμογή για Linux· λειτουργεί πλήρως στον περιηγητή."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Το Grammarly δεν έχει εφαρμογή για Linux· χρησιμοποιήστε τον επεξεργαστή "
+"ιστού ή την επέκταση του περιηγητή."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"Ελεύθερο πρόγραμμα συγγραφής σεναρίων με την καθιερωμένη μορφοποίηση του "
+"κλάδου."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr ""
+"Εργαλείο ανοιχτού κώδικα για τον σχεδιασμό και τη συγγραφή μυθιστορημάτων."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Ελεύθερο πρόγραμμα συγγραφής σεναρίων."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Επεξεργαστής Markdown χωρίς περισπασμούς."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Επεξεργαστής συμβατός με το Scratch με εγγενή έκδοση για Linux, ταχύτερος "
+"και με επιπλέον δυνατότητες."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Αυτή η υπηρεσία λειτουργεί στον περιηγητή στο Linux."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr ""
+"Εφαρμογή συνομιλίας στην επιφάνεια εργασίας με τοπικά μοντέλα τεχνητής "
+"νοημοσύνης μέσω του Ollama."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"Εγκαταστήστε το OpenJDK από τα αποθετήρια για προγράμματα .jar. Μέσα στο "
+"Wine, η Java πρέπει να εγκατασταθεί στο ίδιο πρόθεμα με το πρόγραμμα που τη "
+"χρειάζεται."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Εγκαταστήστε το OpenJDK από τα αποθετήρια· τα IDE και τα εργαλεία "
+"μεταγλώττισης του Linux το χρησιμοποιούν απευθείας."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Το σύγχρονο .NET εκτελείται εγγενώς στο Linux. Μέσα στο Wine, εγκαταστήστε "
+"το σε κάθε πρόθεμα (για παράδειγμα με το winetricks)· οι εγγενείς εφαρμογές "
+"δεν χρειάζονται το πρόγραμμα εγκατάστασης των Windows."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+"Το .NET Desktop Runtime (WPF/Windows Forms) υπάρχει μόνο για Windows. Είναι "
+"χρήσιμο μόνο μέσα στο Wine, για το πρόγραμμα που το ζήτησε."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Εγκαταστήστε το στο πρόθεμα Wine του προγράμματος (το winetricks έχει "
+"επιλογές dotnetdesktop) ή αφήστε το Bottles/Lutris να το αναλάβει."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Εγκαταστήστε το .NET SDK για Linux από τα αποθετήρια."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+"Το .NET Framework είναι μόνο για Windows και δεν χρειάζεται στα προγράμματα "
+"Linux."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Μέσα στο Wine, εγκαταστήστε το σε κάθε πρόθεμα με το winetricks (π.χ. "
+"dotnet48)· το Wine διαθέτει επίσης το wine-mono για πολλές εφαρμογές."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Τα περιβάλλοντα εκτέλεσης Visual C++ είναι βιβλιοθήκες των Windows και δεν "
+"χρειάζονται στα προγράμματα Linux."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Αν το χρειάζεται ένα πρόγραμμα των Windows στο Wine, εγκαταστήστε το σε "
+"εκείνο το πρόθεμα: winetricks vcrun2022 (το Steam/Proton το χειρίζεται ανά "
+"παιχνίδι)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"Το DirectX δεν χρησιμοποιείται από προγράμματα Linux. Το Wine και το Proton "
+"μεταφράζουν το DirectX σε Vulkan (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Τα παλαιά παιχνίδια μπορεί να χρειάζονται επιπλέον DLL στο πρόθεμά τους: "
+"winetricks d3dx9 / d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"Το XNA είναι περιβάλλον εκτέλεσης παιχνιδιών των Windows· είναι χρήσιμο μόνο "
+"μέσα στο Wine για το παιχνίδι που το χρειάζεται."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Εγκαταστήστε το στο πρόθεμα του παιχνιδιού με winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"Το WebView2 είναι στοιχείο των Windows που χρησιμοποιείται από ορισμένες "
+"εφαρμογές των Windows· τα προγράμματα Linux δεν το χρειάζονται."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Τα antivirus των Windows δεν εκτελούνται στο Linux και δεν μπορούν να το "
+"προστατεύσουν. Διατηρείτε το BigLinux ενημερωμένο, εγκαθιστάτε λογισμικό από "
+"τα επίσημα αποθετήρια και χρησιμοποιήστε το ClamAV/ClamTk αν χρειάζεται να "
+"σαρώσετε αρχεία (για παράδειγμα, αρχεία που θα μοιραστείτε με χρήστες των "
+"Windows)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Τα προγράμματα antivirus δεν μπορούν να λειτουργήσουν μέσω του Wine."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Γραφικό περιβάλλον για τον σαρωτή ClamAV, για έλεγχο αρχείων και μονάδων USB "
+"κατ’ απαίτηση."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr ""
+"Διαχειριστής κωδικών πρόσβασης εκτός σύνδεσης, συμβατός με βάσεις "
+"δεδομένων .kdbx του KeePass."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"Το LastPass δεν έχει εφαρμογή επιφάνειας εργασίας για Linux· χρησιμοποιήστε "
+"την επέκταση του περιηγητή."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr ""
+"Διαχειριστής κωδικών πρόσβασης ανοιχτού κώδικα με συγχρονισμό στο νέφος."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr ""
+"Εισαγάγετε τα αρχεία OpenVPN του παρόχου στις ρυθμίσεις δικτύου του "
+"συστήματος."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"Το 7-Zip έχει επίσημη έκδοση γραμμής εντολών για Linux (7z)· οι γραφικοί "
+"διαχειριστές χειρίζονται και τα .7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr ""
+"Εφαρμογή συμπίεσης για πολλές πλατφόρμες με διεπαφή στο ύφος του WinRAR/7-"
+"Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr ""
+"Διαχειριστής αρχειοθηκών του KDE: zip, 7z, rar (εξαγωγή), tar και άλλα."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "Διαχειριστής αρχειοθηκών του GNOME για zip, 7z, tar και άλλα."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"Η RARLAB προσφέρει rar/unrar για Linux στη γραμμή εντολών· οι γραφικοί "
+"διαχειριστές αρχειοθηκών τα χρησιμοποιούν για να ανοίγουν αρχεία .rar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Εργαλείο απομακρυσμένης υποστήριξης ανοιχτού κώδικα, παρόμοιο με τα "
+"TeamViewer και AnyDesk."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"Το PowerToys είναι μόνο για Windows. Πολλές από τις δυνατότητές του "
+"(προσκόλληση παραθύρων, εκκινητής, συντομεύσεις) είναι ενσωματωμένες στις "
+"επιφάνειες εργασίας του Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Εκκινητής από το πληκτρολόγιο, παρόμοιος με το PowerToys Run."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Επιλογέας χρώματος, παρόμοιος με το Color Picker του PowerToys."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Εργαλείο μαζικής μετονομασίας αρχείων, παρόμοιο με το PowerRename."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Το Linux δεν έχει μητρώο για καθάρισμα· το BleachBit αφαιρεί κρυφές μνήμες "
+"και προσωρινά αρχεία."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr ""
+"Ελευθερώνει χώρο στον δίσκο αφαιρώντας κρυφές μνήμες και προσωρινά αρχεία."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"Εμφανίζει στοιχεία για τον επεξεργαστή, τη μητρική, τη μνήμη και την κάρτα "
+"γραφικών, όπως το CPU-Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Εργαλείο πληροφοριών συστήματος και μέτρησης επιδόσεων."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr ""
+"Εργαλείο του KDE που αναλύει τη χρήση του δίσκου, με γράφημα δακτυλίων."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "Εργαλείο του GNOME που αναλύει τη χρήση του δίσκου."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr ""
+"Το KDE Plasma και το GNOME περιλαμβάνουν ενσωματωμένο νυχτερινό φωτισμό στις "
+"ρυθμίσεις οθόνης."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr ""
+"Προσαρμόζει τη θερμοκρασία χρώματος της οθόνης ανάλογα με την ώρα της ημέρας "
+"(X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr ""
+"Εργαλείο θερμοκρασίας χρώματος της οθόνης που λειτουργεί και στο Wayland."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Γράφει εικόνες δίσκου (ISO) σε μονάδες USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "Εργαλείο του KDE για εγγραφή εικόνων ISO σε μονάδες USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Ετοιμάζει μια μονάδα USB από την οποία εκκινούν πολλά αρχεία ISO."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Πλήρης διαχειριστής εικονικών μηχανών βασισμένος στο KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Απλή εφαρμογή για τη δημιουργία και εκτέλεση εικονικών μηχανών."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr ""
+"Εμφανίζει το Google Drive μέσα στον διαχειριστή αρχείων του KDE (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Εργαλείο γραμμής εντολών για συγχρονισμό και προσάρτηση του Google Drive και "
+"πολλών άλλων υπηρεσιών νέφους."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Ανεπίσημος πελάτης συγχρονισμού OneDrive για Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr ""
+"Μπορεί να συγχρονίσει και να προσαρτήσει το OneDrive από τη γραμμή εντολών."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Υποστηρίζει το Proton Drive από τη γραμμή εντολών."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Πελάτης BitTorrent ανοιχτού κώδικα χωρίς διαφημίσεις."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Απλός και ελαφρύς πελάτης BitTorrent."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "Πελάτης BitTorrent του KDE."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Για να χρησιμοποιήσετε τα Windows παράλληλα με το BigLinux, εγκαταστήστε τα "
+"σε εικονική μηχανή (GNOME Boxes, virt-manager ή VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Πρόγραμμα εικονικών μηχανών της Oracle, διαθέσιμο και για Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"Ο οδηγός της NVIDIA για Windows δεν λειτουργεί στο Linux. Εγκαταστήστε τον "
+"οδηγό NVIDIA με τον διαχειριστή οδηγών του BigLinux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Οι οδηγοί δεν μπορούν να εγκατασταθούν μέσω του Wine."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "Εγκαθιστά και ενεργοποιεί τον σωστό οδηγό για το υλικό σας."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"Οι οδηγοί γραφικών της AMD είναι ήδη μέρος του πυρήνα Linux και του Mesa· "
+"δεν χρειάζεται να εγκατασταθεί τίποτα."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Οι οδηγοί των Windows δεν λειτουργούν στο Linux. Το μεγαλύτερο μέρος του "
+"υλικού υποστηρίζεται από τον πυρήνα· για το υπόλοιπο χρησιμοποιήστε τον "
+"διαχειριστή οδηγών του BigLinux ή τον διαχειριστή πακέτων."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Ρυθμίζει συσκευές Razer μέσω του OpenRazer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Ελέγχει τον φωτισμό RGB πολλών κατασκευαστών."

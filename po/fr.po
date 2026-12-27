@@ -1,0 +1,2439 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Identifiez les programmes téléchargés et trouvez la meilleure façon de les "
+"utiliser sous Linux."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "fichiers à ouvrir dans la fenêtre"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "analyser un fichier et afficher le résultat"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "rechercher un programme dans le catalogue"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "sortie lisible par une machine"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "ne pas interroger l’AUR par le réseau"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "afficher les associations de fichiers"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"faire de Big Trust Alt l’application par défaut pour les programmes et "
+"paquets téléchargés (les choix précédents sont enregistrés)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "rétablir les associations de fichiers précédentes"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "afficher un rapport de diagnostic sans données personnelles"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Types de fichiers associés : {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Types de fichiers rétablis : {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Type"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Téléchargé depuis"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Identification"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Recommandé"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Non consultés (hors ligne ou indisponibles) : {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Aucun résultat pour « {text} »."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Le nom cache des caractères qui modifient son affichage. La véritable "
+"extension n’est peut-être pas celle que vous voyez."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Le nom contient des caractères de contrôle invisibles."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Double extension ({detail}) : un programme déguisé en document ?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Nom de fichier très long."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr ""
+"L’extension indique un document, mais le contenu est un programme ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "L’extension ne correspond pas au contenu ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Conçu pour un autre processeur ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Aucune signature numérique."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Possède une signature numérique ; elle n’a pas été vérifiée ici."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Demande à Windows les droits d’administrateur à l’exécution."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr "Utilise .NET (Mono ou wine-mono nécessaire pour l’exécuter avec Wine)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Le fichier semble endommagé ou tronqué ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Le fichier est vide."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Ouvert au travers d’un lien symbolique vers {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "D’autres utilisateurs peuvent modifier ce fichier."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "Ajoute des paquets provenant d’un dépôt Flatpak tiers ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr ""
+"Contient des bibliothèques Windows : pourrait ne pas fonctionner sous Linux."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Contient des programmes Windows : {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Seuls les premiers {detail} du script ont été lus."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Télécharge et exécute du code provenant d’Internet."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Demande les droits d’administrateur (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Supprime des dossiers de manière récursive."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Écrit directement sur des disques ou des partitions."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Modifie des fichiers système."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Rend des fichiers modifiables par tout le monde (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Contient du code caché ou encodé."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Configure un élément pour qu’il démarre automatiquement."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Contient une charge utile binaire intégrée."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Le fichier n’existe pas (il a peut-être été déplacé ou supprimé)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Vous n’avez pas l’autorisation de lire ce fichier."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Ce n’est pas un fichier ordinaire (dossier, périphérique ou tube)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Impossible de lire le fichier."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Analyse annulée."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Un problème est survenu dans le programme. Les détails figurent dans ses "
+"messages (terminal ou journal)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Correspondance confirmée"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Correspondance probable"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Plusieurs programmes possibles"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Programme non identifié"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "nom du paquet"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "nom du produit"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "nom du fichier"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "éditeur"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "site de téléchargement"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "adresse de mise à jour"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Analysé : {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "terminé"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "démarré"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "échoué"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "annulé"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "refusé"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Même programme"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Successeur"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Alternative fonctionnelle"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Version web"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Lanceur de jeux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Couche de compatibilité"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Ce fichier"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Ouvrir"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Installer"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Compiler et installer"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Convertir et installer"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Ouvrir le site web"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Ouvrir dans Steam"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Exécuter…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Bibliothèque Windows (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Programme d’installation Windows ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Programme d’installation Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Programme Windows"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Script ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "Programme DOS"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Paquet Windows Installer (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Paquet d’application Windows (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Script Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Programme Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Paquet Debian/Ubuntu (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Paquet Fedora/openSUSE (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Paquet Arch Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Application Java (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Référence Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Paquet Flatpak autonome"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Programme d’installation auto-extractible (shell)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Archive compressée (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "Archive ZIP"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Fichier texte"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Document Office/OLE"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Fichier inconnu"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac n’est pas installé."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman ne trouve pas dans ce fichier le paquet indiqué ici."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Vérifiez les changements dans la fenêtre de Pamac…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac n’a pas appliqué les changements (annulation ou échec)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac a terminé, mais le paquet n’est pas installé."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak n’est pas installé sur ce système."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak a terminé sans erreur."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak a terminé, mais l’application n’est pas installée."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Installation annulée. Flatpak supprime les téléchargements partiels."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak a signalé une erreur (code {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Le fichier a changé depuis son analyse. Analysez-le de nouveau."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Appuyez sur Entrée pour fermer."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Le fichier n’est pas exécutable. Autorisez d’abord son exécution."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} n’est pas installé."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Aucun émulateur de terminal n’a été trouvé."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "Impossible de lire {file}, rien n’a donc été modifié : {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "Impossible d’écrire {file} : {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Installé sur cet ordinateur"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Installé sur cet ordinateur (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "Dépôts de BigLinux ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam n’est pas installé."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Paquet de la communauté : son script de compilation n’est pas vérifié par "
+"BigLinux. Lisez-le avant de compiler."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Signalé comme périmé."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Sans mainteneur."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Site web officiel"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Instructions d’installation"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Convertit le paquet au format Arch et l’installe. Préférez un paquet natif "
+"lorsqu’il en existe un."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer n’est pas installé."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr ""
+"Pamac n’installe un fichier de paquet que si son nom contient .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"Un fichier de paquet extérieur aux dépôts : il ne recevra pas de mises à "
+"jour automatiquement."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Il provient d’une source autre que Flathub. Ceux qui gèrent ce dépôt "
+"décident de ce qui est installé maintenant et à chaque mise à jour : "
+"{address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Ce paquet autonome n’est pas passé par Flathub. Il peut ajouter son propre "
+"dépôt, qui décide alors des mises à jour."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine exécute des programmes Windows, mais ce n’est pas un bac à sable de "
+"sécurité : le programme peut lire et modifier vos fichiers personnels."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Exécuter le fichier Windows avec Wine"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine n’est pas installé."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr ""
+"Nécessaire uniquement si vous voulez exécuter le fichier Windows lui-même."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Ouvrir avec Bottles"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr ""
+"Bottles conserve chaque programme Windows dans son propre préfixe Wine."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Exécuter ce fichier"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Exécuter avec Java"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr ""
+"Aucun environnement d’exécution Java n’est installé (paquet jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Déjà installé. Il n’a pas d’entrée dans le menu : utilisez-le depuis le "
+"terminal ou depuis d’autres programmes."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Seuls les fichiers locaux peuvent être analysés."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Identifie les programmes téléchargés depuis Internet et indique la meilleure "
+"façon de les utiliser sous Linux : les paquets natifs d’abord, sans vous "
+"priver de votre choix."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Fondé sur des idées et des données de"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Fonctionne avec"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Remerciements particuliers"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Préférences"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Général"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Sources"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr ""
+"Les contrôles de sécurité restent les mêmes, quel que soit votre choix."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Préférer Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Recommander Flathub avant les dépôts du système"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Afficher les paquets AUR"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Paquets de la communauté, compilés sur votre ordinateur"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Confidentialité"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Conserver un historique"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr ""
+"Noms de fichiers, empreintes et choix, conservés uniquement sur cet "
+"ordinateur"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Associations de fichiers"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Lorsque vous ouvrez un programme ou un paquet téléchargé "
+"(.exe, .msi, .deb, .rpm, AppImage, scripts…) dans le gestionnaire de "
+"fichiers, Big Trust Alt s’affiche en premier. Dans les sessions Big "
+"WindowMaker, c’est déjà le comportement par défaut. Vos choix précédents "
+"sont enregistrés et rétablis lorsque vous désactivez cette option."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Ouvrir les programmes et paquets téléchargés avec Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Non enregistré : {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Installation de « {name} »"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Démarrage…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Afficher les messages"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Annulez dans la fenêtre de Pamac."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Installation"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Annulation…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} est installé"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Installé et vérifié."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Installation annulée"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Installation inachevée"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Installé ; vous le trouverez dans le menu des applications."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Analyse impossible"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Résultat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Soyez prudent avec ce fichier"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "À vérifier"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr ""
+"Nous avons trouvé une meilleure façon d’utiliser ce programme sous Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Nous avons trouvé la meilleure façon d’installer ce programme."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Choisissez de quel programme il s’agit"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Nous n’avons pas pu identifier ce programme"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Conçu pour Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Conçu pour Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr ""
+"Identifié d’après le nom et les informations du fichier ; ce n’est pas une "
+"garantie d’origine."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Duquel s’agit-il ?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"Le fichier correspond à plusieurs programmes. Choisissez-en un ; rien n’est "
+"encore installé."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "RECOMMANDÉ POUR BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Ouvrir le programme installé"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Installer la version Linux"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Installer {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Il est déjà installé : rien à télécharger."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Provient des dépôts du système : testé avec BigLinux et mis à jour avec le "
+"reste du système."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak de {source} : installé à part des paquets du système, avec ses "
+"propres mises à jour."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Compilé à partir de l’AUR, le dépôt de la communauté."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Le développeur propose une version Linux sur le site web officiel."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Disponible sur Steam, qui l’exécute sous Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Ce fichier pointe vers une application Flatpak."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Un paquet Arch peut être installé directement."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Autres options"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Options"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Fichier d’origine"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Ne l’exécutez que si vous faites confiance à sa provenance."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Voir le contenu"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Lisez le script avant de vous décider."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Détails"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Détails techniques"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Type, empreinte, origine et informations sur le fichier"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Copier"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Taille"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Emplacement"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Lien symbolique vers"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Droit d’exécution"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Oui"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Non"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Remarque"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Candidat"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Commande pour « {title} »"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Copié"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Signaler une identification erronée"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Analyser un autre fichier"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Ce rapport a été copié dans le presse-papiers. Il ne contient ni noms de "
+"dossiers ni données personnelles ; vérifiez-le avant de le publier. Rien "
+"n’est envoyé automatiquement."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Fermer"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Ouvrir la page des tickets"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "À vérifier (des indices, pas un verdict) :"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr ""
+"Premières lignes du fichier, affichées sous forme de texte. Rien n’a été "
+"exécuté."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Contenu"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Expérimental"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Fermer pendant l’installation ?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "L’installation risque de s’arrêter à mi-chemin."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Laisser ouverte"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Ouvrir un fichier…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Trouver une alternative…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Historique"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "À propos de Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Menu principal"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Ouvrez un programme téléchargé"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Déposez un fichier ici ou choisissez-en un. Big Trust Alt détermine de quoi "
+"il s’agit et la meilleure façon de l’utiliser sous Linux. Rien n’est exécuté "
+"pendant l’analyse."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Choisir un fichier…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Trouver une alternative Linux à un programme"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Choisissez un fichier téléchargé"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Fichiers ouverts : {n} sur {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Analyse en cours…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Analyse en cours"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Ouverture de « {name} »…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Impossible d’ouvrir le programme."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Ouvert dans big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Installer « {name} » ?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Impossible d’exécuter le fichier."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"Les programmes s’exécutent avec vos droits : ils peuvent lire et modifier "
+"vos fichiers."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr ""
+"Wine n’est pas un bac à sable. Préférez les options Linux lorsqu’il y en a."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Remarques sur ce fichier :"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Exécuter « {name} » ?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Autoriser l’exécution de ce fichier (le marquer comme exécutable)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Ouvrir dans un terminal pour voir ses messages"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Exécuter"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Démarré."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Un programme Windows, par exemple Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Trouver une alternative"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Saisissez le nom d’un programme pour voir ses options sous Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Aucune option Linux n’est encore connue pour ce programme."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Alternatives"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Ce sont des programmes différents ayant un usage similaire, et non des "
+"versions Linux de « {name} »."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Effacer l’historique"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Aucun historique"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Les fichiers analysés et vos choix apparaissent ici. Seuls les noms de "
+"fichiers sont conservés, jamais les dossiers."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Historique effacé"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Assistant de compatibilité des programmes"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr ""
+"Trouvez la meilleure façon d’utiliser sous Linux un programme téléchargé"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;installer;alternative;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Ouvrez un fichier téléchargé depuis Internet (un programme d’installation "
+"Windows, un .deb, un .rpm, une AppImage) et Big Trust Alt vous indique ce "
+"que c’est et comment l’utiliser sous BigLinux : le paquet natif, Flatpak, "
+"l’AUR, le téléchargement officiel pour Linux, une alternative fonctionnelle "
+"ou, si vous le choisissez, Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Rien n’est exécuté pendant l’analyse. L’exécution du fichier d’origine "
+"nécessite toujours votre confirmation."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Une version Linux native existe ; utilisez-la à la place du programme "
+"d’installation Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Utilisez la version Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Navigateur libre qui sert de base à Chrome, Edge et d’autres, sans les "
+"services d’un éditeur."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr ""
+"Navigateur libre et indépendant développé par Mozilla, doté de son propre "
+"moteur."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Internet Explorer est abandonné et faisait partie d’anciennes versions de "
+"Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft a remplacé Internet Explorer par Edge, qui dispose d’une version "
+"Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Navigateur basé sur Firefox avec des onglets verticaux et des espaces de "
+"travail, dans un esprit similaire."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr ""
+"Navigateur basé sur Chromium avec des piles d’onglets et des panneaux "
+"latéraux."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Navigateur basé sur Chromium avec blocage intégré des publicités et des "
+"traqueurs."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook est aussi disponible dans le navigateur."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Suite de messagerie et d’agenda pouvant se connecter aux comptes Microsoft "
+"Exchange/365."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Client complet de messagerie, d’agenda et de contacts par Mozilla."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft a mis fin à Skype en mai 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr ""
+"Microsoft a retiré Skype en 2025 et a transféré ses utilisateurs vers Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Messagerie et appels chiffrés et gratuits."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft ne propose Teams pour Linux que dans le navigateur."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Application de bureau non officielle pour la version web de Teams, avec "
+"notifications et icône dans la zone de notification."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr ""
+"WhatsApp n’a pas d’application Linux ; WhatsApp Web fonctionne dans tout "
+"navigateur."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Application de bureau non officielle pour WhatsApp Web, avec notifications "
+"et icône dans la zone de notification."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr ""
+"VS Code compilé à partir du code source libre, sans la télémétrie de "
+"Microsoft."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Version libre de VS Code compilée par Microsoft ; ses extensions proviennent "
+"d’Open VSX."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "L’éditeur de code de Microsoft, disponible nativement pour Linux."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ fonctionne avec Wine, mais les alternatives natives s’intègrent "
+"mieux au système."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Réimplémentation multiplateforme de Notepad++."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"Éditeur de texte avancé de KDE avec onglets, sessions et coloration "
+"syntaxique."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Éditeur de texte et environnement de développement léger et rapide."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git est un outil Linux natif, généralement déjà installé."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr ""
+"Version communautaire de GitHub Desktop avec des fonctionnalités "
+"supplémentaires."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr ""
+"Docker Engine fonctionne nativement sous Linux, sans machine virtuelle."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Outil graphique libre pour les conteneurs (Podman et Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python fait déjà partie de BigLinux ; utilisez pacman ou un environnement "
+"virtuel (python -m venv) pour les paquets supplémentaires."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Installez plutôt la version Linux de Node.js depuis les dépôts."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"Client SSH et Telnet, natif sous Linux ; la commande ssh du terminal "
+"fonctionne aussi."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Client de bureau à distance qui gère aussi SSH et SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "Client FTP, FTPS et SFTP avec une interface à deux volets."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr ""
+"Le gestionnaire de fichiers de KDE ouvre directement les adresses sftp://."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr ""
+"Environnement de développement multiplateforme de JetBrains pour .NET et C#."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "Environnement de développement pour C et C++ compatible avec CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Outil visuel de comparaison et de fusion de fichiers et de dossiers."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Compare et fusionne jusqu’à trois fichiers ou dossiers."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets n’est plus activement maintenu."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr ""
+"Steam est natif sous Linux et exécute les jeux Windows au moyen de Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic offre une interface native pour la bibliothèque Epic."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Lanceur natif pour les jeux Epic, GOG et Amazon, qu’il exécute avec Wine/"
+"Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr ""
+"Gestionnaire de jeux avec des scripts d’installation pour de nombreux "
+"lanceurs Windows."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Client natif et simple pour les jeux GOG."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr ""
+"Exécute des programmes et lanceurs Windows dans des préfixes Wine gérés."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr ""
+"Ajoutez le programme d’installation comme jeu non-Steam et exécutez-le avec "
+"Proton."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Si vous possédez le jeu sur Steam, Proton l’exécute directement."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA a remplacé Origin par l’application EA en 2022."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Le Bethesda.net Launcher a fermé en 2022 ; ses jeux ont été transférés vers "
+"Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW est un service en nuage ; utilisez la solution Linux de NVIDIA "
+"ou le navigateur."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Lanceur libre pour Minecraft: Java Edition avec gestion des mods et des "
+"instances."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "L’anti-triche de Roblox bloque Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr ""
+"Environnement d’exécution Linux non officiel pour le client Android de "
+"Roblox."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Exécute Roblox Studio sous Linux au moyen de Wine."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends utilise Riot Vanguard, qui n’autorise pas Linux. Il est "
+"impossible d’y jouer sous Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Son anti-triche bloque Linux et Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance a une version Linux native sur Steam."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr ""
+"Exécute un système Android complet dans un conteneur (nécessite Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Émulateur Android commercial avec une version Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Associe les boutons de la manette au clavier et à la souris."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Interface multisystème avec de nombreux cœurs d’émulation."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Émulateur Nintendo 64 basé sur mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "yuzu a été abandonné en 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Émulateur Switch maintenu par la communauté (fork Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Fork communautaire qui poursuit le développement du code de yuzu."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Citra a été abandonné en 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar poursuit le projet Citra."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr ""
+"Flash Player a atteint sa fin de vie en 2020 et ne doit pas être installé."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Émulateur Flash Player qui exécute en toute sécurité la plupart des anciens "
+"contenus SWF."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Éditeur d’images simple inspiré de Paint.NET."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Logiciel libre de peinture et d’illustration avec pinceaux et calques."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "Éditeur libre d’images matricielles avec calques, masques et filtres."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr ""
+"Visionneuse d’images rapide avec conversion par lots, qui fonctionne "
+"nativement sous Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "Visionneuse d’images de KDE avec retouches de base."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Visionneuse d’images simple de GNOME."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Outil de capture d’écran avec annotation et téléversement."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "Outil de KDE pour la capture et l’enregistrement d’écran."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr ""
+"Les applications actuelles d’Adobe Creative Cloud ne fonctionnent pas avec "
+"Wine."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Éditeur libre d’images matricielles avec calques, masques et filtres, pour "
+"les usages de Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Éditeur libre de dessin vectoriel (SVG), comparable à Illustrator pour la "
+"plupart des tâches."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Éditeur libre d’images matricielles avec calques, masques et filtres ; la "
+"méthode de travail diffère de celle de Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr ""
+"Adobe propose certaines applications (Photoshop, Express) dans le navigateur."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Permet d’essayer d’exécuter d’anciennes versions pour Windows dans un "
+"préfixe Wine ; les résultats varient."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Logiciel libre de développement et de gestion de photos RAW, similaire à "
+"Lightroom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Logiciel libre de traitement de photos RAW."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Des scripts communautaires exécutent Affinity avec un Wine modifié ; sans "
+"prise en charge officielle."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Éditeur libre de dessin vectoriel (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr ""
+"Logiciel libre de publication assistée par ordinateur, comparable à Affinity "
+"Publisher."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma fonctionne dans le navigateur sous Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr "Outil libre de conception et de prototypage, comparable à Figma."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva fonctionne dans le navigateur sous Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Outil libre de conception et de prototypage qui fonctionne dans le "
+"navigateur."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "Suite 3D libre pour la modélisation, l’animation et le rendu."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr ""
+"Lecteur basé sur mpv qui reproduit l’interface de Media Player Classic."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr ""
+"Lit presque tous les formats audio ou vidéo sans codecs supplémentaires."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Lecteur vidéo GTK simple basé sur mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "Lecteur vidéo de KDE basé sur mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux n’utilise pas les packs de codecs Windows : les codecs sont fournis "
+"avec le système (FFmpeg/GStreamer) et avec des lecteurs comme VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Lecteur vidéo léger, piloté au clavier."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr ""
+"Apple Music n’a pas d’application Linux ; il fonctionne dans le navigateur."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes n’est pas disponible pour Linux ; la synchronisation de l’iPhone "
+"n’est pas prise en charge par les alternatives."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music fonctionne dans le navigateur."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr ""
+"Lecteur de musique et gestionnaire de bibliothèque pour les collections "
+"locales."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr ""
+"Amazon Music n’a pas d’application Linux ; il fonctionne dans le navigateur."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Lecteur audio léger ; peut utiliser les thèmes de Winamp 2."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Lecteur audio léger et personnalisable, similaire à foobar2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Serveur multimédia libre et open source."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Enregistrement d’écran et diffusion en direct gratuits."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic publie une version Linux officielle ; elle nécessite un GPU pris "
+"en charge."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Logiciel libre de montage vidéo multipiste."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr ""
+"Logiciel de montage vidéo professionnel avec une version Linux officielle."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Logiciel libre et multiplateforme de montage vidéo."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Logiciel libre de production musicale avec séquençage par motifs, dans "
+"l’esprit de FL Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr ""
+"Station de travail audionumérique (DAW) commerciale avec une version Linux "
+"native, proche d’Ableton Live."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Station de travail audionumérique (DAW) professionnelle."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice a repris le code d’OpenOffice et est activement développé."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Suite bureautique à l’interface proche de Microsoft Office, avec une bonne "
+"compatibilité DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Les versions récentes d’Office ne sont pas prises en charge par Wine ; la "
+"version web fonctionne dans le navigateur."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Suite bureautique libre qui ouvre et enregistre les fichiers Word, Excel et "
+"PowerPoint."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr ""
+"Suite bureautique propriétaire à l’interface semblable à celle de Microsoft "
+"Office."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel et PowerPoint sur le web avec un compte Microsoft."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr ""
+"Les lecteurs PDF natifs couvrent la lecture, les formulaires et les "
+"annotations."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr ""
+"Lecteur de documents de KDE : PDF, annotations, formulaires et signatures."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Lecteur de documents simple de GNOME pour les fichiers PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Application d’écriture manuscrite et d’annotation capable de remplir et "
+"signer des PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Éditeur PDF propriétaire avec modification du texte ; l’édition gratuite a "
+"des limites."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "Fusionne, scinde, fait pivoter et réorganise les pages PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw peut ouvrir et modifier des PDF simples."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr ""
+"Numérise des documents et les transforme en PDF avec recherche de texte "
+"grâce à l’OCR."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"Gère et lit les livres numériques sans DRM ; n’ouvre pas les livres Kindle "
+"protégés par DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr ""
+"Lecteur épuré de livres numériques pour EPUB et d’autres formats sans DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion fonctionne dans le navigateur sous Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Espace de travail pour pages, bases de données et notes, conservées en "
+"priorité en local."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr ""
+"Espace de travail libre pour les documents, les wikis et les tableaux kanban."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Notes Markdown enregistrées dans des fichiers locaux, avec liens et "
+"extensions."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote fonctionne dans le navigateur sous Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Application libre de prise de notes avec synchronisation et chiffrement ; "
+"importe les fichiers Evernote."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr ""
+"Trello n’a pas d’application Linux ; il fonctionne entièrement dans le "
+"navigateur."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly n’a pas d’application Linux ; utilisez son éditeur web ou son "
+"extension de navigateur."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"Logiciel libre d’écriture de scénarios avec la mise en forme standard de la "
+"profession."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Outil libre pour planifier et écrire des romans."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Logiciel libre d’écriture de scénarios."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Éditeur Markdown sans distraction."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Éditeur compatible avec Scratch, doté d’une version Linux native, plus "
+"rapide et avec des fonctions supplémentaires."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Ce service fonctionne dans le navigateur sous Linux."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr ""
+"Application de bureau pour discuter avec des modèles d’IA locaux au moyen "
+"d’Ollama."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"Installez OpenJDK depuis les dépôts pour les programmes .jar. Sous Wine, "
+"Java doit être installé dans le même préfixe que le programme qui en a "
+"besoin."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Installez OpenJDK depuis les dépôts ; les environnements de développement et "
+"les outils de compilation Linux l’utilisent directement."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Le .NET moderne fonctionne nativement sous Linux. Sous Wine, installez-le "
+"pour chaque préfixe (par exemple avec winetricks) ; les applications natives "
+"n’ont pas besoin du programme d’installation Windows."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+"Le .NET Desktop Runtime (WPF/Windows Forms) n’existe que pour Windows. Il "
+"n’est utile que sous Wine, pour le programme qui l’a demandé."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Installez-le dans le préfixe Wine du programme (winetricks propose des "
+"options dotnetdesktop) ou laissez Bottles/Lutris s’en charger."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Installez le SDK .NET pour Linux depuis les dépôts."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+".NET Framework est réservé à Windows et les programmes Linux n’en ont pas "
+"besoin."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Sous Wine, installez-le pour chaque préfixe avec winetricks (par ex. "
+"dotnet48) ; Wine fournit aussi wine-mono pour de nombreuses applications."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Les environnements d’exécution Visual C++ sont des bibliothèques Windows et "
+"les programmes Linux n’en ont pas besoin."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Si un programme Windows sous Wine en a besoin, installez-le dans ce "
+"préfixe : winetricks vcrun2022 (Steam/Proton s’en charge jeu par jeu)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"DirectX n’est pas utilisé par les programmes Linux. Wine et Proton "
+"traduisent DirectX en Vulkan (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Les anciens jeux peuvent nécessiter des DLL supplémentaires dans leur "
+"préfixe : winetricks d3dx9 / d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA est un environnement d’exécution pour les jeux Windows ; il n’est utile "
+"que sous Wine, pour le jeu qui en a besoin."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Installez-le dans le préfixe du jeu avec winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 est un composant Windows utilisé par certaines applications "
+"Windows ; les programmes Linux n’en ont pas besoin."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Les antivirus Windows ne fonctionnent pas sous Linux et ne peuvent pas le "
+"protéger. Gardez BigLinux à jour, installez les logiciels depuis les dépôts "
+"officiels et utilisez ClamAV/ClamTk si vous devez analyser des fichiers (par "
+"exemple des fichiers que vous partagerez avec des utilisateurs de Windows)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Les logiciels antivirus ne peuvent pas fonctionner au travers de Wine."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Interface graphique de l’antivirus ClamAV, pour contrôler à la demande des "
+"fichiers et des clés USB."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr ""
+"Gestionnaire de mots de passe hors ligne compatible avec les bases de "
+"données .kdbx de KeePass."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPass n’a pas d’application de bureau pour Linux ; utilisez son extension "
+"de navigateur."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr ""
+"Gestionnaire de mots de passe libre avec synchronisation dans le nuage."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr ""
+"Importez les fichiers OpenVPN du fournisseur dans les paramètres réseau du "
+"système."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip dispose d’une version Linux officielle en ligne de commande (7z) ; les "
+"gestionnaires graphiques gèrent aussi le .7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr ""
+"Outil d’archivage multiplateforme avec une interface dans le style de WinRAR/"
+"7-Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr ""
+"Gestionnaire d’archives de KDE : zip, 7z, rar (extraction), tar et d’autres."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "Gestionnaire d’archives de GNOME pour zip, 7z, tar et d’autres."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB propose rar/unrar pour Linux en ligne de commande ; les outils "
+"d’archivage graphiques les utilisent pour ouvrir les fichiers .rar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Outil libre d’assistance à distance, similaire à TeamViewer et AnyDesk."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys est réservé à Windows. Beaucoup de ses fonctions (ancrage des "
+"fenêtres, lanceur, raccourcis) sont intégrées aux bureaux Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Lanceur au clavier, similaire à PowerToys Run."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Pipette de couleurs, similaire au Color Picker de PowerToys."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Outil de renommage de fichiers par lots, similaire à PowerRename."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux n’a pas de registre à nettoyer ; BleachBit supprime les caches et les "
+"fichiers temporaires."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr ""
+"Libère de l’espace disque en supprimant les caches et les fichiers "
+"temporaires."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"Affiche les détails du processeur, de la carte mère, de la mémoire et du "
+"GPU, comme CPU-Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Outil d’informations système et de mesure des performances."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr ""
+"Outil de KDE qui analyse l’utilisation des disques, avec un graphique en "
+"anneaux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "Outil de GNOME qui analyse l’utilisation des disques."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr ""
+"KDE Plasma et GNOME comportent un mode nuit intégré dans les paramètres "
+"d’affichage."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr ""
+"Ajuste la température des couleurs de l’écran selon l’heure de la journée "
+"(X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr ""
+"Outil de réglage de la température des couleurs de l’écran qui fonctionne "
+"aussi avec Wayland."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Écrit des images disque (ISO) sur des clés USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "Outil de KDE pour écrire des images ISO sur des clés USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Prépare une clé USB qui démarre de nombreux fichiers ISO."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Gestionnaire complet de machines virtuelles basé sur KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Application simple pour créer et exécuter des machines virtuelles."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr ""
+"Affiche Google Drive dans le gestionnaire de fichiers de KDE (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Outil en ligne de commande pour synchroniser et monter Google Drive et de "
+"nombreux autres services en nuage."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Client de synchronisation OneDrive non officiel pour Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Peut synchroniser et monter OneDrive en ligne de commande."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Prend en charge Proton Drive en ligne de commande."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Client BitTorrent libre et sans publicité."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Client BitTorrent simple et léger."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "Client BitTorrent de KDE."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Pour utiliser Windows à côté de BigLinux, installez-le dans une machine "
+"virtuelle (GNOME Boxes, virt-manager ou VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr ""
+"Programme de machines virtuelles d’Oracle, également disponible pour Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"Le pilote NVIDIA pour Windows ne fonctionne pas sous Linux. Installez le "
+"pilote NVIDIA avec le gestionnaire de pilotes de BigLinux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Il est impossible d’installer des pilotes au moyen de Wine."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "Installe et active le pilote adapté à votre matériel."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"Les pilotes graphiques AMD font déjà partie du noyau Linux et de Mesa ; il "
+"n’y a rien à installer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Les pilotes Windows ne fonctionnent pas sous Linux. La plupart du matériel "
+"est pris en charge par le noyau ; pour le reste, utilisez le gestionnaire de "
+"pilotes de BigLinux ou le gestionnaire de paquets."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Configure les périphériques Razer à l’aide d’OpenRazer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Contrôle l’éclairage RGB de nombreuses marques."

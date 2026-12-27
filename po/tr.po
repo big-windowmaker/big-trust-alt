@@ -1,0 +1,2342 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"İndirilen programları tanıyın ve onları Linux'ta kullanmanın en iyi yolunu "
+"bulun."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "pencerede açılacak dosyalar"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "bir dosyayı incele ve sonucu yazdır"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "katalogda bir program ara"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "makinece okunabilir çıktı"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "AUR'u ağ üzerinden sorgulamadan çalış"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "dosya ilişkilendirmelerini göster"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"Big Trust Alt'ı indirilen programlar ve paketler için öntanımlı yap (önceki "
+"seçimler kaydedilir)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "önceki dosya ilişkilendirmelerini geri yükle"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "kişisel veri içermeyen bir tanılama raporu yazdır"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "İlişkilendirilen dosya türleri: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Geri yüklenen dosya türleri: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Tür"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "İndirildiği yer"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Tanımlama"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Önerilen"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Sorgulanmayanlar (çevrimdışı veya kullanılamıyor): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "“{text}” için hiçbir şey bulunamadı."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Ad, görüntülenme biçimini değiştiren karakterler gizliyor. Gerçek uzantı "
+"gördüğünüz olmayabilir."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Ad, görünmez denetim karakterleri içeriyor."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Çift uzantı ({detail}): belge kılığına girmiş bir program mı?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Çok uzun dosya adı."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "Uzantı belge olduğunu söylüyor, ancak içerik bir program ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Uzantı içerikle uyuşmuyor ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Başka bir işlemci için derlenmiş ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Sayısal imza yok."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Sayısal imzası var; burada doğrulanmadı."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Çalışırken Windows'tan yönetici yetkisi ister."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+".NET kullanıyor (Wine altında çalıştırmak için Mono veya wine-mono gerekir)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Dosya hasarlı veya yarım kalmış görünüyor ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Dosya boş."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "{detail} hedefine giden bir sembolik bağlantı üzerinden açıldı."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Diğer kullanıcılar bu dosyayı değiştirebilir."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "Üçüncü taraf bir Flatpak deposundan paket ekliyor ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Windows kitaplıkları içeriyor: Linux'ta çalışmayabilir."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Windows programları içeriyor: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Betiğin yalnızca ilk {detail} kadarı okundu."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "İnternetten kod indirip çalıştırıyor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Yönetici yetkisi istiyor (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Klasörleri içindekilerle birlikte siliyor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Disklere veya bölümlere doğrudan yazıyor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Sistem dosyalarını değiştiriyor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Dosyaları herkes tarafından yazılabilir yapıyor (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Gizlenmiş veya kodlanmış kod içeriyor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Bir şeyi kendiliğinden başlayacak şekilde yapılandırıyor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Gömülü bir ikili yük taşıyor."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Dosya yok (taşınmış veya silinmiş olabilir)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Bu dosyayı okuma izniniz yok."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Bu olağan bir dosya değil (klasör, aygıt veya boru hattı)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Dosya okunamadı."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "İnceleme iptal edildi."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Programda bir şeyler ters gitti. Ayrıntılar program iletilerinde (uçbirim "
+"veya günlük)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Doğrulanmış eşleşme"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Olası eşleşme"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Birden çok olası program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Program tanınamadı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "paket adı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "ürün adı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "dosya adı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "üretici"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "indirme sitesi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "güncelleme adresi"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "İncelendi: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "tamamlandı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "başlatıldı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "başarısız"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "iptal edildi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "reddedildi"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Aynı program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Ardılı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "İşlevsel alternatif"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Web sürümü"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Oyun başlatıcısı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Uyumluluk katmanı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Bu dosya"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Aç"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Kur"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Derle ve kur"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Dönüştür ve kur"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Web sitesini aç"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Steam'de aç"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Çalıştır…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windows kitaplığı (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windows kurulum programı ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windows kurulum programı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windows programı"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Betik ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS programı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Windows Installer paketi (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Windows uygulama paketi (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windows betiği"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linux programı"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debian/Ubuntu paketi (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE paketi (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linux paketi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java uygulaması (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpak başvurusu"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Flatpak demeti"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Kendiliğinden açılan kurulum programı (shell)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Sıkıştırılmış arşiv (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP arşivi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Metin dosyası"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office/OLE belgesi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Bilinmeyen dosya"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac kurulu değil."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman, burada gösterilen paketi bu dosyada bulamıyor."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Değişiklikleri Pamac penceresinde gözden geçirin…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac değişiklikleri uygulamadı (iptal edildi veya başarısız oldu)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac işini bitirdi, ancak paket kurulu değil."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak bu sistemde kurulu değil."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak işini hatasız bitirdi."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak işini bitirdi, ancak uygulama kurulu değil."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Kurulum iptal edildi. Flatpak yarım kalan indirmeleri kaldırır."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak bir hata bildirdi (kod {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Dosya incelendikten sonra değişmiş. Yeniden inceleyin."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Kapatmak için Enter tuşuna basın."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Dosya çalıştırılabilir değil. Önce çalıştırılmasına izin verin."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} kurulu değil."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Uçbirim öykünücüsü bulunamadı."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "{file} okunamadı, bu yüzden hiçbir şey değiştirilmedi: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "{file} yazılamadı: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Bu bilgisayarda kurulu"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Bu bilgisayarda kurulu (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "BigLinux depoları ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam kurulu değil."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Topluluk paketi: derleme betiği BigLinux tarafından denetlenmez. Derlemeden "
+"önce okuyun."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Güncel değil olarak işaretlenmiş."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Bakımcısı yok."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Resmî web sitesi"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Kurulum yönergeleri"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Paketi Arch biçimine dönüştürüp kurar. Varsa sistemin kendi paketini "
+"yeğleyin."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer kurulu değil."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "Pamac bir paket dosyasını yalnızca adında .pkg.tar geçiyorsa kurar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"Depoların dışından bir paket dosyası: kendiliğinden güncelleme almayacaktır."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Flathub dışından geliyor. Bu depoyu kim işletiyorsa şimdi ve her "
+"güncellemede neyin kurulacağına o karar verir: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Bu demet Flathub üzerinden gelmedi. Kendi deposunu ekleyebilir ve "
+"güncellemelere sonrasında o depo karar verir."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine Windows programlarını çalıştırır, ancak bir güvenlik yalıtımı değildir: "
+"program kişisel dosyalarınızı okuyabilir ve değiştirebilir."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Windows dosyasını Wine ile çalıştır"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine kurulu değil."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Yalnızca Windows dosyasının kendisini çalıştırmak isterseniz gerekir."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Bottles ile aç"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles her Windows programını kendi Wine öneki içinde tutar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Bu dosyayı çalıştır"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Java ile çalıştır"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Kurulu bir Java çalışma ortamı yok (jre-openjdk paketi)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Zaten kurulu. Menü girdisi yok: uçbirimden veya başka programlardan kullanın."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Yalnızca yerel dosyalar incelenebilir."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"İnternetten indirilen programları tanır ve onları Linux'ta kullanmanın en "
+"iyi yolunu gösterir: önce sistemin kendi paketleri, seçim hakkınızı "
+"elinizden almadan."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Fikir ve verilerinden yararlanılanlar"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Birlikte çalıştığı programlar"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Özel teşekkürler"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Tercihler"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Genel"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Kaynaklar"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Ne seçerseniz seçin güvenlik denetimleri aynı kalır."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Flatpak'i yeğle"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Sistem depolarından önce Flathub'ı öner"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "AUR paketlerini göster"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Bilgisayarınızda derlenen topluluk paketleri"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Gizlilik"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Geçmiş tut"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr ""
+"Dosya adları, sağlama değerleri ve seçimler; yalnızca bu bilgisayarda "
+"saklanır"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Dosya ilişkilendirmeleri"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Dosya yöneticisinde indirilmiş bir programı veya paketi "
+"(.exe, .msi, .deb, .rpm, AppImage, betikler…) açınca önce Big Trust Alt "
+"görünür. Big WindowMaker oturumlarında bu zaten öntanımlıdır. Önceki "
+"seçimleriniz kaydedilir ve bu seçeneği kapattığınızda geri gelir."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "İndirilen programları ve paketleri Big Trust Alt ile aç"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Kaydedilmedi: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "{name} kuruluyor"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "İletileri göster"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Pamac penceresinden iptal edin."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Kurulum"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "İptal ediliyor…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} kuruldu"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Kuruldu ve doğrulandı."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Kurulum iptal edildi"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Kurulum tamamlanmadı"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Kuruldu; uygulamalar menüsünde bulabilirsiniz."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "İncelenemedi"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Sonuç"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Bu dosyaya dikkat edin"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Denetlemekte yarar var"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Bu programı Linux'ta kullanmanın daha iyi bir yolunu bulduk."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Bu programı kurmanın en iyi yolunu bulduk."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Bunun hangi program olduğunu seçin"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Bu programı tanıyamadık"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Windows için yapılmış"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Linux için yapılmış"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr "Ad ve dosya ayrıntılarından tanındı; kaynağı için güvence değildir."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Bunlardan hangisi?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"Dosya birden çok programla eşleşiyor. Birini seçin; henüz hiçbir şey "
+"kurulmuyor."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "BIGLINUX İÇİN ÖNERİLEN"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Kurulu programı aç"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Linux sürümünü kur"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "{name} kur"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Zaten kurulu: indirilecek bir şey yok."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Sistem depolarından gelir: BigLinux ile sınanmıştır ve sistemin geri "
+"kalanıyla birlikte güncellenir."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"{source} kaynağından Flatpak: sistem paketlerinden ayrı kurulur ve kendi "
+"güncellemelerini alır."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Topluluk deposu AUR'dan derlenir."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Geliştirici, resmî web sitesinde bir Linux sürümü sunuyor."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Steam'de mevcut; Steam onu Linux'ta çalıştırır."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Bu dosya bir Flatpak uygulamasını gösteriyor."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Bir Arch paketi doğrudan kurulabilir."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Diğer seçenekler"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Seçenekler"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Özgün dosya"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Yalnızca geldiği yere güveniyorsanız çalıştırın."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "İçeriği görüntüle"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Karar vermeden önce betiği okuyun."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Teknik ayrıntılar"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Tür, sağlama değeri, köken ve dosya bilgileri"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Kopyala"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Boyut"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Konum"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Sembolik bağlantı hedefi"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Çalıştırma izni"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Evet"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Hayır"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Not"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Aday"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "“{title}” için komut"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Yanlış eşleşme bildir"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Başka bir dosya incele"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Bu rapor panoya kopyalandı. Klasör adları veya kişisel veri içermez; "
+"yayımlamadan önce denetleyin. Hiçbir şey kendiliğinden gönderilmez."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Kapat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Sorun bildirme sayfasını aç"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Denetlemekte yarar var (ipuçları, kesin hüküm değil):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr ""
+"Dosyanın ilk satırları, metin olarak gösteriliyor. Hiçbir şey çalıştırılmadı."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "İçerik"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Deneysel"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Kurulum sırasında kapatılsın mı?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Kurulum yarıda kalabilir."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Açık tut"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Dosya aç…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Alternatif bul…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Geçmiş"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "Big Trust Alt Hakkında"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Ana menü"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "İndirilmiş bir program açın"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Buraya bir dosya bırakın veya bir dosya seçin. Big Trust Alt onun ne "
+"olduğunu ve Linux'ta kullanmanın en iyi yolunu bulur. İnceleme sırasında "
+"hiçbir şey çalıştırılmaz."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Dosya seç…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Bir program için Linux alternatifi bul"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "İndirilmiş bir dosya seçin"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Açılan dosyalar: {n} / {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "İnceleniyor…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "İnceleniyor"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "{name} açılıyor…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Program açılamadı."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "big-pkg-installer içinde açıldı."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "“{name}” kurulsun mu?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Dosya çalıştırılamadı."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"Programlar sizin izinlerinizle çalışır: dosyalarınızı okuyabilir ve "
+"değiştirebilirler."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr "Wine bir yalıtım ortamı değildir. Varsa Linux seçeneklerini yeğleyin."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Bu dosyayla ilgili notlar:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "“{name}” çalıştırılsın mı?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Bu dosyanın çalışmasına izin ver (çalıştırılabilir olarak işaretle)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "İletilerini görmek için uçbirimde aç"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Çalıştır"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Başlatıldı."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Bir Windows programı, örneğin Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Alternatif bul"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Linux seçeneklerini görmek için bir program adı yazın."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Bu program için henüz bilinen bir Linux seçeneği yok."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Alternatifler"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Bunlar benzer amaçlı farklı programlardır, {name} programının Linux "
+"sürümleri değildir."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Geçmişi temizle"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Geçmiş yok"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"İncelenen dosyalar ve seçimleriniz burada görünür. Yalnızca dosya adları "
+"saklanır, klasörler asla saklanmaz."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Geçmiş temizlendi"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Program uyumluluk yardımcısı"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "İndirilmiş bir programı Linux'ta kullanmanın en iyi yolunu bulun"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;kur;alternatif;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"İnternetten indirilen bir dosyayı (Windows kurulum programı, .deb, .rpm, "
+"AppImage) açın; Big Trust Alt onun ne olduğunu ve BigLinux'ta nasıl "
+"kullanılacağını söylesin: sistemin kendi paketi, Flatpak, AUR, resmî Linux "
+"indirmesi, işlevsel bir alternatif ya da siz seçerseniz Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"İnceleme sırasında hiçbir şey yürütülmez. Özgün dosyayı çalıştırmak her "
+"zaman onayınızı gerektirir."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Linux'a özgü bir sürüm var; Windows kurulum programı yerine onu kullanın."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Linux sürümünü kullanın."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Chrome, Edge ve diğerlerinin temel aldığı, üretici hizmetleri içermeyen açık "
+"kaynaklı tarayıcı."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "Mozilla'nın kendi motoruna sahip, bağımsız, açık kaynaklı tarayıcısı."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Internet Explorer kullanımdan kaldırıldı; eski Windows sürümlerinin bir "
+"parçasıydı."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft, Internet Explorer'ın yerine Linux sürümü bulunan Edge'i getirdi."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Dikey sekme düzeni ve çalışma alanları olan, benzer anlayışta Firefox "
+"tabanlı tarayıcı."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "Sekme yığınları ve yan panelleri olan Chromium tabanlı tarayıcı."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Yerleşik reklam ve izleyici engellemesi olan Chromium tabanlı tarayıcı."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook tarayıcıda da kullanılabilir."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Microsoft Exchange/365 hesaplarına bağlanabilen e-posta ve takvim takımı."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Mozilla'nın kapsamlı e-posta, takvim ve kişiler istemcisi."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft, Skype'ı Mayıs 2025'te sonlandırdı."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr ""
+"Microsoft, Skype'ı 2025'te kullanımdan kaldırdı ve kullanıcılarını Teams'e "
+"taşıdı."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Ücretsiz, şifreli mesajlaşma ve arama."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft, Teams'i Linux için yalnızca tarayıcıda sunuyor."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Teams web uygulaması için bildirimleri ve tepsi simgesi olan resmî olmayan "
+"masaüstü uygulaması."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr "WhatsApp'ın Linux uygulaması yok; WhatsApp Web her tarayıcıda çalışır."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"WhatsApp Web için bildirimleri ve tepsi simgesi olan resmî olmayan masaüstü "
+"uygulaması."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr "Açık kaynak kodundan, Microsoft telemetrisi olmadan derlenmiş VS Code."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Microsoft'un VS Code açık kaynak derlemesi; uzantıları Open VSX'ten gelir."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Microsoft'un kod düzenleyicisi; Linux'a özgü sürümü var."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ Wine'da çalışır, ancak Linux'a özgü alternatifler sistemle daha "
+"iyi bütünleşir."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Notepad++'ın çok platformlu yeniden yazımı."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"KDE'nin sekmeli, oturumlu ve sözdizimi vurgulamalı gelişmiş metin "
+"düzenleyicisi."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Hafif ve hızlı metin düzenleyici ve geliştirme ortamı."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git, Linux'un kendi araçlarındandır ve genellikle zaten kuruludur."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "GitHub Desktop'ın ek özellikli topluluk sürümü."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine, sanal makine olmadan doğrudan Linux'ta çalışır."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Kapsayıcılar (Podman ve Docker) için açık kaynaklı grafik araç."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python zaten BigLinux'un bir parçasıdır; ek paketler için pacman veya sanal "
+"ortam (python -m venv) kullanın."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Bunun yerine Node.js'in Linux sürümünü depolardan kurun."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"Linux'a özgü sürümü olan SSH ve Telnet istemcisi; uçbirimdeki ssh komutu da "
+"çalışır."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "SSH ve SFTP'yi de destekleyen uzak masaüstü istemcisi."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "İki bölmeli arayüze sahip FTP, FTPS ve SFTP istemcisi."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "KDE'nin dosya yöneticisi sftp:// adreslerini doğrudan açar."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "JetBrains'in çok platformlu .NET ve C# geliştirme ortamı."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "CMake destekli C ve C++ geliştirme ortamı."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Dosya ve klasörler için görsel karşılaştırma ve birleştirme aracı."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Üçe kadar dosya veya klasörü karşılaştırır ve birleştirir."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets artık etkin olarak geliştirilmiyor."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr ""
+"Steam'in Linux'a özgü sürümü vardır ve Windows oyunlarını Proton ile "
+"çalıştırır."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic, Epic kitaplığı için Linux'a özgü bir arayüz sunar."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Epic, GOG ve Amazon oyunlarını Wine/Proton ile çalıştıran, Linux'a özgü "
+"başlatıcı."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr ""
+"Birçok Windows başlatıcısı için kurulum betikleri olan oyun yöneticisi."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "GOG oyunları için yalın, Linux'a özgü istemci."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr ""
+"Windows programlarını ve başlatıcılarını yönetilen Wine önekleri içinde "
+"çalıştırır."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr ""
+"Kurulum programını Steam dışı oyun olarak ekleyip Proton ile çalıştırın."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Oyuna Steam'de sahipseniz Proton onu doğrudan çalıştırır."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA, 2022'de Origin'in yerine EA app'i getirdi."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr "Bethesda.net Launcher 2022'de kapatıldı; oyunları Steam'e taşındı."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW bir bulut hizmetidir; NVIDIA'nın Linux seçeneğini veya "
+"tarayıcıyı kullanın."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Mod ve örnek yönetimi sunan açık kaynaklı Minecraft: Java Edition "
+"başlatıcısı."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Roblox'un hile önleme sistemi Wine'ı engelliyor."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Roblox Android istemcisi için resmî olmayan Linux çalışma ortamı."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Roblox Studio'yu Linux'ta Wine aracılığıyla çalıştırır."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends, Linux'a izin vermeyen Riot Vanguard kullanıyor. Linux'ta "
+"oynanamaz."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Hile önleme sistemi Linux'u ve Wine/Proton'u engelliyor."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance'ın Steam'de Linux'a özgü bir sürümü var."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr ""
+"Bir kapsayıcıda tam bir Android sistemi çalıştırır (Wayland gerektirir)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Linux sürümü olan ticari Android öykünücüsü."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Oyun kolu düğmelerini klavye ve fareye atar."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Birçok öykünücü çekirdeği içeren, çok sistemli öykünücü arayüzü."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "mupen64plus tabanlı Nintendo 64 öykünücüsü."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "yuzu 2024'te sonlandırıldı."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Topluluk tarafından sürdürülen Switch öykünücüsü (Ryubing çatalı)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "yuzu'nun kodunu sürdüren topluluk çatalı."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Citra 2024'te sonlandırıldı."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar, Citra projesini sürdürüyor."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "Flash Player 2020'de kullanım ömrünün sonuna geldi ve kurulmamalıdır."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Eski SWF içeriklerinin çoğunu güvenle çalıştıran Flash Player öykünücüsü."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Paint.NET örnek alınarak yapılmış yalın görüntü düzenleyici."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Fırçaları ve katmanları olan özgür boyama ve çizim programı."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr ""
+"Katman, maske ve süzgeçleri olan özgür piksel tabanlı görüntü düzenleyici."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr ""
+"Doğrudan Linux'ta çalışan hızlı görüntü görüntüleyici ve toplu dönüştürücü."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "Temel düzenleme özellikli KDE görüntü görüntüleyicisi."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Yalın GNOME görüntü görüntüleyicisi."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Açıklama ekleme ve yükleme özellikli ekran görüntüsü aracı."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "KDE ekran görüntüsü ve ekran kaydı aracı."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "Güncel Adobe Creative Cloud uygulamaları Wine altında çalışmıyor."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Photoshop'un yaptığı işler için katman, maske ve süzgeçleri olan özgür "
+"piksel tabanlı görüntü düzenleyici."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Çoğu işte Illustrator ile karşılaştırılabilecek özgür vektör çizim "
+"düzenleyicisi (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Katman, maske ve süzgeçleri olan özgür piksel tabanlı görüntü düzenleyici; "
+"çalışma akışı Photoshop'tan farklıdır."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe bazı uygulamalarını (Photoshop, Express) tarayıcıda sunuyor."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Programın Windows için çıkmış eski sürümlerini bir Wine önekinde "
+"çalıştırmayı deneyebilir; sonuçlar değişir."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr "Lightroom'a benzer, özgür RAW fotoğraf işleme ve arşivleme programı."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Özgür RAW fotoğraf işleme programı."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Topluluk betikleri Affinity'yi yamalı bir Wine altında çalıştırır; resmî "
+"olarak desteklenmez."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Özgür vektör çizim düzenleyicisi (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr ""
+"Affinity Publisher ile karşılaştırılabilecek özgür masaüstü yayıncılık "
+"programı."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma, Linux'ta tarayıcıda çalışır."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Figma ile karşılaştırılabilecek açık kaynaklı tasarım ve prototip aracı."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva, Linux'ta tarayıcıda çalışır."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr "Tarayıcıda çalışan açık kaynaklı tasarım ve prototip aracı."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr ""
+"Modelleme, canlandırma ve görüntü oluşturma (render) için özgür 3B takımı."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "Media Player Classic arayüzünü yansıtan, mpv tabanlı oynatıcı."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "Ek çözücü gerektirmeden neredeyse her ses veya video biçimini oynatır."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "mpv tabanlı yalın GTK video oynatıcısı."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "mpv tabanlı KDE video oynatıcısı."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux, Windows kod çözücü paketlerini kullanmaz: çözücüler sistemle (FFmpeg/"
+"GStreamer) ve VLC gibi oynatıcılarla birlikte gelir."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Klavyeyle yönetilen hafif video oynatıcı."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music'in Linux uygulaması yok; tarayıcıda çalışır."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes Linux için sunulmuyor; alternatifler iPhone eşzamanlamayı "
+"desteklemiyor."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music tarayıcıda çalışır."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Yerel koleksiyonlar için müzik çalar ve kitaplık düzenleyici."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music'in Linux uygulaması yok; tarayıcıda çalışır."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Hafif ses oynatıcı; Winamp 2 görünümlerini kullanabilir."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "foobar2000'e benzer, hafif ve özelleştirilebilir ses oynatıcı."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Özgür ve açık kaynaklı ortam sunucusu."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Ücretsiz ekran kaydı ve canlı yayın."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic resmî bir Linux sürümü yayımlıyor; desteklenen bir ekran kartı "
+"gerektirir."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Özgür çok izli video düzenleyici."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Resmî Linux sürümü olan profesyonel video düzenleyici."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Özgür, çok platformlu video düzenleyici."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Desen tabanlı dizileme sunan, FL Studio tarzı özgür müzik yapım programı."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "Ableton Live'a yakın, Linux'a özgü sürümü olan ticari DAW."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Profesyonel sayısal ses iş istasyonu (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr ""
+"LibreOffice, OpenOffice'in kodunu sürdürdü ve etkin olarak geliştiriliyor."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Microsoft Office'e yakın arayüzlü ve DOCX/XLSX/PPTX uyumluluğu iyi olan ofis "
+"takımı."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Güncel Office sürümleri Wine tarafından desteklenmiyor; web sürümü "
+"tarayıcıda çalışır."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr "Word, Excel ve PowerPoint dosyalarını açıp kaydeden özgür ofis takımı."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr "Microsoft Office benzeri arayüze sahip özel mülk ofis takımı."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Microsoft hesabıyla web üzerinde Word, Excel ve PowerPoint."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr ""
+"Linux'a özgü PDF görüntüleyiciler okuma, form ve açıklama gereksinimlerini "
+"karşılar."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "KDE belge görüntüleyicisi: PDF, açıklamalar, formlar ve imzalar."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "PDF dosyaları için yalın GNOME belge görüntüleyicisi."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr "PDF doldurup imzalayabilen el yazısı ve açıklama uygulaması."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Metin düzenleme özellikli özel mülk PDF düzenleyici; ücretsiz sürümünün "
+"sınırları vardır."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "PDF sayfalarını birleştirir, böler, döndürür ve yeniden sıralar."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw yalın PDF'leri açıp düzenleyebilir."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "Belgeleri tarar ve OCR ile aranabilir PDF'lere dönüştürür."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr "DRM'siz e-kitapları yönetir ve okur; DRM'li Kindle kitaplarını açmaz."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "EPUB ve diğer DRM'siz biçimler için sade e-kitap okuyucu."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion, Linux'ta tarayıcıda çalışır."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Sayfa, veri tabanı ve notlardan oluşan, yerel depolamayı önceleyen çalışma "
+"alanı."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr "Belgeler, vikiler ve kanban panoları için açık kaynaklı çalışma alanı."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Bağlantı ve eklenti destekli, yerel dosya olarak saklanan Markdown notları."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote, Linux'ta tarayıcıda çalışır."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Eşzamanlama ve şifreleme özellikli açık kaynaklı not uygulaması; Evernote "
+"dosyalarını içe aktarır."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trello'nun Linux uygulaması yok; tarayıcıda eksiksiz çalışır."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly'nin Linux uygulaması yok; web düzenleyicisini veya tarayıcı "
+"uzantısını kullanın."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"Sektör standardı senaryo biçimlendirmesi sunan özgür senaryo yazım programı."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Roman planlamak ve yazmak için açık kaynaklı araç."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Özgür senaryo yazım programı."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Dikkat dağıtmayan Markdown düzenleyici."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Linux'a özgü sürümü olan, daha hızlı ve ek özellikli, Scratch uyumlu "
+"düzenleyici."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Bu hizmet Linux'ta tarayıcıda çalışır."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr ""
+"Ollama aracılığıyla yerel yapay zekâ modelleri için masaüstü sohbet "
+"uygulaması."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+".jar programları için OpenJDK'yi depolardan kurun. Wine içinde Java, ona "
+"gerek duyan programla aynı öneke kurulmalıdır."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"OpenJDK'yi depolardan kurun; Linux geliştirme ortamları ve derleme araçları "
+"onu doğrudan kullanır."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Güncel .NET doğrudan Linux'ta çalışır. Wine içinde her öneke ayrı kurun "
+"(örneğin winetricks ile); Linux'a özgü uygulamalar Windows kurulum "
+"programına gerek duymaz."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime (WPF/Windows Forms) yalnızca Windows için vardır. "
+"Yalnızca Wine içinde, onu isteyen program için işe yarar."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Programın Wine önekine kurun (winetricks'te dotnetdesktop seçenekleri "
+"vardır) ya da bunu Bottles/Lutris'e bırakın."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr ".NET SDK'nin Linux sürümünü depolardan kurun."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+".NET Framework yalnızca Windows içindir ve Linux programlarına gerekmez."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Wine içinde her öneke winetricks ile ayrı kurun (örn. dotnet48); Wine birçok "
+"uygulama için wine-mono da içerir."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Visual C++ çalışma ortamları Windows kitaplıklarıdır ve Linux programlarına "
+"gerekmez."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Wine'daki bir Windows programı buna gerek duyuyorsa o öneke kurun: "
+"winetricks vcrun2022 (Steam/Proton bunu her oyun için kendisi halleder)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"Linux programları DirectX kullanmaz. Wine ve Proton, DirectX'i Vulkan'a "
+"çevirir (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Eski oyunlar öneklerinde ek DLL'lere gerek duyabilir: winetricks d3dx9 / "
+"d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA bir Windows oyun çalışma ortamıdır; yalnızca Wine içinde, ona gerek "
+"duyan oyun için işe yarar."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Oyunun önekine winetricks xna40 ile kurun."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2, bazı Windows uygulamalarının kullandığı bir Windows bileşenidir; "
+"Linux programlarına gerekmez."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Windows virüsten koruma yazılımları Linux'ta çalışmaz ve onu koruyamaz. "
+"BigLinux'u güncel tutun, yazılımları resmî depolardan kurun ve dosya "
+"taramanız gerekiyorsa (örneğin Windows kullanıcılarıyla paylaşacağınız "
+"dosyalar) ClamAV/ClamTk kullanın."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Virüsten koruma yazılımları Wine üzerinden çalışamaz."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Dosyaları ve USB sürücüleri istendiğinde denetlemek için ClamAV "
+"tarayıcısının grafik arayüzü."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr "KeePass .kdbx veri tabanlarıyla uyumlu çevrimdışı parola yöneticisi."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPass'in Linux masaüstü uygulaması yok; tarayıcı uzantısını kullanın."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Bulut eşzamanlamalı açık kaynaklı parola yöneticisi."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr "Sağlayıcının OpenVPN dosyalarını sistem ağ ayarlarına içe aktarın."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip'in resmî bir Linux komut satırı sürümü (7z) vardır; grafik arşiv "
+"yöneticileri de .7z açar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "WinRAR/7-Zip tarzı arayüze sahip çok platformlu arşivleyici."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "KDE arşiv yöneticisi: zip, 7z, rar (çıkarma), tar ve daha fazlası."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "zip, 7z, tar ve daha fazlası için GNOME arşiv yöneticisi."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB, Linux için komut satırında rar/unrar sunar; grafik "
+"arşivleyiciler .rar dosyalarını açmak için bunları kullanır."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr "TeamViewer ve AnyDesk'e benzer açık kaynaklı uzaktan destek aracı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys yalnızca Windows içindir. Özelliklerinin çoğu (pencere yaslama, "
+"başlatıcı, kısayollar) Linux masaüstlerinde yerleşiktir."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "PowerToys Run'a benzer, klavyeyle kullanılan başlatıcı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "PowerToys Color Picker'a benzer renk seçici."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "PowerRename'e benzer toplu dosya yeniden adlandırıcı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux'ta temizlenecek bir kayıt defteri yoktur; BleachBit önbellekleri ve "
+"geçici dosyaları siler."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr "Önbellekleri ve geçici dosyaları silerek disk alanı açar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"CPU-Z gibi işlemci, anakart, bellek ve ekran kartı ayrıntılarını gösterir."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Sistem bilgisi ve başarım ölçme aracı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "KDE'nin halka grafikli disk kullanımı çözümleme aracı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "GNOME'un disk kullanımı çözümleme aracı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr "KDE Plasma ve GNOME, ekran ayarlarında yerleşik bir gece ışığı içerir."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "Ekran renk sıcaklığını günün saatine göre ayarlar (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Wayland'de de çalışan ekran renk sıcaklığı aracı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Disk kalıplarını (ISO) USB sürücülere yazar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "ISO kalıplarını USB sürücülere yazan KDE aracı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Birçok ISO dosyasını önyükleyebilen bir USB sürücü hazırlar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "KVM/QEMU tabanlı kapsamlı sanal makine yöneticisi."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Sanal makine oluşturup çalıştırmak için yalın uygulama."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "Google Drive'ı KDE'nin dosya yöneticisinde (Dolphin) gösterir."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Google Drive ve birçok başka bulut için komut satırından eşzamanlama ve "
+"bağlama aracı."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Linux için resmî olmayan OneDrive eşzamanlama istemcisi."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "OneDrive'ı komut satırından eşzamanlayabilir ve bağlayabilir."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Proton Drive'ı komut satırından destekler."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Reklamsız, açık kaynaklı BitTorrent istemcisi."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Yalın, hafif BitTorrent istemcisi."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "KDE BitTorrent istemcisi."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Windows'u BigLinux'un yanında kullanmak için sanal makineye kurun (GNOME "
+"Boxes, virt-manager veya VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Oracle'ın sanal makine programı, Linux için de sunuluyor."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"NVIDIA'nın Windows sürücüsü Linux'ta çalışmaz. NVIDIA sürücüsünü BigLinux "
+"Sürücü Yöneticisi ile kurun."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Sürücüler Wine üzerinden kurulamaz."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "Donanımınız için doğru sürücüyü kurar ve ona geçiş yapar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"AMD grafik sürücüleri zaten Linux çekirdeğinin ve Mesa'nın parçasıdır; bir "
+"şey kurmak gerekmez."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Windows sürücüleri Linux'ta çalışmaz. Donanımların çoğunu çekirdek "
+"destekler; geri kalanı için BigLinux Sürücü Yöneticisi'ni veya paket "
+"yöneticisini kullanın."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "OpenRazer kullanarak Razer aygıtlarını yapılandırır."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Birçok markanın RGB ışıklandırmasını denetler."

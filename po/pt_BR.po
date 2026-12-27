@@ -2,8 +2,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: big-trust-alt 0.1.1\n"
-"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/issues\n"
-"POT-Creation-Date: 2026-12-27 18:43-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Rafael Ruscher <rruscher@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -533,7 +534,7 @@ msgstr "Nenhum emulador de terminal foi encontrado."
 msgid "{file} could not be read, so nothing was changed: {error}"
 msgstr "Não foi possível ler {file}, então nada foi alterado: {error}"
 
-#: src/big_trust_alt/integrations/mime.py
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
 #, python-brace-format
 msgid "{file} could not be written: {error}"
 msgstr "Não foi possível gravar {file}: {error}"
@@ -607,8 +608,8 @@ msgstr ""
 #: src/big_trust_alt/resolvers/resolver.py
 #, python-brace-format
 msgid ""
-"It comes from outside Flathub. Whoever keeps this repository decides what is"
-" installed now and in every update: {address}"
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
 msgstr ""
 "Ele vem de fora do Flathub. Quem mantém este repositório decide o que é "
 "instalado agora e em cada atualização: {address}"
@@ -626,8 +627,8 @@ msgid ""
 "Wine runs Windows programs, but it is not a security sandbox: the program "
 "can read and change your personal files."
 msgstr ""
-"O Wine executa programas do Windows, mas não é um isolamento de segurança: o"
-" programa pode ler e alterar seus arquivos pessoais."
+"O Wine executa programas do Windows, mas não é um isolamento de segurança: o "
+"programa pode ler e alterar seus arquivos pessoais."
 
 #: src/big_trust_alt/resolvers/resolver.py
 msgid "Run the Windows file with Wine"
@@ -667,8 +668,8 @@ msgid ""
 "Already installed. It has no menu entry: use it from the terminal or from "
 "other programs."
 msgstr ""
-"Já está instalado. Não tem atalho no menu: use-o pelo terminal ou por outros"
-" programas."
+"Já está instalado. Não tem atalho no menu: use-o pelo terminal ou por outros "
+"programas."
 
 #: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
 msgid "Only local files can be analyzed."
@@ -680,8 +681,7 @@ msgid ""
 "use them on Linux: native packages first, without taking away your choice."
 msgstr ""
 "Identifica programas baixados da internet e mostra a melhor maneira de usá-"
-"los no Linux: pacotes nativos primeiro, sem tirar a sua liberdade de "
-"escolha."
+"los no Linux: pacotes nativos primeiro, sem tirar a sua liberdade de escolha."
 
 #: src/big_trust_alt/ui/app.py
 msgid "Based on ideas and data from"
@@ -862,8 +862,7 @@ msgstr "Java"
 #: src/big_trust_alt/ui/result.py
 msgid "Identified by name and file details; it is not a guarantee of origin."
 msgstr ""
-"Identificado pelo nome e pelos detalhes do arquivo; não é garantia de "
-"origem."
+"Identificado pelo nome e pelos detalhes do arquivo; não é garantia de origem."
 
 #: src/big_trust_alt/ui/result.py
 msgid "Which of these is it?"
@@ -871,8 +870,7 @@ msgstr "Qual destes é?"
 
 #: src/big_trust_alt/ui/result.py
 msgid ""
-"The file matches more than one program. Choose one; nothing is installed "
-"yet."
+"The file matches more than one program. Choose one; nothing is installed yet."
 msgstr ""
 "O arquivo corresponde a mais de um programa. Escolha um; nada é instalado "
 "ainda."
@@ -1017,12 +1015,12 @@ msgid "Copied"
 msgstr "Copiado"
 
 #: src/big_trust_alt/ui/result.py
-msgid "Analyze another file"
-msgstr "Analisar outro arquivo"
-
-#: src/big_trust_alt/ui/result.py
 msgid "Report a wrong match"
 msgstr "Informar identificação errada"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Analisar outro arquivo"
 
 #: src/big_trust_alt/ui/result.py
 msgid ""
@@ -1047,8 +1045,7 @@ msgstr "Vale conferir (indícios, não um veredito):"
 
 #: src/big_trust_alt/ui/result.py
 msgid "First lines of the file, shown as text. Nothing was run."
-msgstr ""
-"Primeiras linhas do arquivo, mostradas como texto. Nada foi executado."
+msgstr "Primeiras linhas do arquivo, mostradas como texto. Nada foi executado."
 
 #: src/big_trust_alt/ui/result.py
 msgid "Content"
@@ -1158,8 +1155,8 @@ msgstr ""
 #: src/big_trust_alt/ui/window.py
 msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
 msgstr ""
-"O Wine não é um isolamento de segurança. Prefira as opções para Linux quando"
-" houver."
+"O Wine não é um isolamento de segurança. Prefira as opções para Linux quando "
+"houver."
 
 #: src/big_trust_alt/ui/window.py
 msgid "Notes about this file:"
@@ -1225,8 +1222,8 @@ msgstr "Sem histórico"
 
 #: src/big_trust_alt/ui/window.py
 msgid ""
-"Analyzed files and your choices appear here. Only file names are kept, never"
-" folders."
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
 msgstr ""
 "Os arquivos analisados e as suas escolhas aparecem aqui. Só os nomes dos "
 "arquivos são guardados, nunca as pastas."
@@ -1245,18 +1242,17 @@ msgstr "Descubra a melhor maneira de usar no Linux um programa baixado"
 
 #: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
 msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
-msgstr ""
-"exe;msi;windows;wine;instalar;alternativa;programa;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;instalar;alternativa;programa;deb;rpm;appimage;flatpak;"
 
 #: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
 msgid ""
-"Open a file downloaded from the internet — a Windows installer, a .deb, an "
-".rpm, an AppImage — and Big Trust Alt tells you what it is and how to use it"
-" on BigLinux: the native package, Flatpak, AUR, the official Linux download,"
-" a functional alternative or, if you choose it, Wine."
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
 msgstr ""
-"Abra um arquivo baixado da internet — um instalador do Windows, um .deb, um "
-".rpm, um AppImage — e o Big Trust Alt mostra o que ele é e como usá-lo no "
+"Abra um arquivo baixado da internet — um instalador do Windows, um .deb, "
+"um .rpm, um AppImage — e o Big Trust Alt mostra o que ele é e como usá-lo no "
 "BigLinux: o pacote nativo, o Flatpak, o AUR, o download oficial para Linux, "
 "uma alternativa funcional ou, se você escolher, o Wine."
 
@@ -1265,18 +1261,16 @@ msgid ""
 "Nothing is executed during the analysis. Running the original file always "
 "needs your confirmation."
 msgstr ""
-"Nada é executado durante a análise. Executar o arquivo original sempre exige"
-" a sua confirmação."
+"Nada é executado durante a análise. Executar o arquivo original sempre exige "
+"a sua confirmação."
 
 #: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
 #: data/app-db/catalog/development.json data/app-db/catalog/games.json
-#: data/app-db/catalog/graphics-design.json
-#: data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
 #: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
 #: data/app-db/catalog/security-network.json
 #: data/app-db/catalog/utilities-system.json
-msgid ""
-"A native Linux version exists; use it instead of the Windows installer."
+msgid "A native Linux version exists; use it instead of the Windows installer."
 msgstr ""
 "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
 
@@ -1294,8 +1288,7 @@ msgstr ""
 
 #: data/app-db/catalog/browsers.json
 msgid "Independent open-source browser by Mozilla, with its own engine."
-msgstr ""
-"Navegador independente de código aberto da Mozilla, com motor próprio."
+msgstr "Navegador independente de código aberto da Mozilla, com motor próprio."
 
 #: data/app-db/catalog/browsers.json
 msgid "Internet Explorer is retired and part of old Windows versions."
@@ -1365,8 +1358,8 @@ msgid ""
 "Unofficial desktop wrapper for the Teams web app, with notifications and "
 "tray icon."
 msgstr ""
-"Aplicativo não oficial que empacota o Teams web, com notificações e ícone na"
-" bandeja."
+"Aplicativo não oficial que empacota o Teams web, com notificações e ícone na "
+"bandeja."
 
 #: data/app-db/catalog/communication.json
 msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
@@ -1408,10 +1401,8 @@ msgid "Cross-platform reimplementation of Notepad++."
 msgstr "Reimplementação multiplataforma do Notepad++."
 
 #: data/app-db/catalog/development.json
-msgid ""
-"KDE's advanced text editor with tabs, sessions and syntax highlighting."
-msgstr ""
-"Editor de texto avançado do KDE com abas, sessões e realce de sintaxe."
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr "Editor de texto avançado do KDE com abas, sessões e realce de sintaxe."
 
 #: data/app-db/catalog/development.json
 msgid "Light and fast text editor and IDE."
@@ -1419,8 +1410,7 @@ msgstr "Editor de texto e IDE leve e rápido."
 
 #: data/app-db/catalog/development.json
 msgid "Git is a native Linux tool and is usually already installed."
-msgstr ""
-"O Git é uma ferramenta nativa do Linux e normalmente já vem instalado."
+msgstr "O Git é uma ferramenta nativa do Linux e normalmente já vem instalado."
 
 #: data/app-db/catalog/development.json
 msgid "Community version of GitHub Desktop with extra features."
@@ -1497,11 +1487,10 @@ msgstr "O Heroic oferece uma interface nativa para a biblioteca da Epic."
 
 #: data/app-db/catalog/games.json
 msgid ""
-"Native launcher for Epic, GOG and Amazon games, running them with "
-"Wine/Proton."
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
 msgstr ""
-"Lançador nativo para jogos da Epic, GOG e Amazon, executados com "
-"Wine/Proton."
+"Lançador nativo para jogos da Epic, GOG e Amazon, executados com Wine/Proton."
 
 #: data/app-db/catalog/games.json
 msgid "Game manager with install scripts for many Windows launchers."
@@ -1594,7 +1583,7 @@ msgstr "Mapeia botões do controle para teclado e mouse."
 
 #: data/app-db/catalog/games.json
 msgid "Multi-system emulator front end with many cores."
-msgstr "Interface de emulação multissistema com vários núcleos."
+msgstr "Interface multissistema com vários núcleos de emulação."
 
 #: data/app-db/catalog/games.json
 msgid "Nintendo 64 emulator based on mupen64plus."
@@ -1622,8 +1611,7 @@ msgstr "O Azahar dá continuidade ao projeto Citra."
 
 #: data/app-db/catalog/games.json
 msgid "Flash Player reached end of life in 2020 and should not be installed."
-msgstr ""
-"O Flash Player chegou ao fim da vida em 2020 e não deve ser instalado."
+msgstr "O Flash Player chegou ao fim da vida em 2020 e não deve ser instalado."
 
 #: data/app-db/catalog/games.json
 msgid "Flash Player emulator that runs most old SWF content safely."
@@ -1665,8 +1653,7 @@ msgstr "Ferramenta de captura de tela com anotações e envio."
 msgid "KDE screenshot and screen recording tool."
 msgstr "Ferramenta de captura e gravação de tela do KDE."
 
-#: data/app-db/catalog/graphics-design.json
-#: data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
 msgid "Current Adobe Creative Cloud apps do not run under Wine."
 msgstr "Os aplicativos atuais da Adobe Creative Cloud não funcionam no Wine."
 
@@ -1769,8 +1756,8 @@ msgstr "Reprodutor de vídeo do KDE baseado no mpv."
 
 #: data/app-db/catalog/multimedia.json
 msgid ""
-"Linux does not use Windows codec packs: codecs come with the system "
-"(FFmpeg/GStreamer) and players like VLC."
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
 msgstr ""
 "O Linux não usa pacotes de codecs do Windows: os codecs vêm com o sistema "
 "(FFmpeg/GStreamer) e com reprodutores como o VLC."
@@ -1822,8 +1809,7 @@ msgstr "Gravação de tela e transmissão ao vivo, grátis."
 msgid ""
 "Blackmagic publishes an official Linux version; it needs a supported GPU."
 msgstr ""
-"A Blackmagic publica versão oficial para Linux; ela exige uma GPU "
-"compatível."
+"A Blackmagic publica versão oficial para Linux; ela exige uma GPU compatível."
 
 #: data/app-db/catalog/multimedia.json
 msgid "Free multi-track video editor."
@@ -1857,8 +1843,8 @@ msgstr ""
 
 #: data/app-db/catalog/office-documents.json
 msgid ""
-"Office suite with an interface close to Microsoft Office and good "
-"DOCX/XLSX/PPTX compatibility."
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
 msgstr ""
 "Suíte de escritório com interface parecida com o Microsoft Office e boa "
 "compatibilidade com DOCX/XLSX/PPTX."
@@ -1895,8 +1881,7 @@ msgstr "Visualizadores nativos cobrem leitura, formulários e anotações."
 #: data/app-db/catalog/office-documents.json
 msgid "KDE document viewer: PDF, annotations, forms and signatures."
 msgstr ""
-"Visualizador de documentos do KDE: PDF, anotações, formulários e "
-"assinaturas."
+"Visualizador de documentos do KDE: PDF, anotações, formulários e assinaturas."
 
 #: data/app-db/catalog/office-documents.json
 msgid "Simple GNOME document viewer for PDF files."
@@ -1956,8 +1941,8 @@ msgstr "O Evernote funciona no navegador no Linux."
 #: data/app-db/catalog/office-documents.json
 msgid "Open-source notes with sync and encryption; imports Evernote files."
 msgstr ""
-"Notas de código aberto com sincronização e criptografia; importa arquivos do"
-" Evernote."
+"Notas de código aberto com sincronização e criptografia; importa arquivos do "
+"Evernote."
 
 #: data/app-db/catalog/office-documents.json
 msgid "Trello has no Linux app; it works fully in the browser."
@@ -1967,8 +1952,8 @@ msgstr ""
 #: data/app-db/catalog/office-documents.json
 msgid "Grammarly has no Linux app; use its web editor or browser extension."
 msgstr ""
-"O Grammarly não tem aplicativo para Linux; use o editor web ou a extensão do"
-" navegador."
+"O Grammarly não tem aplicativo para Linux; use o editor web ou a extensão do "
+"navegador."
 
 #: data/app-db/catalog/office-documents.json
 msgid "Free screenwriting program with industry-standard script formatting."
@@ -2037,8 +2022,8 @@ msgstr ""
 
 #: data/app-db/catalog/runtimes.json
 msgid ""
-"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs)"
-" or let Bottles/Lutris handle it."
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
 msgstr ""
 "Instale-o no prefixo Wine do programa (o winetricks tem verbos "
 "dotnetdesktop) ou deixe o Bottles/Lutris cuidar disso."
@@ -2050,8 +2035,8 @@ msgstr "Instale o .NET SDK para Linux pelos repositórios."
 #: data/app-db/catalog/runtimes.json
 msgid ".NET Framework is Windows-only and is not needed by Linux programs."
 msgstr ""
-"O .NET Framework é exclusivo do Windows e não é necessário para programas do"
-" Linux."
+"O .NET Framework é exclusivo do Windows e não é necessário para programas do "
+"Linux."
 
 #: data/app-db/catalog/runtimes.json
 msgid ""
@@ -2071,8 +2056,8 @@ msgstr ""
 
 #: data/app-db/catalog/runtimes.json
 msgid ""
-"If a Windows program in Wine needs it, install it in that prefix: winetricks"
-" vcrun2022 (Steam/Proton handles this per game)."
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
 msgstr ""
 "Se um programa do Windows no Wine precisar, instale no prefixo dele: "
 "winetricks vcrun2022 (Steam/Proton faz isso por jogo)."
@@ -2107,16 +2092,16 @@ msgstr "Instale-o no prefixo do jogo com winetricks xna40."
 
 #: data/app-db/catalog/runtimes.json
 msgid ""
-"WebView2 is a Windows component used by some Windows apps; Linux programs do"
-" not need it."
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
 msgstr ""
 "O WebView2 é um componente do Windows usado por alguns apps do Windows; "
 "programas do Linux não precisam dele."
 
 #: data/app-db/catalog/security-network.json
 msgid ""
-"Windows antivirus software does not run on Linux and cannot protect it. Keep"
-" BigLinux updated, install software from the official repositories, and use "
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
 "ClamAV/ClamTk if you need to scan files (for example, files you will share "
 "with Windows users)."
 msgstr ""
@@ -2131,8 +2116,8 @@ msgstr "Antivírus não funciona pelo Wine."
 
 #: data/app-db/catalog/security-network.json
 msgid ""
-"Graphical front end for the ClamAV scanner, to check files and USB drives on"
-" demand."
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
 msgstr ""
 "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives "
 "quando quiser."
@@ -2154,8 +2139,7 @@ msgstr "Gerenciador de senhas de código aberto com sincronização na nuvem."
 #: data/app-db/catalog/security-network.json
 msgid "Import the provider's OpenVPN files into the system network settings."
 msgstr ""
-"Importe os arquivos OpenVPN do provedor nas configurações de rede do "
-"sistema."
+"Importe os arquivos OpenVPN do provedor nas configurações de rede do sistema."
 
 #: data/app-db/catalog/utilities-system.json
 msgid ""
@@ -2191,8 +2175,8 @@ msgstr ""
 #: data/app-db/catalog/utilities-system.json
 msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
 msgstr ""
-"Ferramenta de suporte remoto de código aberto, semelhante ao TeamViewer e ao"
-" AnyDesk."
+"Ferramenta de suporte remoto de código aberto, semelhante ao TeamViewer e ao "
+"AnyDesk."
 
 #: data/app-db/catalog/utilities-system.json
 msgid ""
@@ -2216,8 +2200,7 @@ msgstr "Renomeador de arquivos em lote, semelhante ao PowerRename."
 
 #: data/app-db/catalog/utilities-system.json
 msgid ""
-"Linux has no registry to clean; BleachBit removes caches and temporary "
-"files."
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
 msgstr ""
 "O Linux não tem registro para limpar; o BleachBit remove caches e arquivos "
 "temporários."
@@ -2323,8 +2306,7 @@ msgstr ""
 
 #: data/app-db/catalog/utilities-system.json
 msgid "Oracle's virtual machine program, also available for Linux."
-msgstr ""
-"Programa de máquinas virtuais da Oracle, também disponível para Linux."
+msgstr "Programa de máquinas virtuais da Oracle, também disponível para Linux."
 
 #: data/app-db/catalog/utilities-system.json
 msgid ""

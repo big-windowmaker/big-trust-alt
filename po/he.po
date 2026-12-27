@@ -1,0 +1,2239 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Hebrew\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? "
+"2 : 3);\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr "זיהוי תוכניות שהורדו ומציאת הדרך הטובה ביותר להשתמש בהן ב־Linux."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "קבצים לפתיחה בחלון"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "ניתוח קובץ והדפסת התוצאה"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "חיפוש תוכנית בקטלוג"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "פלט קריא למכונה"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "לא לתשאל את ה־AUR דרך הרשת"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "הצגת שיוכי הקבצים"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"הגדרת Big Trust Alt כברירת המחדל לתוכניות ולחבילות שהורדו (הבחירות הקודמות "
+"נשמרות)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "שחזור שיוכי הקבצים הקודמים"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "הדפסת דוח אבחון ללא מידע אישי"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "סוגי קבצים ששויכו: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "סוגי קבצים ששוחזרו: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "סוג"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "מקור ההורדה"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "זיהוי"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "מומלץ"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "לא נבדקו (מצב לא מקוון או שאינם זמינים): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "לא נמצא דבר עבור “{text}”."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"בשם מוסתרים תווים שמשנים את אופן הצגתו. ייתכן שהסיומת האמיתית אינה זו שמוצגת "
+"לך."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "השם מכיל תווי בקרה בלתי נראים."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "סיומת כפולה ({detail}): תוכנית שמתחזה למסמך?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "שם הקובץ ארוך מאוד."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "לפי הסיומת זהו מסמך, אבל התוכן הוא תוכנית ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "הסיומת אינה תואמת לתוכן ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "נבנה עבור מעבד אחר ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "אין חתימה דיגיטלית."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "יש חתימה דיגיטלית; היא לא אומתה כאן."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "מבקש הרשאות מנהל של Windows בעת ההרצה."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr "משתמש ב־‎.NET (כדי להריץ אותו תחת Wine נדרשים Mono או wine-mono)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "נראה שהקובץ פגום או קטוע ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "הקובץ ריק."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "נפתח דרך קישור סימבולי אל {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "משתמשים אחרים יכולים לשנות את הקובץ הזה."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "מוסיף חבילות ממאגר Flatpak מרוחק של צד שלישי ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "מכיל ספריות של Windows: ייתכן שלא יעבוד ב־Linux."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "מכיל תוכניות של Windows:‏ {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "רק {detail} הראשונים של התסריט נקראו."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "מוריד ומריץ קוד מהאינטרנט."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "מבקש הרשאות מנהל (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "מוחק תיקיות על כל תוכנן."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "כותב ישירות לכוננים או למחיצות."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "משנה קובצי מערכת."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "מאפשר לכולם לכתוב לקבצים (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "מכיל קוד מוסתר או מקודד."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "מגדיר דבר מה להפעלה אוטומטית."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "מכיל תוכן בינארי מוטמע."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "הקובץ אינו קיים (ייתכן שהועבר או נמחק)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "אין לך הרשאה לקרוא את הקובץ הזה."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "זה אינו קובץ רגיל (תיקייה, התקן או צינור)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "לא ניתן היה לקרוא את הקובץ."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "הניתוח בוטל."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"משהו השתבש בתוכנית. הפרטים מופיעים בהודעות שלה (במסוף או ביומן המערכת)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "התאמה מאושרת"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "התאמה סבירה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "יותר מתוכנית אפשרית אחת"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "התוכנית לא זוהתה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "שם החבילה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "שם המוצר"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "שם הקובץ"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "יצרן"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "אתר ההורדה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "כתובת העדכונים"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "נותח: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "הפעולה הסתיימה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "הפעולה התחילה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "הפעולה נכשלה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "הפעולה בוטלה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "הפעולה נדחתה"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "אותה התוכנית"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "תוכנית המשך"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "חלופה תפקודית"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "גרסת אינטרנט"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "משגר משחקים"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "שכבת תאימות"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "הקובץ הזה"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "פתיחה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "התקנה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "בנייה והתקנה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "המרה והתקנה"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "פתיחת האתר"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "פתיחה ב־Steam"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "הרצה…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "ספרייה של Windows ‏(DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "תוכנית התקנה של Windows ‏({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "תוכנית התקנה של Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "תוכנית של Windows"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "תסריט ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "תוכנית DOS"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "חבילת Windows Installer ‏(MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "חבילת יישום של Windows ‏(MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "תסריט של Windows"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "תוכנית של Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "חבילת Debian/Ubuntu ‏(‎.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "חבילת Fedora/openSUSE ‏(‎.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "חבילת Arch Linux"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "יישום Java ‏(‎.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "קובץ הפניה של Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "צרור Flatpak"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "תוכנית התקנה בחילוץ עצמי (מעטפת)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "ארכיון דחוס (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ארכיון ZIP"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "קובץ טקסט"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "מסמך Office/OLE"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "קובץ לא מוכר"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac אינו מותקן."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman אינו מוצא בקובץ הזה את החבילה שמוצגת כאן."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "יש לסקור את השינויים בחלון של Pamac…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac לא החיל את השינויים (בוטל או נכשל)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac סיים, אבל החבילה אינה מותקנת."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak אינו מותקן במערכת הזו."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak סיים ללא שגיאות."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak סיים, אבל היישום אינו מותקן."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "ההתקנה בוטלה. Flatpak מסיר הורדות חלקיות."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak דיווח על שגיאה (קוד {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "הקובץ השתנה אחרי שנותח. יש לנתח אותו שוב."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "יש ללחוץ על Enter לסגירה."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "הקובץ אינו בר־הרצה. יש לאפשר קודם את הרצתו."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} אינו מותקן."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "לא נמצא מדמה מסוף."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "לא ניתן היה לקרוא את {file}, ולכן דבר לא שונה: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "לא ניתן היה לכתוב אל {file}:‏ {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "מותקן במחשב הזה"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "מותקן במחשב הזה (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "מאגרי BigLinux ‏({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam אינו מותקן."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"חבילת קהילה: תסריט הבנייה שלה אינו נבדק על ידי BigLinux. יש לקרוא אותו לפני "
+"הבנייה."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "סומנה כלא עדכנית."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "ללא מתחזק."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "האתר הרשמי"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "הוראות התקנה"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"ממיר את החבילה לתבנית של Arch ומתקין אותה. עדיף להשתמש בחבילה ילידית כשקיימת "
+"כזו."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer אינו מותקן."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "Pamac מתקין קובץ חבילה רק אם שמו מכיל ‎.pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr "קובץ חבילה שאינו מהמאגרים: הוא לא יקבל עדכונים אוטומטית."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"המקור אינו Flathub. מי שמתחזק את המאגר הזה מחליט מה יותקן כעת ובכל עדכון: "
+"{address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"הצרור הזה לא הגיע דרך Flathub. הוא יכול להוסיף מאגר משלו, שיחליט מכאן ואילך "
+"על העדכונים."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine מריץ תוכניות של Windows, אבל אינו ארגז חול אבטחתי: התוכנית יכולה לקרוא "
+"ולשנות את הקבצים האישיים שלך."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "הרצת קובץ Windows עם Wine"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine אינו מותקן."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "נדרש רק כדי להריץ את קובץ ה־Windows עצמו."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "פתיחה עם Bottles"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles שומר כל תוכנית של Windows בסביבת Wine ‏(prefix) משלה."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "הרצת הקובץ הזה"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "הרצה עם Java"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "לא מותקנת סביבת הרצה של Java ‏(החבילה jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr "כבר מותקן. אין לו רשומה בתפריט: יש להשתמש בו מהמסוף או מתוכניות אחרות."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "ניתן לנתח קבצים מקומיים בלבד."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"מזהה תוכניות שהורדו מהאינטרנט ומציג את הדרך הטובה ביותר להשתמש בהן ב־Linux: "
+"קודם כל חבילות ילידיות, בלי לקחת ממך את הבחירה."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "מבוסס על רעיונות ונתונים של"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "עובד עם"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "תודות מיוחדות"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "העדפות"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "כללי"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "מקורות"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "בדיקות הבטיחות זהות בכל בחירה."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "העדפת Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "המלצה על Flathub לפני מאגרי המערכת"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "הצגת חבילות AUR"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "חבילות קהילה, שנבנות במחשב שלך"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "פרטיות"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "שמירת היסטוריה"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr "שמות קבצים, גיבובים ובחירות; נשמרים במחשב הזה בלבד"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "שיוכי קבצים"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"כשפותחים במנהל הקבצים תוכנית או חבילה שהורדו (‎.exe, ‎.msi, ‎.deb, ‎.rpm, "
+"AppImage, תסריטים…), Big Trust Alt מוצג קודם. בהפעלות Big WindowMaker זו כבר "
+"ברירת המחדל. הבחירות הקודמות שלך נשמרות וחוזרות כשמכבים את האפשרות."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "פתיחת תוכניות וחבילות שהורדו באמצעות Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "לא נשמר: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "מתבצעת התקנה של {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "ההתקנה מתחילה…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "הצגת הודעות"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "ביטול"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "יש לבטל בחלון של Pamac."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "התקנה"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "מתבצע ביטול…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} מותקן"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "הותקן ואומת."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "ההתקנה בוטלה"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "ההתקנה לא הושלמה"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "הותקן; אפשר למצוא אותו בתפריט היישומים."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "לא ניתן היה לנתח"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "תוצאה"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "יש להיזהר עם הקובץ הזה"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "כדאי לבדוק"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "מצאנו דרך טובה יותר להשתמש בתוכנית הזו ב־Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "מצאנו את הדרך הטובה ביותר להתקין את התוכנית הזו."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "נא לבחור איזו תוכנית זו"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "לא הצלחנו לזהות את התוכנית הזו"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "נוצר עבור Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "נוצר עבור Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr "זוהה לפי השם ופרטי הקובץ; אין בכך ערובה למקורו."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "איזו מאלה?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr "הקובץ מתאים ליותר מתוכנית אחת. יש לבחור אחת; עדיין לא מותקן דבר."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "מומלץ עבור BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "פתיחת התוכנית המותקנת"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "התקנת גרסת Linux"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "התקנת {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "כבר מותקן: אין מה להוריד."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr "מגיע ממאגרי המערכת: נבדק עם BigLinux ומתעדכן יחד עם שאר המערכת."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr "Flatpak מתוך {source}: מותקן בנפרד מחבילות המערכת, עם עדכונים משלו."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "נבנה מתוך ה־AUR, מאגר הקהילה."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "המפתח מציע גרסת Linux באתר הרשמי."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "זמין ב־Steam, שמריץ אותו ב־Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "הקובץ הזה מפנה ליישום Flatpak."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "חבילת Arch ניתנת להתקנה ישירה."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "אפשרויות נוספות"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "אפשרויות"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "הקובץ המקורי"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "יש להריץ רק אם מקורו אמין בעיניך."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "הצגת התוכן"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "יש לקרוא את התסריט לפני שמחליטים."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "פרטים"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "פרטים טכניים"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "סוג, גיבוב, מקור ומידע על הקובץ"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "העתקה"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "גודל"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "מיקום"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "קישור סימבולי אל"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "הרשאת הרצה"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "כן"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "לא"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "הערה"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "מועמד"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "פקודה עבור “{title}”"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "הועתק"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "דיווח על זיהוי שגוי"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "ניתוח קובץ אחר"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"הדוח הזה הועתק ללוח הגזירים. אין בו שמות תיקיות או מידע אישי; כדאי לבדוק "
+"אותו לפני הפרסום. דבר אינו נשלח אוטומטית."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "סגירה"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "פתיחת עמוד התקלות"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "כדאי לבדוק (רמזים, לא פסק דין):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "השורות הראשונות של הקובץ, מוצגות כטקסט. דבר לא הורץ."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "תוכן"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "ניסיוני"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "לסגור במהלך ההתקנה?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "ההתקנה עלולה להיעצר באמצע."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "להשאיר פתוח"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "פתיחת קובץ…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "חיפוש חלופה…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "היסטוריה"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "על אודות Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "תפריט ראשי"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "פתיחת תוכנית שהורדה"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"אפשר לגרור לכאן קובץ או לבחור אחד. Big Trust Alt מגלה מהו ומהי הדרך הטובה "
+"ביותר להשתמש בו ב־Linux. דבר אינו מורץ במהלך הניתוח."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "בחירת קובץ…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "חיפוש חלופה ב־Linux לתוכנית"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "בחירת קובץ שהורד"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "קבצים שנפתחו: {n} מתוך {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "מתבצע ניתוח…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "מתבצע ניתוח"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "מתבצעת פתיחה של {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "לא ניתן היה לפתוח את התוכנית."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "נפתח ב־big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "להתקין את “{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "לא ניתן היה להריץ את הקובץ."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr "תוכניות רצות עם ההרשאות שלך: הן יכולות לקרוא ולשנות את הקבצים שלך."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr "Wine אינו ארגז חול. עדיף להשתמש באפשרויות של Linux כשקיימות כאלה."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "הערות על הקובץ הזה:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "להריץ את “{name}”?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "לאפשר להריץ את הקובץ הזה (סימון כקובץ הרצה)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "פתיחה במסוף כדי לראות את ההודעות"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "הרצה"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "ההרצה התחילה."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "תוכנית של Windows, למשל Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "חיפוש חלופה"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "יש להקליד שם של תוכנית כדי לראות את האפשרויות שלה ב־Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "עדיין לא ידועה אפשרות ב־Linux לתוכנית הזו."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "חלופות"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr "אלה תוכניות אחרות עם ייעוד דומה, לא גרסאות Linux של {name}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "ניקוי ההיסטוריה"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "אין היסטוריה"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"הקבצים שנותחו והבחירות שלך מופיעים כאן. נשמרים רק שמות קבצים, לעולם לא "
+"תיקיות."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "ההיסטוריה נוקתה"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "מסייע תאימות לתוכניות"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "מציאת הדרך הטובה ביותר לעבוד ב־Linux עם תוכנית שהורדה"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;התקנה;חלופה;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"כשפותחים קובץ שהורד מהאינטרנט (תוכנית התקנה של Windows, ‏‎.deb, ‏‎.rpm, "
+"‏AppImage), ‏Big Trust Alt מסביר מהו ואיך להשתמש בו ב־BigLinux: החבילה "
+"הילידית, Flatpak, ‏AUR, ההורדה הרשמית ל־Linux, חלופה תפקודית או, לפי בחירתך, "
+"Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr "דבר אינו מופעל במהלך הניתוח. הרצת הקובץ המקורי דורשת תמיד את אישורך."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr "קיימת גרסת Linux ילידית; יש להשתמש בה במקום בתוכנית ההתקנה של Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "יש להשתמש בגרסת ה־Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr "דפדפן קוד פתוח ש־Chrome, ‏Edge ואחרים מבוססים עליו, ללא שירותי היצרן."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "דפדפן קוד פתוח עצמאי מבית Mozilla, עם מנוע משלו."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr "Internet Explorer יצא משימוש והיה חלק מגרסאות ישנות של Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr "Microsoft החליפה את Internet Explorer ב־Edge, שיש לו גרסת Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr "דפדפן מבוסס Firefox עם פריסת לשוניות אנכית ומרחבי עבודה, ברוח דומה."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "דפדפן מבוסס Chromium עם ערימות לשוניות ולוחות צד."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr "דפדפן מבוסס Chromium עם חסימה מובנית של פרסומות ועוקבים."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook זמין גם בדפדפן."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr "חבילת דוא״ל ולוח שנה שיכולה להתחבר לחשבונות Microsoft Exchange/365."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "לקוח מלא של Mozilla לדוא״ל, ללוח שנה ולאנשי קשר."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft הפסיקה את Skype במאי 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr "Microsoft סגרה את Skype ב־2025 והעבירה את המשתמשים ל־Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "הודעות ושיחות מוצפנות בחינם."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft מציעה את Teams ל־Linux בדפדפן בלבד."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"יישום שולחני לא רשמי שעוטף את גרסת האינטרנט של Teams, עם התראות וסמל במגש."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr "ל־WhatsApp אין יישום ל־Linux;‏ WhatsApp Web עובד בכל דפדפן."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr "יישום שולחני לא רשמי ל־WhatsApp Web, עם התראות וסמל במגש."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr "VS Code שנבנה מקוד המקור הפתוח, ללא הטלמטריה של Microsoft."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr "גרסת הקוד הפתוח של Microsoft ל־VS Code; ההרחבות שלה מגיעות מ־Open VSX."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "עורך הקוד של Microsoft, זמין באופן ילידי ל־Linux."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr "Notepad++ רץ ב־Wine, אבל החלופות הילידיות משתלבות טוב יותר במערכת."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "מימוש מחדש חוצה פלטפורמות של Notepad++."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr "עורך הטקסט המתקדם של KDE עם לשוניות, הפעלות והדגשת תחביר."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "עורך טקסט וסביבת פיתוח קלים ומהירים."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git הוא כלי ילידי ל־Linux ובדרך כלל כבר מותקן."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "גרסת קהילה של GitHub Desktop עם תכונות נוספות."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine רץ באופן ילידי על Linux, ללא מכונה וירטואלית."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "כלי גרפי בקוד פתוח למכולות (Podman ו־Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python כבר חלק מ־BigLinux; לחבילות נוספות יש להשתמש ב־pacman או בסביבה "
+"וירטואלית (python -m venv)."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "במקום זאת, יש להתקין את Node.js ל־Linux מהמאגרים."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr "לקוח SSH ו־Telnet, ילידי ב־Linux; גם הפקודה ssh במסוף עובדת."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "לקוח שולחן עבודה מרוחק שמטפל גם ב־SSH וב־SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "לקוח FTP, ‏FTPS ו־SFTP עם ממשק של שתי חלוניות."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "מנהל הקבצים של KDE פותח כתובות sftp://‎ ישירות."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "סביבת פיתוח חוצת פלטפורמות ל־‎.NET ול־C#‎ מבית JetBrains."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "סביבת פיתוח ל־C ול־C++‎ עם תמיכה ב־CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "כלי חזותי להשוואה ולמיזוג של קבצים ותיקיות."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "משווה וממזג עד שלושה קבצים או תיקיות."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets כבר אינו מתוחזק באופן פעיל."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "Steam ילידי ב־Linux ומריץ משחקי Windows דרך Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic מספק ממשק ילידי לספרייה של Epic."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr "משגר ילידי למשחקים של Epic, ‏GOG ו־Amazon, שמריץ אותם עם Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "מנהל משחקים עם תסריטי התקנה למשגרים רבים של Windows."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "לקוח ילידי פשוט למשחקי GOG."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "מריץ תוכניות ומשגרים של Windows בסביבות Wine ‏(prefix) מנוהלות."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr "יש להוסיף את תוכנית ההתקנה כמשחק שאינו מ־Steam ולהריץ אותה עם Proton."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "אם המשחק בבעלותך ב־Steam, ‏Proton מריץ אותו ישירות."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA החליפה את Origin ביישום EA app ב־2022."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr "Bethesda.net Launcher נסגר ב־2022; המשחקים שלו עברו ל־Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW הוא שירות ענן; יש להשתמש באפשרות ל־Linux של NVIDIA או בדפדפן."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr "משגר בקוד פתוח ל־Minecraft: Java Edition עם ניהול תוספות ומופעים."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "מערכת מניעת הרמאות של Roblox חוסמת את Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "סביבת הרצה לא רשמית ל־Linux עבור לקוח ה־Android של Roblox."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "מריץ את Roblox Studio ב־Linux באמצעות Wine."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends משתמש ב־Riot Vanguard, שאינו מאפשר Linux. אי אפשר לשחק בו "
+"ב־Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "מערכת מניעת הרמאות שלו חוסמת את Linux ואת Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "ל־Distance יש גרסת Linux ילידית ב־Steam."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "מריץ מערכת Android מלאה במכולה (דורש Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "מדמה מסחרי של Android, עם גרסת Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "ממפה את כפתורי בקר המשחק למקלדת ולעכבר."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "ממשק הדמיה למגוון מערכות, עם ליבות הדמיה רבות."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "מדמה Nintendo 64 המבוסס על mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "הפיתוח של yuzu הופסק ב־2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "מדמה Switch שמתוחזק על ידי הקהילה (הפיצול Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "פיצול קהילתי שממשיך את הקוד של yuzu."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "הפיתוח של Citra הופסק ב־2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar ממשיך את מיזם Citra."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "התמיכה ב־Flash Player הסתיימה ב־2020 ואין להתקין אותו."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr "מדמה Flash Player שמריץ בבטחה את רוב תוכני ה־SWF הישנים."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "עורך תמונות פשוט בהשראת Paint.NET."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "תוכנה חופשית לציור ולאיור עם מברשות ושכבות."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "עורך תמונות רסטר חופשי עם שכבות, מסכות ומסננים."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr "מציג תמונות מהיר וממיר באצווה שרץ באופן ילידי ב־Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "מציג התמונות של KDE עם עריכה בסיסית."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "מציג תמונות פשוט של GNOME."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "כלי צילומי מסך עם הוספת הערות והעלאה."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "כלי צילום והקלטת מסך של KDE."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "היישומים הנוכחיים של Adobe Creative Cloud אינם רצים תחת Wine."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"עורך תמונות רסטר חופשי עם שכבות, מסכות ומסננים, למשימות שעושים ב־Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr "עורך גרפיקה וקטורית חופשי (SVG), שמשתווה ל־Illustrator ברוב המשימות."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"עורך תמונות רסטר חופשי עם שכבות, מסכות ומסננים; תהליך העבודה שונה מזה של "
+"Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe מציעה חלק מהיישומים (Photoshop, ‏Express) בדפדפן."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"יכול לנסות להריץ גרסאות ישנות של התוכנית ל־Windows בסביבת Wine ‏(prefix); "
+"התוצאות משתנות."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr "תוכנה חופשית לפיתוח ולניהול של תמונות RAW, בדומה ל־Lightroom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "תוכנה חופשית לעיבוד תמונות RAW."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr "תסריטים של הקהילה מריצים את Affinity תחת Wine מותאם; ללא תמיכה רשמית."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "עורך גרפיקה וקטורית חופשי (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "תוכנה חופשית להוצאה לאור שולחנית, שמשתווה ל־Affinity Publisher."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma עובד בדפדפן ב־Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr "כלי עיצוב ואבות טיפוס בקוד פתוח, שמשתווה ל־Figma."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva עובד בדפדפן ב־Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr "כלי עיצוב ואבות טיפוס בקוד פתוח שרץ בדפדפן."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "חבילת תלת־ממד חופשית למידול, להנפשה ולרינדור."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "נגן מבוסס mpv שמשחזר את הממשק של Media Player Classic."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "מנגן כמעט כל תבנית שמע או וידאו ללא מקודדים נוספים."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "נגן וידאו פשוט ב־GTK, הבנוי על mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "נגן הווידאו של KDE הבנוי על mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux אינו משתמש בחבילות מקודדים של Windows: המקודדים מגיעים עם המערכת "
+"(FFmpeg/GStreamer) ועם נגנים כמו VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "נגן וידאו קל הנשלט באמצעות המקלדת."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "ל־Apple Music אין יישום ל־Linux; הוא עובד בדפדפן."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr "iTunes אינו זמין ל־Linux; החלופות אינן תומכות בסנכרון iPhone."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music עובד בדפדפן."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "נגן מוזיקה ומנהל ספרייה לאוספים מקומיים."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "ל־Amazon Music אין יישום ל־Linux; הוא עובד בדפדפן."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "נגן שמע קל; יכול להשתמש בעיצובים של Winamp 2."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "נגן שמע קל וניתן להתאמה, בדומה ל־foobar2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "שרת מדיה חופשי בקוד פתוח."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "הקלטת מסך ושידור חי בחינם."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr "Blackmagic מפרסמת גרסת Linux רשמית; נדרש מעבד גרפי נתמך."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "עורך וידאו חופשי רב־רצועות."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "עורך וידאו מקצועי עם גרסת Linux רשמית."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "עורך וידאו חופשי חוצה פלטפורמות."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr "תוכנה חופשית להפקת מוזיקה עם רצפים מבוססי תבניות, כמו FL Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "תוכנת DAW מסחרית עם גרסת Linux ילידית, קרובה ל־Ableton Live."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "תחנת עבודה מקצועית לשמע דיגיטלי (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice המשיך את הקוד של OpenOffice ומפותח באופן פעיל."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"חבילה משרדית עם ממשק קרוב ל־Microsoft Office ותאימות טובה ל־DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr "גרסאות חדשות של Office אינן נתמכות ב־Wine; גרסת האינטרנט עובדת בדפדפן."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr "חבילה משרדית חופשית שפותחת ושומרת קובצי Word, ‏Excel ו־PowerPoint."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr "חבילה משרדית קניינית עם ממשק בסגנון Microsoft Office."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, ‏Excel ו־PowerPoint ברשת עם חשבון Microsoft."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr "מציגי PDF ילידיים מאפשרים קריאה, מילוי טפסים והוספת הערות."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "מציג המסמכים של KDE:‏ PDF, הערות, טפסים וחתימות."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "מציג מסמכים פשוט של GNOME לקובצי PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr "יישום לכתב יד ולהערות שיכול למלא קובצי PDF ולחתום עליהם."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr "עורך PDF קנייני עם עריכת טקסט; לגרסה החינמית יש מגבלות."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "מיזוג, פיצול, סיבוב וסידור מחדש של עמודי PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw יכול לפתוח ולערוך קובצי PDF פשוטים."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "סריקת מסמכים והפיכתם לקובצי PDF שניתן לחפש בהם באמצעות OCR."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"ניהול וקריאה של ספרים אלקטרוניים ללא DRM; אינו פותח ספרי Kindle עם DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "קורא ספרים אלקטרוניים נקי ל־EPUB ולתבניות נוספות ללא DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion עובד בדפדפן ב־Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr "מרחב עבודה לדפים, למסדי נתונים ולפתקים, ששומר הכול קודם כל במחשב שלך."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr "מרחב עבודה בקוד פתוח למסמכים, לוויקי וללוחות קנבן."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr "פתקי Markdown שנשמרים כקבצים מקומיים, עם קישורים ותוספים."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote עובד בדפדפן ב־Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr "יישום פתקים בקוד פתוח עם סנכרון והצפנה; מייבא קובצי Evernote."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "ל־Trello אין יישום ל־Linux; הוא עובד באופן מלא בדפדפן."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"ל־Grammarly אין יישום ל־Linux; יש להשתמש בעורך האינטרנטי או בהרחבה לדפדפן."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr "תוכנה חופשית לכתיבת תסריטים בעיצוב המקובל בתעשייה."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "כלי בקוד פתוח לתכנון ולכתיבה של רומנים."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "תוכנה חופשית לכתיבת תסריטים."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "עורך Markdown ללא הסחות דעת."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr "עורך תואם Scratch עם גרסת Linux ילידית, מהיר יותר ועם תוספות."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "השירות הזה עובד בדפדפן ב־Linux."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "יישום צ׳אט שולחני למודלי AI מקומיים דרך Ollama."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"עבור תוכניות ‎.jar יש להתקין את OpenJDK מהמאגרים. בתוך Wine, יש להתקין את "
+"Java באותה סביבה (prefix) של התוכנית שזקוקה לו."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"יש להתקין את OpenJDK מהמאגרים; סביבות פיתוח וכלי בנייה של Linux משתמשים בו "
+"ישירות."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"‎.NET המודרני רץ באופן ילידי על Linux. בתוך Wine יש להתקין אותו בכל סביבה "
+"(prefix) בנפרד (למשל עם winetricks); יישומים ילידיים אינם זקוקים לתוכנית "
+"ההתקנה של Windows."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+"‎.NET Desktop Runtime ‏(WPF/Windows Forms) קיים עבור Windows בלבד. הוא שימושי "
+"רק בתוך Wine, עבור התוכנית שביקשה אותו."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"יש להתקין אותו בסביבת ה־Wine ‏(prefix) של התוכנית (ב־winetricks יש רכיבי "
+"dotnetdesktop) או לתת ל־Bottles/Lutris לטפל בכך."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "יש להתקין את ‎.NET SDK ל־Linux מהמאגרים."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr "‎.NET Framework מיועד ל־Windows בלבד ותוכניות Linux אינן זקוקות לו."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"בתוך Wine יש להתקין אותו בכל סביבה (prefix) בנפרד עם winetricks (למשל "
+"dotnet48);‏ Wine מגיע גם עם wine-mono ליישומים רבים."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"סביבות ההרצה של Visual C++‎ הן ספריות Windows ותוכניות Linux אינן זקוקות להן."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"אם תוכנית Windows ב־Wine זקוקה להן, יש להתקין אותן בסביבה (prefix) שלה: "
+"winetricks vcrun2022‏ (Steam/Proton מטפלים בזה לכל משחק)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"תוכניות Linux אינן משתמשות ב־DirectX.‏ Wine ו־Proton מתרגמים את DirectX "
+"ל־Vulkan‏ (DXVK, ‏VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"משחקים ישנים עשויים להזדקק לקובצי DLL נוספים בסביבה (prefix) שלהם: "
+"winetricks d3dx9 / d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA הוא סביבת הרצה למשחקי Windows; הוא שימושי רק בתוך Wine עבור המשחק שזקוק "
+"לו."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "יש להתקין אותו בסביבה (prefix) של המשחק עם winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 הוא רכיב של Windows שמשמש חלק מיישומי Windows; תוכניות Linux אינן "
+"זקוקות לו."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"תוכנות אנטי־וירוס של Windows אינן רצות ב־Linux ואינן יכולות להגן עליו. יש "
+"לשמור על BigLinux מעודכן, להתקין תוכנה מהמאגרים הרשמיים ולהשתמש ב־ClamAV/"
+"ClamTk אם צריך לסרוק קבצים (למשל קבצים שישותפו עם משתמשי Windows)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "תוכנות אנטי־וירוס אינן יכולות לפעול דרך Wine."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr "ממשק גרפי לסורק ClamAV, לבדיקת קבצים וכונני USB לפי דרישה."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr "מנהל ססמאות לא מקוון התואם למסדי הנתונים ‎.kdbx של KeePass."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr "ל־LastPass אין יישום שולחני ל־Linux; יש להשתמש בהרחבה שלו לדפדפן."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "מנהל ססמאות בקוד פתוח עם סנכרון בענן."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr "יש לייבא את קובצי ה־OpenVPN של הספק להגדרות הרשת של המערכת."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"ל־7-Zip יש גרסת שורת פקודה רשמית ל־Linux ‏(7z); גם מנהלי ארכיונים גרפיים "
+"מטפלים ב־‎.7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "כלי דחיסה חוצה פלטפורמות עם ממשק בסגנון WinRAR/7-Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "מנהל הארכיונים של KDE:‏ zip, ‏7z, ‏rar (חילוץ), tar ועוד."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "מנהל הארכיונים של GNOME ל־zip, ‏7z, ‏tar ועוד."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB מציעה את rar/unrar ל־Linux בשורת הפקודה; כלי דחיסה גרפיים משתמשים בהם "
+"לפתיחת קובצי ‎.rar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr "כלי תמיכה מרחוק בקוד פתוח, בדומה ל־TeamViewer ול־AnyDesk."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys מיועד ל־Windows בלבד. רבות מהתכונות שלו (הצמדת חלונות, משגר, "
+"קיצורי מקלדת) מובנות בסביבות העבודה של Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "משגר המופעל מהמקלדת, בדומה ל־PowerToys Run."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "בורר צבעים, בדומה ל־Color Picker של PowerToys."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "כלי לשינוי שמות קבצים באצווה, בדומה ל־PowerRename."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"ל־Linux אין רישום (registry) לנקות;‏ BleachBit מסיר מטמונים וקבצים זמניים."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr "מפנה מקום בכונן על ידי הסרת מטמונים וקבצים זמניים."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr "מציג פרטים על המעבד, לוח האם, הזיכרון והמעבד הגרפי, כמו CPU-Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "כלי למידע על המערכת ולמדידת ביצועים."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "מנתח ניצול הכונן של KDE עם תרשים טבעות."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "מנתח ניצול הכונן של GNOME."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr "KDE Plasma ו־GNOME כוללים תאורת לילה מובנית בהגדרות התצוגה."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "מתאים את טמפרטורת הצבע של המסך לפי השעה ביום (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "כלי לטמפרטורת הצבע של המסך שעובד גם ב־Wayland."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "כותב קובצי דמות דיסק (ISO) לכונני USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "כלי של KDE לכתיבת קובצי דמות ISO לכונני USB."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "מכין כונן USB שאפשר לאתחל ממנו קובצי ISO רבים."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "מנהל מכונות וירטואליות מלא המבוסס על KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "יישום פשוט ליצירה ולהרצה של מכונות וירטואליות."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "מציג את Google Drive בתוך מנהל הקבצים של KDE ‏(Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr "כלי שורת פקודה לסנכרון ולעיגון של Google Drive ועננים רבים נוספים."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "לקוח סנכרון לא רשמי של OneDrive ל־Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "יכול לסנכרן ולעגן את OneDrive משורת הפקודה."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "תומך ב־Proton Drive משורת הפקודה."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "לקוח BitTorrent בקוד פתוח ללא פרסומות."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "לקוח BitTorrent פשוט וקל."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "לקוח ה־BitTorrent של KDE."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"כדי להשתמש ב־Windows לצד BigLinux, יש להתקין אותו במכונה וירטואלית (GNOME "
+"Boxes, ‏virt-manager או VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "תוכנת המכונות הווירטואליות של Oracle, זמינה גם ל־Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"מנהל ההתקן של NVIDIA ל־Windows אינו פועל ב־Linux. יש להתקין את מנהל ההתקן של "
+"NVIDIA באמצעות מנהל מנהלי ההתקנים של BigLinux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "אי אפשר להתקין מנהלי התקנים דרך Wine."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "מתקין את מנהל ההתקן המתאים לחומרה שלך ועובר להשתמש בו."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"מנהלי ההתקנים הגרפיים של AMD כבר חלק מליבת Linux ומ־Mesa; אין צורך להתקין "
+"דבר."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"מנהלי התקנים של Windows אינם פועלים ב־Linux. רוב החומרה נתמכת על ידי הליבה; "
+"לשאר יש להשתמש במנהל מנהלי ההתקנים של BigLinux או במנהל החבילות."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "מגדיר התקני Razer באמצעות OpenRazer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "שולט בתאורת RGB של יצרנים רבים."

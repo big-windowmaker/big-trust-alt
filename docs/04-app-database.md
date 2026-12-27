@@ -1,4 +1,4 @@
-# 04 — Catálogo (Big Trust Alt App DB)
+# 04: Catálogo (Big Trust Alt App DB)
 
 `data/app-db/catalog/*.json`: **361 entradas** em 11 arquivos, esquema v1, cada uma com a data da conferência em `verified`.
 268 entradas têm bloco `linux`; 247 vieram da base do Zorin (reescritas, com IDs conferidos).

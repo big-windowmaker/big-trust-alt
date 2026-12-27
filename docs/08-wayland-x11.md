@@ -1,4 +1,4 @@
-# 08 — Wayland e X11
+# 08: Wayland e X11
 
 Testado em laboratório isolado (HOME descartável, barramento próprio, systemctl/loginctl bloqueados), nunca na tela real:
 

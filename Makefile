@@ -1,4 +1,4 @@
-# Big Trust Alt — build, test and install (PREFIX=/usr DESTDIR=… for packaging).
+# Big Trust Alt: build, test and install (PREFIX=/usr DESTDIR=… for packaging).
 PREFIX ?= /usr
 DESTDIR ?=
 APPDIR = $(PREFIX)/share/big-trust-alt

@@ -1,4 +1,4 @@
-# 02 — Arquitetura
+# 02: Arquitetura
 
 ```
 arquivo ─▶ detectors ─▶ FileReport ─▶ resolvers.matcher ─▶ candidatos + nível
@@ -17,8 +17,8 @@ arquivo ─▶ detectors ─▶ FileReport ─▶ resolvers.matcher ─▶ candi
 | Módulo | Responsabilidade | Não faz |
 |---|---|---|
 | `detectors/` | Lê o conteúdo: PE (version info, .NET, assinatura, instalador), MSI (SummaryInformation), ELF/AppImage, deb, rpm, pacote Arch, jar, msix/appx, scripts, flatpakref. | Não executa, não extrai para o disco, não muda permissões. |
-| `security/fileinfo.py` | Abre sem seguir links trocados (`O_NOFOLLOW`), recusa FIFO/dispositivo, SHA-256, origem do download (xattr), nomes enganosos, `verify_unchanged`. | — |
-| `database/` | Esquema v1 + validador, normalização, carga do catálogo (empacotado + sobreposição local validada). | — |
+| `security/fileinfo.py` | Abre sem seguir links trocados (`O_NOFOLLOW`), recusa FIFO/dispositivo, SHA-256, origem do download (xattr), nomes enganosos, `verify_unchanged`. | - |
+| `database/` | Esquema v1 + validador, normalização, carga do catálogo (empacotado + sobreposição local validada). | - |
 | `resolvers/matcher.py` | Pontua as evidências e decide confirmado/provável/ambíguo/desconhecido. | Não consulta pacotes. |
 | `resolvers/resolver.py` | Monta as opções e a recomendada. | Não instala nem executa. |
 | `providers/` | Visões somente leitura do sistema. | Não altera nada. |

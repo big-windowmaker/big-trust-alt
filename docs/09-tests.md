@@ -1,4 +1,4 @@
-# 09 — Testes
+# 09: Testes
 
 `make check` = validação do catálogo + testes (pytest). Mais `ruff check src tests tools`. Os testes da janela (`tests/test_window.py`) só rodam com uma tela; sem ela, são pulados. A CI os roda na tela virtual do GTK (`gtk4-broadwayd`).
 
@@ -11,22 +11,22 @@
 | `Firefox Setup.exe` | reconhece e vê se está instalado | `test_firefox_installed_opens_directly` | `Firefox Installer.exe` real: confirmado, abre o instalado |
 | `Notepad++.exe` | editores equivalentes com diferenças | `test_notepadpp_alternatives_only` | `npp.Installer.x64.exe` real (NSIS): Kate/Geany/Notepad Next com notas |
 | `SpotifySetup.exe` | opções Linux verificadas | `test_spotify` | real: confirmado, repositório + Flathub + AUR |
-| Instalador desconhecido | aviso e opções seguras | `test_unknown_windows_installer` | — |
+| Instalador desconhecido | aviso e opções seguras | `test_unknown_windows_installer` | - |
 | `.deb` conhecido | nativo antes de converter | `test_deb_prefers_native_before_conversion` | `.deb` real do Chrome (cache do Pamac): confirmado |
-| `.rpm` | caminho pelo big-pkg-installer | `test_rpm_uses_big_pkg_installer` | — |
+| `.rpm` | caminho pelo big-pkg-installer | `test_rpm_uses_big_pkg_installer` | - |
 | AppImage | informações e opção de executar | `test_appimage_runs_only_on_request`, `test_appimage_update_info` | interface no laboratório |
-| `.sh` desconhecido | não executa sozinho | `test_unknown_script_never_recommended`, `test_script_hints_and_no_execution` | — |
+| `.sh` desconhecido | não executa sozinho | `test_unknown_script_never_recommended`, `test_script_hints_and_no_execution` | - |
 | Extensão falsa | alerta | `test_fake_exe_html`, `test_disguised_executable_and_double_extension` | página 404 real salva como `.exe` |
-| Nome malicioso | sem injeção | `test_malicious_name_stays_one_argument`, `test_wine_command_is_an_argument_list` | — |
-| Arquivo inexistente / sem permissão | erro compreensível | `test_errors`, `test_cli_json` (código 2) | — |
+| Nome malicioso | sem injeção | `test_malicious_name_stays_one_argument`, `test_wine_command_is_an_argument_list` | - |
+| Arquivo inexistente / sem permissão | erro compreensível | `test_errors`, `test_cli_json` (código 2) | - |
 | Sem Wine | não oferece como disponível | `test_without_wine`, `test_missing_wine` | este computador não tem Wine: opção desativada + "Instalar Wine" |
-| Sem Flatpak | explica | `test_without_flatpak` | — |
+| Sem Flatpak | explica | `test_without_flatpak` | - |
 | Sem internet | funciona com dados locais | `test_offline_aur_still_answers` | `--offline` |
 | Já instalado | abre direto | `test_firefox_installed_opens_directly`, `test_installed_cli_tool_is_recommended` | Chrome, Firefox, Kate, 7zip |
-| Duas correspondências | não escolhe | `test_ambiguous_match_chooses_nothing`, `test_choosing_a_candidate` | — |
-| Cancelar instalação | estado real | `test_flatpak_job_cancel_reports_real_state` | — |
-| Claro e escuro | sem falhas | — | BigWindowMaker, OneStepBack-Dark, Adwaita escuro (capturas) |
-| Wayland e X11 | fluxo correto | — | Window Maker (Xvfb) e wlmaker 35 aninhado |
+| Duas correspondências | não escolhe | `test_ambiguous_match_chooses_nothing`, `test_choosing_a_candidate` | - |
+| Cancelar instalação | estado real | `test_flatpak_job_cancel_reports_real_state` | - |
+| Claro e escuro | sem falhas | - | BigWindowMaker, OneStepBack-Dark, Adwaita escuro (capturas) |
+| Wayland e X11 | fluxo correto | - | Window Maker (Xvfb) e wlmaker 35 aninhado |
 
 ## Outros testes
 

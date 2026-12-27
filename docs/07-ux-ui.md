@@ -1,4 +1,4 @@
-# 07 — UX/UI
+# 07: UX/UI
 
 **Fluxo:** abrir arquivo (associação MIME, arrastar, escolher) → análise em segundo plano (spinner, cancelável) → resultado:
 

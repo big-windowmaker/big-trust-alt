@@ -1,4 +1,4 @@
-# 10 — Instalação e empacotamento
+# 10: Instalação e empacotamento
 
 ```sh
 cd pkgbuild && makepkg -si           # da tag da versão (pkgver)

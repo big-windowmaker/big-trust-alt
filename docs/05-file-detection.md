@@ -1,4 +1,4 @@
-# 05 — Identificação dos arquivos
+# 05: Identificação dos arquivos
 
 Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores estão em `src/big_trust_alt/detectors/`.
 

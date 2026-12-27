@@ -25,6 +25,7 @@ def main() -> int:
             "--keyword=_",
             "--keyword=ngettext:1,2",
             "--from-code=UTF-8",
+            "--add-location=file",
             "--package-name=big-trust-alt",
             "--package-version=0.1.0",
             "--msgid-bugs-address=https://github.com/big-windowmaker/big-trust-alt/issues",

@@ -20,7 +20,7 @@ Nunca invente um pacote, uma versão ou um link.
 - Comandos sempre como lista de argumentos; nunca `shell=True`.
 - Nada de rede ou trabalho pesado na thread da interface.
 - Todo texto visível passa por `_()`. Depois rode `python3 tools/update_po.py`, que atualiza o `.pot` e o `pt_BR.po` a partir de `tools/pt_BR.py`.
-- `make check` e `ruff check src tests tools` antes do PR.
+- `make check`, `ruff check .` e `ruff format .` antes do PR.
 
 ## Testar a interface
 

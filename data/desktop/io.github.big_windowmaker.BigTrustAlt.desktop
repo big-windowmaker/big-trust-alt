@@ -2,8 +2,11 @@
 Type=Application
 Name=Big Trust Alt
 GenericName=Program compatibility assistant
+GenericName[pt_BR]=Assistente de compatibilidade de programas
 Comment=Find the best way to use a downloaded program on Linux
+Comment[pt_BR]=Descubra a melhor maneira de usar no Linux um programa baixado
 Keywords=exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;
+Keywords[pt_BR]=exe;msi;windows;wine;instalar;alternativa;programa;deb;rpm;appimage;flatpak;
 Exec=big-trust-alt %F
 Icon=io.github.big_windowmaker.BigTrustAlt
 Terminal=false

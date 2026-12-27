@@ -8,8 +8,8 @@
 # alternativa funcional ou, por escolha do usuário, o Wine.
 #
 # A instalação não muda nenhuma associação de arquivo: o .desktop só se
-# declara capaz de abrir os tipos do Windows. Tornar-se o padrão é uma
-# opção nas Preferências, com volta ao que era antes.
+# declara capaz de abrir os tipos que o programa analisa. Tornar-se o
+# padrão é uma opção nas Preferências, com volta ao que era antes.
 #
 # BIG_TRUST_ALT_SOURCE troca a fonte (ex.: git+file:///caminho/big-trust-alt).
 pkgname=big-trust-alt

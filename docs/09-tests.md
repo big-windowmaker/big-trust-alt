@@ -1,6 +1,6 @@
 # 09 — Testes
 
-`make check` = validação do catálogo + **73 testes** (pytest, ~1 s). Mais `ruff check src tests tools`.
+`make check` = validação do catálogo + testes (pytest). Mais `ruff check src tests tools`. Os testes da janela (`tests/test_window.py`) só rodam com uma tela; sem ela, são pulados.
 
 ## Matriz da especificação
 
@@ -24,7 +24,7 @@
 | Sem internet | funciona com dados locais | `test_offline_aur_still_answers` | `--offline` |
 | Já instalado | abre direto | `test_firefox_installed_opens_directly`, `test_installed_cli_tool_*` | Chrome, Firefox, Kate, 7zip |
 | Duas correspondências | não escolhe | `test_ambiguous_does_not_choose`, `test_choosing_a_candidate` | — |
-| Cancelar instalação | estado real | `test_flatpak_job_cancel_reports_real_state` | — |
+| Cancelar instalação | estado real | `test_cancel_reports_what_happened` | — |
 | Claro e escuro | sem falhas | — | BigWindowMaker, OneStepBack-Dark, Adwaita escuro (capturas) |
 | Wayland e X11 | fluxo correto | — | Window Maker (Xvfb) e wlmaker 35 aninhado |
 
@@ -34,7 +34,7 @@
 - **Arquivo trocado depois da análise:** `test_changed_file_is_refused` (conteúdo) e `test_replaced_file_same_content_other_inode_is_refused` (inode).
 - **Catálogo:**
   - `test_schema_rejects` (9 casos), `test_alternatives_must_exist`, `test_overlay_invalid_is_ignored`, `test_shipped_catalog_is_valid`;
-  - `test_catalog_globs_do_not_collide`: 422 nomes reais e 93 difíceis.
+  - `test_catalog_globs_do_not_collide`: 429 nomes reais e 130 difíceis.
 - **Associação:** `test_mime_associate_and_restore`, com um `mimeapps.list` que já tinha o Wine e o big-pkg-installer.
 - **Privacidade:** `test_history_keeps_names_not_paths` (permissão 0600, sem `/home`).
 - **Interface:** `test_idle_callbacks_are_not_bool_returning_methods`, regressão do laço de CPU 100% descrito abaixo.
@@ -54,7 +54,7 @@
 | Janela inicial visível (X11, Xvfb) | 520 ms |
 | Memória (RSS) em repouso | ~190 MiB com o renderizador padrão (Vulkan, em software no Xvfb); ~130 MiB com `GSK_RENDERER=cairo` |
 | CPU em repouso | 0 ticks em 10 s, com e sem resultado |
-| Catálogo (358 entradas) + índice | 24 ms + 24 ms |
+| Catálogo (361 entradas) + índice | 24 ms + 24 ms |
 | pacman / Flatpak / AUR | 220 ms / 130 ms / ~1 s (rede) |
 | Identificação local | 0,4–22 ms por arquivo; com SHA-256 de 160 MB, 120 ms |
 

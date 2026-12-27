@@ -59,7 +59,7 @@ escolher, o próprio arquivo com o Wine.
 | 🛡️ **Avisa sobre o que importa** | Extensão falsa (`fatura.pdf.exe`), nome com caracteres invisíveis, programa sem assinatura ou feito para outro processador, script que baixa e executa código, ou arquivo que mudou depois da análise. |
 | 🍷 **Não tira a sua escolha** | O Wine, o Bottles (Flatpak) e a execução do próprio arquivo continuam à vista, sempre com confirmação, o SHA-256 e o aviso de que o Wine não isola nada. |
 | 📦 **Integra o que o BigLinux já tem** | O Pamac instala dos repositórios e compila do AUR, com a revisão da transação. O Flatpak instala do Flathub, com progresso real. O [big-pkg-installer](https://github.com/biglinux/big-pkg-installer) converte `.deb/.rpm`, mas só depois de mostrar se há um pacote nativo. |
-| 🌐 **Funciona sem internet** | Com o catálogo local (358 entradas) e os repositórios do sistema. Só o AUR consulta a rede, e dá para desligar. |
+| 🌐 **Funciona sem internet** | Com o catálogo local (361 entradas) e os repositórios do sistema. A rede só é usada para consultar o AUR (dá para desligar) e pelo próprio Flatpak, quando ele ainda não tem a lista do Flathub no computador. |
 | 🔒 **Privado** | Nada é enviado. O histórico fica só no seu computador e guarda apenas o nome do arquivo, o hash e a escolha. |
 
 ## 📸 Capturas
@@ -169,9 +169,11 @@ big-trust-alt --diagnostics                                  # relatório sem da
 $ big-trust-alt --analyze DiscordSetup.exe
 DiscordSetup.exe
   Tipo: Instalador do Windows · x86
+  SHA-256: 3d65e1a6f08db15e79c8c111f115b8de7e9c62acc6e3e579621b151c1d384611
   Identificação: Correspondência confirmada — Discord
   [warning] Sem assinatura digital.
   Recomendado: Discord — Repositórios do BigLinux (extra)
+   - Mesmo programa: Discord · Repositórios do BigLinux (extra)
    - Mesmo programa: Discord · Flathub
    - Mesmo programa: Discord · Site oficial
    - Camada de compatibilidade: Executar o arquivo do Windows com o Wine · Wine
@@ -184,7 +186,7 @@ arquivo ─▶ detectores (só leitura) ─▶ catálogo + pontuação ─▶ pr
         ─▶ opções ordenadas + recomendada ─▶ janela ou JSON ─▶ ação escolhida (Pamac, Flatpak, big-pkg-installer, Wine)
 ```
 
-- **Catálogo:** 358 entradas verificadas em `data/app-db/catalog/`, com esquema versionado e validado (`tools/validate_catalog.py`).
+- **Catálogo:** 361 entradas verificadas em `data/app-db/catalog/`, com esquema versionado e validado (`tools/validate_catalog.py`).
 - **Correspondência:** confirmada, provável, ambígua (você escolhe) ou não identificada.
 - **Documentação técnica** em [`docs/`](docs/):
 
@@ -206,7 +208,7 @@ reconhecido, ou foi reconhecido errado?
 Para código, veja [CONTRIBUTING.md](CONTRIBUTING.md). Antes do PR:
 
 ```bash
-make check     # catálogo + 76 testes
+make check     # catálogo + testes
 make lint      # ruff
 ```
 
@@ -243,6 +245,6 @@ AppImage…) **without running it**. It then shows the best way to get that prog
 - a clearly labelled functional alternative;
 - or, if you choose it, Wine.
 
-It is built with GTK4 + libadwaita and runs on Big WindowMaker X11 (Window Maker) and Wayland (wlmaker) and on other XDG desktops. It sends nothing over the network except AUR metadata queries. Its catalog has 358 verified entries.
+It is built with GTK4 + libadwaita and runs on Big WindowMaker X11 (Window Maker) and Wayland (wlmaker) and on other XDG desktops. It uses the network only for AUR metadata queries, and through Flatpak when Flatpak has no local copy of the Flathub list. Its catalog has 361 verified entries.
 
 To install, run `makepkg -si` in `pkgbuild/`. To use it, run `big-trust-alt FILE`, `big-trust-alt --analyze FILE --json` or `big-trust-alt --search NAME`. Contributions to the catalog are very welcome.

@@ -539,7 +539,7 @@ def test_declared_sizes_are_bounded(write, monkeypatch):
     assert analyze_file(write("a.rpm", build_rpm("gimp"))).has("damaged")
 
 
-def test_file_of_another_user_open_to_all(write, monkeypatch):
+def test_world_writable_file_warns(write, monkeypatch):
     path = write("a.exe", build_pe({}), mode=0o666)
     assert not analyze_file(path).has("world-writable")
     monkeypatch.setattr(os, "getuid", lambda: -1)

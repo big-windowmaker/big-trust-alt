@@ -69,8 +69,6 @@ def parse_zip(fd: int, size: int) -> tuple[str, dict[str, str]]:
 
 
 def _member(zf: zipfile.ZipFile, name: str) -> bytes:
-    if zf.getinfo(name).file_size > MAX_MEMBER:
-        raise ValueError("member too large")
     with zf.open(name) as fh:
         return fh.read(MAX_MEMBER)  # ZipFile.read() inflates everything, whatever the header declares
 
@@ -150,7 +148,9 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
                 info["tar.truncated"] = "yes"
                 break
             members.append(member.name)
-            if member.name == ".PKGINFO" and member.isfile() and member.size <= MAX_MEMBER:
+            if member.name == ".PKGINFO":
+                if not member.isfile() or member.size > MAX_MEMBER:
+                    raise ValueError("unusual .PKGINFO")
                 text = tar.extractfile(member).read().decode("utf-8", "replace")
                 for line in text.splitlines():
                     key, _, value = line.partition(" = ")

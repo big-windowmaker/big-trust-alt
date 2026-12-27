@@ -12,7 +12,7 @@ import pytest
 from builders import (build_appimage, build_deb, build_jar, build_msi, build_msix, build_pe, build_pkg,
                       build_rpm, summary_stream)
 
-from big_trust_alt.detectors import analyze_file, archive, deb, msi, pe
+from big_trust_alt.detectors import analyze_file, archive, deb, msi, pe, rpm
 from big_trust_alt.detectors.compress import MAX_OUTPUT, open_compressed
 from big_trust_alt.security import fileinfo
 
@@ -338,7 +338,9 @@ def test_script_encodings(write, name, data):
 
 @pytest.mark.parametrize("name,code", [
     ("invoice.pdf      .exe", "double-extension"), ("inv\u00adoice.exe", "deceptive-name"),
-    ("invoice.pdf\u2800\u2800.exe", "double-extension"), ("page.html.exe", "double-extension"),
+    ("invoice.pdf\u2800\u2800.exe", "double-extension"), ("invoice.pdf\u034f.exe", "double-extension"),
+    ("invoice.pdf\ufe0f.exe", "double-extension"), ("invoice.pdf.exe.", "double-extension"),
+    ("page.html.exe", "double-extension"),
     ("invoice.pdf.deb", "double-extension"), ("photo.jpg.pkg.tar.zst", "double-extension"),
     ("inv\u061coice.exe", "deceptive-name"), ("inv\u3164oice.exe", "deceptive-name"), ("a\x1b.exe", "control-chars-in-name"), ("x" * 210 + ".exe", "long-name"),
 ])
@@ -379,9 +381,17 @@ def test_package_named_twice_is_damaged(write):
                     [(".PKGINFO", b"pkgname = gimp\npkgname = evil\n")]):
         r = analyze_file(write("gimp-1-1-any.pkg.tar.gz", package(*members)))
         assert r.format == "unknown" and r.has("damaged")
-    control = package(("./control", b"Package: gimp\n"), ("./control", b"Package: evil\n"))
-    with pytest.raises(ValueError, match="two control files"):
-        deb._control(gzip.decompress(control))
+    link = tarfile.TarInfo(".PKGINFO")
+    link.type = tarfile.SYMTYPE
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        tar.addfile(link)
+    assert analyze_file(write("a.pkg.tar.gz", buf.getvalue() + b"\0" * 512)).has("damaged")
+    twice = [("./control", b"Package: gimp\n"), ("./control", b"Package: evil\n")]
+    many = [(f"./file{n}", b"") for n in range(70)]
+    for members in (twice, [("./control", b"Package: gimp\nPackage: evil\n")], [twice[0], *many, twice[1]]):
+        with pytest.raises(ValueError, match="two control files|given twice|too many"):
+            deb._control(gzip.decompress(package(*members)))
 
 
 def test_forged_certificate_is_unsigned(write):
@@ -449,8 +459,24 @@ def test_link_swapped_in_is_refused(write, tmp_path, monkeypatch):
 def test_elf_string_table_beyond_file(write):
     data = bytearray(build_appimage())
     (table,) = struct.unpack_from("<Q", data, 0x28)
-    struct.pack_into("<Q", data, table + 64 + 32, 1 << 40)  # sh_size of .shstrtab
-    assert "appimage.update" not in analyze_file(write("a.AppImage", bytes(data))).metadata
+    struct.pack_into("<Q", data, table + 64 + 32, 1 << 20)  # sh_size of .shstrtab
+    meta = analyze_file(write("a.AppImage", bytes(data))).metadata
+    assert meta["appimage.sections"] == "damaged" and "appimage.update" not in meta
+
+
+def test_declared_sizes_are_bounded(write, monkeypatch):
+    monkeypatch.setattr(pe, "MAX_RESOURCE_BYTES", 64)
+    monkeypatch.setattr(rpm, "MAX_STORE", 8)
+    version = {"ProductName": "x" * 40}
+    assert analyze_file(write("a.exe", build_pe(version))).metadata["pe.resources"] == "damaged"
+    assert analyze_file(write("a.rpm", build_rpm("gimp"))).has("damaged")
+
+
+def test_file_of_another_user_open_to_all(write, monkeypatch):
+    path = write("a.exe", build_pe({}), mode=0o666)
+    assert not analyze_file(path).has("world-writable")
+    monkeypatch.setattr(os, "getuid", lambda: -1)
+    assert analyze_file(path).has("world-writable")
 
 
 def test_long_zip_list_is_refused(write, monkeypatch):

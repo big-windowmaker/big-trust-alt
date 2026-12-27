@@ -39,7 +39,7 @@ def _control(raw: bytes) -> dict[str, str]:
     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as tar:
         for count, member in enumerate(tar):
             if count > 64:
-                break
+                raise ValueError("too many control members")
             if member.isfile() and member.name.lstrip("./") == "control" and member.size <= 1 << 20:
                 if text is not None:  # dpkg would use the last one
                     raise ValueError("two control files")
@@ -56,5 +56,7 @@ def parse_fields(text: str, prefix: str) -> dict[str, str]:
             continue
         key, _, value = line.partition(":")
         if key in FIELDS and value.strip():
+            if f"{prefix}.{key}" in info:
+                raise ValueError(f"{key} given twice")
             info[f"{prefix}.{key}"] = value.strip()[:300]
     return info

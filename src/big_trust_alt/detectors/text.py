@@ -21,7 +21,7 @@ RISKY = (
         r"|\b(ba|z|da)?sh\s++(-c\s++)?[\"']?[$<]\(\s*+(curl|wget)\b")),
     ("privilege", re.compile(r"(^|[\s;&|(])(sudo|pkexec|doas|su\s+-c)\s")),
     ("recursive-delete", re.compile(
-        r"\brm\s++(?=(?:-\S++\s++)*?-(?:-recursive\b|[a-zA-Z]*[rR]))(?:-\S++\s++)++[\"']?(/|~|\$\{?HOME)")),
+        r"(?<![\w-])rm\s++(?=(?:-\S++\s++)*?-(?:-recursive\b|[a-zA-Z]*[rR]))(?:-\S++\s++)++[\"']?(/|~|\$\{?HOME)")),
     ("disk-write", re.compile(r"\b(dd\s+if=|mkfs(\.\w+)?\s|wipefs|fdisk|parted)\b")),
     ("system-files", re.compile(r"(>|\btee\s++(?:(?:-a|--append)\s++)?)\s*+/(etc|usr|boot|lib)/")),
     ("world-writable", re.compile(r"\bchmod\s+(-R\s+)?0?777\b")),

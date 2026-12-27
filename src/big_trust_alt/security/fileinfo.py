@@ -144,8 +144,9 @@ def check_name(report: FileReport) -> None:
         report.add("deceptive-name", Severity.DANGER, " ".join(f"U+{ord(ch):04X}" for ch in hidden))
     if any(unicodedata.category(ch) == "Cc" for ch in name):
         report.add("control-chars-in-name", Severity.WARNING)
-    # Spaces push the real extension out of sight: "invoice.pdf          .exe".
-    shown = "".join(ch for ch in name if not _is_hidden(ch))
+    # Spaces push the real extension out of sight: "invoice.pdf          .exe". A combining mark
+    # is not hidden by itself, since emoji use them.
+    shown = "".join(ch for ch in name if not _is_hidden(ch) and unicodedata.category(ch) != "Mn").rstrip(". ")
     parts = [part.strip() for part in re.sub(r"\.tar\.\w+$", "", shown.lower()).split(".")]
     if len(parts) >= 3 and parts[-1] in _RUNNABLE_EXTS and parts[-2] in _DOCUMENT_EXTS:
         report.add("double-extension", Severity.DANGER, f".{parts[-2]}.{parts[-1]}")

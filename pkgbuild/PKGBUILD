@@ -26,7 +26,7 @@ depends=(
   libadwaita
   pacman          # chamado em tempo de execução: pacman -Sl / -Qq
   pango
-  python
+  'python>=3.14'
   python-gobject
 )
 makedepends=(git gettext)

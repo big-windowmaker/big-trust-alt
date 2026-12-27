@@ -11,6 +11,7 @@ import tarfile
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
+from compression import zstd
 
 from ..core.model import FileReport, Platform, Severity
 from ..database.normalize import KNOWN_SUFFIXES
@@ -21,12 +22,7 @@ HEAD = 64 * 1024
 PARSE_ERRORS = (ValueError, struct.error, OSError, EOFError, tarfile.TarError,
                 zipfile.BadZipFile, lzma.LZMAError, zlib.error, ET.ParseError,
                 LookupError, OverflowError, MemoryError,
-                NotImplementedError, RuntimeError)
-try:
-    from compression import zstd as _zstd
-    PARSE_ERRORS += (_zstd.ZstdError,)
-except ImportError:  # pragma: no cover - Python < 3.14
-    pass
+                NotImplementedError, RuntimeError, zstd.ZstdError)
 
 # Formats that the extension promises.
 EXPECTED = {

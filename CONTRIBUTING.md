@@ -14,7 +14,7 @@ Nunca invente um pacote, uma versão ou um link.
 
 ## Código
 
-- Python 3.12+, GTK4/libadwaita via PyGObject. Nada de dependência nova sem necessidade.
+- Python 3.14+, GTK4/libadwaita via PyGObject. Nada de dependência nova sem necessidade.
 - **Detectores não executam, não extraem para o disco e não mudam permissões.**
 - **O resolvedor não instala nem executa.**
 - Comandos sempre como lista de argumentos; nunca `shell=True`.

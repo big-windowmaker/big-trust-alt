@@ -4,7 +4,7 @@ version = "0.1.1"
 description = "Find the best way to use a downloaded program on Linux"
 readme = "README.md"
 license = "GPL-3.0-or-later"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 authors = [{ name = "Rafael Ruscher", email = "rruscher@gmail.com" },
            { name = "Barnabé Di Kartola", email = "barnabedikartola@gmail.com" }]
 dependencies = ["PyGObject"]

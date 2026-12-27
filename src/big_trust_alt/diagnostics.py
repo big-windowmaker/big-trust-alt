@@ -40,7 +40,7 @@ def report() -> str:
     try:
         system.repos.get("pacman")
         lines.append("repos ok")
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001 - diagnostics must not crash
         lines.append(f"repos unavailable: {exc}")
     home = os.path.expanduser("~")
     return "\n".join(lines).replace(home, "~")

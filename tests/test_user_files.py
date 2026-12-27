@@ -1,8 +1,10 @@
 """Files of the user that the program writes: mimeapps.list, settings and history."""
 
+import fcntl
 import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -123,6 +125,20 @@ def test_history_survives_bad_files(tmp_path, capsys):
     assert "history not written" in capsys.readouterr().err
 
 
+def test_history_clear_waits_for_writers():
+    history.clear()  # nothing written yet
+    history.record("a.exe", "", "exe", "", "analyze", "x")
+    folder = os.open(history.history_path().parent, os.O_RDONLY)
+    fcntl.flock(folder, fcntl.LOCK_EX)
+    clearing = threading.Thread(target=history.clear)
+    clearing.start()
+    clearing.join(0.2)
+    waited = history.entries()
+    os.close(folder)
+    clearing.join(5)
+    assert waited and not history.entries()
+
+
 def test_history_opt_out_and_limit(monkeypatch):
     monkeypatch.setattr(history, "MAX_ENTRIES", 3)
     for n in range(5):
@@ -141,7 +157,7 @@ def test_settings_of_wrong_type_are_ignored():
     assert settings.load_settings() == settings.DEFAULTS
 
 
-def test_history_trimmed_by_two_processes(tmp_path):
+def test_history_trimmed_by_many_processes(tmp_path):
     """Each writer trims the file: without a lock, one replaces it while the other appends."""
     history.history_path().parent.mkdir(parents=True)
     history.history_path().write_text('{"file": "old"}\n' * history.MAX_ENTRIES)

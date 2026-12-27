@@ -1,5 +1,6 @@
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -259,3 +260,12 @@ def test_hostile_file_name_in_terminal(stub, write, tmp_path, monkeypatch, termi
         time.sleep(0.01)
     assert "Press Enter to close." in screen.read_text()
     assert not list(tmp_path.rglob("PLANTED")) and not list(tmp_path.rglob("big-trust-alt-*"))
+
+
+def test_interrupted_program_keeps_the_terminal(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    command = runner._in_terminal([], ["sh", "-c", "echo up; exec sleep 30"], str(tmp_path))
+    terminal = subprocess.Popen(command, start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, text=True)
+    assert terminal.stdout.readline() == "up\n"
+    os.killpg(terminal.pid, signal.SIGINT)
+    assert "Press Enter to close." in terminal.communicate(timeout=5)[0]

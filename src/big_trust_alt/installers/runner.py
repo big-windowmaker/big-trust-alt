@@ -126,7 +126,7 @@ class Job:
             name, version = self._metadata("pkg.pkgname"), self._metadata("pkg.pkgver")
             # A file with several descriptions can show one package and install another: pacman says which it reads.
             if _pacman("-Qp", self.option.target) != [name, version]:
-                return Result(Outcome.REFUSED, _("Pacman reads another package in this file, not the one shown."))
+                return Result(Outcome.REFUSED, _("Pacman does not find the package shown here in this file."))
         self.on_line(_("Review the changes in the Pamac window…"))
         if self._stream(self.option.command) != 0:
             return Result(Outcome.FAILED, _("Pamac did not apply the changes (cancelled or failed)."))
@@ -203,6 +203,7 @@ def _in_terminal(terminal: list[str], cmd: list[str], cwd: str) -> list[str]:
     """
     lines = (
         'rm -f -- "$0"',
+        "trap : INT",  # Ctrl+C stops the program, not the wait
         f"cd -- {shlex.quote(cwd)} && {shlex.join(cmd)}",
         f"printf '\\n%s ' {shlex.quote(_('Press Enter to close.'))}",
         "read -r _",

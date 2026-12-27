@@ -271,5 +271,5 @@ T = {
     "The installation may stop halfway.": "A instalação pode parar no meio.",
     "Keep open": "Manter aberta",
     "Press Enter to close.": "Aperte Enter para fechar.",
-    "Pacman reads another package in this file, not the one shown.": "O Pacman lê outro pacote neste arquivo, não o que foi mostrado.",
+    "Pacman does not find the package shown here in this file.": "O Pacman não encontra neste arquivo o pacote mostrado aqui.",
 }

@@ -459,8 +459,8 @@ msgid "Pamac is not installed."
 msgstr "O Pamac não está instalado."
 
 #: src/big_trust_alt/installers/runner.py
-msgid "Pacman reads another package in this file, not the one shown."
-msgstr "O Pacman lê outro pacote neste arquivo, não o que foi mostrado."
+msgid "Pacman does not find the package shown here in this file."
+msgstr "O Pacman não encontra neste arquivo o pacote mostrado aqui."
 
 #: src/big_trust_alt/installers/runner.py
 msgid "Review the changes in the Pamac window…"

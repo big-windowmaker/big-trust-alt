@@ -329,6 +329,7 @@ def test_rpm_repeated_tags_are_fast(write):
     [
         "rm -" + "r" * 60000,
         "rm " + "-a " * 20000,
+        "rm " + "-rm " * 16000,
         "tee -" + " " * 60000 + "x",
         "curl " * 13000,
         "curl | sudo " + "-a " * 20000,
@@ -447,11 +448,11 @@ def test_package_named_twice_is_damaged(write):
     ):
         r = analyze_file(write("gimp-1-1-any.pkg.tar.gz", package(*members)))
         assert r.format == "unknown" and r.has("damaged")
-    link = tarfile.TarInfo(".PKGINFO")
-    link.type = tarfile.SYMTYPE
+    folder = tarfile.TarInfo(".PKGINFO")
+    folder.type = tarfile.DIRTYPE
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
-        tar.addfile(link)
+        tar.addfile(folder)
     assert analyze_file(write("a.pkg.tar.gz", buf.getvalue() + b"\0" * 512)).has("damaged")
     twice = [("./control", b"Package: gimp\n"), ("./control", b"Package: evil\n")]
     many = [(f"./file{n}", b"") for n in range(70)]

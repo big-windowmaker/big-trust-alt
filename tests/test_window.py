@@ -70,13 +70,17 @@ def titles(window):
     return [page.get_title() for page in window.nav.get_navigation_stack()][1:]
 
 
-def labels(widget):
-    found = [widget.get_label()] if isinstance(widget, Gtk.Label) else []
+def label_widgets(widget):
+    found = [widget] if isinstance(widget, Gtk.Label) else []
     child = widget.get_first_child()
     while child:
-        found += labels(child)
+        found += label_widgets(child)
         child = child.get_next_sibling()
     return found
+
+
+def labels(widget):
+    return [found.get_label() for found in label_widgets(widget)]
 
 
 def test_result_replaces_analysis_below(win, write, slow):
@@ -323,6 +327,16 @@ def test_page_fits_narrow_window(win, write):
     win.analyze(write("install.sh", "#!/bin/sh\ncurl x | sudo sh\n"))
     until(lambda: titles(win) == ["Result"])
     assert win.nav.get_visible_page().measure(Gtk.Orientation.HORIZONTAL, -1)[0] <= 360
+
+
+def test_long_note_is_shown_whole(win):
+    from big_trust_alt.ui.widgets import option_row
+
+    note = "It can add its own repository, which then decides the updates. " * 6
+    option = Option(kind=OptionKind.OPEN_WEBSITE, relation=Relation.ORIGINAL, app_id="", title="x", target="x", note=note)
+    row = option_row(win, option, None)
+    (subtitle,) = [w for w in label_widgets(row) if note.strip() in w.get_label()]
+    assert subtitle.get_lines() == -1 or not subtitle.get_ellipsize()
 
 
 def test_warnings_are_on_the_page(win, write):

@@ -109,7 +109,7 @@ def option_row(win: Window, opt: Option, analysis: Analysis | None) -> Adw.Actio
         subtitle += "\n" + opt.unavailable_reason
     elif opt.note:
         subtitle += "\n" + opt.note
-    row = Adw.ActionRow(title=GLib.markup_escape_text(opt.title), subtitle=GLib.markup_escape_text(subtitle), subtitle_lines=4)
+    row = Adw.ActionRow(title=GLib.markup_escape_text(opt.title), subtitle=GLib.markup_escape_text(subtitle))
     row.add_prefix(icon(opt.icon, 32, KIND_ICON[opt.kind]))
     if opt.experimental:
         row.add_suffix(badge(_("Experimental"), "compat"))

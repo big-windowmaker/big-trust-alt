@@ -48,6 +48,7 @@ def error_text(code: str) -> str:
         "not-regular": _("This is not a regular file (folder, device or pipe)."),
         "unreadable": _("The file could not be read."),
         "cancelled": _("Analysis cancelled."),
+        "unexpected": _("Something went wrong in the program. The details are in its messages (terminal or journal)."),
     }.get(code, code)
 
 

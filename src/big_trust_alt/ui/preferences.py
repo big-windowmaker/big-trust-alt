@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from gi.repository import Adw
+from gi.repository import Adw, GLib
 
 from ..core.settings import load_settings, save_settings
 from ..i18n import _
@@ -41,14 +41,18 @@ class PreferencesDialog(Adw.PreferencesDialog):
             description=_("Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, scripts…) in the "
                           "file manager shows Big Trust Alt first. In the Big WindowMaker sessions this is already "
                           "the default. Your previous choices are saved and come back when you turn this off."))
-        self.assoc = Adw.SwitchRow(title=_("Open downloaded programs and packages with Big Trust Alt"),
-                                   active=any(ours for _t, _c, ours in mime.status()))
+        self.assoc = Adw.SwitchRow(title=_("Open downloaded programs and packages with Big Trust Alt"))
+        try:
+            self.assoc.set_active(any(ours for _t, _c, ours in mime.status()))
+        except mime.AssociationError as exc:
+            self.assoc.set_subtitle(GLib.markup_escape_text(str(exc)))
+            self.assoc.set_sensitive(False)
         assoc.add(self.assoc)
         page.add(assoc)
 
         for row in (self.flatpak, self.aur, self.keep):
             row.connect("notify::active", self._save)
-        self.assoc.connect("notify::active", self._assoc)
+        self._assoc_handler = self.assoc.connect("notify::active", self._assoc)
 
     def _save(self, *_args) -> None:
         self.settings = load_settings()
@@ -58,9 +62,15 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.win.app.reload_preferences()
 
     def _assoc(self, row, *_args) -> None:
-        if row.get_active():
-            changed = mime.associate()
-            self.add_toast(Adw.Toast(title=_("Associated: {n} file types.").format(n=len(changed))))
-        else:
-            restored = mime.dissociate()
-            self.add_toast(Adw.Toast(title=_("Restored: {n} file types.").format(n=len(restored))))
+        try:
+            if row.get_active():
+                text = _("Associated: {n} file types.").format(n=len(mime.associate()))
+            else:
+                text = _("Restored: {n} file types.").format(n=len(mime.dissociate()))
+        except (mime.AssociationError, OSError) as exc:
+            row.set_subtitle(GLib.markup_escape_text(str(exc)))
+            with row.handler_block(self._assoc_handler):
+                row.set_active(not row.get_active())
+            return
+        row.set_subtitle("")
+        self.add_toast(Adw.Toast(title=text))

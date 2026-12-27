@@ -16,12 +16,18 @@ _CONTROL = re.compile(rb"[\x00-\x08\x0e-\x1a\x1c-\x1f\x7f]")
 # plenty of honest installers use sudo or curl. The file chooses the text, so
 # every repetition that could overlap the next one is possessive (`*+`, `++`).
 RISKY = (
-    ("download-and-run", re.compile(
-        r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-\S++\s++)*+)?(/\S*/)?(ba|z|da)?sh\b"
-        r"|\b(ba|z|da)?sh\s++(-c\s++)?[\"']?[$<]\(\s*+(curl|wget)\b")),
+    (
+        "download-and-run",
+        re.compile(
+            r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-\S++\s++)*+)?(/\S*/)?(ba|z|da)?sh\b"
+            r"|\b(ba|z|da)?sh\s++(-c\s++)?[\"']?[$<]\(\s*+(curl|wget)\b"
+        ),
+    ),
     ("privilege", re.compile(r"(^|[\s;&|(])(sudo|pkexec|doas|su\s+-c)\s")),
-    ("recursive-delete", re.compile(
-        r"(?<![\w-])rm\s++(?=(?:-\S++\s++)*?-(?:-recursive\b|[a-zA-Z]*[rR]))(?:-\S++\s++)++[\"']?(/|~|\$\{?HOME)")),
+    (
+        "recursive-delete",
+        re.compile(r"(?<![\w-])rm\s++(?=(?:-\S++\s++)*?-(?:-recursive\b|[a-zA-Z]*[rR]))(?:-\S++\s++)++[\"']?(/|~|\$\{?HOME)"),
+    ),
     ("disk-write", re.compile(r"\b(dd\s+if=|mkfs(\.\w+)?\s|wipefs|fdisk|parted)\b")),
     ("system-files", re.compile(r"(>|\btee\s++(?:(?:-a|--append)\s++)?)\s*+/(etc|usr|boot|lib)/")),
     ("world-writable", re.compile(r"\bchmod\s+(-R\s+)?0?777\b")),
@@ -81,7 +87,6 @@ def parse_flatpakref(data: bytes) -> dict[str, str]:
         if not ref.has_group(section):
             raise ValueError("not a flatpakref")
         present = set(ref.get_keys(section)[0])
-        return {f"flatpakref.{key}": ref.get_string(section, key).strip()[:300]
-                for key in FLATPAKREF_KEYS if key in present}
+        return {f"flatpakref.{key}": ref.get_string(section, key).strip()[:300] for key in FLATPAKREF_KEYS if key in present}
     except GLib.Error as exc:
         raise ValueError(exc.message) from None

@@ -22,8 +22,15 @@ def record(name: str, sha256: str, file_format: str, app_id: str, action: str, r
     """Add a line. The history is a convenience: failing to write it is reported, never raised."""
     if not load_settings().get("keep_history", True):
         return
-    item = {"time": int(time.time()), "file": os.path.basename(name)[:200], "sha256": sha256,
-            "format": file_format, "app": app_id, "action": action, "result": result}
+    item = {
+        "time": int(time.time()),
+        "file": os.path.basename(name)[:200],
+        "sha256": sha256,
+        "format": file_format,
+        "app": app_id,
+        "action": action,
+        "result": result,
+    }
     try:
         path = history_path()
         path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)

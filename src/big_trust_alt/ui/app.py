@@ -21,8 +21,7 @@ _DEV_ICONS = Path(__file__).resolve().parents[3] / "data" / "icons"
 
 class Application(Adw.Application):
     def __init__(self) -> None:
-        super().__init__(application_id=APP_ID,
-                         flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.NON_UNIQUE)
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.NON_UNIQUE)
         GLib.set_application_name("Big Trust Alt")
         self._resolver = None
         self._system = None
@@ -34,15 +33,16 @@ class Application(Adw.Application):
             from ..database.catalog import load
             from ..providers import System
             from ..resolvers.resolver import Preferences, Resolver
+
             s = load_settings()
             self._system = System()
-            self._resolver = Resolver(load(), self._system,
-                                      Preferences(prefer_flatpak=s["prefer_flatpak"], show_aur=s["show_aur"]))
+            self._resolver = Resolver(load(), self._system, Preferences(prefer_flatpak=s["prefer_flatpak"], show_aur=s["show_aur"]))
         return self._resolver
 
     def reload_preferences(self) -> None:
         if self._resolver is not None:
             from ..core.settings import load_settings
+
             s = load_settings()
             self._resolver.prefs.prefer_flatpak = s["prefer_flatpak"]
             self._resolver.prefs.show_aur = s["show_aur"]
@@ -74,11 +74,13 @@ class Application(Adw.Application):
 
     def _active(self):
         from .window import Window
+
         win = self.get_active_window()
         return win if isinstance(win, Window) else self._new_window()
 
     def _new_window(self):
         from .window import Window
+
         win = Window(self)
         win.present()
         return win
@@ -104,27 +106,38 @@ class Application(Adw.Application):
             application_icon=APP_ID,
             version=__version__,
             developer_name="Big WindowMaker",
-            comments=_("Identifies programs downloaded from the internet and shows the best way "
-                       "to use them on Linux: native packages first, without taking away your choice."),
+            comments=_(
+                "Identifies programs downloaded from the internet and shows the best way "
+                "to use them on Linux: native packages first, without taking away your choice."
+            ),
             website="https://github.com/big-windowmaker/big-trust-alt",
             issue_url="https://github.com/big-windowmaker/big-trust-alt/issues",
             license_type=Gtk.License.GPL_3_0,
-            developers=["Rafael Ruscher <rruscher@gmail.com>",
-                        "Barnabé Di Kartola <barnabedikartola@gmail.com>"],
+            developers=["Rafael Ruscher <rruscher@gmail.com>", "Barnabé Di Kartola <barnabedikartola@gmail.com>"],
             copyright="© 2026 Big WindowMaker",
         )
-        about.add_acknowledgement_section(_("Based on ideas and data from"), [
-            "Zorin Exec Guard https://github.com/ruscher/zorin-exec-guard",
-            "Zorin Exec Guard App DB https://github.com/ruscher/zorin-exec-guard-app-db",
-        ])
-        about.add_acknowledgement_section(_("Works with"), [
-            "big-pkg-installer https://github.com/biglinux/big-pkg-installer",
-            "Pamac https://github.com/manjaro/pamac",
-            "Flatpak https://flatpak.org",
-        ])
-        about.add_acknowledgement_section(_("Special thanks"), [
-            "Bruno Gonçalves (BigLinux)", "Tales A. Mendonça (BigCommunity)",
-        ])
+        about.add_acknowledgement_section(
+            _("Based on ideas and data from"),
+            [
+                "Zorin Exec Guard https://github.com/ruscher/zorin-exec-guard",
+                "Zorin Exec Guard App DB https://github.com/ruscher/zorin-exec-guard-app-db",
+            ],
+        )
+        about.add_acknowledgement_section(
+            _("Works with"),
+            [
+                "big-pkg-installer https://github.com/biglinux/big-pkg-installer",
+                "Pamac https://github.com/manjaro/pamac",
+                "Flatpak https://flatpak.org",
+            ],
+        )
+        about.add_acknowledgement_section(
+            _("Special thanks"),
+            [
+                "Bruno Gonçalves (BigLinux)",
+                "Tales A. Mendonça (BigCommunity)",
+            ],
+        )
         about.present(self.get_active_window())
 
 

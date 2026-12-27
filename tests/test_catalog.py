@@ -9,29 +9,40 @@ from big_trust_alt.database.normalize import normalize_filename
 from big_trust_alt.database.schema import SchemaError, validate_catalog, validate_document, validate_entry
 
 ROOT = Path(__file__).resolve().parent.parent
-GOOD = {"id": "x", "name": "X", "category": "utilities", "kind": "application", "match": {"filenames": ["xsetup*"]},
-        "linux": {"packages": ["x"]}, "verified": "2026-11-12", "provenance": ["pacman"]}
+GOOD = {
+    "id": "x",
+    "name": "X",
+    "category": "utilities",
+    "kind": "application",
+    "match": {"filenames": ["xsetup*"]},
+    "linux": {"packages": ["x"]},
+    "verified": "2026-11-12",
+    "provenance": ["pacman"],
+}
 
 
-@pytest.mark.parametrize("change,message", [
-    (lambda e: e["match"].update(filenames=["*"]), "invalid value"),
-    (lambda e: e["match"].update(filenames=["ab*"]), "too generic"),
-    (lambda e: e["match"].update(filenames=["(a+)+$"]), "invalid value"),
-    (lambda e: e["linux"].update(flatpak=["not an id"]), "invalid value"),
-    (lambda e: e["linux"].update(website="http://insecure.example"), "https"),
-    (lambda e: e.update(verified="2019-01-01"), "too old"),
-    (lambda e: e.update(category="nope"), "unknown category"),
-    (lambda e: e.update(extra=1), "unknown keys"),
-    (lambda e: e.pop("linux"), "offers nothing"),
-    (lambda e: e["linux"].update(packages=["--overwrite=*"]), "invalid value"),
-    (lambda e: e["linux"].update(desktop=["../x.desktop"]), "invalid value"),
-    (lambda e: e["linux"].update(steam="1/../2"), "Steam"),
-    (lambda e: e["match"].update(filenames=["*a*b*c*d*"]), "wildcards"),
-    (lambda e: e.update(category=[]), "unknown category"),
-    (lambda e: e.update(windows={"wine": {}}), "unknown state"),
-    (lambda e: e.update(alternatives=[{"id": "y", "relation": []}]), "unknown relation"),
-    (lambda e: e["match"].update(formats=[["exe"]]), "is not one of"),
-])
+@pytest.mark.parametrize(
+    "change,message",
+    [
+        (lambda e: e["match"].update(filenames=["*"]), "invalid value"),
+        (lambda e: e["match"].update(filenames=["ab*"]), "too generic"),
+        (lambda e: e["match"].update(filenames=["(a+)+$"]), "invalid value"),
+        (lambda e: e["linux"].update(flatpak=["not an id"]), "invalid value"),
+        (lambda e: e["linux"].update(website="http://insecure.example"), "https"),
+        (lambda e: e.update(verified="2019-01-01"), "too old"),
+        (lambda e: e.update(category="nope"), "unknown category"),
+        (lambda e: e.update(extra=1), "unknown keys"),
+        (lambda e: e.pop("linux"), "offers nothing"),
+        (lambda e: e["linux"].update(packages=["--overwrite=*"]), "invalid value"),
+        (lambda e: e["linux"].update(desktop=["../x.desktop"]), "invalid value"),
+        (lambda e: e["linux"].update(steam="1/../2"), "Steam"),
+        (lambda e: e["match"].update(filenames=["*a*b*c*d*"]), "wildcards"),
+        (lambda e: e.update(category=[]), "unknown category"),
+        (lambda e: e.update(windows={"wine": {}}), "unknown state"),
+        (lambda e: e.update(alternatives=[{"id": "y", "relation": []}]), "unknown relation"),
+        (lambda e: e["match"].update(formats=[["exe"]]), "is not one of"),
+    ],
+)
 def test_schema_rejects(change, message):
     entry = copy.deepcopy(GOOD)
     change(entry)
@@ -84,6 +95,7 @@ def test_shipped_catalog_is_valid():
 def test_catalog_globs_do_not_collide():
     """Every sample installer name matches only its own entry; tricky names match what is expected."""
     import fnmatch
+
     data = json.loads((ROOT / "tests/fixtures/catalog_samples.json").read_text(encoding="utf-8"))
     cat = catalog_mod.load(use_overlay=False)
     globs = [(g, e["id"]) for e in cat.entries.values() for g in e["match"].get("filenames", ())]

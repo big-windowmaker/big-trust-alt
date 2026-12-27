@@ -11,15 +11,28 @@ from typing import Any
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
 from ..core import history
-from ..core.messages import (PROVIDER_NAMES, action_text, error_text, finding_text,
-                             format_text, history_text, level_text, reason_text, relation_text)
+from ..core.messages import (
+    PROVIDER_NAMES,
+    action_text,
+    error_text,
+    finding_text,
+    format_text,
+    history_text,
+    level_text,
+    reason_text,
+    relation_text,
+)
 from ..core.model import Analysis, FileReport, Level, Option, OptionKind, Platform, Relation, Severity
 from ..i18n import _, pick
 from ..security.fileinfo import host_of, visible
 
 RELATION_CLASS = {
-    Relation.SAME: "same", Relation.SUCCESSOR: "alt", Relation.ALTERNATIVE: "alt",
-    Relation.WEB: "alt", Relation.LAUNCHER: "alt", Relation.COMPATIBILITY: "compat",
+    Relation.SAME: "same",
+    Relation.SUCCESSOR: "alt",
+    Relation.ALTERNATIVE: "alt",
+    Relation.WEB: "alt",
+    Relation.LAUNCHER: "alt",
+    Relation.COMPATIBILITY: "compat",
     Relation.ORIGINAL: "original",
 }
 KIND_ICON = {
@@ -37,10 +50,16 @@ KIND_ICON = {
     OptionKind.RUN_NATIVE: "application-x-executable-symbolic",
     OptionKind.RUN_JAVA: "application-x-executable-symbolic",
 }
-FORMAT_ICON = {"exe": "application-x-ms-dos-executable", "msi": "application-x-msi",
-               "deb": "application-vnd.debian.binary-package", "rpm": "application-x-rpm",
-               "appimage": "application-x-executable", "jar": "application-x-java-archive",
-               "script": "text-x-script", "arch-package": "package-x-generic"}
+FORMAT_ICON = {
+    "exe": "application-x-ms-dos-executable",
+    "msi": "application-x-msi",
+    "deb": "application-vnd.debian.binary-package",
+    "rpm": "application-x-rpm",
+    "appimage": "application-x-executable",
+    "jar": "application-x-java-archive",
+    "script": "text-x-script",
+    "arch-package": "package-x-generic",
+}
 RUN_KINDS = {OptionKind.RUN_WINE, OptionKind.RUN_BOTTLES, OptionKind.RUN_NATIVE, OptionKind.RUN_JAVA}
 
 
@@ -81,6 +100,7 @@ def _icon(name: str, size: int, fallback: str = "application-x-executable") -> G
 
 def _in_background(work: Callable[[], Any], done: Callable[[Any], None], name: str) -> None:
     """Run work() in a thread and hand its result to done() on the main loop: None when work() raised."""
+
     def deliver(result) -> bool:
         done(result)
         return GLib.SOURCE_REMOVE
@@ -100,7 +120,7 @@ def _launch_desktop(win: Gtk.Window, desktop_id: str) -> bool:
     try:
         info = Gio.DesktopAppInfo.new(desktop_id)
         return bool(info and info.launch([], win.get_display().get_app_launch_context()))
-    except (GLib.Error, TypeError):  # PyGObject raises TypeError for an id that is not installed
+    except GLib.Error, TypeError:  # PyGObject raises TypeError for an id that is not installed
         return False
 
 
@@ -110,8 +130,7 @@ def _option_row(win: Window, opt: Option, report: FileReport | None) -> Adw.Acti
         subtitle += "\n" + opt.unavailable_reason
     elif opt.note:
         subtitle += "\n" + opt.note
-    row = Adw.ActionRow(title=GLib.markup_escape_text(opt.title), subtitle=GLib.markup_escape_text(subtitle),
-                        subtitle_lines=4)
+    row = Adw.ActionRow(title=GLib.markup_escape_text(opt.title), subtitle=GLib.markup_escape_text(subtitle), subtitle_lines=4)
     row.add_prefix(_icon(opt.icon, 32, KIND_ICON[opt.kind]))
     if opt.experimental:
         row.add_suffix(_badge(_("Experimental"), "compat"))
@@ -126,8 +145,7 @@ def _option_row(win: Window, opt: Option, report: FileReport | None) -> Adw.Acti
 def _add_not_consulted(box: Gtk.Box, providers: list[str]) -> None:
     if providers:
         names = ", ".join(PROVIDER_NAMES.get(p, p) for p in providers)
-        box.append(_label(_("Not consulted (offline or unavailable): {names}").format(names=names),
-                          "dim-label", "caption"))
+        box.append(_label(_("Not consulted (offline or unavailable): {names}").format(names=names), "dim-label", "caption"))
 
 
 class Window(Adw.ApplicationWindow):
@@ -157,8 +175,7 @@ class Window(Adw.ApplicationWindow):
     def _on_close_request(self, _window) -> bool:
         if not self._installing():
             return Gdk.EVENT_PROPAGATE
-        dialog = Adw.AlertDialog(heading=_("Close during the installation?"),
-                                 body=_("The installation may stop halfway."))
+        dialog = Adw.AlertDialog(heading=_("Close during the installation?"), body=_("The installation may stop halfway."))
         dialog.add_response("stay", _("Keep open"))
         dialog.add_response("close", _("Close"))
         dialog.set_response_appearance("close", Adw.ResponseAppearance.DESTRUCTIVE)
@@ -169,8 +186,14 @@ class Window(Adw.ApplicationWindow):
         return Gdk.EVENT_STOP
 
     # -- shared chrome --------------------------------------------------------
-    def _page(self, title: str, content: Gtk.Widget, tag: str | None = None, scroll: bool = True,
-              header_end: list[Gtk.Widget] | None = None) -> Adw.NavigationPage:
+    def _page(
+        self,
+        title: str,
+        content: Gtk.Widget,
+        tag: str | None = None,
+        scroll: bool = True,
+        header_end: list[Gtk.Widget] | None = None,
+    ) -> Adw.NavigationPage:
         header = Adw.HeaderBar()
         menu = Gio.Menu()
         section = Gio.Menu()
@@ -182,8 +205,7 @@ class Window(Adw.ApplicationWindow):
         section2.append(_("Preferences"), "app.preferences")
         section2.append(_("About Big Trust Alt"), "app.about")
         menu.append_section(None, section2)
-        menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu,
-                                     tooltip_text=_("Main menu"), primary=True)
+        menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text=_("Main menu"), primary=True)
         header.pack_end(menu_button)
         for widget in header_end or ():
             header.pack_end(widget)
@@ -191,8 +213,7 @@ class Window(Adw.ApplicationWindow):
         view.add_top_bar(header)
         if scroll:
             clamp = Adw.Clamp(maximum_size=680, tightening_threshold=480, child=content)
-            scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
-                                          child=clamp)
+            scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True, child=clamp)
             view.set_content(scroller)
         else:
             view.set_content(content)
@@ -206,8 +227,10 @@ class Window(Adw.ApplicationWindow):
         status = Adw.StatusPage(
             icon_name="io.github.big_windowmaker.BigTrustAlt",
             title=_("Open a downloaded program"),
-            description=_("Drop a file here or choose one. Big Trust Alt finds out what it is and "
-                          "the best way to use it on Linux. Nothing is run during the analysis."),
+            description=_(
+                "Drop a file here or choose one. Big Trust Alt finds out what it is and "
+                "the best way to use it on Linux. Nothing is run during the analysis."
+            ),
         )
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, halign=Gtk.Align.CENTER)
         choose = Gtk.Button(label=_("Choose a file…"), action_name="app.open")
@@ -233,6 +256,7 @@ class Window(Adw.ApplicationWindow):
                 return
             if gfile and gfile.get_path():
                 self.analyze(gfile.get_path())
+
         dialog.open(self, None, done)
 
     def _on_drop(self, _target, value, _x, _y) -> bool:
@@ -262,8 +286,9 @@ class Window(Adw.ApplicationWindow):
             return
         cancelled = threading.Event()
         name = visible(os.path.basename(path))
-        status = Adw.StatusPage(title=_("Analyzing…"), description=GLib.markup_escape_text(name),
-                                child=Adw.Spinner(width_request=48, height_request=48))
+        status = Adw.StatusPage(
+            title=_("Analyzing…"), description=GLib.markup_escape_text(name), child=Adw.Spinner(width_request=48, height_request=48)
+        )
         cancel = Gtk.Button(label=_("Cancel"), halign=Gtk.Align.CENTER)
         cancel.add_css_class("pill")
         cancel.connect("clicked", lambda *_: self.nav.pop_to_tag("home"))
@@ -277,6 +302,7 @@ class Window(Adw.ApplicationWindow):
 
         def work() -> Analysis:
             from ..detectors import analyze_file
+
             return self.app.resolver().analyze(analyze_file(path, cancel=cancelled.is_set), chosen=chosen)
 
         def done(analysis: Analysis | None) -> None:
@@ -289,8 +315,14 @@ class Window(Adw.ApplicationWindow):
             self.nav.replace(pages)
             report = analysis.report
             if not report.error:
-                history.record(report.name, report.identity.sha256 if report.identity else "",
-                               report.format, analysis.entry_id, "analyze", str(analysis.level))
+                history.record(
+                    report.name,
+                    report.identity.sha256 if report.identity else "",
+                    report.format,
+                    analysis.entry_id,
+                    "analyze",
+                    str(analysis.level),
+                )
 
         _in_background(work, done, "analyze")
 
@@ -298,6 +330,7 @@ class Window(Adw.ApplicationWindow):
     def activate_option(self, option: Option, report: FileReport | None) -> None:
         """Carry out `option`; `report` is the file of the page it was chosen on, None on a search page."""
         from ..installers import runner
+
         kind = option.kind
         if kind == OptionKind.OPEN_INSTALLED:
             if option.command[:2] == ["flatpak", "run"]:
@@ -312,8 +345,7 @@ class Window(Adw.ApplicationWindow):
             Gtk.UriLauncher.new(uri).launch(self, None, None)
             self.record(option, report, "launched")
         elif kind == OptionKind.CONVERT_PACKAGE:
-            self.hand_over(option, report, lambda: runner.open_converter(option, report),
-                           _("Opened in big-pkg-installer."))
+            self.hand_over(option, report, lambda: runner.open_converter(option, report), _("Opened in big-pkg-installer."))
         elif kind in RUN_KINDS:
             RunDialog(self, option, report).present(self)
         elif option.confirm:
@@ -323,8 +355,9 @@ class Window(Adw.ApplicationWindow):
             dialog.set_response_appearance("install", Adw.ResponseAppearance.DESTRUCTIVE)
             dialog.set_default_response("cancel")
             dialog.set_close_response("cancel")
-            dialog.connect("response", lambda _dialog, response: ProgressPage(self, option, report).start()
-                           if response == "install" else None)
+            dialog.connect(
+                "response", lambda _dialog, response: ProgressPage(self, option, report).start() if response == "install" else None
+            )
             dialog.present(self)
         else:
             ProgressPage(self, option, report).start()
@@ -340,12 +373,18 @@ class Window(Adw.ApplicationWindow):
             launched = result is not None and result.outcome == "launched"
             self.record(option, report, str(result.outcome) if result else "failed")
             self.toast(started if launched else (result and result.message) or _("Could not run the file."))
+
         _in_background(start, done, "hand-over")
 
     def record(self, option: Option, report: FileReport | None, result: str) -> None:
-        history.record(report.name if report else option.title,
-                       report.identity.sha256 if report and report.identity else "",
-                       report.format if report else "", option.app_id, str(option.kind), result)
+        history.record(
+            report.name if report else option.title,
+            report.identity.sha256 if report and report.identity else "",
+            report.format if report else "",
+            option.app_id,
+            str(option.kind),
+            result,
+        )
 
     # -- other pages --------------------------------------------------------------
     def _push_only(self, page: Adw.NavigationPage) -> None:
@@ -364,6 +403,7 @@ class Window(Adw.ApplicationWindow):
 
     def show_preferences(self) -> None:
         from .preferences import PreferencesDialog
+
         PreferencesDialog(self).present(self)
 
 
@@ -377,12 +417,16 @@ class ResultPage:
         """The page owns the widgets. Handlers hold `self`, so a widget kept here would never be freed."""
         win, analysis = self.win, self.analysis
         report = analysis.report
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18,
-                      margin_top=24, margin_bottom=24, margin_start=16, margin_end=16)
+        box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_top=24, margin_bottom=24, margin_start=16, margin_end=16
+        )
         self.box = box
         if report.error:
-            box.append(Adw.StatusPage(icon_name="dialog-error-symbolic", title=_("Could not analyze"),
-                                      description=error_text(report.error)))
+            box.append(
+                Adw.StatusPage(
+                    icon_name="dialog-error-symbolic", title=_("Could not analyze"), description=error_text(report.error)
+                )
+            )
             del self.box
             return win._page(_("Result"), box)
         catalog = win.app.resolver().catalog
@@ -414,6 +458,7 @@ class ResultPage:
         icon_name = ""
         if entry:
             from ..resolvers.resolver import _icon_for
+
             icon_name = _icon_for(entry)
         hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.CENTER)
         hero.append(_icon(icon_name, 96, FORMAT_ICON.get(report.format, "application-x-executable")))
@@ -431,23 +476,26 @@ class ResultPage:
             hero.append(_label(headline, "hero-title", xalign=0.5))
             hero.append(_label(what, xalign=0.5))
         else:
-            title = _("Choose which program this is") if a.level == Level.AMBIGUOUS \
-                else _("We could not identify this program")
+            title = _("Choose which program this is") if a.level == Level.AMBIGUOUS else _("We could not identify this program")
             hero.append(_label(title, "hero-title", xalign=0.5))
             hero.append(_label(format_text(report), xalign=0.5))
         badges = Adw.WrapBox(child_spacing=6, line_spacing=6, halign=Gtk.Align.CENTER, justify=Adw.JustifyMode.NONE)
         css = {"confirmed": "same", "probable": "alt", "ambiguous": "compat", "unknown": "neutral"}[a.level]
         badges.append(_badge(level_text(a.level), css))
-        platform = {Platform.WINDOWS: _("Made for Windows"), Platform.LINUX: _("Made for Linux"),
-                    Platform.JAVA: _("Java")}.get(report.platform)
+        platform = {Platform.WINDOWS: _("Made for Windows"), Platform.LINUX: _("Made for Linux"), Platform.JAVA: _("Java")}.get(
+            report.platform
+        )
         if platform:
             badges.append(_badge(platform, "neutral"))
         if report.architecture not in ("", "any"):
             badges.append(_badge(report.architecture, "neutral"))
         hero.append(badges)
         if entry:
-            hero.append(_label(_("Identified by name and file details; it is not a guarantee of origin."),
-                               "dim-label", "caption", xalign=0.5))
+            hero.append(
+                _label(
+                    _("Identified by name and file details; it is not a guarantee of origin."), "dim-label", "caption", xalign=0.5
+                )
+            )
         self.box.append(hero)
 
     def _findings(self, report: FileReport, severity: Severity, title: str, css: str) -> None:
@@ -463,9 +511,10 @@ class ResultPage:
         self.box.append(card)
 
     def _ambiguous(self) -> None:
-        group = Adw.PreferencesGroup(title=_("Which of these is it?"),
-                                     description=_("The file matches more than one program. Choose one; "
-                                                   "nothing is installed yet."))
+        group = Adw.PreferencesGroup(
+            title=_("Which of these is it?"),
+            description=_("The file matches more than one program. Choose one; nothing is installed yet."),
+        )
         for cand in self.analysis.candidates[:4]:
             row = Adw.ActionRow(title=GLib.markup_escape_text(cand.name), activatable=True)
             row.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
@@ -518,10 +567,12 @@ class ResultPage:
     def _why(opt: Option) -> str:
         return {
             OptionKind.OPEN_INSTALLED: _("It is already installed: nothing to download."),
-            OptionKind.INSTALL_REPO: _("Comes from the system repositories: tested with BigLinux and "
-                                       "updated with the rest of the system."),
-            OptionKind.INSTALL_FLATPAK: _("Flatpak from {source}: installed apart from the system "
-                                          "packages, with its own updates.").format(source=opt.source_label),
+            OptionKind.INSTALL_REPO: _(
+                "Comes from the system repositories: tested with BigLinux and updated with the rest of the system."
+            ),
+            OptionKind.INSTALL_FLATPAK: _(
+                "Flatpak from {source}: installed apart from the system packages, with its own updates."
+            ).format(source=opt.source_label),
             OptionKind.INSTALL_AUR: _("Built from the AUR, the community repository."),
             OptionKind.OPEN_WEBSITE: _("The developer offers a Linux version on the official website."),
             OptionKind.OPEN_STEAM: _("Available on Steam, which runs it on Linux."),
@@ -531,9 +582,11 @@ class ResultPage:
 
     # other options -----------------------------------------------------------------
     def _options(self) -> None:
-        rest = [o for o in self.analysis.options
-                if o is not self.analysis.recommended and o.kind not in RUN_KINDS
-                and o.relation != Relation.COMPATIBILITY]
+        rest = [
+            o
+            for o in self.analysis.options
+            if o is not self.analysis.recommended and o.kind not in RUN_KINDS and o.relation != Relation.COMPATIBILITY
+        ]
         if not rest:
             return
         group = Adw.PreferencesGroup(title=_("Other options") if self.analysis.recommended else _("Options"))
@@ -541,17 +594,14 @@ class ResultPage:
             group.add(_option_row(self.win, opt, self.analysis.report))
         self.box.append(group)
 
-
     def _original(self) -> None:
         runs = [o for o in self.analysis.options if o.kind in RUN_KINDS or o.relation == Relation.COMPATIBILITY]
         report = self.analysis.report
         if not runs and not report.preview:
             return
-        group = Adw.PreferencesGroup(title=_("Original file"),
-                                     description=_("Run it only if you trust where it came from."))
+        group = Adw.PreferencesGroup(title=_("Original file"), description=_("Run it only if you trust where it came from."))
         if report.preview:
-            row = Adw.ActionRow(title=_("View the content"), activatable=True,
-                                subtitle=_("Read the script before deciding."))
+            row = Adw.ActionRow(title=_("View the content"), activatable=True, subtitle=_("Read the script before deciding."))
             row.add_prefix(_icon("text-x-script-symbolic", 24))
             row.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
             row.connect("activated", lambda *_: self.win.nav.push(_script_page(self.win, report)))
@@ -563,22 +613,24 @@ class ResultPage:
     # details ---------------------------------------------------------------------------
     def _details(self, report) -> None:
         group = Adw.PreferencesGroup(title=_("Details"))
-        expander = Adw.ExpanderRow(title=_("Technical details"),
-                                   subtitle=_("Type, hash, origin and file information"))
+        expander = Adw.ExpanderRow(title=_("Technical details"), subtitle=_("Type, hash, origin and file information"))
+
         def add(title, value, copy=False):
             if not value:
                 return
-            row = Adw.ActionRow(title=GLib.markup_escape_text(visible(title)),
-                                subtitle=GLib.markup_escape_text(visible(str(value))),
-                                subtitle_selectable=True)
+            row = Adw.ActionRow(
+                title=GLib.markup_escape_text(visible(title)),
+                subtitle=GLib.markup_escape_text(visible(str(value))),
+                subtitle_selectable=True,
+            )
             row.add_css_class("property")
             if copy:
-                b = Gtk.Button(icon_name="edit-copy-symbolic", valign=Gtk.Align.CENTER,
-                               tooltip_text=_("Copy"))
+                b = Gtk.Button(icon_name="edit-copy-symbolic", valign=Gtk.Align.CENTER, tooltip_text=_("Copy"))
                 b.add_css_class("flat")
                 b.connect("clicked", self._copy, str(value))
                 row.add_suffix(b)
             expander.add_row(row)
+
         add(_("Type"), format_text(report))
         add(_("Size"), GLib.format_size(report.size))
         if report.identity:
@@ -621,29 +673,32 @@ class ResultPage:
         a = self.analysis
         r = a.report
         meta = {k: v for k, v in r.metadata.items() if not k.endswith(("Copyright",))}
-        text = "\n".join([
-            "### Big Trust Alt — wrong or missing match",
-            f"- file name: `{visible(r.name)}`",
-            f"- format: {r.format} · {r.architecture}",
-            f"- sha256: {r.identity.sha256 if r.identity else '?'}",
-            f"- origin host: {host_of(r.origin_url) or '-'}",
-            f"- result: {a.level} {a.entry_id or ''}",
-            f"- candidates: {', '.join(f'{c.entry_id}={c.score}' for c in a.candidates) or '-'}",
-            "- metadata:",
-            *[visible(f"  - {k}: {v}") for k, v in sorted(meta.items())],
-            "",
-            "Expected program: ",
-        ])
+        text = "\n".join(
+            [
+                "### Big Trust Alt — wrong or missing match",
+                f"- file name: `{visible(r.name)}`",
+                f"- format: {r.format} · {r.architecture}",
+                f"- sha256: {r.identity.sha256 if r.identity else '?'}",
+                f"- origin host: {host_of(r.origin_url) or '-'}",
+                f"- result: {a.level} {a.entry_id or ''}",
+                f"- candidates: {', '.join(f'{c.entry_id}={c.score}' for c in a.candidates) or '-'}",
+                "- metadata:",
+                *[visible(f"  - {k}: {v}") for k, v in sorted(meta.items())],
+                "",
+                "Expected program: ",
+            ]
+        )
         dialog = Adw.AlertDialog(
             heading=_("Report a wrong match"),
-            body=_("This report was copied to the clipboard. It has no folder names or personal "
-                   "data; check it before posting. Nothing is sent automatically."),
+            body=_(
+                "This report was copied to the clipboard. It has no folder names or personal "
+                "data; check it before posting. Nothing is sent automatically."
+            ),
         )
         view = Gtk.TextView(editable=False, monospace=True, wrap_mode=Gtk.WrapMode.WORD_CHAR)
         view.get_buffer().set_text(text)
         view.add_css_class("script-view")
-        scroller = Gtk.ScrolledWindow(child=view, min_content_height=160, max_content_height=260,
-                                      propagate_natural_height=True)
+        scroller = Gtk.ScrolledWindow(child=view, min_content_height=160, max_content_height=260, propagate_natural_height=True)
         dialog.set_extra_child(scroller)
         dialog.add_response("close", _("Close"))
         dialog.add_response("issue", _("Open the issue page"))
@@ -652,8 +707,8 @@ class ResultPage:
 
         def on_response(_d, response):
             if response == "issue":
-                Gtk.UriLauncher.new("https://github.com/big-windowmaker/big-trust-alt/issues/new").launch(
-                    self.win, None, None)
+                Gtk.UriLauncher.new("https://github.com/big-windowmaker/big-trust-alt/issues/new").launch(self.win, None, None)
+
         dialog.connect("response", on_response)
         dialog.present(self.win)
 
@@ -667,12 +722,13 @@ class RunDialog(Adw.AlertDialog):
         body = [_("Programs run with your permissions: they can read and change your files.")]
         if windows:
             body.append(_("Wine is not a sandbox. Prefer the Linux options when there is one."))
-        notes = [f for f in report.findings
-                 if f.severity != Severity.INFO or f.code == "signature-unverified"] if report else []
+        notes = [f for f in report.findings if f.severity != Severity.INFO or f.code == "signature-unverified"] if report else []
         if notes:
             body.append(_("Notes about this file:") + "\n" + "\n".join("• " + finding_text(f) for f in notes))
-        super().__init__(heading=_("Run “{name}”?").format(name=visible(report.name if report else option.title)),
-                         body="\n\n".join(b for b in body if b.strip()))
+        super().__init__(
+            heading=_("Run “{name}”?").format(name=visible(report.name if report else option.title)),
+            body="\n\n".join(b for b in body if b.strip()),
+        )
         self.win, self.option, self.report = win, option, report
         extra = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self.make_exec = None
@@ -700,21 +756,24 @@ class RunDialog(Adw.AlertDialog):
         if response != "run":
             return
         from ..installers.runner import run_original
+
         make_executable = bool(self.make_exec and self.make_exec.get_active())
         in_terminal = self.terminal.get_active()
-        self.win.hand_over(self.option, self.report,
-                           lambda: run_original(self.option, self.report, make_executable, in_terminal),
-                           _("Started."))
+        self.win.hand_over(
+            self.option, self.report, lambda: run_original(self.option, self.report, make_executable, in_terminal), _("Started.")
+        )
 
 
 # ---------------------------------------------------------------------------------------
 class ProgressPage:
     def __init__(self, win: Window, option: Option, report: FileReport | None) -> None:
         from ..installers.runner import Job
+
         self.win, self.option, self.report = win, option, report
         self.job = Job(option, report, on_line=lambda line: GLib.idle_add(self._line, line))
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16,
-                      margin_top=32, margin_bottom=24, margin_start=16, margin_end=16)
+        box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_top=32, margin_bottom=24, margin_start=16, margin_end=16
+        )
         self.icon = _icon(option.icon, 80, KIND_ICON[option.kind])
         box.append(self.icon)
         self.title = _label(_("Installing {name}").format(name=option.title), "title-2", xalign=0.5)
@@ -723,8 +782,9 @@ class ProgressPage:
         box.append(self.status)
         self.bar = Gtk.ProgressBar(show_text=False)
         box.append(self.bar)
-        self.log = Gtk.TextView(editable=False, monospace=True, cursor_visible=False,
-                                wrap_mode=Gtk.WrapMode.WORD_CHAR, accepts_tab=False)
+        self.log = Gtk.TextView(
+            editable=False, monospace=True, cursor_visible=False, wrap_mode=Gtk.WrapMode.WORD_CHAR, accepts_tab=False
+        )
         self.log.add_css_class("script-view")
         # Not a Gtk.Expander: collapsed, it keeps the keyboard focus and Tab never leaves it.
         messages = Adw.ExpanderRow(title=_("Show messages"))
@@ -767,6 +827,7 @@ class ProgressPage:
         buf.insert(buf.get_end_iter(), line + "\n")
         self.status.set_text(line[:120])
         import re
+
         m = re.search(r"(\d{1,3})%", line)
         if m and self._pulse:
             GLib.source_remove(self._pulse)
@@ -777,6 +838,7 @@ class ProgressPage:
 
     def _done(self, result) -> None:
         from ..installers.runner import Outcome, Result
+
         result = result or Result(Outcome.FAILED, error_text("unexpected"))
         if self._pulse:
             GLib.source_remove(self._pulse)
@@ -788,8 +850,7 @@ class ProgressPage:
             self.bar.set_fraction(1)
             self.title.set_text(_("{name} is installed").format(name=self.option.title))
             self.status.set_text(result.message or _("Installed and verified."))
-            self.open.set_visible(self.option.kind in (OptionKind.INSTALL_REPO, OptionKind.INSTALL_FLATPAK,
-                                                       OptionKind.INSTALL_AUR))
+            self.open.set_visible(self.option.kind in (OptionKind.INSTALL_REPO, OptionKind.INSTALL_FLATPAK, OptionKind.INSTALL_AUR))
             self.open.grab_focus()
             # The page before this one still offers to install the program.
             offer = self.win.nav.get_previous_page(self.page)
@@ -798,8 +859,9 @@ class ProgressPage:
             _in_background(self._resolve_again, self._show_again, "refresh")
         else:
             self.bar.set_fraction(0)
-            self.title.set_text({Outcome.CANCELLED: _("Installation cancelled")}.get(
-                result.outcome, _("Installation not completed")))
+            self.title.set_text(
+                {Outcome.CANCELLED: _("Installation cancelled")}.get(result.outcome, _("Installation not completed"))
+            )
             self.status.set_text(result.message)
 
     def _resolve_again(self) -> Analysis | None:
@@ -819,6 +881,7 @@ class ProgressPage:
         opt = self.option
         if opt.kind == OptionKind.INSTALL_FLATPAK:
             from ..installers.runner import launch_detached
+
             launch_detached(["flatpak", "run", opt.target])
             return
         entry = self.win.app.resolver().catalog.get(opt.app_id) or {}
@@ -830,8 +893,7 @@ class ProgressPage:
 
 # ---------------------------------------------------------------------------------------
 def _script_page(win: Window, report: FileReport) -> Adw.NavigationPage:
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
-                  margin_top=16, margin_bottom=16, margin_start=16, margin_end=16)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16, margin_bottom=16, margin_start=16, margin_end=16)
     hints = [f for f in report.findings if f.code.startswith("script-")]
     if hints:
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -842,8 +904,7 @@ def _script_page(win: Window, report: FileReport) -> Adw.NavigationPage:
             card.append(_label("• " + finding_text(f)))
         box.append(card)
     box.append(_label(_("First lines of the file, shown as text. Nothing was run."), "dim-label", "caption"))
-    view = Gtk.TextView(editable=False, monospace=True, cursor_visible=False, vexpand=True,
-                        wrap_mode=Gtk.WrapMode.WORD_CHAR)
+    view = Gtk.TextView(editable=False, monospace=True, cursor_visible=False, vexpand=True, wrap_mode=Gtk.WrapMode.WORD_CHAR)
     view.add_css_class("script-view")
     view.add_css_class("card")
     view.get_buffer().set_text(report.preview)
@@ -856,8 +917,9 @@ class SearchPage:
         self.win = win
 
     def build(self) -> Adw.NavigationPage:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
-                      margin_top=16, margin_bottom=16, margin_start=16, margin_end=16)
+        box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16, margin_bottom=16, margin_start=16, margin_end=16
+        )
         self.entry = Gtk.SearchEntry(placeholder_text=_("A Windows program, e.g. Photoshop"))
         self.entry.update_property([Gtk.AccessibleProperty.LABEL], [_("Find an alternative")])
         self.entry.connect("search-changed", self._changed)
@@ -881,8 +943,12 @@ class SearchPage:
             return
         for item in self.win.app.resolver().search(text)[:12]:
             from ..resolvers.resolver import _icon_for
-            row = Adw.ActionRow(title=GLib.markup_escape_text(item["name"]),
-                                subtitle=GLib.markup_escape_text(item.get("vendor", "")), activatable=True)
+
+            row = Adw.ActionRow(
+                title=GLib.markup_escape_text(item["name"]),
+                subtitle=GLib.markup_escape_text(item.get("vendor", "")),
+                activatable=True,
+            )
             row.add_prefix(_icon(_icon_for(item), 32))
             row.add_suffix(Gtk.Image.new_from_icon_name("go-next-symbolic"))
             row.connect("activated", lambda _row, win=self.win, entry=item: _open_entry(win, entry))
@@ -890,9 +956,9 @@ class SearchPage:
 
 
 def _open_entry(win: Window, entry: dict) -> None:
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16,
-                  margin_top=24, margin_bottom=24, margin_start=16, margin_end=16)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, margin_top=24, margin_bottom=24, margin_start=16, margin_end=16)
     from ..resolvers.resolver import _icon_for
+
     box.append(_icon(_icon_for(entry), 80))
     box.append(_label(entry["name"], "hero-title", xalign=0.5))
     if entry.get("message"):
@@ -921,9 +987,15 @@ def _open_entry(win: Window, entry: dict) -> None:
                     group.add(_option_row(win, opt, None))
                 box.append(group)
         if other and not same:
-            box.append(_label(_("These are different programs with a similar purpose, not "
-                                "Linux versions of {name}.").format(name=entry["name"]),
-                              "dim-label", "caption"))
+            box.append(
+                _label(
+                    _("These are different programs with a similar purpose, not Linux versions of {name}.").format(
+                        name=entry["name"]
+                    ),
+                    "dim-label",
+                    "caption",
+                )
+            )
 
     _in_background(lambda: win.app.resolver().entry_analysis(entry["id"]), fill, "options")
 
@@ -933,8 +1005,9 @@ class HistoryPage:
         self.win = win
 
     def build(self) -> Adw.NavigationPage:
-        self.box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
-                           margin_top=16, margin_bottom=16, margin_start=16, margin_end=16)
+        self.box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16, margin_bottom=16, margin_start=16, margin_end=16
+        )
         clear = Gtk.Button(icon_name="user-trash-symbolic", tooltip_text=_("Clear history"))
         clear.connect("clicked", self._clear)
         self._fill()
@@ -945,10 +1018,13 @@ class HistoryPage:
             self.box.remove(child)
         items = history.entries()
         if not items:
-            self.box.append(Adw.StatusPage(icon_name="document-open-recent-symbolic",
-                                           title=_("No history"),
-                                           description=_("Analyzed files and your choices appear here. "
-                                                         "Only file names are kept, never folders.")))
+            self.box.append(
+                Adw.StatusPage(
+                    icon_name="document-open-recent-symbolic",
+                    title=_("No history"),
+                    description=_("Analyzed files and your choices appear here. Only file names are kept, never folders."),
+                )
+            )
             return
         listbox = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         listbox.add_css_class("boxed-list")
@@ -958,8 +1034,9 @@ class HistoryPage:
             app = catalog.get(item.get("app", "")) if item.get("app") else None
             event = history_text(str(item.get("action", "")), str(item.get("result", "")))
             sub = " · ".join(x for x in (when, app["name"] if app else "", event) if x)
-            row = Adw.ActionRow(title=GLib.markup_escape_text(visible(str(item.get("file", "?")))),
-                                subtitle=GLib.markup_escape_text(sub))
+            row = Adw.ActionRow(
+                title=GLib.markup_escape_text(visible(str(item.get("file", "?")))), subtitle=GLib.markup_escape_text(sub)
+            )
             listbox.append(row)
         self.box.append(listbox)
 

@@ -7,8 +7,7 @@ import json
 import sys
 
 from . import __version__
-from .core.messages import (PROVIDER_NAMES, error_text, finding_text, format_text,
-                            level_text, relation_text)
+from .core.messages import PROVIDER_NAMES, error_text, finding_text, format_text, level_text, relation_text
 from .i18n import _
 from .security.fileinfo import visible
 
@@ -24,8 +23,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true", help=_("machine-readable output"))
     p.add_argument("--offline", action="store_true", help=_("do not query the AUR over the network"))
     p.add_argument("--associations", action="store_true", help=_("show the file associations"))
-    p.add_argument("--associate", action="store_true",
-                   help=_("make Big Trust Alt the default for downloaded programs and packages (previous choices are saved)"))
+    p.add_argument(
+        "--associate",
+        action="store_true",
+        help=_("make Big Trust Alt the default for downloaded programs and packages (previous choices are saved)"),
+    )
     p.add_argument("--dissociate", action="store_true", help=_("restore the previous file associations"))
     p.add_argument("--diagnostics", action="store_true", help=_("print a diagnostics report without personal data"))
     p.add_argument("--version", action="version", version=f"big-trust-alt {__version__}")
@@ -42,14 +44,17 @@ def main(argv: list[str] | None = None) -> int:
         return _associations(args)
     if args.diagnostics:
         from .core.diagnostics import report
+
         print(report())
         return 0
     from .ui.app import run
+
     return run(args.files)
 
 
 def _associations(args: argparse.Namespace) -> int:
     from .integrations import mime
+
     try:
         if args.associate:
             print(_("Associated: {n} file types.").format(n=len(mime.associate())))
@@ -68,10 +73,11 @@ def _resolver(offline: bool):
     from .database.catalog import load
     from .resolvers.resolver import Preferences, Resolver
     from .core.settings import load_settings
+
     settings = load_settings()
-    prefs = Preferences(prefer_flatpak=settings.get("prefer_flatpak", False),
-                        show_aur=settings.get("show_aur", True),
-                        query_aur=not offline)
+    prefs = Preferences(
+        prefer_flatpak=settings.get("prefer_flatpak", False), show_aur=settings.get("show_aur", True), query_aur=not offline
+    )
     return Resolver(load(), prefs=prefs)
 
 
@@ -82,6 +88,7 @@ def say(text: str) -> None:
 
 def _analyze(path: str, as_json: bool, offline: bool) -> int:
     from .detectors import analyze_file
+
     report = analyze_file(path)
     analysis = _resolver(offline).analyze(report)
     if as_json:
@@ -92,14 +99,15 @@ def _analyze(path: str, as_json: bool, offline: bool) -> int:
         print(visible(f"{report.name}: {error_text(report.error)}"), file=sys.stderr)
         return 2
     say(report.name)
-    say(f"  {_('Type')}: {format_text(report)}"
-          + (f" · {report.architecture}" if report.architecture else ""))
+    say(f"  {_('Type')}: {format_text(report)}" + (f" · {report.architecture}" if report.architecture else ""))
     if report.identity:
         say(f"  SHA-256: {report.identity.sha256}")
     if report.origin_url:
         say(f"  {_('Downloaded from')}: {report.origin_url}")
-    say(f"  {_('Identification')}: {level_text(analysis.level)}"
-          + (f" — {analysis.candidates[0].name}" if analysis.candidates and analysis.entry_id else ""))
+    say(
+        f"  {_('Identification')}: {level_text(analysis.level)}"
+        + (f" — {analysis.candidates[0].name}" if analysis.candidates and analysis.entry_id else "")
+    )
     if analysis.level.value == "ambiguous":
         for c in analysis.candidates[:3]:
             say(f"    ? {c.name} ({c.score})")
@@ -128,8 +136,15 @@ def _search(text: str, as_json: bool, offline: bool) -> int:
     results = []
     for entry in resolver.search(text)[:10]:
         options, unanswered = resolver.entry_analysis(entry["id"])
-        results.append({"id": entry["id"], "name": entry["name"], "category": entry["category"],
-                        "options": [o.to_dict() for o in options], "providers_offline": unanswered})
+        results.append(
+            {
+                "id": entry["id"],
+                "name": entry["name"],
+                "category": entry["category"],
+                "options": [o.to_dict() for o in options],
+                "providers_offline": unanswered,
+            }
+        )
     if as_json:
         json.dump(results, sys.stdout, indent=2)
         print()

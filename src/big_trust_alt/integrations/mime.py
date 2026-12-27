@@ -65,11 +65,11 @@ def _read() -> GLib.KeyFile:
         return apps
     try:
         text = path.read_text(encoding="utf-8-sig")
-        apps.load_from_bytes(GLib.Bytes.new(text.encode()),
-                             GLib.KeyFileFlags.KEEP_COMMENTS | GLib.KeyFileFlags.KEEP_TRANSLATIONS)
+        apps.load_from_bytes(GLib.Bytes.new(text.encode()), GLib.KeyFileFlags.KEEP_COMMENTS | GLib.KeyFileFlags.KEEP_TRANSLATIONS)
     except (GLib.Error, OSError, UnicodeDecodeError) as exc:
-        raise AssociationError(_("{file} could not be read, so nothing was changed: {error}").format(
-            file=path, error=getattr(exc, "message", exc))) from None  # GLib.Error has the plain text there
+        raise AssociationError(
+            _("{file} could not be read, so nothing was changed: {error}").format(file=path, error=getattr(exc, "message", exc))
+        ) from None  # GLib.Error has the plain text there
     return apps
 
 
@@ -88,8 +88,7 @@ def _write(apps: GLib.KeyFile) -> None:
             os.unlink(tmp)
             raise
     except OSError as exc:
-        raise AssociationError(_("{file} could not be written: {error}").format(
-            file=path, error=exc.strerror)) from None
+        raise AssociationError(_("{file} could not be written: {error}").format(file=path, error=exc.strerror)) from None
 
 
 def _value(apps: GLib.KeyFile, section: str, mime_type: str) -> str:

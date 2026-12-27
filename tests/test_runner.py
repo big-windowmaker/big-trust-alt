@@ -15,6 +15,7 @@ from big_trust_alt.security.fileinfo import verify_unchanged
 
 ROOT = Path(__file__).resolve().parent.parent
 
+
 @pytest.fixture
 def launches(monkeypatch):
     calls = []
@@ -85,6 +86,7 @@ def stub(tmp_path, monkeypatch):
         path = tmp_path / "bin" / name
         path.write_text("#!/bin/sh\n" + script)
         path.chmod(0o755)
+
     return add
 
 
@@ -96,11 +98,14 @@ INSTALLED = '[ "$1" = info ] && exit 0\n'
 MISSING = '[ "$1" = info ] && exit 1\n'
 
 
-@pytest.mark.parametrize("script,outcome", [
-    (INSTALLED + "echo done", "done"),
-    (MISSING + "echo done", "failed"),
-    (INSTALLED + "echo broken; exit 3", "failed"),
-])
+@pytest.mark.parametrize(
+    "script,outcome",
+    [
+        (INSTALLED + "echo done", "done"),
+        (MISSING + "echo done", "failed"),
+        (INSTALLED + "echo broken; exit 3", "failed"),
+    ],
+)
 def test_flatpak_result_is_verified(stub, script, outcome):
     stub("flatpak", script)
     assert runner.Job(_install(OptionKind.INSTALL_FLATPAK)).run().outcome == outcome
@@ -120,10 +125,16 @@ def test_early_cancel_interrupts(stub):
     assert job.run().outcome == runner.Outcome.CANCELLED
 
 
-@pytest.mark.parametrize("code,query,outcome", [
-    (0, "echo gimp 1.0-1", "done"), (0, "exit 1", "failed"), (0, "echo gimp 0.9-1", "failed"),
-    (0, "echo other 1.0-1", "failed"), (1, "echo gimp 1.0-1", "failed"),
-])
+@pytest.mark.parametrize(
+    "code,query,outcome",
+    [
+        (0, "echo gimp 1.0-1", "done"),
+        (0, "exit 1", "failed"),
+        (0, "echo gimp 0.9-1", "failed"),
+        (0, "echo other 1.0-1", "failed"),
+        (1, "echo gimp 1.0-1", "failed"),
+    ],
+)
 def test_package_file_install_is_verified(stub, write, code, query, outcome):
     stub("pamac-installer", f"exit {code}")
     stub("pacman", query)
@@ -132,11 +143,14 @@ def test_package_file_install_is_verified(stub, write, code, query, outcome):
     assert runner.Job(option, analyze_file(path)).run().outcome == outcome
 
 
-@pytest.mark.parametrize("name,kind,tool", [
-    ("a.pkg.tar.xz", OptionKind.INSTALL_PACKAGE_FILE, "pamac-installer"),
-    ("a.flatpakref", OptionKind.INSTALL_FLATPAKREF, "flatpak"),
-    ("a.deb", OptionKind.CONVERT_PACKAGE, "big-pkg-installer-gui"),
-])
+@pytest.mark.parametrize(
+    "name,kind,tool",
+    [
+        ("a.pkg.tar.xz", OptionKind.INSTALL_PACKAGE_FILE, "pamac-installer"),
+        ("a.flatpakref", OptionKind.INSTALL_FLATPAKREF, "flatpak"),
+        ("a.deb", OptionKind.CONVERT_PACKAGE, "big-pkg-installer-gui"),
+    ],
+)
 def test_replaced_package_is_refused(stub, write, tmp_path, name, kind, tool):
     stub(tool, f"touch {tmp_path / 'ran'}")
     path = write(name, build_pkg("gimp"))
@@ -164,14 +178,24 @@ def test_same_size_and_time_is_refused(write, launches):
 def test_launcher_ignores_planted_modules(tmp_path, inherited):
     (tmp_path / "json.py").write_text("print('PLANTED')\n")
     env = dict(os.environ, BIG_TRUST_ALT_APPDIR=str(ROOT / "src"), PYTHONPATH=inherited)
-    out = subprocess.run([ROOT / "bin/big-trust-alt", "--search", "gimp", "--json"], cwd=tmp_path,
-                         capture_output=True, text=True, env=env, check=False)
+    out = subprocess.run(
+        [ROOT / "bin/big-trust-alt", "--search", "gimp", "--json"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
     assert out.returncode == 0 and "PLANTED" not in out.stdout
 
 
 def _cli(*args):
-    return subprocess.run([sys.executable, "-m", "big_trust_alt", *args, "--offline"], capture_output=True, check=False,
-                          env=dict(os.environ, PYTHONPATH=str(ROOT / "src"), PYTHONIOENCODING="utf-8"))
+    return subprocess.run(
+        [sys.executable, "-m", "big_trust_alt", *args, "--offline"],
+        capture_output=True,
+        check=False,
+        env=dict(os.environ, PYTHONPATH=str(ROOT / "src"), PYTHONIOENCODING="utf-8"),
+    )
 
 
 @pytest.mark.parametrize("args", [(), ("--json",)])
@@ -187,13 +211,23 @@ def test_cli_prints_hostile_names(tmp_path, args):
 def test_cli_json(write, tmp_path):
     path = write("SpotifySetup.exe", build_pe({"ProductName": "Spotify", "CompanyName": "Spotify Ltd"}))
     env = dict(os.environ, PYTHONPATH=str(os.path.join(os.path.dirname(__file__), "..", "src")))
-    out = subprocess.run([sys.executable, "-m", "big_trust_alt", "--analyze", path, "--json", "--offline"],
-                         capture_output=True, text=True, env=env, check=False)
+    out = subprocess.run(
+        [sys.executable, "-m", "big_trust_alt", "--analyze", path, "--json", "--offline"],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
     assert out.returncode == 0, out.stderr
     data = json.loads(out.stdout)
     assert data["file"]["format"] == "exe" and data["level"] in ("confirmed", "probable", "unknown")
-    missing = subprocess.run([sys.executable, "-m", "big_trust_alt", "--analyze", str(tmp_path / "nope.exe")],
-                             capture_output=True, text=True, env=env, check=False)
+    missing = subprocess.run(
+        [sys.executable, "-m", "big_trust_alt", "--analyze", str(tmp_path / "nope.exe")],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
     assert missing.returncode == 2 and "does not exist" in missing.stderr
 
 

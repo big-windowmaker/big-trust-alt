@@ -6,8 +6,7 @@ import json
 import os
 from pathlib import Path
 
-DEFAULTS = {"prefer_flatpak": False, "show_aur": True, "keep_history": True,
-            "mime_backup": {}}
+DEFAULTS = {"prefer_flatpak": False, "show_aur": True, "keep_history": True, "mime_backup": {}}
 
 
 def config_dir() -> Path:
@@ -23,7 +22,7 @@ def load_settings() -> dict:
             stored = json.load(fh)
         if isinstance(stored, dict):
             data.update({k: v for k, v in stored.items() if k in DEFAULTS and type(v) is type(DEFAULTS[k])})
-    except (OSError, ValueError):
+    except OSError, ValueError:
         pass
     return data
 

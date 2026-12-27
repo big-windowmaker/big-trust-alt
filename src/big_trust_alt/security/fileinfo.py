@@ -16,12 +16,56 @@ from ..core.model import FileIdentity, FileReport, Severity
 
 CHUNK = 1 << 20
 _DOCUMENT_EXTS = {
-    "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "txt",
-    "jpg", "jpeg", "png", "gif", "mp3", "mp4", "avi", "mkv", "zip", "rar", "html", "htm", "rtf", "csv",
+    "pdf",
+    "doc",
+    "docx",
+    "xls",
+    "xlsx",
+    "ppt",
+    "pptx",
+    "odt",
+    "ods",
+    "txt",
+    "jpg",
+    "jpeg",
+    "png",
+    "gif",
+    "mp3",
+    "mp4",
+    "avi",
+    "mkv",
+    "zip",
+    "rar",
+    "html",
+    "htm",
+    "rtf",
+    "csv",
 }
-_RUNNABLE_EXTS = {"exe", "msi", "scr", "bat", "cmd", "com", "pif", "js", "vbs",
-                  "ps1", "sh", "run", "bin", "appimage", "jar", "desktop", "deb", "rpm", "flatpakref",
-                  "flatpak", "msix", "appx", "pkg"}
+_RUNNABLE_EXTS = {
+    "exe",
+    "msi",
+    "scr",
+    "bat",
+    "cmd",
+    "com",
+    "pif",
+    "js",
+    "vbs",
+    "ps1",
+    "sh",
+    "run",
+    "bin",
+    "appimage",
+    "jar",
+    "desktop",
+    "deb",
+    "rpm",
+    "flatpakref",
+    "flatpak",
+    "msix",
+    "appx",
+    "pkg",
+}
 # Letters and symbols that are drawn as nothing: Hangul fillers and the blank Braille pattern.
 _BLANK = "\u115f\u1160\u3164\uffa0\u2800"
 
@@ -90,7 +134,10 @@ def verify_unchanged(path: str, expected: FileIdentity) -> bool:
         return False
     try:
         if (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns) != (
-            expected.device, expected.inode, expected.size, expected.mtime_ns
+            expected.device,
+            expected.inode,
+            expected.size,
+            expected.mtime_ns,
         ):
             return False
         return sha256_fd(fd) == expected.sha256

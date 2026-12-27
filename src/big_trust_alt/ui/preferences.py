@@ -16,30 +16,36 @@ class PreferencesDialog(Adw.PreferencesDialog):
         page = Adw.PreferencesPage(title=_("General"), icon_name="preferences-system-symbolic")
         self.add(page)
 
-        sources = Adw.PreferencesGroup(title=_("Sources"),
-                                       description=_("Safety checks stay the same whatever you choose."))
-        self.flatpak = Adw.SwitchRow(title=_("Prefer Flatpak"),
-                                     subtitle=_("Recommend Flathub before the system repositories"),
-                                     active=settings["prefer_flatpak"])
-        self.aur = Adw.SwitchRow(title=_("Show AUR packages"),
-                                 subtitle=_("Community packages, built on your computer"),
-                                 active=settings["show_aur"])
+        sources = Adw.PreferencesGroup(title=_("Sources"), description=_("Safety checks stay the same whatever you choose."))
+        self.flatpak = Adw.SwitchRow(
+            title=_("Prefer Flatpak"),
+            subtitle=_("Recommend Flathub before the system repositories"),
+            active=settings["prefer_flatpak"],
+        )
+        self.aur = Adw.SwitchRow(
+            title=_("Show AUR packages"), subtitle=_("Community packages, built on your computer"), active=settings["show_aur"]
+        )
         sources.add(self.flatpak)
         sources.add(self.aur)
         page.add(sources)
 
         privacy = Adw.PreferencesGroup(title=_("Privacy"))
-        self.keep = Adw.SwitchRow(title=_("Keep a history"),
-                                  subtitle=_("File names, hashes and choices; stored only on this computer"),
-                                  active=settings["keep_history"])
+        self.keep = Adw.SwitchRow(
+            title=_("Keep a history"),
+            subtitle=_("File names, hashes and choices; stored only on this computer"),
+            active=settings["keep_history"],
+        )
         privacy.add(self.keep)
         page.add(privacy)
 
         assoc = Adw.PreferencesGroup(
             title=_("File associations"),
-            description=_("Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, scripts…) in the "
-                          "file manager shows Big Trust Alt first. In the Big WindowMaker sessions this is already "
-                          "the default. Your previous choices are saved and come back when you turn this off."))
+            description=_(
+                "Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, scripts…) in the "
+                "file manager shows Big Trust Alt first. In the Big WindowMaker sessions this is already "
+                "the default. Your previous choices are saved and come back when you turn this off."
+            ),
+        )
         self.assoc = Adw.SwitchRow(title=_("Open downloaded programs and packages with Big Trust Alt"))
         try:
             self.assoc.set_active(_associated())

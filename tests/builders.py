@@ -31,8 +31,14 @@ def version_info(strings: dict[str, str]) -> bytes:
     return _block("VS_VERSION_INFO", fixed, 0, [sfi])
 
 
-def build_pe(strings: dict[str, str] | None = None, machine: int = 0x14C, signed: bool = False,
-             dotnet: bool = False, manifest: bytes | None = None, payload: bytes = b"") -> bytes:
+def build_pe(
+    strings: dict[str, str] | None = None,
+    machine: int = 0x14C,
+    signed: bool = False,
+    dotnet: bool = False,
+    manifest: bytes | None = None,
+    payload: bytes = b"",
+) -> bytes:
     rsrc = bytearray()
     resources = []
     if strings is not None:
@@ -108,9 +114,9 @@ def build_msi(subject: str, author: str, template: str = "x64;1033") -> bytes:
     hdr[0:8] = bytes.fromhex("D0CF11E0A1B11AE1")
     struct.pack_into("<HHHH", hdr, 0x18, 0x3E, 3, 0xFFFE, 9)
     struct.pack_into("<H", hdr, 0x20, 6)
-    struct.pack_into("<I", hdr, 0x2C, 1)          # FAT sectors
-    struct.pack_into("<I", hdr, 0x30, 1)          # first directory sector
-    struct.pack_into("<I", hdr, 0x38, 0)          # mini stream cutoff 0: regular stream
+    struct.pack_into("<I", hdr, 0x2C, 1)  # FAT sectors
+    struct.pack_into("<I", hdr, 0x30, 1)  # first directory sector
+    struct.pack_into("<I", hdr, 0x38, 0)  # mini stream cutoff 0: regular stream
     struct.pack_into("<I", hdr, 0x3C, 0xFFFFFFFE)
     struct.pack_into("<II", hdr, 0x44, 0xFFFFFFFE, 0)
     difat = [0] + [0xFFFFFFFF] * 108
@@ -123,7 +129,7 @@ def build_msi(subject: str, author: str, template: str = "x64;1033") -> bytes:
     def dirent(name: str, kind: int, start: int, size: int) -> bytes:
         e = bytearray(128)
         raw = (name + "\0").encode("utf-16-le")
-        e[0:len(raw)] = raw
+        e[0 : len(raw)] = raw
         struct.pack_into("<H", e, 64, len(raw))
         e[66] = kind
         struct.pack_into("<III", e, 68, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF)
@@ -153,11 +159,16 @@ def _ar_member(name: str, data: bytes) -> bytes:
 
 
 def build_deb(package: str, version: str = "1.0", arch: str = "amd64", description: str = "test") -> bytes:
-    control = (f"Package: {package}\nVersion: {version}\nArchitecture: {arch}\n"
-               f"Maintainer: Test <t@example.org>\nDescription: {description}\n").encode()
-    return (b"!<arch>\n" + _ar_member("debian-binary", b"2.0\n")
-            + _ar_member("control.tar.gz", _tar({"./control": control}))
-            + _ar_member("data.tar.gz", _tar({"./usr/bin/x": b"#!/bin/sh\n"})))
+    control = (
+        f"Package: {package}\nVersion: {version}\nArchitecture: {arch}\n"
+        f"Maintainer: Test <t@example.org>\nDescription: {description}\n"
+    ).encode()
+    return (
+        b"!<arch>\n"
+        + _ar_member("debian-binary", b"2.0\n")
+        + _ar_member("control.tar.gz", _tar({"./control": control}))
+        + _ar_member("data.tar.gz", _tar({"./usr/bin/x": b"#!/bin/sh\n"}))
+    )
 
 
 # -- RPM --------------------------------------------------------------------------------
@@ -174,8 +185,7 @@ def build_rpm(name: str, version: str = "1.0", summary: str = "test", arch: str 
 
 
 # -- AppImage (ELF64 with AI\x02 and an .upd_info section) --------------------------------------
-def build_appimage(update: str = "gh-releases-zsync|owner|repo|latest|App-*x86_64.AppImage.zsync",
-                   machine: int = 0x3E) -> bytes:
+def build_appimage(update: str = "gh-releases-zsync|owner|repo|latest|App-*x86_64.AppImage.zsync", machine: int = 0x3E) -> bytes:
     shstr = b"\0.shstrtab\0.upd_info\0"
     upd = update.encode() + b"\0"
     data_off = 64
@@ -202,20 +212,23 @@ def build_pkg(pkgname: str, pkgver: str = "1.0-1") -> bytes:
 
 def build_jar(title: str, main: str = "org.example.Main") -> bytes:
     import zipfile
+
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
-        zf.writestr("META-INF/MANIFEST.MF", f"Manifest-Version: 1.0\nMain-Class: {main}\n"
-                                            f"Implementation-Title: {title}\n")
+        zf.writestr("META-INF/MANIFEST.MF", f"Manifest-Version: 1.0\nMain-Class: {main}\nImplementation-Title: {title}\n")
         zf.writestr("org/example/Main.class", b"\xca\xfe\xba\xbe")
     return buf.getvalue()
 
 
 def build_msix(name: str, display: str, publisher: str = "CN=Example Corp") -> bytes:
     import zipfile
-    manifest = (f'<?xml version="1.0"?><Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
-                f'<Identity Name="{name}" Publisher="{publisher}" Version="1.0.0.0" ProcessorArchitecture="x64"/>'
-                f'<Properties><DisplayName>{display}</DisplayName><PublisherDisplayName>Example</PublisherDisplayName>'
-                f'</Properties></Package>')
+
+    manifest = (
+        f'<?xml version="1.0"?><Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
+        f'<Identity Name="{name}" Publisher="{publisher}" Version="1.0.0.0" ProcessorArchitecture="x64"/>'
+        f"<Properties><DisplayName>{display}</DisplayName><PublisherDisplayName>Example</PublisherDisplayName>"
+        f"</Properties></Package>"
+    )
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
         zf.writestr("AppxManifest.xml", manifest)

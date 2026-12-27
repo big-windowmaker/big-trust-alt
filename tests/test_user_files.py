@@ -13,12 +13,19 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_mime_associate_and_restore(tmp_path):
     path = mime.mimeapps_path()
     path.parent.mkdir(parents=True)
-    path.write_text("[Default Applications]\napplication/x-msdownload=wine.desktop;\ntext/plain=kate.desktop;\n"
-                    "application/vnd.debian.binary-package=big-pkg-installer.desktop;\n"
-                    "[Added Associations]\napplication/x-rpm=rpmtoarch-gui.desktop;io.github.big_windowmaker.BigTrustAlt.desktop;\n")
+    path.write_text(
+        "[Default Applications]\napplication/x-msdownload=wine.desktop;\ntext/plain=kate.desktop;\n"
+        "application/vnd.debian.binary-package=big-pkg-installer.desktop;\n"
+        "[Added Associations]\napplication/x-rpm=rpmtoarch-gui.desktop;io.github.big_windowmaker.BigTrustAlt.desktop;\n"
+    )
     changed = mime.associate()
-    assert {"application/x-msdownload", "application/vnd.debian.binary-package", "application/x-rpm",
-            "application/vnd.appimage", "application/x-shellscript"} <= set(changed)
+    assert {
+        "application/x-msdownload",
+        "application/vnd.debian.binary-package",
+        "application/x-rpm",
+        "application/vnd.appimage",
+        "application/x-shellscript",
+    } <= set(changed)
     text = path.read_text()
     assert "application/x-msdownload=io.github.big_windowmaker.BigTrustAlt.desktop;" in text
     assert "application/vnd.debian.binary-package=io.github.big_windowmaker.BigTrustAlt.desktop;" in text
@@ -33,11 +40,14 @@ def test_mime_associate_and_restore(tmp_path):
     assert "text/plain=kate.desktop;" in text
 
 
-@pytest.mark.parametrize("content", [
-    b"[Default Applications]\ntext/plain=kate.desktop;\nnot a key\n",
-    b"text/plain=kate.desktop;\n[Default Applications]\n",
-    b"[Default Applications]\ntext/plain=caf\xe9.desktop;\n",
-])
+@pytest.mark.parametrize(
+    "content",
+    [
+        b"[Default Applications]\ntext/plain=kate.desktop;\nnot a key\n",
+        b"text/plain=kate.desktop;\n[Default Applications]\n",
+        b"[Default Applications]\ntext/plain=caf\xe9.desktop;\n",
+    ],
+)
 def test_unreadable_mimeapps_is_kept(content):
     path = mime.mimeapps_path()
     path.parent.mkdir(parents=True)

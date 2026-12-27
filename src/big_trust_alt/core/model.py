@@ -54,11 +54,11 @@ class FileReport:
     path: str
     name: str
     size: int = 0
-    format: str = "unknown"          # see detectors.FORMATS
-    format_label: str = ""           # human readable, e.g. "Windows installer (Inno Setup)"
+    format: str = "unknown"  # see detectors.FORMATS
+    format_label: str = ""  # human readable, e.g. "Windows installer (Inno Setup)"
     declared_extension: str = ""
     platform: Platform = Platform.UNKNOWN
-    architecture: str = ""           # x86, x86_64, arm, aarch64, any …
+    architecture: str = ""  # x86, x86_64, arm, aarch64, any …
     metadata: dict[str, str] = field(default_factory=dict)
     findings: list[Finding] = field(default_factory=list)
     identity: FileIdentity | None = None
@@ -66,8 +66,8 @@ class FileReport:
     referrer_url: str = ""
     executable_bit: bool = False
     symlink_target: str = ""
-    preview: str = ""                # first lines of a script, for display only
-    error: str = ""                  # set when the file could not be analyzed
+    preview: str = ""  # first lines of a script, for display only
+    error: str = ""  # set when the file could not be analyzed
 
     def add(self, code: str, severity: Severity = Severity.INFO, detail: str = "") -> None:
         if not any(f.code == code and f.detail == detail for f in self.findings):
@@ -87,8 +87,8 @@ class OptionKind(StrEnum):
     INSTALL_REPO = "install-repo"
     INSTALL_FLATPAK = "install-flatpak"
     INSTALL_AUR = "install-aur"
-    INSTALL_PACKAGE_FILE = "install-package-file"   # .pkg.tar.* through Pamac
-    CONVERT_PACKAGE = "convert-package"             # .deb/.rpm through big-pkg-installer
+    INSTALL_PACKAGE_FILE = "install-package-file"  # .pkg.tar.* through Pamac
+    CONVERT_PACKAGE = "convert-package"  # .deb/.rpm through big-pkg-installer
     INSTALL_FLATPAKREF = "install-flatpakref"
     OPEN_WEBSITE = "open-website"
     OPEN_STEAM = "open-steam"
@@ -99,30 +99,30 @@ class OptionKind(StrEnum):
 
 
 class Relation(StrEnum):
-    SAME = "same"                  # the same program, packaged for Linux
+    SAME = "same"  # the same program, packaged for Linux
     SUCCESSOR = "successor"
-    ALTERNATIVE = "alternative"    # a different program with similar purpose
+    ALTERNATIVE = "alternative"  # a different program with similar purpose
     WEB = "web"
     LAUNCHER = "launcher"
     COMPATIBILITY = "compatibility"  # run the original file (Wine, Bottles)
-    ORIGINAL = "original"          # run the original Linux file itself
+    ORIGINAL = "original"  # run the original Linux file itself
 
 
 @dataclass
 class Option:
     kind: OptionKind
     relation: Relation
-    app_id: str                     # catalog id ("" for the original file)
+    app_id: str  # catalog id ("" for the original file)
     title: str
-    target: str                     # package name, flatpak id, desktop id, URL, path …
-    source_label: str = ""          # "BigLinux repositories", "Flathub", "AUR" …
+    target: str  # package name, flatpak id, desktop id, URL, path …
+    source_label: str = ""  # "BigLinux repositories", "Flathub", "AUR" …
     note: str = ""
     available: bool = True
     unavailable_reason: str = ""
     experimental: bool = False
-    confirm: str = ""               # to be accepted before it starts; such an option is never recommended
+    confirm: str = ""  # to be accepted before it starts; such an option is never recommended
     icon: str = ""
-    rank: int = 1000                # lower is better
+    rank: int = 1000  # lower is better
     command: list[str] = field(default_factory=list)  # shown in advanced mode
 
     def to_dict(self) -> dict:

@@ -11,28 +11,85 @@ from datetime import date
 
 SCHEMA_VERSION = 1
 
-CATEGORIES = frozenset({
-    "browser", "communication", "email", "office", "documents", "notes",
-    "graphics", "photo", "video", "audio", "music", "media-server",
-    "games", "game-launcher", "emulator", "development", "database",
-    "network", "remote-desktop", "file-transfer", "cloud-storage",
-    "archive", "security", "password-manager", "vpn", "system",
-    "utilities", "education", "science", "ai", "virtualization",
-    "runtime", "hardware", "finance", "design", "3d",
-})
+CATEGORIES = frozenset(
+    {
+        "browser",
+        "communication",
+        "email",
+        "office",
+        "documents",
+        "notes",
+        "graphics",
+        "photo",
+        "video",
+        "audio",
+        "music",
+        "media-server",
+        "games",
+        "game-launcher",
+        "emulator",
+        "development",
+        "database",
+        "network",
+        "remote-desktop",
+        "file-transfer",
+        "cloud-storage",
+        "archive",
+        "security",
+        "password-manager",
+        "vpn",
+        "system",
+        "utilities",
+        "education",
+        "science",
+        "ai",
+        "virtualization",
+        "runtime",
+        "hardware",
+        "finance",
+        "design",
+        "3d",
+    }
+)
 KINDS = frozenset({"application", "runtime", "game", "launcher", "security", "system"})
 PLATFORMS = frozenset({"windows", "linux", "web", "macos"})
-FORMATS = frozenset({
-    "exe", "msi", "msix", "appx", "bat", "cmd", "ps1", "deb", "rpm",
-    "appimage", "run", "bin", "sh", "jar", "flatpakref", "flatpak",
-    "arch-package", "tarball", "dmg",
-})
+FORMATS = frozenset(
+    {
+        "exe",
+        "msi",
+        "msix",
+        "appx",
+        "bat",
+        "cmd",
+        "ps1",
+        "deb",
+        "rpm",
+        "appimage",
+        "run",
+        "bin",
+        "sh",
+        "jar",
+        "flatpakref",
+        "flatpak",
+        "arch-package",
+        "tarball",
+        "dmg",
+    }
+)
 RELATIONS = frozenset({"successor", "alternative", "web", "launcher"})
 WINE = frozenset({"works", "partial", "unsupported", "unknown", "not-needed"})
-PROVENANCE = frozenset({
-    "zorin-exec-guard-app-db", "big-trust-alt", "pacman", "aur", "flathub",
-    "appstream", "vendor", "user-attachment",
-})
+PROVENANCE = frozenset(
+    {
+        "zorin-exec-guard-app-db",
+        "big-trust-alt",
+        "pacman",
+        "aur",
+        "flathub",
+        "appstream",
+        "vendor",
+        "user-attachment",
+    }
+)
 
 ID_RE = re.compile(r"[a-z0-9][a-z0-9.+-]{0,63}")
 PKG_RE = re.compile(r"[a-z0-9@_+][a-z0-9@._+-]{0,127}")
@@ -45,8 +102,19 @@ TEXT_RE = re.compile(r"[^\x00-\x1f\x7f]{1,160}")
 LANGS = frozenset({"en", "pt_BR"})
 
 ENTRY_KEYS = {
-    "id", "name", "aliases", "vendor", "category", "kind", "platforms",
-    "match", "linux", "alternatives", "windows", "message", "verified",
+    "id",
+    "name",
+    "aliases",
+    "vendor",
+    "category",
+    "kind",
+    "platforms",
+    "match",
+    "linux",
+    "alternatives",
+    "windows",
+    "message",
+    "verified",
     "provenance",
 }
 MATCH_KEYS = {"filenames", "products", "vendors", "packages", "formats"}
@@ -113,8 +181,7 @@ def _i18n(value, path: str) -> None:
 
 
 def validate_entry(entry, path: str = "entry") -> None:
-    _keys(entry, ENTRY_KEYS, path,
-          required=("id", "name", "category", "kind", "match", "verified", "provenance"))
+    _keys(entry, ENTRY_KEYS, path, required=("id", "name", "category", "kind", "match", "verified", "provenance"))
     if not isinstance(entry["id"], str) or not ID_RE.fullmatch(entry["id"]):
         raise _err(f"{path}.id", "must match [a-z0-9][a-z0-9.+-]*")
     _text(entry["name"], f"{path}.name")
@@ -194,7 +261,7 @@ def validate_entry(entry, path: str = "entry") -> None:
 
     try:
         when = date.fromisoformat(entry["verified"])
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         raise _err(f"{path}.verified", "must be an ISO date YYYY-MM-DD") from None
     if when.year < 2024:
         raise _err(f"{path}.verified", "too old to be trusted")

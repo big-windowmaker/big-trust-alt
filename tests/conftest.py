@@ -29,6 +29,7 @@ def _fixture_catalog():
     from big_trust_alt.database.catalog import Catalog
     import json
     from big_trust_alt.database.schema import validate_catalog, validate_document
+
     doc = json.loads((ROOT / "tests/fixtures/catalog/test.json").read_text())
     entries = validate_document(doc)
     validate_catalog(entries)
@@ -125,4 +126,5 @@ def write(tmp_path):
         path.write_bytes(data if isinstance(data, bytes) else data.encode())
         os.chmod(path, mode)
         return str(path)
+
     return _write

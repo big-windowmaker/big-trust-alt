@@ -83,9 +83,20 @@ def _jar(zf, name, names) -> dict[str, str]:
     text = _member(zf, name).decode("utf-8", "replace")
     for line in text.splitlines():
         key, _, value = line.partition(":")
-        if key in ("Main-Class", "Implementation-Title", "Implementation-Vendor",
-                   "Implementation-Version", "Bundle-Name", "Application-Name",
-                   "Created-By", "Launcher-Agent-Class") and value.strip():
+        if (
+            key
+            in (
+                "Main-Class",
+                "Implementation-Title",
+                "Implementation-Vendor",
+                "Implementation-Version",
+                "Bundle-Name",
+                "Application-Name",
+                "Created-By",
+                "Launcher-Agent-Class",
+            )
+            and value.strip()
+        ):
             info[f"jar.{key}"] = value.strip()[:200]
     info["jar.runnable"] = "yes" if "jar.Main-Class" in info else "no"
     if any(n.endswith(".dll") for n in names):
@@ -128,8 +139,7 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
     members: list[str] = []
     budget = MAX_OUTPUT
     # The member sizes below do not count the long-name and pax headers, which tarfile reads whole.
-    with opener(_FdFile(fd, size)) as stream, \
-            tarfile.open(fileobj=Bounded(stream, MAX_OUTPUT + MAX_MEMBER), mode="r|") as tar:
+    with opener(_FdFile(fd, size)) as stream, tarfile.open(fileobj=Bounded(stream, MAX_OUTPUT + MAX_MEMBER), mode="r|") as tar:
         for count, member in enumerate(tar):
             if count >= 400:
                 info["tar.truncated"] = "yes"
@@ -153,9 +163,24 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
     if "pkg.pkgname" in info:
         return "arch-package", info
     info["tar.members"] = str(len(members))
-    hints = [m for m in members if m.rsplit("/", 1)[-1].lower() in (
-        "install.sh", "install", "configure", "makefile", "cmakelists.txt", "setup.py",
-        "meson.build", "pkgbuild", "readme", "readme.md", "install.md")]
+    hints = [
+        m
+        for m in members
+        if m.rsplit("/", 1)[-1].lower()
+        in (
+            "install.sh",
+            "install",
+            "configure",
+            "makefile",
+            "cmakelists.txt",
+            "setup.py",
+            "meson.build",
+            "pkgbuild",
+            "readme",
+            "readme.md",
+            "install.md",
+        )
+    ]
     if hints:
         info["tar.hints"] = ", ".join(sorted({h.rsplit("/", 1)[-1] for h in hints})[:6])
     desktop = [m for m in members if m.endswith(".desktop")]

@@ -24,20 +24,80 @@ from ..security.fileinfo import host_of
 
 CONFIRMED, PROBABLE, MARGIN = 80, 40, 15
 _NOISE = {
-    "setup", "installer", "install", "installation", "package", "edition", "release",
-    "x64", "x86", "64", "32", "64bit", "32bit", "bit", "win", "win32", "win64", "windows",
-    "amd64", "arm64", "stable", "latest", "full", "offline", "online", "web", "the",
-    "database", "msi", "exe", "app", "for",
+    "setup",
+    "installer",
+    "install",
+    "installation",
+    "package",
+    "edition",
+    "release",
+    "x64",
+    "x86",
+    "64",
+    "32",
+    "64bit",
+    "32bit",
+    "bit",
+    "win",
+    "win32",
+    "win64",
+    "windows",
+    "amd64",
+    "arm64",
+    "stable",
+    "latest",
+    "full",
+    "offline",
+    "online",
+    "web",
+    "the",
+    "database",
+    "msi",
+    "exe",
+    "app",
+    "for",
 }
-_COMPANY_NOISE = {"inc", "llc", "ltd", "limited", "corp", "corporation", "co", "gmbh", "ag",
-                  "sa", "srl", "bv", "ab", "oy", "as", "pty", "plc", "foundation", "the"}
+_COMPANY_NOISE = {
+    "inc",
+    "llc",
+    "ltd",
+    "limited",
+    "corp",
+    "corporation",
+    "co",
+    "gmbh",
+    "ag",
+    "sa",
+    "srl",
+    "bv",
+    "ab",
+    "oy",
+    "as",
+    "pty",
+    "plc",
+    "foundation",
+    "the",
+}
 _URL = re.compile(r"https?://\S*|www\.\S*", re.IGNORECASE)
 _EMAIL = re.compile(r"<[^>]*>|\S+@\S+")
 _PUBLISHER_CN = re.compile(r"(?:^|,)\s*(?:CN|O)=\"?([^,\"]+)")
-FORMAT_MAP = {"exe": "exe", "dos": "exe", "msi": "msi", "msix": "msix", "deb": "deb", "rpm": "rpm",
-              "appimage": "appimage", "elf": "bin", "script": "sh", "makeself": "run", "jar": "jar",
-              "flatpakref": "flatpakref", "flatpak": "flatpak", "arch-package": "arch-package",
-              "tarball": "tarball"}
+FORMAT_MAP = {
+    "exe": "exe",
+    "dos": "exe",
+    "msi": "msi",
+    "msix": "msix",
+    "deb": "deb",
+    "rpm": "rpm",
+    "appimage": "appimage",
+    "elf": "bin",
+    "script": "sh",
+    "makeself": "run",
+    "jar": "jar",
+    "flatpakref": "flatpakref",
+    "flatpak": "flatpak",
+    "arch-package": "arch-package",
+    "tarball": "tarball",
+}
 
 WINDOWS_FORMATS = {"exe", "dos", "msi", "msix", "windows-script"}
 
@@ -119,9 +179,18 @@ class Index:
                 for eid in self.products.get(product_key(parts[2]), ()):
                     add(eid, 60, "appimage-update-info")
 
-        product_fields = ("pe.ProductName", "pe.FileDescription", "msi.Subject", "msi.Title",
-                          "msix.DisplayName", "msix.Name", "jar.Implementation-Title",
-                          "jar.Bundle-Name", "jar.Application-Name", "flatpakref.Title")
+        product_fields = (
+            "pe.ProductName",
+            "pe.FileDescription",
+            "msi.Subject",
+            "msi.Title",
+            "msix.DisplayName",
+            "msix.Name",
+            "jar.Implementation-Title",
+            "jar.Bundle-Name",
+            "jar.Application-Name",
+            "flatpakref.Title",
+        )
         for key in product_fields:
             value = meta.get(key, "")
             pkey = product_key(value) if value else ""
@@ -134,9 +203,15 @@ class Index:
                 add(eid, 45, "filename")
 
         if scores:
-            vendor_fields = ("pe.CompanyName", "msi.Author", "msix.Publisher",
-                             "msix.PublisherDisplayName", "rpm.Vendor", "jar.Implementation-Vendor",
-                             "deb.Maintainer")
+            vendor_fields = (
+                "pe.CompanyName",
+                "msi.Author",
+                "msix.Publisher",
+                "msix.PublisherDisplayName",
+                "rpm.Vendor",
+                "jar.Implementation-Vendor",
+                "deb.Maintainer",
+            )
             for key in vendor_fields:
                 vkey = vendor_key(meta.get(key, ""))
                 for eid in self.vendors.get(vkey, ()) if vkey else ():
@@ -148,8 +223,7 @@ class Index:
                 if origin and site and _same_site(origin, site):
                     add(eid, 10, "origin")
 
-        result = [Candidate(eid, self.catalog.entries[eid]["name"], score, reasons[eid])
-                  for eid, score in scores.items()]
+        result = [Candidate(eid, self.catalog.entries[eid]["name"], score, reasons[eid]) for eid, score in scores.items()]
         result.sort(key=lambda c: (-c.score, c.name))
         return result[:5]
 
@@ -157,13 +231,13 @@ class Index:
 def _same_site(a: str, b: str) -> bool:
     def base(host: str) -> str:
         return ".".join(host.split(".")[-2:])
+
     return base(a) == base(b)
 
 
 def classify(candidates: list[Candidate]) -> Level:
     if not candidates or candidates[0].score < PROBABLE:
         return Level.UNKNOWN
-    if len(candidates) > 1 and candidates[1].score >= PROBABLE and \
-            candidates[0].score - candidates[1].score < MARGIN:
+    if len(candidates) > 1 and candidates[1].score >= PROBABLE and candidates[0].score - candidates[1].score < MARGIN:
         return Level.AMBIGUOUS
     return Level.CONFIRMED if candidates[0].score >= CONFIRMED else Level.PROBABLE

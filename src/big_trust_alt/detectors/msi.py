@@ -98,7 +98,7 @@ class _CFB:
         root_start = root_size = None
         target = None
         for off in range(0, len(directory) - 127, 128):
-            entry = directory[off:off + 128]
+            entry = directory[off : off + 128]
             (name_len,) = struct.unpack_from("<H", entry, 64)
             kind = entry[66]
             if not 2 <= name_len <= 64 or kind == 0:
@@ -123,7 +123,7 @@ class _CFB:
             minifat.extend(struct.unpack_from(f"<{self.sector // 4}I", self._sector(s)))
         out = bytearray()
         for s in self._chain(start, minifat):
-            out += ministream[s * self.mini:(s + 1) * self.mini]
+            out += ministream[s * self.mini : (s + 1) * self.mini]
             if len(out) >= size:
                 break
         return bytes(out[:size])
@@ -163,7 +163,7 @@ def parse_summary(stream: bytes) -> dict[str, str]:
         vtype, length = struct.unpack_from("<II", stream, pos)
         if vtype != 0x1E or length > 4096:
             continue
-        raw = stream[pos + 8:pos + 8 + length].split(b"\0", 1)[0]
+        raw = stream[pos + 8 : pos + 8 + length].split(b"\0", 1)[0]
         try:
             text = raw.decode(codepage, "replace")
         except LookupError:

@@ -19,30 +19,96 @@ from ..security import fileinfo
 from . import archive, deb, elf, msi, pe, rpm, text
 
 HEAD = 64 * 1024
-PARSE_ERRORS = (ValueError, struct.error, OSError, EOFError, tarfile.TarError,
-                zipfile.BadZipFile, lzma.LZMAError, zlib.error, ET.ParseError,
-                LookupError, OverflowError, MemoryError,
-                NotImplementedError, RuntimeError, zstd.ZstdError)
+PARSE_ERRORS = (
+    ValueError,
+    struct.error,
+    OSError,
+    EOFError,
+    tarfile.TarError,
+    zipfile.BadZipFile,
+    lzma.LZMAError,
+    zlib.error,
+    ET.ParseError,
+    LookupError,
+    OverflowError,
+    MemoryError,
+    NotImplementedError,
+    RuntimeError,
+    zstd.ZstdError,
+)
 
 # Formats that the extension promises.
 EXPECTED = {
-    ".exe": {"exe", "dos"}, ".msi": {"msi"}, ".msix": {"msix"}, ".appx": {"msix"},
-    ".msixbundle": {"msix"}, ".appxbundle": {"msix"},
-    ".deb": {"deb"}, ".rpm": {"rpm"}, ".appimage": {"appimage"}, ".jar": {"jar"},
-    ".sh": {"script"}, ".run": {"elf", "script", "makeself"}, ".bin": {"elf", "script", "makeself"},
-    ".flatpakref": {"flatpakref"}, ".flatpak": {"flatpak"},
-    ".bat": {"windows-script"}, ".cmd": {"windows-script"}, ".ps1": {"windows-script"},
-    ".pkg.tar.zst": {"arch-package"}, ".pkg.tar.xz": {"arch-package"},
-    ".tar.gz": {"tarball", "arch-package"}, ".tar.xz": {"tarball", "arch-package"},
-    ".tar.zst": {"tarball", "arch-package"}, ".tar.bz2": {"tarball"}, ".tgz": {"tarball"},
+    ".exe": {"exe", "dos"},
+    ".msi": {"msi"},
+    ".msix": {"msix"},
+    ".appx": {"msix"},
+    ".msixbundle": {"msix"},
+    ".appxbundle": {"msix"},
+    ".deb": {"deb"},
+    ".rpm": {"rpm"},
+    ".appimage": {"appimage"},
+    ".jar": {"jar"},
+    ".sh": {"script"},
+    ".run": {"elf", "script", "makeself"},
+    ".bin": {"elf", "script", "makeself"},
+    ".flatpakref": {"flatpakref"},
+    ".flatpak": {"flatpak"},
+    ".bat": {"windows-script"},
+    ".cmd": {"windows-script"},
+    ".ps1": {"windows-script"},
+    ".pkg.tar.zst": {"arch-package"},
+    ".pkg.tar.xz": {"arch-package"},
+    ".tar.gz": {"tarball", "arch-package"},
+    ".tar.xz": {"tarball", "arch-package"},
+    ".tar.zst": {"tarball", "arch-package"},
+    ".tar.bz2": {"tarball"},
+    ".tgz": {"tarball"},
     ".zip": {"zip", "jar", "msix"},
 }
-DOCUMENT_EXTS = {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".odt", ".txt", ".jpg", ".jpeg",
-                 ".png", ".gif", ".mp3", ".mp4", ".mkv", ".avi", ".ppt", ".pptx", ".html", ".htm", ".rtf", ".csv"}
-RUNNABLE = {"exe", "dos", "msi", "msix", "elf", "appimage", "script", "makeself", "windows-script", "jar",
-            "deb", "rpm", "arch-package", "flatpakref", "flatpak"}
-_HOST_ARCH = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "aarch64",
-              "arm64": "aarch64", "i686": "x86"}.get(host_platform.machine().lower(), host_platform.machine())
+DOCUMENT_EXTS = {
+    ".pdf",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".odt",
+    ".txt",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".gif",
+    ".mp3",
+    ".mp4",
+    ".mkv",
+    ".avi",
+    ".ppt",
+    ".pptx",
+    ".html",
+    ".htm",
+    ".rtf",
+    ".csv",
+}
+RUNNABLE = {
+    "exe",
+    "dos",
+    "msi",
+    "msix",
+    "elf",
+    "appimage",
+    "script",
+    "makeself",
+    "windows-script",
+    "jar",
+    "deb",
+    "rpm",
+    "arch-package",
+    "flatpakref",
+    "flatpak",
+}
+_HOST_ARCH = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "aarch64", "arm64": "aarch64", "i686": "x86"}.get(
+    host_platform.machine().lower(), host_platform.machine()
+)
 
 
 def declared_extension(name: str) -> str:
@@ -121,8 +187,9 @@ def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:
             report.format, report.platform = "msi", Platform.WINDOWS
             report.format_label = "Windows Installer package (MSI)"
             template = meta.get("msi.Template", "").split(";", 1)[0].lower()
-            report.architecture = {"intel": "x86", "x64": "x86_64", "amd64": "x86_64",
-                                   "arm64": "aarch64", "intel64": "ia64"}.get(template, template)
+            report.architecture = {"intel": "x86", "x64": "x86_64", "amd64": "x86_64", "arm64": "aarch64", "intel64": "ia64"}.get(
+                template, template
+            )
         elif elf.is_elf(head):
             meta.update(elf.parse(fd, size))
             report.platform = Platform.LINUX
@@ -230,9 +297,22 @@ def _text(fd: int, size: int, head: bytes, sample: str, report: FileReport) -> N
 
 def _pkg_arch(value: str) -> str:
     value = value.lower()
-    return {"amd64": "x86_64", "x86_64": "x86_64", "x64": "x86_64", "i386": "x86", "i686": "x86",
-            "x86": "x86", "arm64": "aarch64", "aarch64": "aarch64", "armhf": "arm", "armv7h": "arm",
-            "all": "any", "noarch": "any", "any": "any", "neutral": "any"}.get(value, value)
+    return {
+        "amd64": "x86_64",
+        "x86_64": "x86_64",
+        "x64": "x86_64",
+        "i386": "x86",
+        "i686": "x86",
+        "x86": "x86",
+        "arm64": "aarch64",
+        "aarch64": "aarch64",
+        "armhf": "arm",
+        "armv7h": "arm",
+        "all": "any",
+        "noarch": "any",
+        "any": "any",
+        "neutral": "any",
+    }.get(value, value)
 
 
 def _check_extension(report: FileReport) -> None:

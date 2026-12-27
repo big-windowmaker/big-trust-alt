@@ -7,10 +7,31 @@ import unicodedata
 
 # Extensions removed before matching file names; longest first.
 KNOWN_SUFFIXES = (
-    ".pkg.tar.zst", ".pkg.tar.xz", ".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2",
-    ".appimage", ".flatpakref", ".flatpak", ".msix", ".appx", ".exe", ".msi",
-    ".deb", ".rpm", ".run", ".bin", ".jar", ".bat", ".cmd", ".ps1", ".sh",
-    ".tgz", ".zip", ".dmg",
+    ".pkg.tar.zst",
+    ".pkg.tar.xz",
+    ".tar.gz",
+    ".tar.xz",
+    ".tar.zst",
+    ".tar.bz2",
+    ".appimage",
+    ".flatpakref",
+    ".flatpak",
+    ".msix",
+    ".appx",
+    ".exe",
+    ".msi",
+    ".deb",
+    ".rpm",
+    ".run",
+    ".bin",
+    ".jar",
+    ".bat",
+    ".cmd",
+    ".ps1",
+    ".sh",
+    ".tgz",
+    ".zip",
+    ".dmg",
 )
 _NON_WORD = re.compile(r"[^a-z0-9+]+")
 

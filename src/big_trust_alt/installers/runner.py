@@ -28,20 +28,26 @@ from ..i18n import _
 from ..security.fileinfo import verify_unchanged, visible
 
 TERMINALS = (
-    ("xdg-terminal-exec", []), ("big-wm-terminal", ["--"]), ("x-terminal-emulator", ["-e"]),
-    ("konsole", ["--noclose", "-e"]), ("xfce4-terminal", ["--hold", "-x"]),
-    ("gnome-terminal", ["--"]), ("kgx", ["--"]), ("foot", ["--hold"]), ("alacritty", ["--hold", "-e"]),
+    ("xdg-terminal-exec", []),
+    ("big-wm-terminal", ["--"]),
+    ("x-terminal-emulator", ["-e"]),
+    ("konsole", ["--noclose", "-e"]),
+    ("xfce4-terminal", ["--hold", "-x"]),
+    ("gnome-terminal", ["--"]),
+    ("kgx", ["--"]),
+    ("foot", ["--hold"]),
+    ("alacritty", ["--hold", "-e"]),
     ("xterm", ["-hold", "-e"]),
 )
 FILE_INSTALLS = (OptionKind.INSTALL_PACKAGE_FILE, OptionKind.INSTALL_FLATPAKREF)
 
 
 class Outcome(StrEnum):
-    DONE = "done"            # finished and verified
-    LAUNCHED = "launched"    # handed to another program; we cannot verify the end
+    DONE = "done"  # finished and verified
+    LAUNCHED = "launched"  # handed to another program; we cannot verify the end
     FAILED = "failed"
     CANCELLED = "cancelled"
-    REFUSED = "refused"      # safety check failed
+    REFUSED = "refused"  # safety check failed
 
 
 @dataclass
@@ -53,8 +59,7 @@ class Result:
 class Job:
     """One running installation. `on_line` is called from the thread that calls run()."""
 
-    def __init__(self, option: Option, report: FileReport | None = None,
-                 on_line: Callable[[str], None] | None = None) -> None:
+    def __init__(self, option: Option, report: FileReport | None = None, on_line: Callable[[str], None] | None = None) -> None:
         self.option = option
         self.report = report
         self.on_line = on_line or (lambda _line: None)
@@ -78,9 +83,16 @@ class Job:
                 pass
 
     def _stream(self, cmd: list[str]) -> int:
-        self._proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                      stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
-                                      bufsize=1)
+        self._proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+        )
         if self._cancelled.is_set():  # cancelled before there was a process to interrupt
             self._interrupt()
         assert self._proc.stdout is not None
@@ -115,8 +127,9 @@ class Job:
         name, version = self.option.target, ""
         if self.option.kind == OptionKind.INSTALL_PACKAGE_FILE:
             name, version = self._metadata("pkg.pkgname"), self._metadata("pkg.pkgver")
-        query = subprocess.run(["pacman", "-Q", "--", name], capture_output=True, text=True, encoding="utf-8",
-                               errors="replace", check=False)
+        query = subprocess.run(
+            ["pacman", "-Q", "--", name], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
+        )
         # pacman also answers with a package that provides the name.
         found = query.stdout.split()
         if query.returncode == 0 and found[:1] == [name] and (not version or found[1:] == [version]):
@@ -152,8 +165,9 @@ def _changed_text() -> str:
 
 def launch_detached(cmd: list[str], cwd: str | None = None) -> None:
     """Start a program and leave it."""
-    subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                     stderr=subprocess.DEVNULL, start_new_session=True)
+    subprocess.Popen(
+        cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True
+    )
 
 
 def open_converter(option: Option, report: FileReport | None) -> Result:
@@ -186,8 +200,7 @@ def _in_terminal(terminal: list[str], cmd: list[str], cwd: str) -> list[str]:
     return [*terminal, "sh", script]
 
 
-def run_original(option: Option, report: FileReport | None, make_executable: bool,
-                 in_terminal: bool) -> Result:
+def run_original(option: Option, report: FileReport | None, make_executable: bool, in_terminal: bool) -> Result:
     """Run the analyzed file itself (native, Wine, Bottles, Java), after re-checking it."""
     path = option.target
     if not _unchanged(option, report):

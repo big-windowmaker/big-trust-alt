@@ -30,8 +30,7 @@ class ProviderUnavailable(Exception):
 def run(cmd: list[str], timeout: float = 15) -> str:
     env = dict(os.environ, LC_ALL="C", LANG="C")
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env,
-                              stdin=subprocess.DEVNULL, check=False)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env, stdin=subprocess.DEVNULL, check=False)
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise ProviderUnavailable(f"{cmd[0]}: {exc}") from None
     if proc.returncode != 0:
@@ -84,8 +83,11 @@ class Repos:
     def launchers(self, name: str) -> list[str]:
         """The .desktop ids an installed package brings to the applications menu."""
         prefix = "/usr/share/applications/"
-        return [path.removeprefix(prefix) for path in run(["pacman", "-Qlq", "--", name]).splitlines()
-                if path.startswith(prefix) and path.endswith(".desktop")]
+        return [
+            path.removeprefix(prefix)
+            for path in run(["pacman", "-Qlq", "--", name]).splitlines()
+            if path.startswith(prefix) and path.endswith(".desktop")
+        ]
 
     def refresh_installed(self) -> None:
         with self._lock:
@@ -120,10 +122,18 @@ class Aur:
                     data = json.loads(resp.read(4 << 20))
                 if data["type"] == "error":
                     raise ValueError(data.get("error"))
-                found = {item["Name"]: AurPackage(
-                    item["Name"], str(item.get("Version", "")), int(item.get("NumVotes") or 0),
-                    float(item.get("Popularity") or 0), item.get("Maintainer") or "",
-                    bool(item.get("OutOfDate")), item.get("URL") or "") for item in data["results"]}
+                found = {
+                    item["Name"]: AurPackage(
+                        item["Name"],
+                        str(item.get("Version", "")),
+                        int(item.get("NumVotes") or 0),
+                        float(item.get("Popularity") or 0),
+                        item.get("Maintainer") or "",
+                        bool(item.get("OutOfDate")),
+                        item.get("URL") or "",
+                    )
+                    for item in data["results"]
+                }
             except (OSError, http.client.HTTPException) as exc:
                 raise ProviderUnavailable(f"AUR: {exc}") from None
             except (ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
@@ -161,8 +171,10 @@ class Flatpak:
                 asked = True
                 # The cached summary lives in the user's cache; a new user (or an
                 # emptied ~/.cache) has none yet, so fall back to fetching it.
-                for cmd in (["flatpak", "remote-ls", scope, "--cached", "--app", "--columns=application,origin"],
-                            ["flatpak", "remote-ls", scope, "--app", "--columns=application,origin"]):
+                for cmd in (
+                    ["flatpak", "remote-ls", scope, "--cached", "--app", "--columns=application,origin"],
+                    ["flatpak", "remote-ls", scope, "--app", "--columns=application,origin"],
+                ):
                     try:
                         out = run(cmd, timeout=30)
                     except ProviderUnavailable:
@@ -214,9 +226,12 @@ class Desktop:
     def dirs(self) -> list[Path]:
         home = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
         system = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
-        bases = [home, *system.split(":"),
-                 os.path.expanduser("~/.local/share/flatpak/exports/share"),
-                 "/var/lib/flatpak/exports/share"]
+        bases = [
+            home,
+            *system.split(":"),
+            os.path.expanduser("~/.local/share/flatpak/exports/share"),
+            "/var/lib/flatpak/exports/share",
+        ]
         seen, out = set(), []
         for base in bases:
             path = Path(base) / "applications"
@@ -232,8 +247,13 @@ class Desktop:
                 fields = _desktop_fields(path)
                 if fields.get("Hidden") == "true" or fields.get("Type", "Application") != "Application":
                     continue
-                return DesktopApp(desktop_id, fields.get("Name", desktop_id[:-8]), fields.get("Icon", ""), str(path),
-                                  fields.get("NoDisplay") != "true")
+                return DesktopApp(
+                    desktop_id,
+                    fields.get("Name", desktop_id[:-8]),
+                    fields.get("Icon", ""),
+                    str(path),
+                    fields.get("NoDisplay") != "true",
+                )
         return None
 
 

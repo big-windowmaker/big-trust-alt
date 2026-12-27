@@ -31,6 +31,7 @@ def until(condition, seconds=5):
 @pytest.fixture(scope="module")
 def app():
     from big_trust_alt.ui.app import Application
+
     application = Application()
     application.set_application_id(None)
     application.register(None)
@@ -40,6 +41,7 @@ def app():
 @pytest.fixture
 def win(app):
     from big_trust_alt.ui.window import Window
+
     app.resolver().prefs.query_aur = False
     window = Window(app)
     window.present()
@@ -57,6 +59,7 @@ def slow(monkeypatch):
         if "slow" in path:
             gate.wait(5)
         return real(path, cancel=cancel)
+
     monkeypatch.setattr(detectors, "analyze_file", analyze)
     yield gate
     gate.set()
@@ -117,11 +120,13 @@ def test_markup_in_name_is_shown(win, write):
 
 def test_installation_keeps_its_page(win, write, monkeypatch):
     from big_trust_alt.ui.window import ProgressPage
+
     release = threading.Event()
 
     def run(_job):
         release.wait(5)
         return runner.Result(runner.Outcome.DONE, "Flatpak finished without errors.")
+
     monkeypatch.setattr(runner.Job, "run", run)
     option = Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="gimp", title="GIMP", target="org.gimp.GIMP")
     page = ProgressPage(win, option, None)
@@ -140,23 +145,33 @@ def test_installation_keeps_its_page(win, write, monkeypatch):
 
 def test_run_waits_for_consent(win, write):
     from big_trust_alt.ui.window import RunDialog
+
     path = write("a.run", "#!/bin/sh\n")
     report = detectors.analyze_file(path)
-    dialog = RunDialog(win, Option(kind=OptionKind.RUN_NATIVE, relation=Relation.ORIGINAL, app_id="", title="x",
-                                   target=path, command=[path]), report)
+    dialog = RunDialog(
+        win,
+        Option(kind=OptionKind.RUN_NATIVE, relation=Relation.ORIGINAL, app_id="", title="x", target=path, command=[path]),
+        report,
+    )
     assert dialog.get_default_response() == dialog.get_close_response() == "cancel"
     assert not dialog.get_response_enabled("run")
     dialog.make_exec.set_active(True)
     assert dialog.get_response_enabled("run")
     signed = write("a.exe", build_pe({}, signed=True))
-    dialog = RunDialog(win, Option(kind=OptionKind.RUN_WINE, relation=Relation.COMPATIBILITY, app_id="", title="x",
-                                   target=signed, command=["wine", signed]), detectors.analyze_file(signed))
+    dialog = RunDialog(
+        win,
+        Option(
+            kind=OptionKind.RUN_WINE, relation=Relation.COMPATIBILITY, app_id="", title="x", target=signed, command=["wine", signed]
+        ),
+        detectors.analyze_file(signed),
+    )
     assert "not verified" in dialog.get_body()
 
 
 def test_broken_mimeapps_disables_the_switch(win):
     from big_trust_alt.integrations import mime
     from big_trust_alt.ui.preferences import PreferencesDialog
+
     path = mime.mimeapps_path()
     path.parent.mkdir(parents=True)
     path.write_text("broken\n")
@@ -169,6 +184,7 @@ def test_unsaved_preference_goes_back(win, monkeypatch):
 
     def refuse(_settings):
         raise OSError(28, "No space left on device")
+
     monkeypatch.setattr(preferences, "save_settings", refuse)
     dialog = preferences.PreferencesDialog(win)
     dialog.present(win)
@@ -185,8 +201,11 @@ def test_closed_pages_are_freed(win, write):
         return ref() is None
 
     path = write("a.sh", "#!/bin/sh\nrm -rf ~\n")
-    for title, show in (("Result", lambda: win.analyze(path)), ("Find an alternative", win.show_search),
-                        ("History", win.show_history)):
+    for title, show in (
+        ("Result", lambda: win.analyze(path)),
+        ("Find an alternative", win.show_search),
+        ("History", win.show_history),
+    ):
         show()
         until(lambda title=title: titles(win) == [title])
         ref = win.nav.get_visible_page().weak_ref()
@@ -204,11 +223,13 @@ def test_closed_pages_are_freed(win, write):
 
 def test_copy_and_cancel_say_so(win):
     from big_trust_alt.ui.window import ProgressPage, ResultPage
+
     shown = []
     win.toast = shown.append
     ResultPage(win, None)._copy(None, "text")
-    page = ProgressPage(win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x",
-                                    target="org.x.X"), None)
+    page = ProgressPage(
+        win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x", target="org.x.X"), None
+    )
     page.cancel.emit("clicked")
     assert shown == ["Copied"] and page.status.get_label() == "Cancelling…"
 
@@ -224,8 +245,10 @@ def test_search_says_nothing_found(win):
 
 def test_installation_page_is_reached_by_keyboard(win):
     from big_trust_alt.ui.window import ProgressPage
-    page = ProgressPage(win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x",
-                                    target="org.x.X"), None)
+
+    page = ProgressPage(
+        win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x", target="org.x.X"), None
+    )
     shown = []
     page.page.connect("shown", shown.append)
     win.nav.push(page.page)
@@ -252,8 +275,14 @@ def test_warnings_are_on_the_page(win, write):
 def test_third_party_remote_asks_first(win, monkeypatch):
     started = threading.Event()
     monkeypatch.setattr(runner.Job, "run", lambda _job: started.set() or runner.Result(runner.Outcome.FAILED, "x"))
-    option = Option(kind=OptionKind.INSTALL_FLATPAKREF, relation=Relation.ORIGINAL, app_id="", title="x",
-                    target="/a.flatpakref", confirm="It comes from evil.example")
+    option = Option(
+        kind=OptionKind.INSTALL_FLATPAKREF,
+        relation=Relation.ORIGINAL,
+        app_id="",
+        title="x",
+        target="/a.flatpakref",
+        confirm="It comes from evil.example",
+    )
     for response, page in (("cancel", []), ("install", ["Installation"])):
         win.activate_option(option, None)
         dialog = win.get_visible_dialog()
@@ -266,6 +295,7 @@ def test_third_party_remote_asks_first(win, monkeypatch):
 
 def test_result_returns_after_installing(win, write, monkeypatch):
     from big_trust_alt.ui.window import ProgressPage
+
     monkeypatch.setattr(runner.Job, "run", lambda _job: runner.Result(runner.Outcome.DONE))
     win.analyze(write("a.exe", build_pe({})))
     until(lambda: titles(win) == ["Result"])
@@ -277,8 +307,10 @@ def test_result_returns_after_installing(win, write, monkeypatch):
 
 def test_quit_asks_while_installing(win):
     from big_trust_alt.ui.window import ProgressPage
-    page = ProgressPage(win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x",
-                                    target="org.x.X"), None)
+
+    page = ProgressPage(
+        win, Option(kind=OptionKind.INSTALL_FLATPAK, relation=Relation.SAME, app_id="x", title="x", target="org.x.X"), None
+    )
     win.nav.push(page.page)
     win.app.activate_action("quit", None)
     assert win in win.app.get_windows() and win.get_visible_dialog() is not None
@@ -286,6 +318,7 @@ def test_quit_asks_while_installing(win):
 
 def test_window_leaves_the_download_folder(tmp_path, monkeypatch):
     from big_trust_alt.ui import app as app_module
+
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("PYTHONPATH", "x:")
     monkeypatch.chdir("/usr")

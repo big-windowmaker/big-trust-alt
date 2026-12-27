@@ -18,16 +18,31 @@ def esc(s: str) -> str:
 
 def main() -> int:
     sources = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "src").rglob("*.py"))
-    subprocess.run(["xgettext", "--language=Python", "--keyword=_", "--keyword=ngettext:1,2",
-                    "--from-code=UTF-8", "--package-name=big-trust-alt", "--package-version=0.1.0",
-                    "--msgid-bugs-address=https://github.com/big-windowmaker/big-trust-alt/issues",
-                    "-o", "po/big-trust-alt.pot", *sources], cwd=ROOT, check=True)
+    subprocess.run(
+        [
+            "xgettext",
+            "--language=Python",
+            "--keyword=_",
+            "--keyword=ngettext:1,2",
+            "--from-code=UTF-8",
+            "--package-name=big-trust-alt",
+            "--package-version=0.1.0",
+            "--msgid-bugs-address=https://github.com/big-windowmaker/big-trust-alt/issues",
+            "-o",
+            "po/big-trust-alt.pot",
+            *sources,
+        ],
+        cwd=ROOT,
+        check=True,
+    )
     potfile = ROOT / "po/big-trust-alt.pot"
     potfile.write_text(potfile.read_text(encoding="utf-8").replace("charset=CHARSET", "charset=UTF-8"), encoding="utf-8")
     pot = potfile.read_text(encoding="utf-8").split("\n\n", 1)[1]
-    header = ('msgid ""\nmsgstr ""\n"Project-Id-Version: big-trust-alt\\n"\n"PO-Revision-Date: 2026-11-12 00:00-0300\\n"\n"Last-Translator: Rafael Ruscher <rruscher@gmail.com>\\n"\n"Language-Team: Portuguese (Brazil)\\n"\n"Language: pt_BR\\n"\n'
-              '"MIME-Version: 1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n'
-              '"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: nplurals=2; plural=(n > 1);\\n"\n\n')
+    header = (
+        'msgid ""\nmsgstr ""\n"Project-Id-Version: big-trust-alt\\n"\n"PO-Revision-Date: 2026-11-12 00:00-0300\\n"\n"Last-Translator: Rafael Ruscher <rruscher@gmail.com>\\n"\n"Language-Team: Portuguese (Brazil)\\n"\n"Language: pt_BR\\n"\n'
+        '"MIME-Version: 1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n'
+        '"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: nplurals=2; plural=(n > 1);\\n"\n\n'
+    )
     missing = []
     used = set()
 

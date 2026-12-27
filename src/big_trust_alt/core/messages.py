@@ -8,8 +8,9 @@ from .model import Finding, Level, OptionKind, Relation
 
 def finding_text(f: Finding) -> str:
     texts = {
-        "deceptive-name": _("The name hides characters that change how it is displayed. "
-                            "The real extension may not be the one you see."),
+        "deceptive-name": _(
+            "The name hides characters that change how it is displayed. The real extension may not be the one you see."
+        ),
         "control-chars-in-name": _("The name contains invisible control characters."),
         "double-extension": _("Double extension ({detail}): a program disguised as a document?"),
         "long-name": _("Very long file name."),
@@ -80,8 +81,13 @@ def history_text(action: str, result: str) -> str:
         done = level_text(Level(result)) if result in set(Level) else result
         return _("Analyzed: {result}").format(result=done)
     action = action_text(OptionKind(action)).rstrip("…") if action in set(OptionKind) else action
-    outcome = {"done": _("finished"), "launched": _("started"), "failed": _("failed"),
-               "cancelled": _("cancelled"), "refused": _("refused")}.get(result, result)
+    outcome = {
+        "done": _("finished"),
+        "launched": _("started"),
+        "failed": _("failed"),
+        "cancelled": _("cancelled"),
+        "refused": _("refused"),
+    }.get(result, result)
     return f"{action}: {outcome}"
 
 
@@ -129,6 +135,7 @@ def format_text(report) -> str:
         if kind:
             return _("Windows installer ({builder})").format(builder=INSTALLER_NAMES.get(kind, kind))
         from ..database.normalize import normalize_filename
+
         words = normalize_filename(report.name).split()
         if any(w in ("setup", "installer", "install") or w.endswith("setup") for w in words):
             return _("Windows installer")
@@ -156,7 +163,14 @@ def format_text(report) -> str:
     }.get(fmt, _("Unknown file"))
 
 
-INSTALLER_NAMES = {"inno": "Inno Setup", "nsis": "NSIS", "installshield": "InstallShield",
-                   "wix-burn": "WiX", "squirrel": "Squirrel", "7zip-sfx": "7-Zip SFX",
-                   "smart-install-maker": "Smart Install Maker", "installaware": "InstallAware",
-                   "setup-factory": "Setup Factory"}
+INSTALLER_NAMES = {
+    "inno": "Inno Setup",
+    "nsis": "NSIS",
+    "installshield": "InstallShield",
+    "wix-burn": "WiX",
+    "squirrel": "Squirrel",
+    "7zip-sfx": "7-Zip SFX",
+    "smart-install-maker": "Smart Install Maker",
+    "installaware": "InstallAware",
+    "setup-factory": "Setup Factory",
+}

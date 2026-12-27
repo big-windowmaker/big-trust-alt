@@ -13,17 +13,19 @@ def report() -> str:
     from ..database.catalog import load
     from ..providers import System
 
-    lines = [f"big-trust-alt {__version__}", f"python {platform.python_version()}",
-             f"machine {platform.machine()}"]
-    lines.append(f"session {os.environ.get('XDG_SESSION_TYPE', '?')} / "
-                 f"desktop {os.environ.get('XDG_CURRENT_DESKTOP', '?')}")
+    lines = [f"big-trust-alt {__version__}", f"python {platform.python_version()}", f"machine {platform.machine()}"]
+    lines.append(f"session {os.environ.get('XDG_SESSION_TYPE', '?')} / desktop {os.environ.get('XDG_CURRENT_DESKTOP', '?')}")
     try:
         import gi
+
         gi.require_version("Gtk", "4.0")
         gi.require_version("Adw", "1")
         from gi.repository import Adw, Gtk
-        lines.append(f"gtk {Gtk.get_major_version()}.{Gtk.get_minor_version()}.{Gtk.get_micro_version()}"
-                     f" / libadwaita {Adw.get_major_version()}.{Adw.get_minor_version()}")
+
+        lines.append(
+            f"gtk {Gtk.get_major_version()}.{Gtk.get_minor_version()}.{Gtk.get_micro_version()}"
+            f" / libadwaita {Adw.get_major_version()}.{Adw.get_minor_version()}"
+        )
     except (ImportError, ValueError) as exc:
         lines.append(f"gtk unavailable: {exc}")
     try:

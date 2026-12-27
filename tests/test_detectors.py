@@ -580,6 +580,10 @@ def test_world_writable_file_warns(write, monkeypatch):
     assert not analyze_file(path).has("world-writable")
     monkeypatch.setattr(os, "getuid", lambda: -1)
     assert analyze_file(path).has("world-writable")
+    os.chmod(path, 0o644)
+    for mode, warned in ((0o755, False), (0o777, True), (0o1777, False)):
+        os.chmod(os.path.dirname(path), mode)
+        assert analyze_file(path).has("world-writable") == warned
 
 
 def test_long_zip_list_is_refused(write, monkeypatch):

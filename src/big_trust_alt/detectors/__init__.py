@@ -124,7 +124,7 @@ def analyze_file(path: str, cancel=None, hash_file: bool = True) -> FileReport:
             report.add("empty-file", Severity.WARNING)
         if target:
             report.add("symlink", Severity.INFO, target)
-        if st.st_uid != os.getuid() and st.st_mode & stat.S_IWOTH:
+        if _open_to_others(st) or _open_to_others(os.stat(os.path.dirname(report.path))):
             report.add("world-writable", Severity.WARNING)
     except OSError:  # a removed drive, a dropped network share
         report.error = "unreadable"
@@ -133,86 +133,33 @@ def analyze_file(path: str, cancel=None, hash_file: bool = True) -> FileReport:
     return report
 
 
+def _open_to_others(st: os.stat_result) -> bool:
+    """Whether anyone may write a file, or replace what a folder holds. A drive mounted for this user is theirs."""
+    return st.st_uid != os.getuid() and bool(st.st_mode & stat.S_IWOTH) and not st.st_mode & stat.S_ISVTX
+
+
 def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:
-    meta = report.metadata
     try:
         if pe.is_pe(head):
-            meta.update(pe.parse(fd, size))
-            report.format = "dos" if meta.get("pe.type") == "dos" else "exe"
-            report.platform = Platform.WINDOWS
-            report.architecture = meta.get("pe.machine", "x86")
-            kind = meta.get("pe.installer")
-            if meta.get("pe.type") == "dll":
-                report.format_label = "Windows library (DLL)"
-            elif kind:
-                report.format_label = f"Windows installer ({kind})"
-            else:
-                report.format_label = "Windows program"
-            if meta.get("pe.dotnet"):
-                report.add("dotnet", Severity.INFO)
-            if meta.get("pe.requested_level") == "requireAdministrator":
-                report.add("requests-admin", Severity.INFO)
-            if meta.get("pe.signature") != "present":
-                report.add("unsigned", Severity.WARNING)
-            else:
-                report.add("signature-unverified", Severity.INFO)
+            _pe(fd, size, report)
         elif msi.is_cfb(head):
-            summary = msi.parse(fd, size)
-            if summary is None:
-                report.format, report.format_label = "ole-document", "Office/OLE document"
-                return
-            meta.update(summary)
-            report.format, report.platform = "msi", Platform.WINDOWS
-            report.format_label = "Windows Installer package (MSI)"
-            report.architecture = _pkg_arch(meta.get("msi.Template", "").split(";", 1)[0])
+            _msi(fd, size, report)
         elif elf.is_elf(head):
-            meta.update(elf.parse(fd, size))
-            report.platform = Platform.LINUX
-            report.architecture = meta.get("elf.machine", "")
-            if "appimage.type" in meta:
-                report.format, report.format_label = "appimage", "AppImage"
-                if meta.get("appimage.signature") != "present":
-                    report.add("unsigned", Severity.INFO)
-            else:
-                report.format = "elf"
-                report.format_label = "Linux program" if meta.get("elf.type") != "shared" else "Linux library or program"
+            _elf(fd, size, report)
         elif deb.is_deb(head):
-            meta.update(deb.parse(fd, size))
+            report.metadata.update(deb.parse(fd, size))
             report.format, report.platform = "deb", Platform.LINUX
             report.format_label = "Debian/Ubuntu package (.deb)"
-            report.architecture = _pkg_arch(meta.get("deb.Architecture", ""))
+            report.architecture = _pkg_arch(report.metadata.get("deb.Architecture", ""))
         elif rpm.is_rpm(head):
-            meta.update(rpm.parse(fd, size))
+            report.metadata.update(rpm.parse(fd, size))
             report.format, report.platform = "rpm", Platform.LINUX
             report.format_label = "Fedora/openSUSE package (.rpm)"
-            report.architecture = _pkg_arch(meta.get("rpm.Arch", ""))
+            report.architecture = _pkg_arch(report.metadata.get("rpm.Arch", ""))
         elif archive.is_zip(head):
-            fmt, info = archive.parse_zip(fd, size)
-            meta.update(info)
-            report.format = fmt
-            if fmt == "jar":
-                report.platform, report.architecture = Platform.JAVA, "any"
-                report.format_label = "Java application (.jar)"
-                if info.get("jar.native_windows"):
-                    report.add("jar-windows-natives", Severity.INFO)
-            elif fmt == "msix":
-                report.platform = Platform.WINDOWS
-                report.format_label = "Windows app package (MSIX/AppX)"
-                report.architecture = _pkg_arch(info.get("msix.Architecture", ""))
-            else:
-                report.format_label = "ZIP archive"
-                if info.get("zip.windows_programs"):
-                    report.add("contains-windows-programs", Severity.INFO, info["zip.windows_programs"])
+            _zip(fd, size, report)
         elif archive.is_tar(head):
-            fmt, info = archive.parse_tar(fd, size, report.name)
-            meta.update(info)
-            report.format = fmt
-            if fmt == "arch-package":
-                report.platform = Platform.LINUX
-                report.format_label = "Arch Linux package"
-                report.architecture = _pkg_arch(info.get("pkg.arch", ""))
-            else:
-                report.format_label = "Compressed archive (tar)"
+            _tar(fd, size, report)
         elif (sample := text.decode(head)) is not None:
             _text(fd, size, head, sample, report)
         elif report.declared_extension == ".flatpak" and head.startswith(b"flatpak"):
@@ -224,6 +171,83 @@ def _sniff(fd: int, size: int, head: bytes, report: FileReport) -> None:
         report.add("damaged", Severity.WARNING, type(exc).__name__)
         if not report.format_label:
             report.format_label = "Damaged or unsupported file"
+
+
+def _pe(fd: int, size: int, report: FileReport) -> None:
+    meta = report.metadata
+    meta.update(pe.parse(fd, size))
+    report.format = "dos" if meta.get("pe.type") == "dos" else "exe"
+    report.platform = Platform.WINDOWS
+    report.architecture = meta.get("pe.machine", "x86")
+    kind = meta.get("pe.installer")
+    if meta.get("pe.type") == "dll":
+        report.format_label = "Windows library (DLL)"
+    elif kind:
+        report.format_label = f"Windows installer ({kind})"
+    else:
+        report.format_label = "Windows program"
+    if meta.get("pe.dotnet"):
+        report.add("dotnet", Severity.INFO)
+    if meta.get("pe.requested_level") == "requireAdministrator":
+        report.add("requests-admin", Severity.INFO)
+    if meta.get("pe.signature") != "present":
+        report.add("unsigned", Severity.WARNING)
+    else:
+        report.add("signature-unverified", Severity.INFO)
+
+
+def _msi(fd: int, size: int, report: FileReport) -> None:
+    summary = msi.parse(fd, size)
+    if summary is None:
+        report.format, report.format_label = "ole-document", "Office/OLE document"
+        return
+    report.metadata.update(summary)
+    report.format, report.platform = "msi", Platform.WINDOWS
+    report.format_label = "Windows Installer package (MSI)"
+    report.architecture = _pkg_arch(report.metadata.get("msi.Template", "").split(";", 1)[0])
+
+
+def _elf(fd: int, size: int, report: FileReport) -> None:
+    meta = report.metadata
+    meta.update(elf.parse(fd, size))
+    report.platform = Platform.LINUX
+    report.architecture = meta.get("elf.machine", "")
+    if "appimage.type" in meta:
+        report.format, report.format_label = "appimage", "AppImage"
+        if meta.get("appimage.signature") != "present":
+            report.add("unsigned", Severity.INFO)
+    else:
+        report.format = "elf"
+        report.format_label = "Linux program" if meta.get("elf.type") != "shared" else "Linux library or program"
+
+
+def _zip(fd: int, size: int, report: FileReport) -> None:
+    report.format, info = archive.parse_zip(fd, size)
+    report.metadata.update(info)
+    if report.format == "jar":
+        report.platform, report.architecture = Platform.JAVA, "any"
+        report.format_label = "Java application (.jar)"
+        if info.get("jar.native_windows"):
+            report.add("jar-windows-natives", Severity.INFO)
+    elif report.format == "msix":
+        report.platform = Platform.WINDOWS
+        report.format_label = "Windows app package (MSIX/AppX)"
+        report.architecture = _pkg_arch(info.get("msix.Architecture", ""))
+    else:
+        report.format_label = "ZIP archive"
+        if info.get("zip.windows_programs"):
+            report.add("contains-windows-programs", Severity.INFO, info["zip.windows_programs"])
+
+
+def _tar(fd: int, size: int, report: FileReport) -> None:
+    report.format, info = archive.parse_tar(fd, size, report.name)
+    report.metadata.update(info)
+    if report.format == "arch-package":
+        report.platform = Platform.LINUX
+        report.format_label = "Arch Linux package"
+        report.architecture = _pkg_arch(info.get("pkg.arch", ""))
+    else:
+        report.format_label = "Compressed archive (tar)"
 
 
 def _flatpakref(fd: int, size: int, report: FileReport) -> None:

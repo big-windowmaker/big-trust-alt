@@ -193,63 +193,11 @@ def validate_entry(entry, path: str = "entry") -> None:
     _one_of(entry["kind"], KINDS, f"{path}.kind", "unknown kind")
     if "platforms" in entry:
         _list(entry["platforms"], f"{path}.platforms", enum=PLATFORMS)
-
-    match = entry["match"]
-    _keys(match, MATCH_KEYS, f"{path}.match")
-    if not ({"filenames", "products", "packages"} & set(match)):
-        raise _err(f"{path}.match", "needs filenames, products or packages")
-    if "filenames" in match:
-        _list(match["filenames"], f"{path}.match.filenames", GLOB_RE)
-        for i, glob in enumerate(match["filenames"]):
-            if len(re.sub(r"\[0-9\]|[*? ]", "", glob)) < 3:
-                raise _err(f"{path}.match.filenames[{i}]", "too generic (fewer than 3 literal chars)")
-            if glob.count("*") > 4:
-                raise _err(f"{path}.match.filenames[{i}]", "more than 4 wildcards")
-    for key in ("products", "vendors"):
-        if key in match:
-            _list(match[key], f"{path}.match.{key}")
-            for i, item in enumerate(match[key]):
-                if item != item.lower():
-                    raise _err(f"{path}.match.{key}[{i}]", "must be lowercase (normalized)")
-    if "packages" in match:
-        _list(match["packages"], f"{path}.match.packages", PKG_RE)
-    if "formats" in match:
-        _list(match["formats"], f"{path}.match.formats", enum=FORMATS)
-
+    _match(entry["match"], f"{path}.match")
     if "linux" in entry:
-        linux = entry["linux"]
-        _keys(linux, LINUX_KEYS, f"{path}.linux")
-        if not linux:
-            raise _err(f"{path}.linux", "must not be empty")
-        if "packages" in linux:
-            _list(linux["packages"], f"{path}.linux.packages", PKG_RE, max_len=8)
-        if "flatpak" in linux:
-            _list(linux["flatpak"], f"{path}.linux.flatpak", FLATPAK_RE, max_len=4)
-        if "desktop" in linux:
-            _list(linux["desktop"], f"{path}.linux.desktop", DESKTOP_RE, max_len=8)
-        for key in ("website", "instructions"):
-            if key in linux:
-                _https(linux[key], f"{path}.linux.{key}")
-        if "steam" in linux and (not isinstance(linux["steam"], str) or not re.fullmatch("[0-9]+", linux["steam"])):
-            raise _err(f"{path}.linux.steam", "must be a numeric Steam app id")
-
+        _linux(entry["linux"], f"{path}.linux")
     if "alternatives" in entry:
-        alts = entry["alternatives"]
-        if not isinstance(alts, list) or not alts or len(alts) > 8:
-            raise _err(f"{path}.alternatives", "must be a non-empty list up to 8 items")
-        seen = set()
-        for i, alt in enumerate(alts):
-            apath = f"{path}.alternatives[{i}]"
-            _keys(alt, ALT_KEYS, apath, required=("id", "relation"))
-            if not isinstance(alt["id"], str) or not ID_RE.fullmatch(alt["id"]):
-                raise _err(f"{apath}.id", "invalid id")
-            if alt["id"] in seen or alt["id"] == entry["id"]:
-                raise _err(f"{apath}.id", "duplicate or self reference")
-            seen.add(alt["id"])
-            _one_of(alt["relation"], RELATIONS, f"{apath}.relation", "unknown relation")
-            if "note" in alt:
-                _i18n(alt["note"], f"{apath}.note")
-
+        _alternatives(entry["alternatives"], entry["id"], f"{path}.alternatives")
     if "windows" in entry:
         win = entry["windows"]
         _keys(win, WINDOWS_KEYS, f"{path}.windows", required=("wine",))
@@ -258,18 +206,76 @@ def validate_entry(entry, path: str = "entry") -> None:
             _i18n(win["note"], f"{path}.windows.note")
     if "message" in entry:
         _i18n(entry["message"], f"{path}.message")
-
-    try:
-        when = date.fromisoformat(entry["verified"])
-    except TypeError, ValueError:
-        raise _err(f"{path}.verified", "must be an ISO date YYYY-MM-DD") from None
-    if when.year < 2024:
-        raise _err(f"{path}.verified", "too old to be trusted")
+    _verified(entry["verified"], f"{path}.verified")
     _list(entry["provenance"], f"{path}.provenance", enum=PROVENANCE)
-
-    has_linux = "linux" in entry
-    if not has_linux and "alternatives" not in entry and "message" not in entry:
+    if not {"linux", "alternatives", "message"} & set(entry):
         raise _err(path, "offers nothing: add linux, alternatives or message")
+
+
+def _match(match, path: str) -> None:
+    _keys(match, MATCH_KEYS, path)
+    if not ({"filenames", "products", "packages"} & set(match)):
+        raise _err(path, "needs filenames, products or packages")
+    if "filenames" in match:
+        _list(match["filenames"], f"{path}.filenames", GLOB_RE)
+        for i, glob in enumerate(match["filenames"]):
+            if len(re.sub(r"\[0-9\]|[*? ]", "", glob)) < 3:
+                raise _err(f"{path}.filenames[{i}]", "too generic (fewer than 3 literal chars)")
+            if glob.count("*") > 4:
+                raise _err(f"{path}.filenames[{i}]", "more than 4 wildcards")
+    for key in ("products", "vendors"):
+        if key in match:
+            _list(match[key], f"{path}.{key}")
+            for i, item in enumerate(match[key]):
+                if item != item.lower():
+                    raise _err(f"{path}.{key}[{i}]", "must be lowercase (normalized)")
+    if "packages" in match:
+        _list(match["packages"], f"{path}.packages", PKG_RE)
+    if "formats" in match:
+        _list(match["formats"], f"{path}.formats", enum=FORMATS)
+
+
+def _linux(linux, path: str) -> None:
+    _keys(linux, LINUX_KEYS, path)
+    if not linux:
+        raise _err(path, "must not be empty")
+    if "packages" in linux:
+        _list(linux["packages"], f"{path}.packages", PKG_RE, max_len=8)
+    if "flatpak" in linux:
+        _list(linux["flatpak"], f"{path}.flatpak", FLATPAK_RE, max_len=4)
+    if "desktop" in linux:
+        _list(linux["desktop"], f"{path}.desktop", DESKTOP_RE, max_len=8)
+    for key in ("website", "instructions"):
+        if key in linux:
+            _https(linux[key], f"{path}.{key}")
+    if "steam" in linux and (not isinstance(linux["steam"], str) or not re.fullmatch("[0-9]+", linux["steam"])):
+        raise _err(f"{path}.steam", "must be a numeric Steam app id")
+
+
+def _alternatives(alternatives, entry_id: str, path: str) -> None:
+    if not isinstance(alternatives, list) or not alternatives or len(alternatives) > 8:
+        raise _err(path, "must be a non-empty list up to 8 items")
+    seen = {entry_id}
+    for i, alt in enumerate(alternatives):
+        apath = f"{path}[{i}]"
+        _keys(alt, ALT_KEYS, apath, required=("id", "relation"))
+        if not isinstance(alt["id"], str) or not ID_RE.fullmatch(alt["id"]):
+            raise _err(f"{apath}.id", "invalid id")
+        if alt["id"] in seen:
+            raise _err(f"{apath}.id", "duplicate or self reference")
+        seen.add(alt["id"])
+        _one_of(alt["relation"], RELATIONS, f"{apath}.relation", "unknown relation")
+        if "note" in alt:
+            _i18n(alt["note"], f"{apath}.note")
+
+
+def _verified(value, path: str) -> None:
+    try:
+        when = date.fromisoformat(value)
+    except TypeError, ValueError:
+        raise _err(path, "must be an ISO date YYYY-MM-DD") from None
+    if when.year < 2024:
+        raise _err(path, "too old to be trusted")
 
 
 def validate_document(doc, path: str = "document") -> list[dict]:

@@ -298,6 +298,7 @@ def test_aur_answer(monkeypatch):
 def test_failed_command_is_unavailable():
     with pytest.raises(providers.ProviderUnavailable):
         providers.run(["false"])
+    assert providers.run(["printf", r"/usr/caf\351\n"]) == "/usr/caf\ufffd\n"
 
 
 def test_installed_aur_package_opens(catalog, write):
@@ -311,7 +312,7 @@ def test_installed_aur_package_opens(catalog, write):
     assert not [o for o in a.options if o.relation == Relation.SAME and o is not a.recommended]
 
 
-def test_packages_of_one_program_are_told_apart(catalog):
+def test_sibling_packages_have_own_titles(catalog):
     entry = {"id": "x", "name": "X", "linux": {"packages": ["x-gtk", "x-qt"]}}
 
     def options(installed=()):

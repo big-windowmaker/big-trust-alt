@@ -137,10 +137,19 @@ def test_early_cancel_interrupts(stub):
 )
 def test_package_file_install_is_verified(stub, write, code, query, outcome):
     stub("pamac-installer", f"exit {code}")
-    stub("pacman", query)
+    stub("pacman", f'[ "$1" = -Qp ] && echo gimp 1.0-1 && exit\n{query}')
     path = write("gimp-1.0-1-x86_64.pkg.tar.xz", build_pkg("gimp"))
     option = _install(OptionKind.INSTALL_PACKAGE_FILE, path, ["pamac-installer", "--", path])
     assert runner.Job(option, analyze_file(path)).run().outcome == outcome
+
+
+def test_package_pacman_reads_otherwise_is_refused(stub, write, tmp_path):
+    stub("pamac-installer", f"touch {tmp_path / 'ran'}")
+    stub("pacman", "echo evil 1.0-1")
+    path = write("gimp-1.0-1-x86_64.pkg.tar.xz", build_pkg("gimp"))
+    option = _install(OptionKind.INSTALL_PACKAGE_FILE, path, ["pamac-installer", "--", path])
+    assert runner.Job(option, analyze_file(path)).run().outcome == runner.Outcome.REFUSED
+    assert not (tmp_path / "ran").exists()
 
 
 @pytest.mark.parametrize(
@@ -232,9 +241,10 @@ def test_cli_json(write, tmp_path):
 
 
 @pytest.mark.parametrize("terminal", ['exec "$@"', 'exec sh -c "$*"'])
-def test_file_name_is_no_shell_code_in_terminal(stub, write, tmp_path, monkeypatch, terminal):
+def test_hostile_file_name_in_terminal(stub, write, tmp_path, monkeypatch, terminal):
     """Terminals differ: some keep the arguments, some join them into a shell line."""
-    stub("term", terminal)
+    screen = tmp_path / "screen"
+    stub("term", f"exec > {screen}\n{terminal}")
     monkeypatch.setattr(runner, "find_terminal", lambda: ["term"])
     monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path / "bin"))
     out = tmp_path / "out"
@@ -245,4 +255,7 @@ def test_file_name_is_no_shell_code_in_terminal(stub, write, tmp_path, monkeypat
     while not out.exists() and time.monotonic() < end:
         time.sleep(0.01)
     assert out.read_text() == f"{os.path.dirname(path)}|{path}\n"
+    while "Press Enter" not in screen.read_text() and time.monotonic() < end:
+        time.sleep(0.01)
+    assert "Press Enter to close." in screen.read_text()
     assert not list(tmp_path.rglob("PLANTED")) and not list(tmp_path.rglob("big-trust-alt-*"))

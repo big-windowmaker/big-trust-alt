@@ -118,7 +118,7 @@ T = {
     "Converts the package to the Arch format and installs it. Prefer a native package when there is one.": "Converte o pacote para o formato do Arch e o instala. Prefira um pacote nativo quando houver.",
     "big-pkg-installer is not installed.": "O big-pkg-installer não está instalado.",
     "A package file from outside the repositories: it will not receive updates automatically.": "Um pacote de fora dos repositórios: não receberá atualizações automaticamente.",
-    "A Flatpak bundle does not come from a repository and will not be updated.": "Um pacote Flatpak avulso não vem de um repositório e não será atualizado.",
+    "This bundle did not come through Flathub. It can add its own repository, which then decides the updates.": "Este pacote Flatpak avulso não veio pelo Flathub. Ele pode adicionar um repositório próprio, que passa a decidir as atualizações.",
     "Wine runs Windows programs, but it is not a security sandbox: the program can read and change your personal files.": "O Wine executa programas do Windows, mas não é um isolamento de segurança: o programa pode ler e alterar seus arquivos pessoais.",
     "Run the Windows file with Wine": "Executar o arquivo do Windows com o Wine",
     "Wine is not installed.": "O Wine não está instalado.",
@@ -270,4 +270,6 @@ T = {
     "Close during the installation?": "Fechar durante a instalação?",
     "The installation may stop halfway.": "A instalação pode parar no meio.",
     "Keep open": "Manter aberta",
+    "Press Enter to close.": "Aperte Enter para fechar.",
+    "Pacman reads another package in this file, not the one shown.": "O Pacman lê outro pacote neste arquivo, não o que foi mostrado.",
 }

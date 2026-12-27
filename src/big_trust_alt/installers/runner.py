@@ -31,13 +31,13 @@ TERMINALS = (
     ("xdg-terminal-exec", []),
     ("big-wm-terminal", ["--"]),
     ("x-terminal-emulator", ["-e"]),
-    ("konsole", ["--noclose", "-e"]),
-    ("xfce4-terminal", ["--hold", "-x"]),
+    ("konsole", ["-e"]),
+    ("xfce4-terminal", ["-x"]),
     ("gnome-terminal", ["--"]),
     ("kgx", ["--"]),
-    ("foot", ["--hold"]),
-    ("alacritty", ["--hold", "-e"]),
-    ("xterm", ["-hold", "-e"]),
+    ("foot", []),
+    ("alacritty", ["-e"]),
+    ("xterm", ["-e"]),
 )
 FILE_INSTALLS = (OptionKind.INSTALL_PACKAGE_FILE, OptionKind.INSTALL_FLATPAKREF)
 
@@ -121,18 +121,18 @@ class Job:
     def _pamac(self) -> Result:
         if not shutil.which("pamac-installer"):
             return Result(Outcome.FAILED, _("Pamac is not installed."))
-        self.on_line(_("Review the changes in the Pamac window…"))
-        if self._stream(self.option.command) != 0:
-            return Result(Outcome.FAILED, _("Pamac did not apply the changes (cancelled or failed)."))
         name, version = self.option.target, ""
         if self.option.kind == OptionKind.INSTALL_PACKAGE_FILE:
             name, version = self._metadata("pkg.pkgname"), self._metadata("pkg.pkgver")
-        query = subprocess.run(
-            ["pacman", "-Q", "--", name], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
-        )
+            # A file with several descriptions can show one package and install another: pacman says which it reads.
+            if _pacman("-Qp", self.option.target) != [name, version]:
+                return Result(Outcome.REFUSED, _("Pacman reads another package in this file, not the one shown."))
+        self.on_line(_("Review the changes in the Pamac window…"))
+        if self._stream(self.option.command) != 0:
+            return Result(Outcome.FAILED, _("Pamac did not apply the changes (cancelled or failed)."))
         # pacman also answers with a package that provides the name.
-        found = query.stdout.split()
-        if query.returncode == 0 and found[:1] == [name] and (not version or found[1:] == [version]):
+        found = _pacman("-Q", name)
+        if found[:1] == [name] and (not version or found[1:] == [version]):
             return Result(Outcome.DONE)
         return Result(Outcome.FAILED, _("Pamac finished, but the package is not installed."))
 
@@ -153,6 +153,12 @@ class Job:
         if self._cancelled.is_set():
             return Result(Outcome.CANCELLED, _("Installation cancelled. Flatpak removes partial downloads."))
         return Result(Outcome.FAILED, _("Flatpak reported an error (code {code}).").format(code=code))
+
+
+def _pacman(query: str, target: str) -> list[str]:
+    """The name and version pacman answers with; empty when it knows no such package."""
+    proc = subprocess.run(["pacman", query, "--", target], capture_output=True, encoding="utf-8", errors="replace", check=False)
+    return proc.stdout.split() if proc.returncode == 0 else []
 
 
 def _unchanged(option: Option, report: FileReport | None) -> bool:
@@ -192,11 +198,18 @@ def _in_terminal(terminal: list[str], cmd: list[str], cwd: str) -> list[str]:
     """The command that opens `cmd` in a terminal, by a script that deletes itself.
 
     Some terminals join the arguments into a shell line, where a file name would run as code:
-    the terminal gets only the path of the script, which has nothing to quote.
+    the terminal gets only the path of the script, which has nothing to quote. The script
+    waits at the end, since most terminals close with their command.
     """
+    lines = (
+        'rm -f -- "$0"',
+        f"cd -- {shlex.quote(cwd)} && {shlex.join(cmd)}",
+        f"printf '\\n%s ' {shlex.quote(_('Press Enter to close.'))}",
+        "read -r _",
+    )
     fd, script = tempfile.mkstemp(prefix="big-trust-alt-", suffix=".sh", dir=os.environ.get("XDG_RUNTIME_DIR"))
     with os.fdopen(fd, "wb") as fh:
-        fh.write(os.fsencode(f'rm -f -- "$0"\ncd -- {shlex.quote(cwd)} && exec {shlex.join(cmd)}\n'))
+        fh.write(os.fsencode("\n".join(lines) + "\n"))
     return [*terminal, "sh", script]
 
 

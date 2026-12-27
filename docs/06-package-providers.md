@@ -14,7 +14,7 @@
 
 **Verificação do resultado:**
 
-- `pacman -Q` depois do Pamac;
+- `pacman -Q` depois do Pamac; para um arquivo de pacote, também `pacman -Qp` antes, que tem de ler o mesmo nome e a mesma versão mostrados na janela;
 - `flatpak info` depois do Flatpak;
 - "Lançado" quando o trabalho passa para outro programa (big-pkg-installer, Wine), porque não podemos saber como termina.
 

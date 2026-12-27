@@ -39,7 +39,7 @@ class Resolver:
         self.system = system or System()
         self.prefs = prefs or Preferences()
 
-    # -- identification -------------------------------------------------
+    # identification
     def analyze(self, report: FileReport, chosen: str | None = None) -> Analysis:
         candidates = self.index.candidates(report) if not report.error else []
         level = classify(candidates)
@@ -90,7 +90,7 @@ class Resolver:
         options.sort(key=lambda o: (not o.available, o.rank, o.title))
         return options, sorted(offline)
 
-    # -- options for a catalog entry ------------------------------------
+    # options for a catalog entry
     def app_options(
         self, entry: dict, relation: Relation, offline: set[str], best_only: bool = False, note: str = ""
     ) -> list[Option]:
@@ -264,7 +264,7 @@ class Resolver:
             return opts[:1]
         return opts
 
-    # -- options for the file itself -------------------------------------
+    # options for the file itself
     def file_options(self, report: FileReport, entry: dict | None) -> list[Option]:
         opts: list[Option] = []
         fmt, path = report.format, report.path
@@ -344,7 +344,9 @@ class Resolver:
                     "Flatpak",
                     available=ok,
                     experimental=True,
-                    note=_("A Flatpak bundle does not come from a repository and will not be updated."),
+                    note=_(
+                        "This bundle did not come through Flathub. It can add its own repository, which then decides the updates."
+                    ),
                     unavailable_reason="" if ok else _("Flatpak is not installed on this system."),
                     command=["flatpak", "install", "--system", "-y", "--noninteractive", "--bundle", path],
                 )
@@ -438,7 +440,7 @@ class Resolver:
             )
         return opts
 
-    # -- helpers ------------------------------------------------------------
+    # helpers
     def _installed_package(self, pkg: str, make) -> Option:
         try:
             launchers = self.system.repos.launchers(pkg)

@@ -30,7 +30,16 @@ class ProviderUnavailable(Exception):
 def run(cmd: list[str], timeout: float = 15) -> str:
     env = dict(os.environ, LC_ALL="C", LANG="C")
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env, stdin=subprocess.DEVNULL, check=False)
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            check=False,
+        )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise ProviderUnavailable(f"{cmd[0]}: {exc}") from None
     if proc.returncode != 0:

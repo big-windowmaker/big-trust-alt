@@ -29,10 +29,12 @@ def main() -> int:
               '"MIME-Version: 1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n'
               '"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: nplurals=2; plural=(n > 1);\\n"\n\n')
     missing = []
+    used = set()
 
     def fill(m: re.Match) -> str:
         block = m.group(1)
         msgid = "".join(ast.literal_eval(line) for line in block.strip().split("\n"))
+        used.add(msgid)
         tr = T.get(msgid)
         if tr is None:
             missing.append(msgid)
@@ -44,8 +46,12 @@ def main() -> int:
     out = ROOT / "build/locale/pt_BR/LC_MESSAGES"
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run(["msgfmt", "--check", "-o", str(out / "big-trust-alt.mo"), "po/pt_BR.po"], cwd=ROOT, check=True)
+    leftovers = T.keys() - used
+    if leftovers:
+        print("no longer in the program:", *sorted(leftovers), sep="\n  ", file=sys.stderr)
     if missing:
         print("untranslated:", *missing, sep="\n  ", file=sys.stderr)
+    if missing or leftovers:
         return 1
     print(f"pt_BR: {len(T)} translations, 0 missing")
     return 0

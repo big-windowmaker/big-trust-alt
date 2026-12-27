@@ -35,14 +35,18 @@ def parse(fd: int, size: int) -> dict[str, str]:
 
 
 def _control(raw: bytes) -> dict[str, str]:
+    text = None
     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as tar:
         for count, member in enumerate(tar):
             if count > 64:
                 break
             if member.isfile() and member.name.lstrip("./") == "control" and member.size <= 1 << 20:
+                if text is not None:  # dpkg would use the last one
+                    raise ValueError("two control files")
                 text = tar.extractfile(member).read().decode("utf-8", "replace")
-                return parse_fields(text, "deb")
-    raise ValueError("control file not found")
+    if text is None:
+        raise ValueError("control file not found")
+    return parse_fields(text, "deb")
 
 
 def parse_fields(text: str, prefix: str) -> dict[str, str]:

@@ -42,8 +42,9 @@ EXPECTED = {
     ".zip": {"zip", "jar", "msix"},
 }
 DOCUMENT_EXTS = {".pdf", ".doc", ".docx", ".xls", ".xlsx", ".odt", ".txt", ".jpg", ".jpeg",
-                 ".png", ".gif", ".mp3", ".mp4", ".mkv", ".avi", ".ppt", ".pptx"}
-RUNNABLE = {"exe", "dos", "msi", "elf", "appimage", "script", "makeself", "windows-script", "jar"}
+                 ".png", ".gif", ".mp3", ".mp4", ".mkv", ".avi", ".ppt", ".pptx", ".html", ".htm", ".rtf", ".csv"}
+RUNNABLE = {"exe", "dos", "msi", "msix", "elf", "appimage", "script", "makeself", "windows-script", "jar",
+            "deb", "rpm", "arch-package", "flatpakref", "flatpak"}
 _HOST_ARCH = {"x86_64": "x86_64", "amd64": "x86_64", "aarch64": "aarch64",
               "arm64": "aarch64", "i686": "x86"}.get(host_platform.machine().lower(), host_platform.machine())
 
@@ -86,6 +87,8 @@ def analyze_file(path: str, cancel=None, hash_file: bool = True) -> FileReport:
             report.add("symlink", Severity.INFO, target)
         if st.st_uid != os.getuid() and st.st_mode & stat.S_IWOTH:
             report.add("world-writable", Severity.WARNING)
+    except OSError:  # a removed drive, a dropped network share
+        report.error = "unreadable"
     finally:
         os.close(fd)
     return report
@@ -205,6 +208,9 @@ def _text(fd: int, size: int, head: bytes, sample: str, report: FileReport) -> N
         return
     shown, hints = text.preview(sample)
     report.preview = shown
+    is_script = ext in (".bat", ".cmd", ".ps1", ".sh") or bool(text.interpreter(head))
+    if size > len(head) and is_script and not text.is_makeself(head):
+        report.add("script-partly-read", Severity.WARNING, f"{len(head) // 1024} KiB")
     if ext in (".bat", ".cmd", ".ps1"):
         report.format, report.platform = "windows-script", Platform.WINDOWS
         report.format_label = "Windows PowerShell script" if ext == ".ps1" else "Windows batch script"

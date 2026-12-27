@@ -13,6 +13,8 @@ import zipfile
 from .compress import MAX_OUTPUT, Bounded
 
 MAX_MEMBER = 1 << 20
+MAX_READ = 16 << 20
+BOUNDED_METHODS = (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
 
 
 class _FdFile:
@@ -24,6 +26,8 @@ class _FdFile:
     def read(self, n: int = -1) -> bytes:
         if n < 0:
             n = self.size - self.pos
+        if n > MAX_READ:  # zipfile reads the whole list of members at once
+            raise ValueError("read too large")
         data = os.pread(self.fd, max(0, min(n, self.size - self.pos)), self.pos)
         self.pos += len(data)
         return data
@@ -66,8 +70,11 @@ def parse_zip(fd: int, size: int) -> tuple[str, dict[str, str]]:
 
 
 def _member(zf: zipfile.ZipFile, name: str) -> bytes:
-    if zf.getinfo(name).file_size > MAX_MEMBER:
+    member = zf.getinfo(name)
+    if member.file_size > MAX_MEMBER:
         raise ValueError("member too large")
+    if member.compress_type not in BOUNDED_METHODS:  # zipfile inflates the others with no limit
+        raise ValueError("unusual compression method")
     with zf.open(name) as fh:
         data = fh.read(MAX_MEMBER + 1)  # ZipFile.read() inflates whatever the header declares
     if len(data) > MAX_MEMBER:
@@ -138,6 +145,7 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
         stream = raw
     info: dict[str, str] = {}
     members: list[str] = []
+    pkginfo_seen = False
     budget = MAX_OUTPUT
     # The member sizes below do not count the long-name and pax headers, which tarfile reads whole.
     with tarfile.open(fileobj=Bounded(stream, MAX_OUTPUT + MAX_MEMBER), mode="r|") as tar:
@@ -151,11 +159,17 @@ def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
                 break
             members.append(member.name)
             if member.name == ".PKGINFO" and member.isfile() and member.size <= MAX_MEMBER:
+                # Pacman and this reader could each pick another copy, and show one package but install another.
+                if pkginfo_seen:
+                    raise ValueError("two .PKGINFO members")
+                pkginfo_seen = True
                 text = tar.extractfile(member).read().decode("utf-8", "replace")
                 for line in text.splitlines():
                     key, _, value = line.partition(" = ")
                     if key in ("pkgname", "pkgver", "pkgdesc", "url", "arch", "packager") and value:
-                        info.setdefault(f"pkg.{key}", value.strip()[:300])
+                        if f"pkg.{key}" in info:
+                            raise ValueError(f"{key} given twice")
+                        info[f"pkg.{key}"] = value.strip()[:300]
     if "pkg.pkgname" in info:
         return "arch-package", info
     info["tar.members"] = str(len(members))

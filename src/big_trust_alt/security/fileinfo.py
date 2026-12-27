@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import stat
 import unicodedata
 from urllib.parse import urlsplit
@@ -16,10 +17,13 @@ from ..core.model import FileIdentity, FileReport, Severity
 CHUNK = 1 << 20
 _DOCUMENT_EXTS = {
     "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "txt",
-    "jpg", "jpeg", "png", "gif", "mp3", "mp4", "avi", "mkv", "zip", "rar",
+    "jpg", "jpeg", "png", "gif", "mp3", "mp4", "avi", "mkv", "zip", "rar", "html", "htm", "rtf", "csv",
 }
 _RUNNABLE_EXTS = {"exe", "msi", "scr", "bat", "cmd", "com", "pif", "js", "vbs",
-                  "ps1", "sh", "run", "bin", "appimage", "jar", "desktop"}
+                  "ps1", "sh", "run", "bin", "appimage", "jar", "desktop", "deb", "rpm", "flatpakref",
+                  "flatpak", "msix", "appx", "pkg"}
+# Letters and symbols that are drawn as nothing: Hangul fillers and the blank Braille pattern.
+_BLANK = "\u115f\u1160\u3164\uffa0\u2800"
 
 
 class FileAccessError(Exception):
@@ -129,7 +133,7 @@ def host_of(url: str) -> str:
 
 def _is_hidden(ch: str) -> bool:
     """Bidirectional and invisible characters: "invoice\u202efdp.exe" is displayed as "invoiceexe.pdf"."""
-    return unicodedata.category(ch) == "Cf"
+    return unicodedata.category(ch) == "Cf" or ch in _BLANK
 
 
 def check_name(report: FileReport) -> None:
@@ -141,7 +145,8 @@ def check_name(report: FileReport) -> None:
     if any(unicodedata.category(ch) == "Cc" for ch in name):
         report.add("control-chars-in-name", Severity.WARNING)
     # Spaces push the real extension out of sight: "invoice.pdf          .exe".
-    parts = [part.strip() for part in name.lower().split(".")]
+    shown = "".join(ch for ch in name if not _is_hidden(ch))
+    parts = [part.strip() for part in re.sub(r"\.tar\.\w+$", "", shown.lower()).split(".")]
     if len(parts) >= 3 and parts[-1] in _RUNNABLE_EXTS and parts[-2] in _DOCUMENT_EXTS:
         report.add("double-extension", Severity.DANGER, f".{parts[-2]}.{parts[-1]}")
     if len(name) > 200:
@@ -153,7 +158,7 @@ def visible(text: str, keep: str = "") -> str:
     out = []
     for ch in text:
         category = unicodedata.category(ch)
-        if ch in keep or category not in ("Cc", "Cf", "Cs", "Zl", "Zp"):
+        if ch in keep or (category not in ("Cc", "Cs", "Zl", "Zp") and not _is_hidden(ch)):
             out.append(ch)
         elif 0xDC80 <= ord(ch) <= 0xDCFF:  # a byte that is not UTF-8 (os.fsdecode)
             out.append(f"<0x{ord(ch) - 0xDC00:02X}>")

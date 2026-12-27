@@ -38,7 +38,8 @@ INSTALLERS = (
     (b"InstallAware", "installaware"),
     (b"Setup Factory", "setup-factory"),
 )
-_REQUESTED_LEVEL = re.compile(rb'requestedExecutionLevel\s+level\s*=\s*"(\w+)"')
+PKCS_SIGNED_DATA = 2
+_REQUESTED_LEVEL = re.compile(rb'''requestedExecutionLevel\s+level\s*=\s*["'](\w+)["']''')
 
 
 class Reader:
@@ -109,8 +110,10 @@ def parse(fd: int, size: int) -> dict[str, str]:
     if ndirs > 4 and dirs[4][0] and dirs[4][1]:
         # The certificate table holds a file offset, not an RVA.
         cert_offset, cert_size = dirs[4]
-        if cert_offset + cert_size <= size and cert_size >= 8:
-            info["pe.signature"] = "present"
+        if cert_size >= 8 and cert_offset + cert_size <= size:
+            length, revision, kind = r.unpack("<IHH", cert_offset)
+            if 8 < length <= cert_size and revision in (0x0100, 0x0200) and kind == PKCS_SIGNED_DATA:
+                info["pe.signature"] = "present"
 
     end_of_sections = max((rawptr + rawsize for *_, rawptr, rawsize in sections), default=0)
     if end_of_sections and size > end_of_sections + 1024:

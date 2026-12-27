@@ -171,7 +171,8 @@ def test_prefer_flatpak_and_hide_aur(catalog, write):
 def test_search(catalog):
     r = Resolver(catalog, FakeSystem(**FULL))
     assert r.search("photoshop")[0]["id"] == "photoshop"
-    opts = r.entry_analysis("photoshop")
+    opts, unanswered = r.entry_analysis("photoshop")
+    assert not unanswered
     assert opts and opts[0].app_id == "gimp"
 
 
@@ -276,3 +277,30 @@ def test_packages_of_one_program_are_told_apart(catalog):
         return Resolver(catalog, system).app_options(entry, Relation.SAME, set())
     assert [o.title for o in options()] == ["X (x-gtk)", "X (x-qt)"]
     assert [(o.kind, o.title) for o in options({"x-qt"})] == [(OptionKind.OPEN_INSTALLED, "X")]
+
+
+@pytest.mark.parametrize("product", ["Dolphin", "Ark", "Impression", "Spectacle", "Papers"])
+def test_linux_only_program_refuses_windows_file(catalog, write, product):
+    a = resolve(catalog, write("setup.exe", build_pe({"ProductName": product, "CompanyName": "Someone Else"})))
+    assert not a.entry_id and a.level == Level.UNKNOWN
+
+
+def test_flathub_wins_over_other_remotes(monkeypatch):
+    answers = {"remotes": "evil\nflathub\nlast\n", "list": "",
+               "remote-ls": "org.x.X\tevil\norg.x.X\tflathub\norg.x.X\tlast\norg.y.Y\tevil\n"}
+    monkeypatch.setattr(providers.Flatpak, "available", lambda _self: True)
+    monkeypatch.setattr(providers, "run", lambda cmd, timeout=15: answers[cmd[1]])
+    flatpak = providers.Flatpak()
+    assert flatpak.remote_of("org.x.X")[0] == "flathub" and flatpak.remote_of("org.y.Y")[0] == "evil"
+
+
+def test_flatpak_without_remotes_has_answered(monkeypatch):
+    monkeypatch.setattr(providers.Flatpak, "available", lambda _self: True)
+    monkeypatch.setattr(providers, "run", lambda cmd, timeout=15: "")
+    assert providers.Flatpak().remote_of("org.x.X") == ("", "")
+
+
+def test_choice_without_candidate_stands(catalog, write):
+    report = analyze_file(write("setup.exe", build_pe({})))
+    a = Resolver(catalog, FakeSystem(**FULL), Preferences()).analyze(report, chosen="gimp")
+    assert a.entry_id == "gimp"

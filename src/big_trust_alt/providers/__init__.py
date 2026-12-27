@@ -126,7 +126,7 @@ class Aur:
                     bool(item.get("OutOfDate")), item.get("URL") or "") for item in data["results"]}
             except (OSError, http.client.HTTPException) as exc:
                 raise ProviderUnavailable(f"AUR: {exc}") from None
-            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            except (ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
                 raise ProviderUnavailable(f"AUR: unexpected answer ({exc})") from None
             for name in missing:
                 self._cache[name] = found.get(name)
@@ -150,7 +150,7 @@ class Flatpak:
             if not self.available():
                 raise ProviderUnavailable("flatpak not installed")
             remote: dict[str, tuple[str, str]] = {}
-            answered = False
+            asked = answered = False
             for scope in ("--system", "--user"):
                 try:
                     remotes = run(["flatpak", "remotes", scope, "--columns=name"]).split()
@@ -158,6 +158,7 @@ class Flatpak:
                     continue
                 if not remotes:
                     continue
+                asked = True
                 # The cached summary lives in the user's cache; a new user (or an
                 # emptied ~/.cache) has none yet, so fall back to fetching it.
                 for cmd in (["flatpak", "remote-ls", scope, "--cached", "--app", "--columns=application,origin"],
@@ -170,9 +171,12 @@ class Flatpak:
                     for line in out.splitlines():
                         parts = line.split("\t")
                         if len(parts) >= 2:
-                            remote.setdefault(parts[0].strip(), (parts[1].strip(), scope))
+                            app_id, origin = parts[0].strip(), parts[1].strip()
+                            # Any remote can list any id; Flathub is the one the catalog was checked against.
+                            if app_id not in remote or (origin == "flathub" != remote[app_id][0]):
+                                remote[app_id] = (origin, scope)
                     break
-            self._remote_failed = not answered
+            self._remote_failed = asked and not answered
             try:
                 installed = set(run(["flatpak", "list", "--app", "--columns=application"]).split())
             except ProviderUnavailable:

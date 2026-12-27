@@ -10,14 +10,14 @@ from builders import build_pe
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
 
 from big_trust_alt import detectors  # noqa: E402
 from big_trust_alt.core import history  # noqa: E402
 from big_trust_alt.core.model import Option, OptionKind, Relation  # noqa: E402
 from big_trust_alt.installers import runner  # noqa: E402
 
-pytestmark = pytest.mark.skipif(not Gtk.init_check(), reason="no display")
+pytestmark = pytest.mark.skipif(not Gtk.init_check() or not Gdk.Display.get_default(), reason="no display")
 
 
 def until(condition, seconds=5):
@@ -128,6 +128,10 @@ def test_installation_keeps_its_page(win, write, monkeypatch):
     page.start()
     win.analyze(write("a.exe", build_pe({})))
     assert titles(win) == ["Installation"] and len(win.app.get_windows()) == 2
+    win.close()
+    until(lambda: win.get_visible_dialog() is not None)
+    win.get_visible_dialog().force_close()
+    assert win in win.app.get_windows()
     release.set()
     until(page.page.get_can_pop)
     assert page.status.get_label() == "Flatpak finished without errors."

@@ -193,3 +193,11 @@ def test_cli_json(write, tmp_path):
     missing = subprocess.run([sys.executable, "-m", "big_trust_alt", "--analyze", str(tmp_path / "nope.exe")],
                              capture_output=True, text=True, env=env, check=False)
     assert missing.returncode == 2 and "does not exist" in missing.stderr
+
+
+def test_file_name_is_no_shell_code_in_terminal(stub, write, launches, monkeypatch):
+    monkeypatch.setattr(runner, "find_terminal", lambda: ["big-wm-terminal", *dict(runner.TERMINALS)["big-wm-terminal"]])
+    path = write("x;id.sh", "#!/bin/sh\n", mode=0o755)
+    runner.run_original(_option(OptionKind.RUN_NATIVE, path, [path]), analyze_file(path), False, True)
+    # After "--" the script passes the arguments on as they are; after "-e" they are a shell line.
+    assert launches == [["big-wm-terminal", "--", path]]

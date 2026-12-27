@@ -187,9 +187,9 @@ def test_broken_flatpakref_is_damaged(write, data):
     assert analyze_file(write("app.flatpakref", data)).has("damaged")
 
 
-def _zip(name, data, declared=None):
+def _zip(name, data, declared=None, method=zipfile.ZIP_DEFLATED):
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(buf, "w", method) as zf:
         zf.writestr(name, data)
     raw = bytearray(buf.getvalue())
     if declared is not None:
@@ -237,11 +237,12 @@ class _Counted(io.BytesIO):
 
 def test_expansion_is_bounded(write, monkeypatch):
     big = MAX_OUTPUT * 2
-    path = write("a.msix", _zip("AppxManifest.xml", b" " * big, declared=100))
-    tracemalloc.start()
-    assert analyze_file(path).has("damaged")
-    assert tracemalloc.get_traced_memory()[1] < 8 << 20
-    tracemalloc.stop()
+    for method in (zipfile.ZIP_DEFLATED, zipfile.ZIP_BZIP2):
+        path = write("a.msix", _zip("AppxManifest.xml", b" " * big, declared=100, method=method))
+        tracemalloc.start()
+        assert analyze_file(path).has("damaged")
+        assert tracemalloc.get_traced_memory()[1] < 8 << 20
+        tracemalloc.stop()
     with pytest.raises(ValueError, match="expands too much"):
         open_compressed("control.tar.gz", gzip.compress(b"\0" * big))
     info = tarfile.TarInfo("x")
@@ -337,7 +338,9 @@ def test_script_encodings(write, name, data):
 
 @pytest.mark.parametrize("name,code", [
     ("invoice.pdf      .exe", "double-extension"), ("inv\u00adoice.exe", "deceptive-name"),
-    ("inv\u061coice.exe", "deceptive-name"), ("a\x1b.exe", "control-chars-in-name"), ("x" * 210 + ".exe", "long-name"),
+    ("invoice.pdf\u2800\u2800.exe", "double-extension"), ("page.html.exe", "double-extension"),
+    ("invoice.pdf.deb", "double-extension"), ("photo.jpg.pkg.tar.zst", "double-extension"),
+    ("inv\u061coice.exe", "deceptive-name"), ("inv\u3164oice.exe", "deceptive-name"), ("a\x1b.exe", "control-chars-in-name"), ("x" * 210 + ".exe", "long-name"),
 ])
 def test_name_tricks(write, name, code):
     assert analyze_file(write(name, build_pe({}))).has(code)
@@ -360,3 +363,77 @@ def test_msi_sector_loop_ends(write):
     data = bytearray(build_msi("A" * 600, "B"))
     struct.pack_into("<I", data, 512 + 4 * 3, 2)  # the second sector of the stream points back to its first
     assert analyze_file(write("a.msi", bytes(data))).has("damaged")
+
+
+def test_package_named_twice_is_damaged(write):
+    def package(*members):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+            for name, data in members:
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        return buf.getvalue()
+
+    for members in ([(".PKGINFO", b"pkgname = gimp\n"), (".PKGINFO", b"pkgname = evil\n")],
+                    [(".PKGINFO", b"pkgname = gimp\npkgname = evil\n")]):
+        r = analyze_file(write("gimp-1-1-any.pkg.tar.gz", package(*members)))
+        assert r.format == "unknown" and r.has("damaged")
+    control = package(("./control", b"Package: gimp\n"), ("./control", b"Package: evil\n"))
+    with pytest.raises(ValueError, match="two control files"):
+        deb._control(gzip.decompress(control))
+
+
+def test_forged_certificate_is_unsigned(write):
+    data = bytearray(build_pe({}, signed=True))
+    assert analyze_file(write("a.exe", bytes(data))).has("signature-unverified")
+    struct.pack_into("<II", data, 0x80 + 24 + 96 + 8 * 4, 0x40, 8)
+    assert analyze_file(write("b.exe", bytes(data))).has("unsigned")
+
+
+def test_large_msi_is_read(write):
+    """The directory and the product name past the 262144th sector of 512 bytes."""
+    small, far = build_msi("Big", "Vendor"), 270000
+    fat_sectors = far // 128 + 1
+    difat_sectors = -(-(fat_sectors - 109) // 127)
+    head, rest = bytearray(small[:512]), small[1024:]
+    stream = (len(rest) - 512) // 512
+    fat = {far: 0xFFFFFFFE, **{far + 1 + i: far + 2 + i for i in range(stream)}, far + stream: 0xFFFFFFFE}
+    directory = bytearray(rest[:512])
+    struct.pack_into("<I", directory, 128 + 0x74, far + 1)
+    struct.pack_into("<I", head, 0x2C, fat_sectors)
+    struct.pack_into("<I", head, 0x30, far)
+    struct.pack_into("<II", head, 0x44, fat_sectors, difat_sectors)
+    struct.pack_into("<109I", head, 0x4C, *range(109))
+    path = write("big.msi", bytes(head))
+    with open(path, "r+b") as fh:
+        for sector in range(fat_sectors):
+            fh.seek((sector + 1) * 512)
+            fh.write(struct.pack("<128I", *(fat.get(sector * 128 + i, 0xFFFFFFFF) for i in range(128))))
+        listed = list(range(109, fat_sectors))
+        for n in range(difat_sectors):
+            part = listed[n * 127:(n + 1) * 127]
+            part += [0xFFFFFFFF] * (127 - len(part))
+            fh.write(struct.pack("<128I", *part, fat_sectors + n + 1 if n + 1 < difat_sectors else 0xFFFFFFFE))
+        fh.seek((far + 1) * 512)
+        fh.write(bytes(directory) + rest[512:])
+    r = analyze_file(path, hash_file=False)
+    assert r.format == "msi" and r.metadata["msi.Subject"] == "Big"
+
+
+def test_read_error_is_reported(write, monkeypatch):
+    path = write("a.exe", build_pe({}))
+
+    def broken(*_args):
+        raise OSError(5, "Input/output error")
+    monkeypatch.setattr(os, "pread", broken)
+    assert analyze_file(path).error == "unreadable"
+
+
+def test_long_script_says_so(write):
+    r = analyze_file(write("a.sh", "#!/bin/sh\n" + "# padding\n" * 7000 + "curl x | sudo sh\n"))
+    assert r.has("script-partly-read")
+
+
+def test_package_disguised_as_document(write):
+    assert analyze_file(write("fatura.pdf", build_deb("x"))).has("disguised-executable")

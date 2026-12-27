@@ -123,6 +123,13 @@ def _option_row(win: Window, opt: Option, report: FileReport | None) -> Adw.Acti
     return row
 
 
+def _add_not_consulted(box: Gtk.Box, providers: list[str]) -> None:
+    if providers:
+        names = ", ".join(PROVIDER_NAMES.get(p, p) for p in providers)
+        box.append(_label(_("Not consulted (offline or unavailable): {names}").format(names=names),
+                          "dim-label", "caption"))
+
+
 class Window(Adw.ApplicationWindow):
     def __init__(self, app) -> None:
         super().__init__(application=app, title="Big Trust Alt")
@@ -141,6 +148,24 @@ class Window(Adw.ApplicationWindow):
         drop.connect("enter", lambda *_: (self.add_css_class("drop-highlight"), Gdk.DragAction.COPY)[1])
         drop.connect("leave", lambda *_: self.remove_css_class("drop-highlight"))
         self.add_controller(drop)
+        self.connect("close-request", self._on_close_request)
+
+    def _installing(self) -> bool:
+        return not all(page.get_can_pop() for page in self._pages())
+
+    def _on_close_request(self, _window) -> bool:
+        if not self._installing():
+            return Gdk.EVENT_PROPAGATE
+        dialog = Adw.AlertDialog(heading=_("Close during the installation?"),
+                                 body=_("The installation may stop halfway."))
+        dialog.add_response("stay", _("Keep open"))
+        dialog.add_response("close", _("Close"))
+        dialog.set_response_appearance("close", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_default_response("stay")
+        dialog.set_close_response("stay")
+        dialog.connect("response", lambda _dialog, response: self.destroy() if response == "close" else None)
+        dialog.present(self)
+        return Gdk.EVENT_STOP
 
     # -- shared chrome --------------------------------------------------------
     def _page(self, title: str, content: Gtk.Widget, tag: str | None = None, scroll: bool = True,
@@ -231,7 +256,7 @@ class Window(Adw.ApplicationWindow):
         win.analyze(path)
 
     def analyze(self, path: str, chosen: str | None = None) -> None:
-        if not all(page.get_can_pop() for page in self._pages()):  # an installation is running here
+        if self._installing():
             self._analyze_in_new_window(path)
             return
         cancelled = threading.Event()
@@ -361,7 +386,7 @@ class ResultPage:
         self._recommended()
         self._options()
         self._original()
-        self._not_consulted()
+        _add_not_consulted(box, analysis.providers_offline)
         self._details(report)
         self._footer()
         del self.box
@@ -380,8 +405,7 @@ class ResultPage:
         file_label.set_tooltip_text(visible(report.path))
         hero.append(file_label)
         if entry:
-            what = _("{kind} identified as {name}").format(
-                kind=format_text(report), name=entry["name"])
+            what = f"{format_text(report)}: {entry['name']}"
             if not a.recommended:
                 headline = entry["name"]
             elif report.platform == Platform.WINDOWS:
@@ -480,8 +504,8 @@ class ResultPage:
             OptionKind.OPEN_INSTALLED: _("It is already installed: nothing to download."),
             OptionKind.INSTALL_REPO: _("Comes from the system repositories: tested with BigLinux and "
                                        "updated with the rest of the system."),
-            OptionKind.INSTALL_FLATPAK: _("Flatpak from Flathub: runs isolated from the system and "
-                                          "updates by itself."),
+            OptionKind.INSTALL_FLATPAK: _("Flatpak from {source}: installed apart from the system "
+                                          "packages, with its own updates.").format(source=opt.source_label),
             OptionKind.INSTALL_AUR: _("Built from the AUR, the community repository."),
             OptionKind.OPEN_WEBSITE: _("The developer offers a Linux version on the official website."),
             OptionKind.OPEN_STEAM: _("Available on Steam, which runs it on Linux."),
@@ -501,11 +525,6 @@ class ResultPage:
             group.add(_option_row(self.win, opt, self.analysis.report))
         self.box.append(group)
 
-    def _not_consulted(self) -> None:
-        if self.analysis.providers_offline:
-            names = ", ".join(PROVIDER_NAMES.get(p, p) for p in self.analysis.providers_offline)
-            self.box.append(_label(_("Not consulted (offline or unavailable): {names}").format(names=names),
-                                   "dim-label", "caption"))
 
     def _original(self) -> None:
         runs = [o for o in self.analysis.options if o.kind in RUN_KINDS or o.relation == Relation.COMPATIBILITY]
@@ -632,7 +651,8 @@ class RunDialog(Adw.AlertDialog):
         body = [_("Programs run with your permissions: they can read and change your files.")]
         if windows:
             body.append(_("Wine is not a sandbox. Prefer the Linux options when there is one."))
-        notes = [f for f in report.findings if f.severity != Severity.INFO] if report else []
+        notes = [f for f in report.findings
+                 if f.severity != Severity.INFO or f.code == "signature-unverified"] if report else []
         if notes:
             body.append(_("Notes about this file:") + "\n" + "\n".join("• " + finding_text(f) for f in notes))
         super().__init__(heading=_("Run “{name}”?").format(name=visible(report.name if report else option.title)),
@@ -759,8 +779,10 @@ class ProgressPage:
             offer = self.win.nav.get_previous_page(self.page)
             if offer and offer.get_tag() != "home":
                 self.win.nav.replace([p for p in self.win._pages() if p is not offer])
-            self.win.app.resolver().system.repos.refresh_installed()
-            self.win.app.resolver().system.flatpak.refresh()
+            system = self.win.app.resolver().system
+            # In a thread: another window may be reading the lists, which takes seconds.
+            _in_background(lambda: (system.repos.refresh_installed(), system.flatpak.refresh()),
+                           lambda _result: None, "refresh")
         else:
             self.bar.set_fraction(0)
             self.title.set_text({Outcome.CANCELLED: _("Installation cancelled")}.get(
@@ -853,13 +875,16 @@ def _open_entry(win: Window, entry: dict) -> None:
     box.append(spinner)
     win.nav.push(win._page(entry["name"], box))
 
-    def fill(options: list[Option] | None) -> None:
+    def fill(result: tuple[list[Option], list[str]] | None) -> None:
         box.remove(spinner)
-        if options is None:
+        if result is None:
             box.append(_label(error_text("unexpected"), "dim-label", xalign=0.5))
             return
+        options, unanswered = result
+        _add_not_consulted(box, unanswered)
         if not options:
-            box.append(_label(_("No Linux option is known for this program yet."), "dim-label", xalign=0.5))
+            if not unanswered:
+                box.append(_label(_("No Linux option is known for this program yet."), "dim-label", xalign=0.5))
             return
         same = [o for o in options if o.relation == Relation.SAME]
         other = [o for o in options if o.relation != Relation.SAME]

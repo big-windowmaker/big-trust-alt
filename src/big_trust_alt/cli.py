@@ -113,19 +113,23 @@ def _analyze(path: str, as_json: bool, offline: bool) -> int:
     for o in analysis.options:
         state = "" if o.available else f"  ({o.unavailable_reason})"
         say(f"   - {relation_text(o.relation)}: {o.title} · {o.source_label}{state}")
-    if analysis.providers_offline:
-        names = ", ".join(PROVIDER_NAMES.get(p, p) for p in analysis.providers_offline)
-        say("  " + _("Not consulted (offline or unavailable): {names}").format(names=names))
+    _say_offline(analysis.providers_offline)
     return 0
+
+
+def _say_offline(providers: list[str]) -> None:
+    if providers:
+        names = ", ".join(PROVIDER_NAMES.get(p, p) for p in providers)
+        say("  " + _("Not consulted (offline or unavailable): {names}").format(names=names))
 
 
 def _search(text: str, as_json: bool, offline: bool) -> int:
     resolver = _resolver(offline)
     results = []
     for entry in resolver.search(text)[:10]:
-        options = resolver.entry_analysis(entry["id"])
+        options, unanswered = resolver.entry_analysis(entry["id"])
         results.append({"id": entry["id"], "name": entry["name"], "category": entry["category"],
-                        "options": [o.to_dict() for o in options]})
+                        "options": [o.to_dict() for o in options], "providers_offline": unanswered})
     if as_json:
         json.dump(results, sys.stdout, indent=2)
         print()
@@ -138,6 +142,7 @@ def _search(text: str, as_json: bool, offline: bool) -> int:
         for o in item["options"]:
             if o["available"]:
                 print(f"   - {relation_text(o['relation'])}: {o['title']} · {o['source_label']}")
+    _say_offline(sorted({name for item in results for name in item["providers_offline"]}))
     return 0
 
 

@@ -77,7 +77,7 @@ def build_pe(strings: dict[str, str] | None = None, machine: int = 0x14C, signed
     headers = bytes(dos) + b"PE\0\0" + coff + bytes(opt) + section
     image = headers + b"\0" * (0x200 - len(headers)) + rsrc + payload
     if signed:
-        cert = struct.pack("<IHH", 16, 0x200, 2) + b"\x30\x82\0\0" * 1
+        cert = struct.pack("<IHH", 12, 0x200, 2) + b"\x30\x82\0\0" * 1
         opt_off = 0x80 + 24
         image = bytearray(image)
         struct.pack_into("<II", image, opt_off + 96 + 8 * 4, len(image), len(cert))

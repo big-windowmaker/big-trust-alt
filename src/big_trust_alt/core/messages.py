@@ -27,6 +27,7 @@ def finding_text(f: Finding) -> str:
         "third-party-remote": _("Adds packages from a third-party Flatpak remote ({detail})."),
         "jar-windows-natives": _("Contains Windows libraries: may not work on Linux."),
         "contains-windows-programs": _("Contains Windows programs: {detail}."),
+        "script-partly-read": _("Only the first {detail} of the script were read."),
         "script-download-and-run": _("Downloads and runs code from the internet."),
         "script-privilege": _("Asks for administrator rights (sudo/pkexec)."),
         "script-recursive-delete": _("Deletes folders recursively."),

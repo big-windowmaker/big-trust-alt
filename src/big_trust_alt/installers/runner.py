@@ -26,7 +26,7 @@ from ..i18n import _
 from ..security.fileinfo import verify_unchanged, visible
 
 TERMINALS = (
-    ("xdg-terminal-exec", []), ("big-wm-terminal", ["-e"]), ("x-terminal-emulator", ["-e"]),
+    ("xdg-terminal-exec", []), ("big-wm-terminal", ["--"]), ("x-terminal-emulator", ["-e"]),
     ("konsole", ["--noclose", "-e"]), ("xfce4-terminal", ["--hold", "-x"]),
     ("gnome-terminal", ["--"]), ("kgx", ["--"]), ("foot", ["--hold"]), ("alacritty", ["--hold", "-e"]),
     ("xterm", ["-hold", "-e"]),

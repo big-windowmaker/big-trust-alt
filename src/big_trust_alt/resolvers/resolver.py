@@ -14,7 +14,7 @@ import os
 from collections import Counter
 from dataclasses import dataclass
 
-from ..core.model import (Analysis, FileReport, Level, Option, OptionKind, Platform,
+from ..core.model import (Analysis, Candidate, FileReport, Level, Option, OptionKind, Platform,
                           Relation)
 from ..database.catalog import Catalog
 from ..i18n import _, pick
@@ -54,7 +54,8 @@ class Resolver:
             entry = self.catalog.entries[chosen]
             analysis.level = Level.CONFIRMED if any(c.entry_id == chosen and c.score >= 80
                                                     for c in candidates) else Level.PROBABLE
-            analysis.candidates = [c for c in candidates if c.entry_id == chosen] or candidates
+            analysis.candidates = [c for c in candidates if c.entry_id == chosen] \
+                or [Candidate(chosen, entry["name"], 0, [])]
         elif level in (Level.CONFIRMED, Level.PROBABLE):
             entry = self.catalog.entries[candidates[0].entry_id]
 
@@ -81,8 +82,8 @@ class Resolver:
     def search(self, text: str) -> list[dict]:
         return self.catalog.search(text)
 
-    def entry_analysis(self, entry_id: str) -> list[Option]:
-        """Options for a catalog entry without a file (search page)."""
+    def entry_analysis(self, entry_id: str) -> tuple[list[Option], list[str]]:
+        """Options for a catalog entry without a file (search page), and the providers that did not answer."""
         entry = self.catalog.entries[entry_id]
         offline: set[str] = set()
         options = self.app_options(entry, Relation.SAME, offline)
@@ -93,7 +94,7 @@ class Resolver:
                                             best_only=True, note=pick(alt.get("note")))
         options = self._dedupe(options)
         options.sort(key=lambda o: (not o.available, o.rank, o.title))
-        return options
+        return options, sorted(offline)
 
     # -- options for a catalog entry ------------------------------------
     def app_options(self, entry: dict, relation: Relation, offline: set[str],

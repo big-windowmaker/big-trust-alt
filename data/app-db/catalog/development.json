@@ -245,7 +245,7 @@
           "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
-      "verified": "2026-11-12",
+      "verified": "2026-12-27",
       "provenance": [
         "zorin-exec-guard-app-db",
         "vendor"

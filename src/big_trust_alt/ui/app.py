@@ -22,7 +22,6 @@ _DEV_ICONS = Path(__file__).resolve().parents[3] / "data" / "icons"
 class Application(Adw.Application):
     def __init__(self) -> None:
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.NON_UNIQUE)
-        GLib.set_application_name("Big Trust Alt")
         self._resolver = None
         self._system = None
 
@@ -48,6 +47,7 @@ class Application(Adw.Application):
             self._resolver.prefs.show_aur = s["show_aur"]
 
     def do_startup(self) -> None:
+        GLib.set_application_name("Big Trust Alt")
         Adw.Application.do_startup(self)
         bind_gtk()
         display = Gdk.Display.get_default()
@@ -95,8 +95,8 @@ class Application(Adw.Application):
     def do_open(self, files, n_files, hint) -> None:
         for gfile in files:
             win = self._new_window()
-            if gfile.get_path():
-                win.analyze(gfile.get_path())
+            if path := gfile.get_path():
+                win.analyze(path)
             else:
                 win.tell(_("Only local files can be analyzed."))
 

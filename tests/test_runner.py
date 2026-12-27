@@ -115,8 +115,9 @@ def test_flatpak_result_is_verified(stub, script, outcome):
 @pytest.mark.parametrize("on_interrupt,outcome", [("exit 130", "cancelled"), ("exit 0", "done")])
 def test_cancel_reports_what_happened(stub, on_interrupt, outcome):
     stub("flatpak", INSTALLED + f"trap '{on_interrupt}' INT\necho 'Installing 10%'\nwhile :; do sleep 0.05; done")
-    job = runner.Job(_install(OptionKind.INSTALL_FLATPAK), on_line=lambda _line: job.cancel())
-    assert job.run().outcome == outcome
+    lines = []
+    job = runner.Job(_install(OptionKind.INSTALL_FLATPAK), on_line=lambda line: (lines.append(line), job.cancel()))
+    assert job.run().outcome == outcome and lines[0] == "Installing 10%"
 
 
 def test_early_cancel_interrupts(stub):

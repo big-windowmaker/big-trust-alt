@@ -33,7 +33,7 @@
     <mediatype>application/x-msi</mediatype>
   </provides>
   <releases>
-    <release version="0.2.0" date="2026-12-27">
+    <release version="0.2.0" date="2026-12-28">
       <description>
         <p>Safer with unknown files, and in 29 languages.</p>
         <ul>

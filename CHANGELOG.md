@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 - 2026-12-27
+## 0.2.0 - 2026-12-28
 
 Melhorias de 2026 por Rafael Ruscher (rruscher@gmail.com).
 

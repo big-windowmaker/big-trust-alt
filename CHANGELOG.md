@@ -1,6 +1,8 @@
 # Changelog
 
-## Não lançado
+## 0.2.0 - 2026-12-27
+
+Melhorias de 2026 por Rafael Ruscher (rruscher@gmail.com).
 
 Segurança:
 
@@ -32,7 +34,11 @@ Catálogo e opções:
 - 361 entradas. Nomes de instaladores parecidos não são mais confundidos, e pacotes que deixaram de existir foram trocados.
 - Um programa instalado pelo AUR é reconhecido como instalado.
 
-Pacote: exige Python 3.14, que lê os pacotes `.zst`.
+Pacote e documentação:
+
+- Exige Python 3.14, que lê os pacotes `.zst`, e libadwaita 1.7. O PKGBUILD lista todas as dependências, obrigatórias e opcionais.
+- README novo, com capturas nos temas claro e escuro, dados gerais, instalação, uso e solução de problemas.
+- A janela Sobre mostra os créditos das melhorias de 2026.
 
 ## 0.1.1 - 2026-11-12
 

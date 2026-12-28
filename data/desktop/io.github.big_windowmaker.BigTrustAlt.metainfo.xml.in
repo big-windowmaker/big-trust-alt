@@ -15,6 +15,17 @@
   <developer id="io.github.big_windowmaker">
     <name>Big WindowMaker</name>
   </developer>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.0/docs/screenshots/result.png</image>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.0/docs/screenshots/warning.png</image>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.0/docs/screenshots/search.png</image>
+    </screenshot>
+  </screenshots>
   <content_rating type="oars-1.1"/>
   <provides>
     <binary>big-trust-alt</binary>
@@ -22,6 +33,18 @@
     <mediatype>application/x-msi</mediatype>
   </provides>
   <releases>
+    <release version="0.2.0" date="2026-12-27">
+      <description>
+        <p>Safer with unknown files, and in 29 languages.</p>
+        <ul>
+          <li>Warnings about the file come before the options.</li>
+          <li>A package or Flatpak file is installed only if it is still the one that was analyzed.</li>
+          <li>A Flatpak file from outside Flathub asks for confirmation.</li>
+          <li>The window fits narrow screens, and closing it during an installation asks first.</li>
+          <li>Other programs keep their file associations when the list cannot be read.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-11-12">
       <description><p>Opens downloaded packages, AppImages and scripts first, before the installers.</p></description>
     </release>

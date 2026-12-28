@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:23-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Big WindowMaker\n"
 "Language-Team: Polish\n"
@@ -687,6 +687,10 @@ msgstr ""
 "Rozpoznaje programy pobrane z internetu i pokazuje najlepszy sposób "
 "korzystania z nich w systemie Linux: najpierw pakiety natywne, bez "
 "odbierania możliwości wyboru."
+
+#: src/big_trust_alt/ui/app.py
+msgid "2026 improvements"
+msgstr "Ulepszenia w 2026 r."
 
 #: src/big_trust_alt/ui/app.py
 msgid "Based on ideas and data from"

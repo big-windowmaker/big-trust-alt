@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:23-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Big WindowMaker\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -665,6 +665,10 @@ msgid ""
 msgstr ""
 "識別從網際網路下載的程式，並顯示在 Linux 上使用它們的最佳方式：優先推薦原生套"
 "件，同時保留您的選擇權。"
+
+#: src/big_trust_alt/ui/app.py
+msgid "2026 improvements"
+msgstr "2026 年改進"
 
 #: src/big_trust_alt/ui/app.py
 msgid "Based on ideas and data from"

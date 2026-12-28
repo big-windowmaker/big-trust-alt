@@ -116,6 +116,7 @@ class Application(Adw.Application):
             developers=["Rafael Ruscher <rruscher@gmail.com>", "Barnabé Di Kartola <barnabedikartola@gmail.com>"],
             copyright="© 2026 Big WindowMaker",
         )
+        about.add_credit_section(_("2026 improvements"), ["Rafael Ruscher <rruscher@gmail.com>"])
         about.add_acknowledgement_section(
             _("Based on ideas and data from"),
             [

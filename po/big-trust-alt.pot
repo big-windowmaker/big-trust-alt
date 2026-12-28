@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: big-trust-alt 0.1.1\n"
+"Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 19:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:23-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -659,6 +659,10 @@ msgstr ""
 msgid ""
 "Identifies programs downloaded from the internet and shows the best way to "
 "use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+
+#: src/big_trust_alt/ui/app.py
+msgid "2026 improvements"
 msgstr ""
 
 #: src/big_trust_alt/ui/app.py

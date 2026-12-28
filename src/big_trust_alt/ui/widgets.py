@@ -110,6 +110,14 @@ def launch_desktop(win: Gtk.Window, desktop_id: str) -> bool:
         return False
 
 
+def announce(widget: Gtk.Widget, text: str) -> None:
+    """Have a screen reader say `text`."""
+    # GTK 4.24 crashes here with the context it uses when there is no accessibility service.
+    context = widget.get_at_context()
+    if context and context.__gtype__.name != "GtkTestATContext":
+        widget.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
+
+
 def open_link(win: Window, uri: str, done: Callable[[str], None] = lambda _outcome: None) -> None:
     """Open `uri` in its program; `done` gets the outcome as the history names it."""
 

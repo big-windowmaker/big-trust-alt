@@ -19,6 +19,7 @@ from .result import ResultPage
 from .widgets import (
     RUN_KINDS,
     add_not_consulted,
+    announce,
     check_button,
     focus_shown,
     icon,
@@ -120,7 +121,7 @@ class Window(Adw.ApplicationWindow):
     def tell(self, text: str, page: Page | None = None) -> None:
         """Say what an action did, on the page it was started from, until it is closed."""
         (page or self.pages()[-1]).tell(text)
-        self.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
+        announce(self, text)
 
     # home
     def _home_page(self) -> Page:
@@ -505,4 +506,4 @@ class HistoryPage:
             self.win.tell(_("{file} could not be written: {error}").format(file=history.history_path(), error=exc.strerror))
             return
         self._fill()
-        self.win.announce(_("History cleared"), Gtk.AccessibleAnnouncementPriority.MEDIUM)
+        announce(self.win, _("History cleared"))

@@ -23,6 +23,7 @@ Interface:
 - Ao soltar mais de 4 arquivos, o programa diz quantos abriu. Scripts do PowerShell (`.ps1`) entram na associação de arquivos.
 - O terminal espera um Enter antes de fechar, para dar tempo de ler as mensagens do programa.
 - Um link que não abre é avisado e entra no histórico como falha.
+- O programa não fecha mais sozinho, em um sistema sem o serviço de acessibilidade, ao copiar, instalar ou limpar o histórico.
 - Uma instalação só é dada como verificada quando o pacote certo está instalado, e cancelar tarde demais não esconde que ela terminou.
 
 Dados:

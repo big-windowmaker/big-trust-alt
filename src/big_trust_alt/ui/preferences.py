@@ -9,6 +9,7 @@ from gi.repository import Adw, GLib, Gtk
 from ..core.settings import load_settings, save_settings
 from ..i18n import _
 from ..integrations import mime
+from .widgets import announce
 
 
 class PreferencesDialog(Adw.PreferencesDialog):
@@ -106,4 +107,4 @@ def _associate(row: Adw.SwitchRow, _pspec) -> None:
         _refused(row, _associate, exc)
         return
     row.set_subtitle(text)
-    _dialog(row).announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
+    announce(_dialog(row), text)

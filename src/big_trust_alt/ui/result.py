@@ -10,7 +10,7 @@ from ..core.messages import action_text, error_text, finding_text, format_text, 
 from ..core.model import Analysis, FileReport, Level, Option, OptionKind, Platform, Relation, Severity
 from ..i18n import _
 from ..security.fileinfo import host_of, visible
-from .widgets import RUN_KINDS, add_not_consulted, badge, focus_shown, icon, label, open_link, option_row, text_button
+from .widgets import RUN_KINDS, add_not_consulted, announce, badge, focus_shown, icon, label, open_link, option_row, text_button
 
 if TYPE_CHECKING:
     from .window import Page, Window
@@ -283,7 +283,7 @@ class ResultPage:
         self.win.get_clipboard().set(text)
         button.set_icon_name("object-select-symbolic")
         button.set_tooltip_text(_("Copied"))
-        self.win.announce(_("Copied"), Gtk.AccessibleAnnouncementPriority.MEDIUM)
+        announce(self.win, _("Copied"))
 
     def _footer(self) -> None:
         box = Adw.WrapBox(child_spacing=8, line_spacing=8, align=0.5)

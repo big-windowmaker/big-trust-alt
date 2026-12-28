@@ -4,8 +4,8 @@ The .desktop file declares every type Big Trust Alt analyzes, so it shows in
 "Open with" everywhere. Which program opens a type by default is decided by
 mimeapps.list: in the Big WindowMaker sessions big-wm puts Big Trust Alt
 first (/etc/xdg/<session>-mimeapps.list). On other desktops `associate()`
-makes it the explicit default in ~/.config/mimeapps.list, saving the
-previous defaults, and `dissociate()` puts them back.
+puts it first in ~/.config/mimeapps.list, before the previous defaults, and
+`dissociate()` takes it out.
 """
 
 from __future__ import annotations
@@ -101,6 +101,11 @@ def _value(apps: GLib.KeyFile, section: str, mime_type: str) -> str:
         return ""
 
 
+def _others(value: str) -> str:
+    """The programs of a list without this one."""
+    return "".join(f"{x};" for x in value.split(";") if x.strip() not in ("", DESKTOP_ID))
+
+
 def _is_ours(value: str) -> bool:
     return value.split(";")[0].strip() == DESKTOP_ID
 
@@ -123,8 +128,8 @@ def associate() -> list[str]:
         current = _value(apps, SECTION, mime_type)
         if _is_ours(current):
             continue
-        backup[mime_type] = current
-        apps.set_value(SECTION, mime_type, f"{DESKTOP_ID};")
+        backup[mime_type] = _others(current)
+        apps.set_value(SECTION, mime_type, f"{DESKTOP_ID};{backup[mime_type]}")
         changed.append(mime_type)
     if changed:
         save_settings({**settings, "mime_backup": backup})
@@ -137,23 +142,18 @@ def dissociate() -> list[str]:
     settings = load_settings()
     backup = settings["mime_backup"]
     restored = []
-    for mime_type in ALL_TYPES:
-        if not _is_ours(_value(apps, SECTION, mime_type)):
-            continue
-        previous = backup.get(mime_type, "")
-        if previous:
-            apps.set_value(SECTION, mime_type, previous)
-        else:
-            apps.remove_key(SECTION, mime_type)
-        restored.append(mime_type)
-    for mime_type in ADDED_TYPES:
-        current = [x for x in _value(apps, ADDED, mime_type).split(";") if x]
-        if DESKTOP_ID in current:
-            rest = [x for x in current if x != DESKTOP_ID]
+    for section, mime_types in ((SECTION, ALL_TYPES), (ADDED, ADDED_TYPES)):
+        for mime_type in mime_types:
+            current = _value(apps, section, mime_type)
+            if DESKTOP_ID not in (x.strip() for x in current.split(";")):
+                continue
+            rest = _others(current)
+            if not rest and section == SECTION:  # 0.1.0 left the previous default only in the backup
+                rest = _others(backup.get(mime_type, ""))
             if rest:
-                apps.set_value(ADDED, mime_type, ";".join(rest) + ";")
+                apps.set_value(section, mime_type, rest)
             else:
-                apps.remove_key(ADDED, mime_type)
+                apps.remove_key(section, mime_type)
             if mime_type not in restored:
                 restored.append(mime_type)
     if restored:

@@ -87,6 +87,31 @@ def test_dissociate_restores_latest_choice():
     assert "application/x-msdownload=bottles.desktop;" in path.read_text()
 
 
+@pytest.mark.parametrize("settings_text", ["{", None])
+def test_other_programs_survive_without_a_backup(settings_text):
+    path = mime.mimeapps_path()
+    path.parent.mkdir(parents=True)
+    path.write_text("[Default Applications]\napplication/x-msdownload=wine.desktop;bottles.desktop;\n")
+    mime.associate()
+    stored = settings.config_dir() / "settings.json"
+    if settings_text:
+        stored.write_text(settings_text)
+    else:
+        stored.unlink()
+    mime.dissociate()
+    assert "application/x-msdownload=wine.desktop;bottles.desktop;\n" in path.read_text()
+    assert mime.DESKTOP_ID not in path.read_text()
+
+
+def test_defaults_replaced_by_the_first_version_return():
+    path = mime.mimeapps_path()
+    path.parent.mkdir(parents=True)
+    path.write_text(f"[Default Applications]\napplication/x-msdownload={mime.DESKTOP_ID};\n")
+    settings.save_settings({**settings.load_settings(), "mime_backup": {"application/x-msdownload": "wine.desktop"}})
+    mime.dissociate()
+    assert "application/x-msdownload=wine.desktop;" in path.read_text()
+
+
 def test_restored_types_despite_full_disk(monkeypatch):
     mime.associate()
 

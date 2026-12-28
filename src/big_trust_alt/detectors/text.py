@@ -11,7 +11,7 @@ PREVIEW_LINES = 200
 MAX_FLATPAKREF = 1 << 20
 FLATPAKREF_KEYS = ("Name", "Branch", "Url", "RuntimeRepo", "Title", "IsRuntime", "Homepage", "SuggestRemoteName")
 MAX_ADDRESS = 300
-_WORD = re.compile(r"[^\s;&|()`]+|[\n;&|()`]")
+_WORD = re.compile(r"[^\s;&|()`\"']+|[\n;&|()`]")
 _CONTROL = re.compile(rb"[\x00-\x08\x0e-\x1a\x1c-\x1f\x7f]")
 
 
@@ -19,7 +19,7 @@ def _deletes_recursively(text: str) -> bool:
     """`rm`, a recursive option, then the root, the home folder or a path below one of them."""
     in_rm = recursive = False
     for match in _WORD.finditer(text):
-        word = match[0].lstrip("\"'\\")
+        word = match[0].lstrip("\\")
         if word == "rm" or word.endswith("/rm"):
             in_rm, recursive = True, False
         elif in_rm and word.startswith("-"):
@@ -83,10 +83,11 @@ def interpreter(head: bytes) -> str:
 
 def preview(text: str) -> tuple[str, list[str]]:
     """The first lines, with control characters spelled out, and the codes of the hints found."""
-    commands = text.replace("\\\n", "")  # as the shell reads a line that ends in a backslash
+    # The shell joins a line that ends in a backslash with the next one, but not in a comment.
+    joined = text.replace("\\\n", "")
     lines = text.split("\n", PREVIEW_LINES)[:PREVIEW_LINES]
     shown = "\n".join(visible(line.removesuffix("\r"), keep="\t") for line in lines)
-    return shown, [code for code, found in RISKY if found(commands)]
+    return shown, [code for code, found in RISKY if found(text) or found(joined)]
 
 
 def is_makeself(sample: bytes) -> bool:

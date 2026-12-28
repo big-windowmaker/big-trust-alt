@@ -196,7 +196,9 @@ def _is_hidden(text: str, i: int) -> bool:
         return False
     if text[i] == "\u200c":
         return not unicodedata.bidirectional(before) == unicodedata.bidirectional(after) == "AL"
-    return unicodedata.category(after) != "So" or (unicodedata.category(before) not in ("So", "Sk") and before != "\ufe0f")
+    return unicodedata.category(after) not in ("So", "Sm") or (
+        unicodedata.category(before) not in ("So", "Sk") and before != "\ufe0f"
+    )
 
 
 def check_name(report: FileReport) -> None:

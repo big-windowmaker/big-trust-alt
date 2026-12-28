@@ -28,7 +28,7 @@ Interface:
 Dados:
 
 - Um `mimeapps.list` que o programa não consegue ler fica como está: antes, as associações eram apagadas.
-- Desligar a associação devolve os programas de antes mesmo sem o arquivo de preferências.
+- Desligar a associação feita nesta versão devolve os programas de antes mesmo sem o arquivo de preferências.
 - Preferências que não podem ser gravadas voltam ao valor anterior e dizem por quê.
 
 Catálogo e opções:

@@ -400,6 +400,10 @@ def test_script_patterns_are_linear(write, line):
         ("curl -s x \\\n  | sh", "download-and-run"),
         ("sudo /usr/bin/rm -rf ${HOME}/x", "recursive-delete"),
         ("sh -c 'rm -rf \\\n  /usr'", "recursive-delete"),
+        ("# a\\\nrm -rf /", "recursive-delete"),
+        ("echo a\\\\\nsudo x", "privilege"),
+        ("alias c='rm -rf ~/x'", "recursive-delete"),
+        ('rm --interactive=never "-rf" ~', "recursive-delete"),
         ("echo x | sudo tee -a /etc/hosts", "system-files"),
         ("echo x > /etc/hosts", "system-files"),
     ],
@@ -456,7 +460,8 @@ def test_name_tricks(write, name, code):
 
 
 @pytest.mark.parametrize(
-    "name", ["می\u200cخواهم.exe", "dev👨\u200d💻.exe", "👩🏽\u200d🚀.exe", "🏳\ufe0f\u200d🌈.exe", "क्\u200dष.exe"]
+    "name",
+    ["می\u200cخواهم.exe", "dev👨\u200d💻.exe", "👩🏽\u200d🚀.exe", "🙂\u200d↔\ufe0f.exe", "🏳\ufe0f\u200d🌈.exe", "क्\u200dष.exe"],
 )
 def test_joiners_are_spelling(write, name):
     assert not analyze_file(write(name, build_pe({}))).has("deceptive-name")

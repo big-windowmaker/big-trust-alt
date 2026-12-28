@@ -13,7 +13,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/result-dark.png">
-  <img src="docs/screenshots/result.png" width="620" alt="DiscordSetup.exe identified as Discord: a warning that it has no digital signature, the package from the BigLinux repositories recommended, and Flathub, the official website and Wine below">
+  <img src="docs/screenshots/result.png" width="620" alt="DiscordSetup.exe identified as Discord: the package from the BigLinux repositories recommended, and Flathub, the official website and Wine below">
 </picture>
 
 </div>
@@ -80,10 +80,10 @@ Big Trust Alt is not in the BigLinux repositories. Install the package of the [l
 
 ```sh
 address=https://github.com/big-windowmaker/big-trust-alt/releases/download/v0.2.0
-curl -fLO $address/big-trust-alt-0.2.0-1-any.pkg.tar.zst
-curl -fLO $address/SHA256SUMS
-sha256sum -c SHA256SUMS
-sudo pacman -Syu
+curl -fLO $address/big-trust-alt-0.2.0-1-any.pkg.tar.zst &&
+curl -fLO $address/SHA256SUMS &&
+sha256sum -c SHA256SUMS &&
+sudo pacman -Syu &&
 sudo pacman -U big-trust-alt-0.2.0-1-any.pkg.tar.zst
 ```
 
@@ -160,10 +160,10 @@ big-trust-alt --search photoshop
 
 ```text
 DiscordSetup.exe
-  Type: Windows installer · x86
-  SHA-256: ac228f28664041bed106873a8cccc460fb24d14d2545004bb283f95078665b31
+  Type: Windows installer (Squirrel) · x86
+  SHA-256: 03e2179416784ed9b181bec6dbc15ef8e451f2dfa69b2c81ebbb97dae7b892de
   Identification: Confirmed match · Discord
-  [warning] No digital signature.
+  [info] Has a digital signature; it was not verified here.
   Recommended: Discord · BigLinux repositories (extra)
    - Same program: Discord · BigLinux repositories (extra)
    - Same program: Discord · Flathub

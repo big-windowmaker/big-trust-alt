@@ -247,6 +247,8 @@ def _tar(fd: int, size: int, report: FileReport) -> None:
         report.platform = Platform.LINUX
         report.format_label = "Arch Linux package"
         report.architecture = _pkg_arch(info.get("pkg.arch", ""))
+    elif report.format == "compressed":
+        report.format_label = "Compressed file"
     else:
         report.format_label = "Compressed archive (tar)"
 
@@ -272,27 +274,27 @@ def _text(fd: int, size: int, head: bytes, sample: str, report: FileReport) -> N
     shown, hints = text.preview(sample)
     report.preview = shown
     interp = text.interpreter(head)
-    is_script = ext in (".bat", ".cmd", ".ps1", ".sh") or bool(interp)
-    if size > len(head) and is_script and not text.is_makeself(head):
+    windows_script = ext in (".bat", ".cmd", ".ps1")
+    if not windows_script and not interp and ext not in (".sh", ".run", ".bin"):
+        report.format, report.format_label = "text", "Text file"
+        return
+    if size > len(head):
         report.add("script-partly-read", Severity.WARNING, f"{len(head) // 1024} KiB")
-    if ext in (".bat", ".cmd", ".ps1"):
+    if windows_script:
         report.format, report.platform = "windows-script", Platform.WINDOWS
         report.format_label = "Windows PowerShell script" if ext == ".ps1" else "Windows batch script"
         return
-    if interp or ext in (".sh", ".run", ".bin"):
-        report.platform = Platform.LINUX
-        if text.is_makeself(head):
-            report.format, report.format_label = "makeself", "Self-extracting installer (shell)"
-        else:
-            report.format, report.format_label = "script", f"Script ({interp or 'sh'})"
-        report.metadata["script.interpreter"] = interp or "sh"
-        report.metadata["script.shebang"] = "yes" if interp else "no"
-        for hint in hints:
-            report.add(f"script-{hint}", Severity.WARNING)
-        if "NVIDIA" in sample[:4096] and "driver" in sample[:4096].lower():
-            report.metadata["script.vendor"] = "NVIDIA driver installer"
-        return
-    report.format, report.format_label = "text", "Text file"
+    report.platform = Platform.LINUX
+    if text.is_makeself(head):
+        report.format, report.format_label = "makeself", "Self-extracting installer (shell)"
+    else:
+        report.format, report.format_label = "script", f"Script ({interp or 'sh'})"
+    report.metadata["script.interpreter"] = interp or "sh"
+    report.metadata["script.shebang"] = "yes" if interp else "no"
+    for hint in hints:
+        report.add(f"script-{hint}", Severity.WARNING)
+    if "NVIDIA" in sample[:4096] and "driver" in sample[:4096].lower():
+        report.metadata["script.vendor"] = "NVIDIA driver installer"
 
 
 def _pkg_arch(value: str) -> str:

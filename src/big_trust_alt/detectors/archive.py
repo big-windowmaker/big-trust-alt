@@ -145,10 +145,23 @@ def is_tar(head: bytes) -> bool:
     return head.startswith(tuple(COMPRESSED)) or head[257:262] == b"ustar"
 
 
+def _holds_tar(stream: IO[bytes]) -> bool:
+    """Whether the data starts with a tar header, or with the zeros of an empty tar."""
+    start = stream.read(tarfile.BLOCKSIZE)
+    try:
+        tarfile.TarInfo.frombuf(start, "utf-8", "surrogateescape")
+    except tarfile.HeaderError:
+        return len(start) == tarfile.BLOCKSIZE and not any(start)
+    return True
+
+
 def parse_tar(fd: int, size: int, name: str) -> tuple[str, dict[str, str]]:
-    """Look at the first members of a (compressed) tar: Arch package or tarball."""
+    """Look at the first members of a (compressed) tar: Arch package, tarball, or one file that is no tar."""
     head = os.pread(fd, 8, 0)
     opener = next((opener for magic, opener in COMPRESSED.items() if head.startswith(magic)), contextlib.nullcontext)
+    with opener(_FdFile(fd, size)) as stream:
+        if not _holds_tar(cast(IO[bytes], stream)):
+            return "compressed", {}
     info: dict[str, str] = {}
     members: list[str] = []
     budget = MAX_OUTPUT

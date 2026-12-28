@@ -66,6 +66,7 @@ _RUNNABLE_EXTS = {
 }
 # Letters and symbols that are drawn as nothing: Hangul fillers and the blank Braille pattern.
 _BLANK = "\u115f\u1160\u3164\uffa0\u2800"
+_VIRAMA = 9  # the canonical combining class of the sign that joins two Indic consonants
 
 
 class FileAccessError(Exception):
@@ -176,22 +177,39 @@ def host_of(url: str) -> str:
         return ""
 
 
-def _is_hidden(ch: str) -> bool:
-    """Bidirectional and invisible characters: "invoice\u202efdp.exe" is displayed as "invoiceexe.pdf"."""
+def _has_no_shape(ch: str) -> bool:
     return unicodedata.category(ch) == "Cf" or ch in _BLANK
+
+
+def _is_hidden(text: str, i: int) -> bool:
+    """Bidirectional and invisible characters: "invoice\u202efdp.exe" is displayed as "invoiceexe.pdf".
+
+    A joiner where its script needs it is spelling: after a virama, a non-joiner between
+    Arabic letters, a joiner inside an emoji.
+    """
+    if not _has_no_shape(text[i]):
+        return False
+    before, after = text[i - 1 : i], text[i + 1 : i + 2]
+    if text[i] not in "\u200c\u200d" or not before or not after:
+        return True
+    if unicodedata.combining(before) == _VIRAMA:
+        return False
+    if text[i] == "\u200c":
+        return not unicodedata.bidirectional(before) == unicodedata.bidirectional(after) == "AL"
+    return unicodedata.category(after) != "So" or (unicodedata.category(before) not in ("So", "Sk") and before != "\ufe0f")
 
 
 def check_name(report: FileReport) -> None:
     """Findings about the file name itself."""
     name = report.name
-    hidden = [ch for ch in name if _is_hidden(ch)]
+    hidden = [ch for i, ch in enumerate(name) if _is_hidden(name, i)]
     if hidden:
         report.add("deceptive-name", Severity.DANGER, " ".join(f"U+{ord(ch):04X}" for ch in hidden))
     if any(unicodedata.category(ch) == "Cc" for ch in name):
         report.add("control-chars-in-name", Severity.WARNING)
     # Spaces push the real extension out of sight: "invoice.pdf          .exe". A combining mark
     # is not hidden by itself, since emoji use them.
-    shown = "".join(ch for ch in name if not _is_hidden(ch) and unicodedata.category(ch) != "Mn").rstrip(". ")
+    shown = "".join(ch for ch in name if not _has_no_shape(ch) and unicodedata.category(ch) != "Mn").rstrip(". ")
     parts = [part.strip() for part in re.sub(r"\.tar\.\w+$", "", shown.lower()).split(".")]
     if len(parts) >= 3 and parts[-1] in _RUNNABLE_EXTS and f".{parts[-2]}" in DOCUMENT_EXTS | {".zip", ".rar"}:
         report.add("double-extension", Severity.DANGER, f".{parts[-2]}.{parts[-1]}")
@@ -202,9 +220,9 @@ def check_name(report: FileReport) -> None:
 def visible(text: str, keep: str = "") -> str:
     """Outside text that is safe to show: hidden and control characters spelled out, except `keep`."""
     out = []
-    for ch in text:
+    for i, ch in enumerate(text):
         category = unicodedata.category(ch)
-        if ch in keep or (category not in ("Cc", "Cs", "Zl", "Zp") and not _is_hidden(ch)):
+        if ch in keep or (category not in ("Cc", "Cs", "Zl", "Zp") and not _is_hidden(text, i)):
             out.append(ch)
         elif 0xDC80 <= ord(ch) <= 0xDCFF:  # a byte that is not UTF-8 (os.fsdecode)
             out.append(f"<0x{ord(ch) - 0xDC00:02X}>")

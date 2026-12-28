@@ -11,7 +11,25 @@ PREVIEW_LINES = 200
 MAX_FLATPAKREF = 1 << 20
 FLATPAKREF_KEYS = ("Name", "Branch", "Url", "RuntimeRepo", "Title", "IsRuntime", "Homepage", "SuggestRemoteName")
 MAX_ADDRESS = 300
+_WORD = re.compile(r"[^\s;&|()`]+|[\n;&|()`]")
 _CONTROL = re.compile(rb"[\x00-\x08\x0e-\x1a\x1c-\x1f\x7f]")
+
+
+def _deletes_recursively(text: str) -> bool:
+    """`rm`, a recursive option, then the root, the home folder or a path below one of them."""
+    in_rm = recursive = False
+    for match in _WORD.finditer(text):
+        word = match[0].lstrip("\"'\\")
+        if word == "rm" or word.endswith("/rm"):
+            in_rm, recursive = True, False
+        elif in_rm and word.startswith("-"):
+            recursive = recursive or word == "--recursive" or bool(re.match(r"-[a-zA-Z]*[rR]", word))
+        elif in_rm:
+            if recursive and word.startswith(("/", "~", "$HOME", "${HOME")):
+                return True
+            in_rm = False
+    return False
+
 
 # Hints for the reader of a script: many installers need sudo or curl. The file chooses the
 # text, so every repetition that could overlap the next one is possessive (`*+`, `++`).
@@ -19,21 +37,19 @@ RISKY = (
     (
         "download-and-run",
         re.compile(
-            r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-[^\s|;]++\s++([^-\s|;][^\s|;]*+\s++)??)*?)?(/[^\s|;]*/)?(ba|z|da)?sh\b"
+            r"(curl|wget)(?:(?!curl|wget)[^\n|;])*+\|\s*+(sudo\s++(-[^\s|;]++\s++([^-\s|;][^\s|;]*+\s++)??)*?)?"
+            r"((/usr)?(/bin/)?env\s++)?(/[^\s|;]*/)?(ba|z|da)?sh\b"
             r"|\b(ba|z|da)?sh\s++(-c\s++)?[\"']?[$<]\(\s*+(curl|wget)\b"
-        ),
+        ).search,
     ),
-    ("privilege", re.compile(r"(^|[\s;&|(])(sudo|pkexec|doas|su\s+-c)\s")),
-    (
-        "recursive-delete",
-        re.compile(r"(?<![\w-])rm\s++(?=(?:-\S++\s++)*?-(?:-recursive\b|[a-zA-Z]*[rR]))(?:-\S++\s++)++[\"']?(/|~|\$\{?HOME)"),
-    ),
-    ("disk-write", re.compile(r"\b(dd\s+if=|mkfs(\.\w+)?\s|wipefs|fdisk|parted)\b")),
-    ("system-files", re.compile(r"(>|\btee\s++(?:(?:-a|--append)\s++)?)\s*+/(etc|usr|boot|lib)/")),
-    ("world-writable", re.compile(r"\bchmod\s+(-R\s+)?0?777\b")),
-    ("obfuscation", re.compile(r"(base64\s+(-d|--decode)|\beval\s+\"?\$\(|\\x[0-9a-f]{2}\\x[0-9a-f]{2})", re.IGNORECASE)),
-    ("persistence", re.compile(r"(crontab|systemctl\s+enable|/etc/rc\.local|\.bashrc|\.profile|autostart)")),
-    ("binary-payload", re.compile(r"^__ARCHIVE_BELOW__|^PAYLOAD:|MAKESELF", re.MULTILINE)),
+    ("privilege", re.compile(r"(^|[\s;&|(])(sudo|pkexec|doas|su\s+-c)\s").search),
+    ("recursive-delete", _deletes_recursively),
+    ("disk-write", re.compile(r"\b(dd\s+if=|mkfs(\.\w+)?\s|wipefs|fdisk|parted)\b").search),
+    ("system-files", re.compile(r"(>|\btee\s++(?:(?:-a|--append)\s++)?)\s*+/(etc|usr|boot|lib)/").search),
+    ("world-writable", re.compile(r"\bchmod\s+(-R\s+)?0?777\b").search),
+    ("obfuscation", re.compile(r"(base64\s+(-d|--decode)|\beval\s+\"?\$\(|\\x[0-9a-f]{2}\\x[0-9a-f]{2})", re.IGNORECASE).search),
+    ("persistence", re.compile(r"(crontab|systemctl\s+enable|/etc/rc\.local|\.bashrc|\.profile|autostart)").search),
+    ("binary-payload", re.compile(r"^__ARCHIVE_BELOW__|^PAYLOAD:|MAKESELF", re.MULTILINE).search),
 )
 SHEBANG = re.compile(rb"^#!\s*(/\S+)(?:\s+(\S+))?")
 
@@ -67,9 +83,10 @@ def interpreter(head: bytes) -> str:
 
 def preview(text: str) -> tuple[str, list[str]]:
     """The first lines, with control characters spelled out, and the codes of the hints found."""
+    commands = text.replace("\\\n", "")  # as the shell reads a line that ends in a backslash
     lines = text.split("\n", PREVIEW_LINES)[:PREVIEW_LINES]
     shown = "\n".join(visible(line.removesuffix("\r"), keep="\t") for line in lines)
-    return shown, [code for code, rx in RISKY if rx.search(text)]
+    return shown, [code for code, found in RISKY if found(commands)]
 
 
 def is_makeself(sample: bytes) -> bool:

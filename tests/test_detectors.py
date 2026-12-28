@@ -1,6 +1,8 @@
+import bz2
 import contextlib
 import gzip
 import io
+import lzma
 import os
 import random
 import struct
@@ -8,6 +10,7 @@ import tarfile
 import time
 import tracemalloc
 import zipfile
+from compression import zstd
 
 import pytest
 from builders import build_appimage, build_deb, build_jar, build_msi, build_msix, build_pe, build_pkg, build_rpm, summary_stream
@@ -368,6 +371,9 @@ def test_rpm_repeated_tags_are_fast(write):
         "sh " + " " * 60000,
         "curl|sudo -a " * 5000,
         "curl|/" * 10000,
+        "curl|env " * 8000,
+        "rm " + "->rm " * 13000,
+        "rm " + "-=rm " * 13000,
     ],
 )
 def test_script_patterns_are_linear(write, line):
@@ -389,6 +395,11 @@ def test_script_patterns_are_linear(write, line):
         ("rm -rf /", "recursive-delete"),
         ('rm -f -r "$HOME"/x', "recursive-delete"),
         ("rm --recursive --force ~/x", "recursive-delete"),
+        ("curl -s x | /usr/bin/env bash", "download-and-run"),
+        ("curl -s x | sudo env sh", "download-and-run"),
+        ("curl -s x \\\n  | sh", "download-and-run"),
+        ("sudo /usr/bin/rm -rf ${HOME}/x", "recursive-delete"),
+        ("sh -c 'rm -rf \\\n  /usr'", "recursive-delete"),
         ("echo x | sudo tee -a /etc/hosts", "system-files"),
         ("echo x > /etc/hosts", "system-files"),
     ],
@@ -397,7 +408,9 @@ def test_script_hints(write, line, hint):
     assert analyze_file(write("a.sh", f"#!/bin/sh\n{line}\n")).has(f"script-{hint}")
 
 
-@pytest.mark.parametrize("line", ["rm -f /tmp/x", "curl -o file https://x.example/a", "tee -a log.txt", "rm notes-r.txt ~/x"])
+@pytest.mark.parametrize(
+    "line", ["rm -f /tmp/x", "curl -o file https://x.example/a", "tee -a log.txt", "rm notes-r.txt ~/x", "rm -f x; ls -r /"]
+)
 def test_plain_commands_have_no_hint(write, line):
     assert not analyze_file(write("a.sh", f"#!/bin/sh\n{line}\n")).findings
 
@@ -440,6 +453,19 @@ def test_script_encodings(write, name, data):
 )
 def test_name_tricks(write, name, code):
     assert analyze_file(write(name, build_pe({}))).has(code)
+
+
+@pytest.mark.parametrize(
+    "name", ["می\u200cخواهم.exe", "dev👨\u200d💻.exe", "👩🏽\u200d🚀.exe", "🏳\ufe0f\u200d🌈.exe", "क्\u200dष.exe"]
+)
+def test_joiners_are_spelling(write, name):
+    assert not analyze_file(write(name, build_pe({}))).has("deceptive-name")
+    assert fileinfo.visible(name) == name
+
+
+@pytest.mark.parametrize("name", ["a\u200cb.exe", "a\u200d.exe", "می\u200d👨.exe", "\u200cم.exe", "می\u202eخ.exe"])
+def test_joiners_elsewhere_are_hidden(write, name):
+    assert analyze_file(write(name, build_pe({}))).has("deceptive-name")
 
 
 def test_visible_spells_out_hidden():
@@ -547,9 +573,22 @@ def test_read_error_is_reported(write, monkeypatch):
     assert analyze_file(path).error == "unreadable"
 
 
-def test_long_script_says_so(write):
-    r = analyze_file(write("a.sh", "#!/bin/sh\n" + "# padding\n" * 7000 + "curl x | sudo sh\n"))
+@pytest.mark.parametrize(
+    "name,start", [("a.sh", "#!/bin/sh\n"), ("a.sh", "#!/bin/sh\n# Makeself\n"), ("a.run", "echo\n"), ("a.bat", "echo Makeself\n")]
+)
+def test_long_script_says_so(write, name, start):
+    r = analyze_file(write(name, start + "# padding\n" * 7000 + "curl x | sudo sh\n"))
     assert r.has("script-partly-read")
+
+
+@pytest.mark.parametrize("compress", [gzip.compress, bz2.compress, lzma.compress, zstd.compress])
+def test_compressed_file_that_is_no_tar(write, compress):
+    r = analyze_file(write("dump.sql.gz", compress(b"select 1;\n" * 200)))
+    assert r.format == "compressed" and not r.findings
+    assert analyze_file(write("a.tar.gz", compress(b"x"))).has("extension-mismatch")
+    assert analyze_file(write("cut.tar.gz", compress(b"x")[:8])).has("damaged")
+    empty = analyze_file(write("empty.tar.gz", compress(b"\0" * 10240)))
+    assert empty.format == "tarball" and not empty.findings
 
 
 def test_package_disguised_as_document(write):

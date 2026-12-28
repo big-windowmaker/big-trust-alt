@@ -103,7 +103,7 @@ def test_other_programs_survive_without_a_backup(settings_text):
     assert mime.DESKTOP_ID not in path.read_text()
 
 
-def test_defaults_replaced_by_the_first_version_return():
+def test_first_version_defaults_return():
     path = mime.mimeapps_path()
     path.parent.mkdir(parents=True)
     path.write_text(f"[Default Applications]\napplication/x-msdownload={mime.DESKTOP_ID};\n")

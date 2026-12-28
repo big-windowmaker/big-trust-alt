@@ -121,7 +121,7 @@ def test_flatpak_job_cancel_reports_real_state(stub, on_interrupt, outcome):
 
 
 def test_early_cancel_interrupts(stub):
-    stub("flatpak", MISSING + "sleep 5")
+    stub("flatpak", MISSING + "exec sleep 5")  # a shell that waits for sleep can outlive the signal
     job = runner.Job(_install(OptionKind.INSTALL_FLATPAK))
     job.cancel()
     assert job.run().outcome == runner.Outcome.CANCELLED

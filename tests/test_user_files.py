@@ -22,6 +22,7 @@ def test_mime_associate_and_restore(tmp_path):
         "[Default Applications]\napplication/x-msdownload=wine.desktop;\ntext/plain=kate.desktop;\n"
         "application/vnd.debian.binary-package=big-pkg-installer.desktop;\n"
         "[Added Associations]\napplication/x-rpm=rpmtoarch-gui.desktop;io.github.big_windowmaker.BigTrustAlt.desktop;\n"
+        "text/x-shellscript=io.github.big_windowmaker.BigTrustAlt.desktop;\n"
     )
     changed = mime.associate()
     assert {

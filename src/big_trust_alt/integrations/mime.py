@@ -48,6 +48,7 @@ LINUX_TYPES = (
 ALL_TYPES = WINDOWS_TYPES + LINUX_TYPES
 SECTION = "Default Applications"
 ADDED = "Added Associations"  # used by 0.1.0; cleaned up by dissociate()
+ADDED_TYPES = (*LINUX_TYPES, "text/x-shellscript")
 
 
 def mimeapps_path() -> Path:
@@ -145,7 +146,7 @@ def dissociate() -> list[str]:
         else:
             apps.remove_key(SECTION, mime_type)
         restored.append(mime_type)
-    for mime_type in LINUX_TYPES:
+    for mime_type in ADDED_TYPES:
         current = [x for x in _value(apps, ADDED, mime_type).split(";") if x]
         if DESKTOP_ID in current:
             rest = [x for x in current if x != DESKTOP_ID]

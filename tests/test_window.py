@@ -515,6 +515,19 @@ def test_chosen_program_survives_installation(win, write, monkeypatch):
     assert asked == ["gimp"]
 
 
+@pytest.mark.parametrize("domain,code,outcome", [("g-io-error-quark", 0, "failed"), ("gtk-dialog-error-quark", 2, "cancelled")])
+def test_link_outcome_is_recorded(win, monkeypatch, domain, code, outcome):
+    def fail(_launcher, _result):
+        raise GLib.Error("no program", domain, code)
+
+    monkeypatch.setattr(Gtk.UriLauncher, "launch", lambda self, _parent, _cancel, done: done(self, None))
+    monkeypatch.setattr(Gtk.UriLauncher, "launch_finish", fail)
+    option = Option(kind=OptionKind.OPEN_WEBSITE, relation=Relation.SAME, app_id="x", title="x", target="https://x.example/")
+    win.activate_option(option, None)
+    assert history.entries()[0]["result"] == outcome
+    assert win.pages()[-1].answer.get_revealed() == (outcome == "failed")
+
+
 def test_quit_asks_while_installing(win):
     from big_trust_alt.ui.progress import ProgressPage
 

@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 23:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Big WindowMaker\n"
 "Language-Team: Icelandic\n"
@@ -448,6 +448,10 @@ msgstr "Sjálfafþjappandi uppsetningarforrit (skel)"
 #: src/big_trust_alt/core/messages.py
 msgid "Compressed archive (tar)"
 msgstr "Þjöppuð safnskrá (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "Þjöppuð skrá"
 
 #: src/big_trust_alt/core/messages.py
 msgid "ZIP archive"
@@ -1051,6 +1055,10 @@ msgstr "Fyrstu línur skrárinnar, sýndar sem texti. Ekkert var keyrt."
 #: src/big_trust_alt/ui/result.py
 msgid "Content"
 msgstr "Innihald"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "Ekki tókst að opna tengilinn."
 
 #: src/big_trust_alt/ui/widgets.py
 msgid "Experimental"

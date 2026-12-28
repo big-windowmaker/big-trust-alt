@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 23:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Big WindowMaker\n"
 "Language-Team: Polish\n"
@@ -450,6 +450,10 @@ msgstr "Instalator samorozpakowujący się (shell)"
 #: src/big_trust_alt/core/messages.py
 msgid "Compressed archive (tar)"
 msgstr "Skompresowane archiwum (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "Skompresowany plik"
 
 #: src/big_trust_alt/core/messages.py
 msgid "ZIP archive"
@@ -1061,6 +1065,10 @@ msgstr ""
 #: src/big_trust_alt/ui/result.py
 msgid "Content"
 msgstr "Zawartość"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "Nie udało się otworzyć odnośnika."
 
 #: src/big_trust_alt/ui/widgets.py
 msgid "Experimental"

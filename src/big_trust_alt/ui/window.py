@@ -25,6 +25,7 @@ from .widgets import (
     in_background,
     label,
     launch_desktop,
+    open_link,
     option_row,
     text_button,
 )
@@ -242,8 +243,7 @@ class Window(Adw.ApplicationWindow):
             self.record(option, report, "launched" if ok else "failed")
         elif kind in (OptionKind.OPEN_WEBSITE, OptionKind.OPEN_STEAM):
             uri = option.target if kind == OptionKind.OPEN_WEBSITE else f"steam://store/{option.target}"
-            Gtk.UriLauncher.new(uri).launch(self, None, None)
-            self.record(option, report, "launched")
+            open_link(self, uri, lambda outcome: self.record(option, report, outcome))
         elif kind == OptionKind.CONVERT_PACKAGE:
             self.hand_over(option, report, lambda: runner.open_converter(option, report), _("Opened in big-pkg-installer."))
         elif kind in RUN_KINDS:

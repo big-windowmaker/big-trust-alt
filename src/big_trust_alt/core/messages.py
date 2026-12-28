@@ -157,6 +157,7 @@ def format_text(report) -> str:
         "flatpak": _("Flatpak bundle"),
         "makeself": _("Self-extracting installer (shell)"),
         "tarball": _("Compressed archive (tar)"),
+        "compressed": _("Compressed file"),
         "zip": _("ZIP archive"),
         "text": _("Text file"),
         "ole-document": _("Office/OLE document"),

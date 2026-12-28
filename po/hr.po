@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 23:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Big WindowMaker\n"
 "Language-Team: Croatian\n"
@@ -451,6 +451,10 @@ msgstr "Samoraspakirajući instalacijski program (shell)"
 #: src/big_trust_alt/core/messages.py
 msgid "Compressed archive (tar)"
 msgstr "Komprimirana arhiva (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "Komprimirana datoteka"
 
 #: src/big_trust_alt/core/messages.py
 msgid "ZIP archive"
@@ -1055,6 +1059,10 @@ msgstr "Prvi redovi datoteke, prikazani kao tekst. Ništa nije pokrenuto."
 #: src/big_trust_alt/ui/result.py
 msgid "Content"
 msgstr "Sadržaj"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "Poveznicu nije bilo moguće otvoriti."
 
 #: src/big_trust_alt/ui/widgets.py
 msgid "Experimental"

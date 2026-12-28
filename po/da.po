@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 23:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Big WindowMaker\n"
 "Language-Team: Danish\n"
@@ -450,6 +450,10 @@ msgstr "Selvudpakkende installationsprogram (shell)"
 #: src/big_trust_alt/core/messages.py
 msgid "Compressed archive (tar)"
 msgstr "Komprimeret arkiv (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "Komprimeret fil"
 
 #: src/big_trust_alt/core/messages.py
 msgid "ZIP archive"
@@ -1052,6 +1056,10 @@ msgstr "De første linjer af filen, vist som tekst. Intet blev kørt."
 #: src/big_trust_alt/ui/result.py
 msgid "Content"
 msgstr "Indhold"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "Kunne ikke åbne linket."
 
 #: src/big_trust_alt/ui/widgets.py
 msgid "Experimental"

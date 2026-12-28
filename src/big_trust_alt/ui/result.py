@@ -10,7 +10,7 @@ from ..core.messages import action_text, error_text, finding_text, format_text, 
 from ..core.model import Analysis, FileReport, Level, Option, OptionKind, Platform, Relation, Severity
 from ..i18n import _
 from ..security.fileinfo import host_of, visible
-from .widgets import RUN_KINDS, add_not_consulted, badge, focus_shown, icon, label, option_row, text_button
+from .widgets import RUN_KINDS, add_not_consulted, badge, focus_shown, icon, label, open_link, option_row, text_button
 
 if TYPE_CHECKING:
     from .window import Page, Window
@@ -331,7 +331,7 @@ class ResultPage:
 
         def on_response(_d, response):
             if response == "issue":
-                Gtk.UriLauncher.new("https://github.com/big-windowmaker/big-trust-alt/issues/new").launch(self.win, None, None)
+                open_link(self.win, "https://github.com/big-windowmaker/big-trust-alt/issues/new")
 
         dialog.connect("response", on_response)
         dialog.present(self.win)

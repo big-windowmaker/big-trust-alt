@@ -110,6 +110,24 @@ def launch_desktop(win: Gtk.Window, desktop_id: str) -> bool:
         return False
 
 
+def open_link(win: Window, uri: str, done: Callable[[str], None] = lambda _outcome: None) -> None:
+    """Open `uri` in its program; `done` gets the outcome as the history names it."""
+
+    def finish(launcher: Gtk.UriLauncher, result: Gio.AsyncResult) -> None:
+        try:
+            launcher.launch_finish(result)
+        except GLib.Error as exc:
+            if exc.matches(Gtk.dialog_error_quark(), Gtk.DialogError.DISMISSED):
+                done("cancelled")
+                return
+            win.tell(_("Could not open the link."))
+            done("failed")
+        else:
+            done("launched")
+
+    Gtk.UriLauncher.new(uri).launch(win, None, finish)
+
+
 def option_row(win: Window, opt: Option, analysis: Analysis | None) -> Adw.ActionRow:
     subtitle = " · ".join(x for x in (relation_text(opt.relation), opt.source_label) if x)
     if not opt.available:

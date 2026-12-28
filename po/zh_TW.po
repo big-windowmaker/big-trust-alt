@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: big-trust-alt 0.2.0\n"
 "Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
 "issues\n"
-"POT-Creation-Date: 2026-12-27 23:23-0300\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
 "PO-Revision-Date: 2026-12-27 18:00-0300\n"
 "Last-Translator: Big WindowMaker\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -441,6 +441,10 @@ msgstr "自我解壓縮安裝程式（shell）"
 #: src/big_trust_alt/core/messages.py
 msgid "Compressed archive (tar)"
 msgstr "壓縮封存檔（tar）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "壓縮檔"
 
 #: src/big_trust_alt/core/messages.py
 msgid "ZIP archive"
@@ -1027,6 +1031,10 @@ msgstr "檔案的前幾行，以文字顯示。並未執行任何東西。"
 #: src/big_trust_alt/ui/result.py
 msgid "Content"
 msgstr "內容"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "無法開啟此連結。"
 
 #: src/big_trust_alt/ui/widgets.py
 msgid "Experimental"

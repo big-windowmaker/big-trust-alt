@@ -47,7 +47,7 @@ jobs:
           install -dm700 "$XDG_RUNTIME_DIR"
           gtk4-broadwayd :7 &
           sleep 2
-          python3 -m pytest -q -p no:cacheprovider tests/test_window.py > "$XDG_RUNTIME_DIR/log" || { cat "$XDG_RUNTIME_DIR/log"; exit 1; }
+          make check-window > "$XDG_RUNTIME_DIR/log" || { cat "$XDG_RUNTIME_DIR/log"; exit 1; }
           cat "$XDG_RUNTIME_DIR/log"
           # sem tela, o pytest pula o arquivo inteiro e sai com sucesso
           if grep -q skipped "$XDG_RUNTIME_DIR/log"; then

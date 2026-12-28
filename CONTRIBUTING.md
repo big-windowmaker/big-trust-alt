@@ -21,7 +21,7 @@ Nunca invente um pacote, uma versão ou um link.
 - Nada de rede ou trabalho pesado na thread da interface.
 - Todo texto visível passa por `_()`. Depois rode `python3 tools/update_po.py`: ele junta os textos do programa, do menu, da página na loja e das notas do catálogo no `.pot`, atualiza os `po/*.po` e diz o que falta traduzir.
 - Uma contagem não vira frase ("Arquivos abertos: {n}"), para não depender do plural de cada idioma.
-- `make check`, `ruff check .` e `ruff format .` antes do PR.
+- `make check`, `ruff check .` e `ruff format .` antes do PR. Se mudou a interface, também `make check-window`, que abre janelas na sua tela.
 
 ## Testar a interface
 

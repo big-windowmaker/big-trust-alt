@@ -1,6 +1,6 @@
 # 09: Testes
 
-`make check` = validação do catálogo + testes (pytest). Mais `ruff check src tests tools`. Os testes da janela (`tests/test_window.py`) só rodam com uma tela; sem ela, são pulados. A CI os roda na tela virtual do GTK (`gtk4-broadwayd`).
+`make check` = validação do catálogo + testes (pytest). Mais `ruff check src tests tools`. Os testes da janela ficam à parte, em `make check-window`: abrem as janelas do programa na tela que encontram e, sem tela, são pulados. A CI os roda na tela virtual do GTK (`gtk4-broadwayd`).
 
 ## Matriz da especificação
 

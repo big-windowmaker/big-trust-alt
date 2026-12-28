@@ -7,7 +7,7 @@ APP_ID = io.github.big_windowmaker.BigTrustAlt
 LANGS = $(shell cat po/LINGUAS)
 DATA = data/desktop/$(APP_ID)
 
-.PHONY: all build check lint install uninstall clean
+.PHONY: all build check check-window lint install uninstall clean
 
 all: build
 
@@ -22,7 +22,11 @@ build:
 
 check: build
 	$(PYTHON) tools/validate_catalog.py
-	PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m pytest -q -p no:cacheprovider tests
+	PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m pytest -q -p no:cacheprovider --ignore=tests/test_window.py tests
+
+# Opens the program's windows on the display it finds, so a package build must not run it.
+check-window:
+	PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -m pytest -q -p no:cacheprovider tests/test_window.py
 
 lint:
 	ruff check src tests tools

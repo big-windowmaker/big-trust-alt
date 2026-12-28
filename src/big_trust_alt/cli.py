@@ -117,8 +117,9 @@ def _analyze(path: str, as_json: bool, offline: bool) -> int:
         r = analysis.recommended
         say(f"  {_('Recommended')}: {r.title} · {r.source_label}")
     for o in analysis.options:
+        source = f" · {o.source_label}" if o.source_label else ""
         state = "" if o.available else f"  ({o.unavailable_reason})"
-        say(f"   - {relation_text(o.relation)}: {o.title} · {o.source_label}{state}")
+        say(f"   - {relation_text(o.relation)}: {o.title}{source}{state}")
     _say_offline(analysis.providers_offline)
     return 0
 

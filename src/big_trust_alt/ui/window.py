@@ -57,7 +57,7 @@ class Window(Adw.ApplicationWindow):
         self.app = app
         self._handing_over = False
         self.set_default_size(720, 720)
-        self.set_size_request(360, 420)
+        self.set_size_request(360, 360)
 
         self.nav = Adw.NavigationView()
         self.set_content(self.nav)

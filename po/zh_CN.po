@@ -1,0 +1,2213 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Chinese (China)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr "识别下载的程序，并找到在 Linux 上使用它们的最佳方式。"
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "要在窗口中打开的文件"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "分析文件并输出结果"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "在目录中搜索程序"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "机器可读的输出"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "不通过网络查询 AUR"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "显示文件关联"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr "将 Big Trust Alt 设为下载的程序和软件包的默认应用（之前的选择会保存）"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "恢复之前的文件关联"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "输出不含个人数据的诊断报告"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "已关联的文件类型：{n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "已恢复的文件类型：{n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "类型"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "下载来源"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "识别"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "推荐"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "未查询（离线或不可用）：{names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "未找到与“{text}”相关的内容。"
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr "名称中隐藏了会改变其显示方式的字符。真实的扩展名可能与您看到的不同。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "名称包含不可见的控制字符。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "双重扩展名（{detail}）：是伪装成文档的程序吗？"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "文件名非常长。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "扩展名表明是文档，但内容是程序（{detail}）。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "扩展名与内容不符（{detail}）。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "为其他处理器构建（{detail}）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "没有数字签名。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "带有数字签名，但此处未进行验证。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "运行时会请求 Windows 管理员权限。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr "使用 .NET（在 Wine 下运行需要 Mono 或 wine-mono）。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "文件似乎已损坏或不完整（{detail}）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "文件是空的。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "通过指向 {detail} 的符号链接打开。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "其他用户可以修改此文件。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "会从第三方 Flatpak 远程仓库添加软件包（{detail}）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "包含 Windows 库：可能无法在 Linux 上工作。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "包含 Windows 程序：{detail}。"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "仅读取了脚本的前 {detail}。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "会从互联网下载并运行代码。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "会请求管理员权限（sudo/pkexec）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "会递归删除文件夹。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "会直接写入磁盘或分区。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "会更改系统文件。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "会使文件对所有人可写（chmod 777）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "包含隐藏或经过编码的代码。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "会配置某些内容自动启动。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "包含内嵌的二进制数据。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "文件不存在（可能已被移动或删除）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "您没有读取此文件的权限。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "这不是常规文件（文件夹、设备或管道）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "无法读取该文件。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "分析已取消。"
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr "程序出现问题。详细信息见程序的消息输出（终端或系统日志）。"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "已确认匹配"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "很可能匹配"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "可能是多个程序之一"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "未能识别程序"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "软件包名称"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "产品名称"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "文件名"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "厂商"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "下载网站"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "更新地址"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "已分析：{result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "已完成"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "已启动"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "失败"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "已取消"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "已拒绝"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "同一程序"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "继任程序"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "功能替代品"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "网页版"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "游戏启动器"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "兼容层"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "此文件"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "打开"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "安装"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "构建并安装"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "转换并安装"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "打开网站"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "在 Steam 中打开"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "运行…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windows 库（DLL）"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windows 安装程序（{builder}）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windows 安装程序"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windows 程序"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "脚本（{interpreter}）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS 程序"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Windows Installer 软件包（MSI）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Windows 应用包（MSIX/AppX）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windows 脚本"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linux 程序"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debian/Ubuntu 软件包（.deb）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE 软件包（.rpm）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linux 软件包"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java 应用程序（.jar）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpak 引用文件"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Flatpak 捆绑包"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "自解压安装程序（shell）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "压缩归档（tar）"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "压缩文件"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP 归档"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "文本文件"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office/OLE 文档"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "未知文件"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "未安装 Pamac。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman 在此文件中找不到这里显示的软件包。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "请在 Pamac 窗口中检查变更…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac 未应用变更（已取消或失败）。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac 已结束，但软件包并未安装。"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "本系统未安装 Flatpak。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak 已结束，没有错误。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak 已结束，但应用并未安装。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "安装已取消。Flatpak 会删除未下载完的内容。"
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak 报告了错误（代码 {code}）。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "文件在分析后发生了更改。请重新分析。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "按回车键关闭。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "文件没有可执行权限。请先允许运行它。"
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "未安装 {tool}。"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "未找到终端模拟器。"
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "无法读取 {file}，因此未做任何更改：{error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "无法写入 {file}：{error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "已安装在本机上"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "已安装在本机上（Flatpak）"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "BigLinux 软件仓库（{repo}）"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "未安装 Steam。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr "社区软件包：其构建脚本未经 BigLinux 审核。构建前请先阅读。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "已标记为过时。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "无人维护。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "官方网站"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "安装说明"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr "将软件包转换为 Arch 格式并安装。如有原生软件包，请优先使用。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "未安装 big-pkg-installer。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "只有当软件包文件名中包含 .pkg.tar 时，Pamac 才能安装它。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr "来自软件仓库之外的软件包文件：它不会自动获得更新。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"它来自 Flathub 之外。该软件仓库的维护者决定现在以及每次更新时安装什么内容："
+"{address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"此捆绑包并非来自 Flathub。它可能会添加自己的软件仓库，此后更新内容由该仓库决"
+"定。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine 可以运行 Windows 程序，但它不是安全沙盒：程序可以读取和更改您的个人文"
+"件。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "用 Wine 运行此 Windows 文件"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "未安装 Wine。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "仅当您想运行 Windows 文件本身时才需要。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "用 Bottles 打开"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles 将每个 Windows 程序放在各自独立的 Wine 前缀中。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "运行此文件"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "用 Java 运行"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "未安装 Java 运行时（软件包 jre-openjdk）。"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr "已经安装。它没有菜单项：请从终端或其他程序中使用。"
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "只能分析本地文件。"
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"识别从互联网下载的程序，并展示在 Linux 上使用它们的最佳方式：优先推荐原生软件"
+"包，同时保留您的选择权。"
+
+#: src/big_trust_alt/ui/app.py
+msgid "2026 improvements"
+msgstr "2026 年改进"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "创意与数据来源"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "配合使用"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "特别感谢"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "首选项"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "常规"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "软件来源"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "无论您如何选择，安全检查都保持不变。"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "优先使用 Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "优先推荐 Flathub，其次才是系统软件仓库"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "显示 AUR 软件包"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "社区软件包，在您的计算机上构建"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "隐私"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "保留历史记录"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr "文件名、哈希值和您的选择；仅保存在本机上"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "文件关联"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"在文件管理器中打开下载的程序或软件包（.exe、.msi、.deb、.rpm、AppImage、脚本"
+"等）时，会首先显示 Big Trust Alt。在 Big WindowMaker 会话中这已是默认设置。您"
+"之前的选择会被保存，关闭此选项后将恢复。"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "用 Big Trust Alt 打开下载的程序和软件包"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "未保存：{error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "正在安装 {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "正在启动…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "显示消息"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "取消"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "请在 Pamac 窗口中取消。"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "安装"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "正在取消…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} 已安装"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "已安装并验证。"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "安装已取消"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "安装未完成"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "已安装；可在应用程序菜单中找到它。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "无法分析"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "结果"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "请谨慎对待此文件"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "值得留意"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "我们找到了在 Linux 上使用此程序的更好方式。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "我们找到了安装此程序的最佳方式。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "请选择这是哪个程序"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "我们无法识别此程序"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "为 Windows 制作"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "为 Linux 制作"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr "根据名称和文件信息识别；这并不保证其来源。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "是下面哪一个？"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr "该文件与多个程序匹配。请选择一个；目前尚未安装任何内容。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "推荐用于 BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "打开已安装的程序"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "安装 Linux 版"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "安装 {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "它已经安装：无需下载任何内容。"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr "来自系统软件仓库：经过 BigLinux 测试，并随系统其他部分一起更新。"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr "来自 {source} 的 Flatpak：与系统软件包分开安装，独立更新。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "从社区软件仓库 AUR 构建。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "开发者在官方网站上提供 Linux 版。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "可在 Steam 上获取，Steam 能让它在 Linux 上运行。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "此文件指向一个 Flatpak 应用。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Arch 软件包可以直接安装。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "其他选项"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "选项"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "原始文件"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "只有在信任其来源时才运行它。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "查看内容"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "做决定之前请先阅读脚本。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "详细信息"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "技术详情"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "类型、哈希值、来源和文件信息"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "复制"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "大小"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "位置"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "符号链接指向"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "可执行权限"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "是"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "否"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "备注"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "候选项"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "“{title}”的命令"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "已复制"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "报告错误匹配"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "分析另一个文件"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"此报告已复制到剪贴板。其中不含文件夹名称或个人数据；发布前请检查。不会自动发"
+"送任何内容。"
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "关闭"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "打开问题反馈页面"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "值得留意（仅为线索，并非定论）："
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "文件的前几行，以文本形式显示。未运行任何内容。"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "内容"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "无法打开该链接。"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "实验性"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "要在安装过程中关闭吗？"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "安装可能会中途停止。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "保持打开"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "打开文件…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "查找替代品…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "历史记录"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "关于 Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "主菜单"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "打开下载的程序"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"将文件拖放到此处或选择一个文件。Big Trust Alt 会查明它是什么，以及在 Linux 上"
+"使用它的最佳方式。分析过程中不会运行任何内容。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "选择文件…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "为某个程序查找 Linux 替代品"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "选择下载的文件"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "已打开文件：{n}/{total}。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "正在分析…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "正在分析"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "正在打开 {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "无法打开该程序。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "已在 big-pkg-installer 中打开。"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "要安装“{name}”吗？"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "无法运行该文件。"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr "程序以您的权限运行：它们可以读取和更改您的文件。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr "Wine 不是沙盒。如有 Linux 选项，请优先使用。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "关于此文件的备注："
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "要运行“{name}”吗？"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "允许运行此文件（标记为可执行）"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "在终端中打开以查看其消息"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "运行"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "已启动。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "某个 Windows 程序，例如 Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "查找替代品"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "输入程序名称，查看它在 Linux 上的选项。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "目前还没有已知的适用于此程序的 Linux 选项。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "替代品"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr "这些是用途相似的其他程序，并非 {name} 的 Linux 版本。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "清除历史记录"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "没有历史记录"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr "分析过的文件和您的选择会显示在这里。只保留文件名，从不保留文件夹。"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "历史记录已清除"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "程序兼容性助手"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "找到在 Linux 上使用所下载程序的最佳方式"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;安装;替代;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"打开从互联网下载的文件（Windows 安装程序、.deb、.rpm、AppImage），Big Trust "
+"Alt 就会告诉您它是什么以及如何在 BigLinux 上使用它：原生软件包、Flatpak、"
+"AUR、官方 Linux 下载、功能替代品，或者在您自己选择时使用 Wine。"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr "分析过程中不会执行任何内容。运行原始文件始终需要您确认。"
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr "已有原生 Linux 版；请使用它而不是 Windows 安装程序。"
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "请使用 Linux 版。"
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr "Chrome、Edge 等浏览器所基于的开源浏览器，不含厂商服务。"
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "Mozilla 出品的独立开源浏览器，拥有自己的引擎。"
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr "Internet Explorer 已经停用，它是旧版 Windows 的一部分。"
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr "Microsoft 已用 Edge 取代 Internet Explorer，Edge 有 Linux 版。"
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr "基于 Firefox 的浏览器，采用垂直标签页布局和工作区，理念相似。"
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "基于 Chromium 的浏览器，支持标签页堆叠和侧边面板。"
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr "基于 Chromium 的浏览器，内置广告和跟踪器拦截功能。"
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook 也可以在浏览器中使用。"
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr "可连接 Microsoft Exchange/365 账户的电子邮件和日历套件。"
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Mozilla 出品的完整电子邮件、日历和联系人客户端。"
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft 已于 2025 年 5 月停止 Skype 服务。"
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr "Microsoft 于 2025 年停用了 Skype，并将其用户迁移到 Teams。"
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "免费的加密消息和通话。"
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft 仅在浏览器中提供面向 Linux 的 Teams。"
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr "将 Teams 网页应用封装成桌面应用的非官方客户端，支持通知和托盘图标。"
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr "WhatsApp 没有 Linux 应用；WhatsApp Web 可在任何浏览器中使用。"
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr "WhatsApp Web 的非官方桌面应用，支持通知和托盘图标。"
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr "由开源代码构建的 VS Code，不含 Microsoft 遥测。"
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr "Microsoft 的开源版 VS Code；其扩展来自 Open VSX。"
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Microsoft 的代码编辑器，原生支持 Linux。"
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr "Notepad++ 能在 Wine 中运行，但原生替代品与系统的集成更好。"
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Notepad++ 的跨平台重新实现。"
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr "KDE 的高级文本编辑器，支持标签页、会话和语法高亮。"
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "轻量快速的文本编辑器和 IDE。"
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git 是原生 Linux 工具，通常已经安装。"
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "带有额外功能的 GitHub Desktop 社区版。"
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine 在 Linux 上原生运行，无需虚拟机。"
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "用于容器（Podman 和 Docker）的开源图形工具。"
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python 已经是 BigLinux 的一部分；额外的包请使用 pacman 或虚拟环境（python -m "
+"venv）。"
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "请改为从软件仓库安装 Linux 版 Node.js。"
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr "SSH 和 Telnet 客户端，原生支持 Linux；终端中的 ssh 命令同样可用。"
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "同时支持 SSH 和 SFTP 的远程桌面客户端。"
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "采用双窗格界面的 FTP、FTPS 和 SFTP 客户端。"
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "KDE 的文件管理器可直接打开 sftp:// 地址。"
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "JetBrains 出品的跨平台 .NET 和 C# IDE。"
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "支持 CMake 的 C 和 C++ IDE。"
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "用于文件和文件夹的可视化比较与合并工具。"
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "比较和合并最多三个文件或文件夹。"
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets 已不再得到积极维护。"
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "Steam 原生支持 Linux，并通过 Proton 运行 Windows 游戏。"
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic 为 Epic 游戏库提供原生界面。"
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr "用于 Epic、GOG 和 Amazon 游戏的原生启动器，游戏通过 Wine/Proton 运行。"
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "带有许多 Windows 启动器安装脚本的游戏管理器。"
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "简单的 GOG 游戏原生客户端。"
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "在受管理的 Wine 前缀中运行 Windows 程序和启动器。"
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr "将安装程序添加为非 Steam 游戏，并用 Proton 运行。"
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "如果您在 Steam 上拥有该游戏，Proton 可直接运行它。"
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA 于 2022 年用 EA app 取代了 Origin。"
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr "Bethesda.net Launcher 已于 2022 年关闭；其游戏已迁移到 Steam。"
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr "GeForce NOW 是云服务；请使用 NVIDIA 的 Linux 方案或浏览器。"
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr "面向 Minecraft: Java Edition 的开源启动器，支持模组和实例管理。"
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Roblox 的反作弊系统会拦截 Wine。"
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "运行 Roblox Android 客户端的非官方 Linux 运行时。"
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "通过 Wine 在 Linux 上运行 Roblox Studio。"
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends 使用 Riot Vanguard，它不允许 Linux。该游戏无法在 Linux 上游"
+"玩。"
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "其反作弊系统会拦截 Linux 和 Wine/Proton。"
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance 在 Steam 上有原生 Linux 版。"
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "在容器中运行完整的 Android 系统（需要 Wayland）。"
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "提供 Linux 版的商业 Android 模拟器。"
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "将游戏手柄按键映射到键盘和鼠标。"
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "带有众多核心的多系统模拟器前端。"
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "基于 mupen64plus 的 Nintendo 64 模拟器。"
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "yuzu 已于 2024 年停止开发。"
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "由社区维护的 Switch 模拟器（Ryubing 分支）。"
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "延续 yuzu 代码的社区分支。"
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Citra 已于 2024 年停止开发。"
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar 延续了 Citra 项目。"
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "Flash Player 已于 2020 年停止支持，不应再安装。"
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr "可安全运行大多数旧 SWF 内容的 Flash Player 模拟器。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "仿照 Paint.NET 的简易图像编辑器。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "带画笔和图层的绘画与插画程序，属于自由软件。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "带图层、蒙版和滤镜的自由位图编辑器。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr "在 Linux 上原生运行的快速看图和批量转换工具。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "带基本编辑功能的 KDE 图像查看器。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "简单的 GNOME 图像查看器。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "支持标注和上传的截图工具。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "KDE 的截图和录屏工具。"
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "当前的 Adobe Creative Cloud 应用无法在 Wine 下运行。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr "带图层、蒙版和滤镜的自由位图编辑器，可完成 Photoshop 的工作。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr "自由矢量图形编辑器（SVG），在多数任务上可与 Illustrator 相比。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr "带图层、蒙版和滤镜的自由位图编辑器；操作流程与 Photoshop 不同。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe 在浏览器中提供部分应用（Photoshop、Express）。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr "可尝试在 Wine 前缀中运行该程序较旧的 Windows 版；效果因情况而异。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr "类似 Lightroom 的自由 RAW 照片冲洗和图库软件。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "自由的 RAW 照片处理程序。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr "社区脚本在打过补丁的 Wine 下运行 Affinity；未获官方支持。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "自由矢量图形编辑器（SVG）。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "自由桌面出版程序，可与 Affinity Publisher 相比。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma 可在 Linux 的浏览器中使用。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr "开源的设计和原型工具，可与 Figma 相比。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva 可在 Linux 的浏览器中使用。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr "在浏览器中运行的开源设计和原型工具。"
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "用于建模、动画和渲染的自由 3D 套件。"
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "在 mpv 之上重现 Media Player Classic 界面的播放器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "无需额外解码器即可播放几乎所有音频和视频格式。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "基于 mpv 的简单 GTK 视频播放器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "基于 mpv 的 KDE 视频播放器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux 不使用 Windows 解码器包：解码器随系统（FFmpeg/GStreamer）和 VLC 等播放"
+"器提供。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "轻量、以键盘操控的视频播放器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music 没有 Linux 应用；可在浏览器中使用。"
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr "iTunes 没有 Linux 版；替代品不支持 iPhone 同步。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music 可在浏览器中使用。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "用于本地收藏的音乐播放器和曲库管理工具。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music 没有 Linux 应用；可在浏览器中使用。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "轻量的音频播放器；可使用 Winamp 2 皮肤。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "轻量、可定制的音频播放器，类似 foobar2000。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "自由开源的媒体服务器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "免费的屏幕录制和直播。"
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr "Blackmagic 发布了官方 Linux 版；需要受支持的 GPU。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "自由的多轨视频编辑器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "提供官方 Linux 版的专业视频编辑器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "自由的跨平台视频编辑器。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr "基于样式编排的自由音乐制作软件，类似 FL Studio。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "提供原生 Linux 版的商业 DAW，接近 Ableton Live。"
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "专业数字音频工作站（DAW）。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice 延续了 OpenOffice 的代码，并处于积极开发中。"
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr "界面接近 Microsoft Office、DOCX/XLSX/PPTX 兼容性良好的办公套件。"
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr "Wine 不支持新版 Office；网页版可在浏览器中使用。"
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr "可打开和保存 Word、Excel、PowerPoint 文件的自由办公套件。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr "界面类似 Microsoft Office 的专有办公套件。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "用 Microsoft 账户在网页上使用 Word、Excel 和 PowerPoint。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr "原生 PDF 查看器可胜任阅读、表单和批注。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "KDE 的文档查看器：PDF、批注、表单和签名。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "用于 PDF 文件的简单 GNOME 文档查看器。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr "可填写和签署 PDF 的手写与批注应用。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr "支持文字编辑的专有 PDF 编辑器；免费版有限制。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "合并、拆分、旋转和重新排列 PDF 页面。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw 可以打开和编辑简单的 PDF。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "扫描文档，并通过 OCR 生成可搜索的 PDF。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr "管理和阅读无 DRM 的电子书；无法打开带 DRM 的 Kindle 图书。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "简洁的电子书阅读器，支持 EPUB 和其他无 DRM 格式。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion 可在 Linux 的浏览器中使用。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr "本地优先的页面、数据库和笔记工作区。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr "用于文档、Wiki 和看板的开源工作区。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr "以本地文件保存的 Markdown 笔记，支持链接和插件。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote 可在 Linux 的浏览器中使用。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr "支持同步和加密的开源笔记应用；可导入 Evernote 文件。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trello 没有 Linux 应用；在浏览器中功能完整。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr "Grammarly 没有 Linux 应用；请使用其网页编辑器或浏览器扩展。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr "采用行业标准剧本格式的编剧程序，属于自由软件。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "用于构思和创作小说的开源工具。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "编剧程序，属于自由软件。"
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "无干扰的 Markdown 编辑器。"
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr "兼容 Scratch 的编辑器，有原生 Linux 版，速度更快并带有额外功能。"
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "此服务可在 Linux 的浏览器中使用。"
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "通过 Ollama 使用本地 AI 模型的桌面聊天应用。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+".jar 程序请从软件仓库安装 OpenJDK。在 Wine 中，Java 必须安装在与需要它的程序"
+"相同的前缀里。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr "请从软件仓库安装 OpenJDK；Linux 的 IDE 和构建工具可直接使用。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"现代 .NET 在 Linux 上原生运行。在 Wine 中需按前缀分别安装（例如使用 "
+"winetricks）；原生应用不需要 Windows 安装程序。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime（WPF/Windows Forms）仅适用于 Windows。它只在 Wine 中对要"
+"求它的程序有用。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"将其安装到该程序的 Wine 前缀中（winetricks 提供 dotnetdesktop 系列组件），或"
+"交给 Bottles/Lutris 处理。"
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "请从软件仓库安装 Linux 版 .NET SDK。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ".NET Framework 仅适用于 Windows，Linux 程序不需要它。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"在 Wine 中，用 winetricks 按前缀分别安装（例如 dotnet48）；Wine 还附带 wine-"
+"mono，可供许多应用使用。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr "Visual C++ 运行时是 Windows 库，Linux 程序不需要它。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"如果 Wine 中的某个 Windows 程序需要它，请安装到该前缀中：winetricks vcrun2022"
+"（Steam/Proton 会按游戏处理）。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"Linux 程序不使用 DirectX。Wine 和 Proton 将 DirectX 转换为 Vulkan（DXVK、"
+"VKD3D）。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"老游戏可能需要在其前缀中安装额外的 DLL：winetricks d3dx9 / d3dcompiler_47。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr "XNA 是 Windows 游戏运行时；仅在 Wine 中对需要它的游戏有用。"
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "用 winetricks xna40 将其安装到游戏的前缀中。"
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr "WebView2 是某些 Windows 应用使用的 Windows 组件；Linux 程序不需要它。"
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Windows 杀毒软件无法在 Linux 上运行，也无法保护它。请保持 BigLinux 为最新，从"
+"官方软件仓库安装软件；如需扫描文件（例如要分享给 Windows 用户的文件），请使"
+"用 ClamAV/ClamTk。"
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "杀毒软件无法通过 Wine 工作。"
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr "ClamAV 扫描器的图形前端，可按需检查文件和 U 盘。"
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr "兼容 KeePass .kdbx 数据库的离线密码管理器。"
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr "LastPass 没有 Linux 桌面应用；请使用其浏览器扩展。"
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "支持云同步的开源密码管理器。"
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr "将服务商的 OpenVPN 文件导入系统网络设置。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr "7-Zip 有官方的 Linux 命令行版（7z）；图形化归档管理器也能处理 .7z。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "跨平台压缩工具，界面风格类似 WinRAR/7-Zip。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "KDE 归档管理器：zip、7z、rar（解压）、tar 等。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "GNOME 归档管理器，支持 zip、7z、tar 等。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB 提供 Linux 命令行版 rar/unrar；图形化压缩工具借助它打开 .rar 文件。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr "开源远程支持工具，类似 TeamViewer 和 AnyDesk。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys 仅适用于 Windows。它的许多功能（窗口贴靠、启动器、快捷键）已内置于 "
+"Linux 桌面环境。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "用键盘操作的启动器，类似 PowerToys Run。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "取色器，类似 PowerToys 的 Color Picker。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "批量文件重命名工具，类似 PowerRename。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr "Linux 没有需要清理的注册表；BleachBit 用于删除缓存和临时文件。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr "删除缓存和临时文件以释放磁盘空间。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr "像 CPU-Z 一样显示 CPU、主板、内存和 GPU 的详细信息。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "系统信息和基准测试工具。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "带环形图的 KDE 磁盘用量分析器。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "GNOME 磁盘用量分析器。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr "KDE Plasma 和 GNOME 在显示设置中内置了夜灯功能。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "按时间调节屏幕色温（X11）。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "在 Wayland 上也能工作的屏幕色温工具。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "将磁盘映像（ISO）写入 U 盘。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "用于将 ISO 映像写入 U 盘的 KDE 工具。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "制作可启动多个 ISO 文件的 U 盘。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "基于 KVM/QEMU 的功能完整的虚拟机管理器。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "用于创建和运行虚拟机的简单应用。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "在 KDE 的文件管理器（Dolphin）中显示 Google Drive。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr "用于同步和挂载 Google Drive 及许多其他云盘的命令行工具。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "面向 Linux 的非官方 OneDrive 同步客户端。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "可从命令行同步和挂载 OneDrive。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "可从命令行使用 Proton Drive。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "无广告的开源 BitTorrent 客户端。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "简单、轻量的 BitTorrent 客户端。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "KDE 的 BitTorrent 客户端。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"要在使用 BigLinux 的同时使用 Windows，请将其安装到虚拟机中（GNOME Boxes、"
+"virt-manager 或 VirtualBox）。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Oracle 的虚拟机程序，同样提供 Linux 版。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"NVIDIA 的 Windows 驱动在 Linux 上无法工作。请用 BigLinux 驱动管理器安装 "
+"NVIDIA 驱动。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "无法通过 Wine 安装驱动程序。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "为您的硬件安装合适的驱动，并切换到该驱动。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr "AMD 显卡驱动已经包含在 Linux 内核和 Mesa 中；无需安装任何东西。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Windows 驱动在 Linux 上无法工作。大多数硬件由内核支持；其余硬件请使用 "
+"BigLinux 驱动管理器或软件包管理器。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "使用 OpenRazer 配置 Razer 设备。"
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "控制多个品牌的 RGB 灯光。"

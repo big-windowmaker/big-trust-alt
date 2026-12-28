@@ -12,7 +12,12 @@
       ],
       "match": {
         "filenames": [
-          "avast*"
+          "avast free antivirus*",
+          "avast antivirus*",
+          "avast premium security*",
+          "avast internet security*",
+          "avast one*",
+          "avast setup*"
         ],
         "formats": [
           "exe",
@@ -24,21 +29,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -70,21 +72,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -102,7 +101,11 @@
       ],
       "match": {
         "filenames": [
-          "avira*"
+          "avira ?? av*",
+          "avira ?? sptl*",
+          "avira free antivirus*",
+          "avira antivirus*",
+          "avira security*"
         ],
         "formats": [
           "exe",
@@ -114,21 +117,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -146,7 +146,16 @@
       ],
       "match": {
         "filenames": [
-          "kaspersky*",
+          "kaspersky4win*",
+          "kaspersky[0-9]*",
+          "kaspersky free*",
+          "kaspersky antivirus*",
+          "kaspersky anti virus*",
+          "kaspersky internet security*",
+          "kaspersky total security*",
+          "kaspersky standard*",
+          "kaspersky plus*",
+          "kaspersky premium*",
           "startup kaspersky*"
         ],
         "formats": [
@@ -159,21 +168,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -191,7 +197,12 @@
       ],
       "match": {
         "filenames": [
-          "mcafee*"
+          "mcafee installer*",
+          "mcafee setup*",
+          "mcafeesetup*",
+          "mcafee antivirus*",
+          "mcafee total protection*",
+          "mcafee livesafe*"
         ],
         "formats": [
           "exe",
@@ -203,21 +214,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -248,21 +256,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -280,8 +285,14 @@
       ],
       "match": {
         "filenames": [
-          "norton*setup*",
-          "norton*installer*"
+          "norton setup*",
+          "nortonsetup*",
+          "norton installer*",
+          "nortoninstaller*",
+          "norton antivirus*",
+          "norton 360*",
+          "norton360*",
+          "norton security*"
         ],
         "formats": [
           "exe",
@@ -293,21 +304,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -325,7 +333,11 @@
       ],
       "match": {
         "filenames": [
-          "sophos*"
+          "sophossetup*",
+          "sophos setup*",
+          "sophosinstall*",
+          "sophos home*",
+          "sophos endpoint*"
         ],
         "formats": [
           "exe",
@@ -337,21 +349,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -369,7 +378,14 @@
       ],
       "match": {
         "filenames": [
-          "bitdefender*"
+          "bitdefender avfree*",
+          "bitdefender av*",
+          "bitdefender tsecurity*",
+          "bitdefender isecurity*",
+          "bitdefender antivirus*",
+          "bitdefender total security*",
+          "bitdefender internet security*",
+          "bitdefender windows*"
         ],
         "formats": [
           "exe",
@@ -381,21 +397,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -428,21 +441,18 @@
           "id": "clamtk",
           "relation": "alternative",
           "note": {
-            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand.",
-            "pt_BR": "Interface gráfica do antivírus ClamAV, para verificar arquivos e pendrives quando quiser."
+            "en": "Graphical front end for the ClamAV scanner, to check files and USB drives on demand."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Antivirus software cannot work through Wine.",
-          "pt_BR": "Antivírus não funciona pelo Wine."
+          "en": "Antivirus software cannot work through Wine."
         }
       },
       "message": {
-        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users).",
-        "pt_BR": "Antivírus para Windows não roda no Linux e não o protege. Mantenha o BigLinux atualizado, instale programas dos repositórios oficiais e use o ClamAV/ClamTk se precisar verificar arquivos (por exemplo, arquivos que serão enviados a usuários de Windows)."
+        "en": "Windows antivirus software does not run on Linux and cannot protect it. Keep BigLinux updated, install software from the official repositories, and use ClamAV/ClamTk if you need to scan files (for example, files you will share with Windows users)."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -464,8 +474,7 @@
       },
       "linux": {
         "packages": [
-          "clamtk",
-          "clamav"
+          "clamtk"
         ],
         "desktop": [
           "clamtk.desktop"
@@ -513,16 +522,14 @@
           "id": "keepassxc",
           "relation": "alternative",
           "note": {
-            "en": "Offline password manager compatible with KeePass .kdbx databases.",
-            "pt_BR": "Gerenciador de senhas offline compatível com bancos .kdbx do KeePass."
+            "en": "Offline password manager compatible with KeePass .kdbx databases."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -566,8 +573,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -618,8 +624,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -664,8 +669,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -702,16 +706,14 @@
           "id": "bitwarden",
           "relation": "alternative",
           "note": {
-            "en": "Open-source password manager with cloud sync.",
-            "pt_BR": "Gerenciador de senhas de código aberto com sincronização na nuvem."
+            "en": "Open-source password manager with cloud sync."
           }
         },
         {
           "id": "keepassxc",
           "relation": "alternative",
           "note": {
-            "en": "Offline password manager compatible with KeePass .kdbx databases.",
-            "pt_BR": "Gerenciador de senhas offline compatível com bancos .kdbx do KeePass."
+            "en": "Offline password manager compatible with KeePass .kdbx databases."
           }
         }
       ],
@@ -719,8 +721,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "LastPass has no Linux desktop app; use its browser extension.",
-        "pt_BR": "O LastPass não tem aplicativo de desktop para Linux; use a extensão do navegador."
+        "en": "LastPass has no Linux desktop app; use its browser extension."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -764,8 +765,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -811,8 +811,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -858,8 +857,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -899,8 +897,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -938,8 +935,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1010,8 +1006,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1047,8 +1042,7 @@
           "id": "networkmanager-openvpn",
           "relation": "alternative",
           "note": {
-            "en": "Import the provider's OpenVPN files into the system network settings.",
-            "pt_BR": "Importe os arquivos OpenVPN do provedor nas configurações de rede do sistema."
+            "en": "Import the provider's OpenVPN files into the system network settings."
           }
         }
       ],
@@ -1089,8 +1083,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1126,8 +1119,7 @@
           "id": "networkmanager-openvpn",
           "relation": "alternative",
           "note": {
-            "en": "Import the provider's OpenVPN files into the system network settings.",
-            "pt_BR": "Importe os arquivos OpenVPN do provedor nas configurações de rede do sistema."
+            "en": "Import the provider's OpenVPN files into the system network settings."
           }
         }
       ],
@@ -1169,8 +1161,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1195,8 +1186,7 @@
       },
       "linux": {
         "packages": [
-          "networkmanager-openvpn",
-          "openvpn"
+          "networkmanager-openvpn"
         ]
       },
       "verified": "2026-11-12",
@@ -1245,8 +1235,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1295,8 +1284,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",

@@ -1,10 +1,10 @@
 [project]
 name = "big-trust-alt"
-version = "0.1.1"
+version = "0.2.0"
 description = "Find the best way to use a downloaded program on Linux"
 readme = "README.md"
 license = "GPL-3.0-or-later"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 authors = [{ name = "Rafael Ruscher", email = "rruscher@gmail.com" },
            { name = "Barnabé Di Kartola", email = "barnabedikartola@gmail.com" }]
 dependencies = ["PyGObject"]
@@ -17,3 +17,5 @@ big-trust-alt = "big_trust_alt.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# PyGObject 3.58 asks for the event loop policy, deprecated in Python 3.14, on each turn of the main loop.
+filterwarnings = ["ignore:'asyncio\\.:DeprecationWarning:gi\\.events"]

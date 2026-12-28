@@ -6,7 +6,7 @@ from pathlib import Path
 UI = Path(__file__).resolve().parent.parent / "src" / "big_trust_alt" / "ui"
 
 
-def test_idle_callbacks_are_not_bool_returning_methods():
+def test_idle_callbacks_run_once():
     """GLib.idle_add(widget.grab_focus) loops forever: grab_focus() returns True."""
     bad = []
     for path in UI.glob("*.py"):

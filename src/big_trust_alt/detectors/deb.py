@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import os
 import tarfile
+from typing import IO, cast
 
 from .compress import open_compressed
 
@@ -35,14 +36,18 @@ def parse(fd: int, size: int) -> dict[str, str]:
 
 
 def _control(raw: bytes) -> dict[str, str]:
+    text = None
     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as tar:
         for count, member in enumerate(tar):
             if count > 64:
-                break
+                raise ValueError("too many control members")
             if member.isfile() and member.name.lstrip("./") == "control" and member.size <= 1 << 20:
-                text = tar.extractfile(member).read().decode("utf-8", "replace")
-                return parse_fields(text, "deb")
-    raise ValueError("control file not found")
+                if text is not None:  # dpkg would use the last one
+                    raise ValueError("two control files")
+                text = cast(IO[bytes], tar.extractfile(member)).read().decode("utf-8", "replace")
+    if text is None:
+        raise ValueError("control file not found")
+    return parse_fields(text, "deb")
 
 
 def parse_fields(text: str, prefix: str) -> dict[str, str]:
@@ -52,5 +57,7 @@ def parse_fields(text: str, prefix: str) -> dict[str, str]:
             continue
         key, _, value = line.partition(":")
         if key in FIELDS and value.strip():
+            if f"{prefix}.{key}" in info:
+                raise ValueError(f"{key} given twice")
             info[f"{prefix}.{key}"] = value.strip()[:300]
     return info

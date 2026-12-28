@@ -1,4 +1,4 @@
-# 01 — Pesquisa dos projetos de referência
+# 01: Pesquisa dos projetos de referência
 
 Revisões estudadas em 12/11/2026.
 

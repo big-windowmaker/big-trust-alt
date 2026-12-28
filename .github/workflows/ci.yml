@@ -36,12 +36,30 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           make check
+      - name: Testes da janela (tela virtual do GTK)
+        env:
+          GDK_BACKEND: broadway
+          BROADWAY_DISPLAY: ":7"
+          GSK_RENDERER: cairo
+          DBUS_SESSION_BUS_ADDRESS: "disabled:"
+          XDG_RUNTIME_DIR: /tmp/tela
+        run: |
+          install -dm700 "$XDG_RUNTIME_DIR"
+          gtk4-broadwayd :7 &
+          sleep 2
+          make check-window > "$XDG_RUNTIME_DIR/log" || { cat "$XDG_RUNTIME_DIR/log"; exit 1; }
+          cat "$XDG_RUNTIME_DIR/log"
+          # sem tela, o pytest pula o arquivo inteiro e sai com sucesso
+          if grep -q skipped "$XDG_RUNTIME_DIR/log"; then
+            echo "::error::os testes da janela foram pulados"
+            exit 1
+          fi
       - name: Lint
         run: ruff check src tests tools
       - name: Metadados
         run: |
-          appstreamcli validate --no-net data/desktop/*.metainfo.xml
-          desktop-file-validate data/desktop/*.desktop
+          appstreamcli validate --no-net build/*.metainfo.xml
+          desktop-file-validate build/*.desktop
       - name: Pacote (makepkg + namcap)
         run: |
           useradd -m builder

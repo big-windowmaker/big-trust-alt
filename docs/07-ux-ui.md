@@ -1,4 +1,4 @@
-# 07 — UX/UI
+# 07: UX/UI
 
 **Fluxo:** abrir arquivo (associação MIME, arrastar, escolher) → análise em segundo plano (spinner, cancelável) → resultado:
 
@@ -24,6 +24,8 @@
 - **Histórico.**
 - **Preferências:** preferir Flatpak, mostrar o AUR, histórico, associação de arquivos.
 - **Sobre.**
+
+**Respostas:** o resultado de uma ação aparece numa faixa abaixo do cabeçalho e fica até ser fechado; nas Preferências, na própria opção.
 
 **Acessibilidade:**
 

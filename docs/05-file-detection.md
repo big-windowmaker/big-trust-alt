@@ -1,11 +1,11 @@
-# 05 — Identificação dos arquivos
+# 05: Identificação dos arquivos
 
 Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores estão em `src/big_trust_alt/detectors/`.
 
 | Formato | Como é reconhecido | O que é lido |
 |---|---|---|
 | `.exe` (PE) | `MZ` + `PE\0\0` | arquitetura (x86, x86_64, ARM64), GUI/console, VERSIONINFO (ProductName, CompanyName, FileDescription, versão, nome original), .NET (diretório CLR), assinatura Authenticode presente, manifesto (`requireAdministrator`), construtor do instalador (Inno, NSIS, InstallShield, WiX, Squirrel, 7-Zip SFX…) |
-| `.msi` | OLE CFB `D0CF11E0` | SummaryInformation: Subject (produto), Author (fabricante), Template (plataforma) |
+| `.msi` | OLE CFB `D0CF11E0` com a classe do Windows Installer na raiz (sem ela, é documento) | SummaryInformation: Subject (produto), Author (fabricante), Template (plataforma) |
 | `.msix/.appx` (+bundle) | ZIP com `AppxManifest.xml` | Identity, Publisher, DisplayName, arquitetura (XML com DTD recusado) |
 | `.deb` | `!<arch>\ndebian-binary` | `control`: Package, Version, Architecture, Description |
 | `.rpm` | `ED AB EE DB` | cabeçalho: Name, Version, Summary, Vendor, Arch |
@@ -16,7 +16,7 @@ Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores
 | `.jar` | ZIP com `META-INF/MANIFEST.MF` | Main-Class, título, fabricante, DLLs do Windows embutidas |
 | `.pkg.tar.*` | tar com `.PKGINFO` | pkgname, pkgver, arch |
 | `.tar.*`, `.zip` | magia gzip/xz/zstd/bzip2/zip | primeiros membros: install.sh, Makefile, .desktop, programas do Windows |
-| `.flatpakref` / `.flatpak` | `[Flatpak Ref]` / extensão | Name, Url (avisa se o repositório não é o Flathub) |
+| `.flatpakref` / `.flatpak` | `[Flatpak Ref]` / extensão | Name, Url (avisa se o repositório não é o Flathub; nesse caso a opção nunca é a recomendada e pede confirmação). Um `.flatpak` pode trazer o próprio repositório: sempre pede confirmação |
 
 **Avisos sobre o arquivo:**
 
@@ -42,4 +42,4 @@ Pelo **conteúdo** (assinaturas mágicas), nunca só pela extensão. Os leitores
 | 7z2501-x64.msi | 2,0 MB | 0,4 ms | 0,6 ms | 2 ms |
 | putty-64bit-0.85-installer.msi | 3,8 MB | 0,4 ms | 0,3 ms | 3 ms |
 
-As 900 mutações aleatórias de cada formato (`test_mutations_never_crash`) nunca derrubam o leitor.
+As 900 mutações aleatórias, 150 em cada um de 6 formatos (`test_mutations_never_crash`), nunca derrubam o leitor.

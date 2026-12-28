@@ -46,8 +46,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -89,24 +88,21 @@
           "id": "evolution",
           "relation": "alternative",
           "note": {
-            "en": "E-mail and calendar suite that can connect to Microsoft Exchange/365 accounts.",
-            "pt_BR": "Suíte de e-mail e agenda que se conecta a contas Microsoft Exchange/365."
+            "en": "E-mail and calendar suite that can connect to Microsoft Exchange/365 accounts."
           }
         },
         {
           "id": "thunderbird",
           "relation": "alternative",
           "note": {
-            "en": "Full e-mail, calendar and contacts client by Mozilla.",
-            "pt_BR": "Cliente completo de e-mail, agenda e contatos da Mozilla."
+            "en": "Full e-mail, calendar and contacts client by Mozilla."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "Outlook is also available in the browser.",
-          "pt_BR": "O Outlook também funciona no navegador."
+          "en": "Outlook is also available in the browser."
         }
       },
       "verified": "2026-11-12",
@@ -131,8 +127,7 @@
       },
       "linux": {
         "packages": [
-          "evolution",
-          "evolution-ews"
+          "evolution"
         ],
         "flatpak": [
           "org.gnome.Evolution"
@@ -181,13 +176,12 @@
           "Mailspring.desktop",
           "com.getmailspring.Mailspring.desktop"
         ],
-        "website": "https://getmailspring.com/download"
+        "website": "https://www.getmailspring.com/download"
       },
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -222,16 +216,14 @@
           "id": "microsoft-teams",
           "relation": "successor",
           "note": {
-            "en": "Microsoft retired Skype in 2025 and moved its users to Teams.",
-            "pt_BR": "A Microsoft encerrou o Skype em 2025 e migrou os usuários para o Teams."
+            "en": "Microsoft retired Skype in 2025 and moved its users to Teams."
           }
         },
         {
           "id": "signal",
           "relation": "alternative",
           "note": {
-            "en": "Free, encrypted messaging and calls.",
-            "pt_BR": "Mensagens e chamadas gratuitas e criptografadas."
+            "en": "Free, encrypted messaging and calls."
           }
         }
       ],
@@ -239,8 +231,7 @@
         "wine": "unsupported"
       },
       "message": {
-        "en": "Skype was discontinued by Microsoft in May 2025.",
-        "pt_BR": "O Skype foi descontinuado pela Microsoft em maio de 2025."
+        "en": "Skype was discontinued by Microsoft in May 2025."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -282,16 +273,14 @@
           "id": "teams-for-linux",
           "relation": "alternative",
           "note": {
-            "en": "Unofficial desktop wrapper for the Teams web app, with notifications and tray icon.",
-            "pt_BR": "Aplicativo não oficial que empacota o Teams web, com notificações e ícone na bandeja."
+            "en": "Unofficial desktop wrapper for the Teams web app, with notifications and tray icon."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Microsoft offers Teams for Linux only in the browser.",
-          "pt_BR": "A Microsoft oferece o Teams para Linux apenas no navegador."
+          "en": "Microsoft offers Teams for Linux only in the browser."
         }
       },
       "verified": "2026-11-12",
@@ -376,8 +365,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -429,8 +417,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -480,8 +467,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -535,8 +521,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -559,8 +544,7 @@
       ],
       "match": {
         "filenames": [
-          "element setup*",
-          "element * setup*"
+          "element setup*"
         ],
         "packages": [
           "element-desktop"
@@ -586,8 +570,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -638,8 +621,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -679,16 +661,14 @@
           "id": "zapzap",
           "relation": "alternative",
           "note": {
-            "en": "Unofficial desktop app for WhatsApp Web, with notifications and tray icon.",
-            "pt_BR": "Aplicativo não oficial para o WhatsApp Web, com notificações e ícone na bandeja."
+            "en": "Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "WhatsApp has no Linux app; WhatsApp Web works in any browser.",
-          "pt_BR": "O WhatsApp não tem aplicativo para Linux; o WhatsApp Web funciona em qualquer navegador."
+          "en": "WhatsApp has no Linux app; WhatsApp Web works in any browser."
         }
       },
       "verified": "2026-11-12",
@@ -765,8 +745,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -789,7 +768,14 @@
       ],
       "match": {
         "filenames": [
-          "webex*"
+          "webex",
+          "webex [0-9]*",
+          "webex x86*",
+          "webex amd64*",
+          "webexapp*",
+          "webexbundle*",
+          "webex setup*",
+          "webexsetup*"
         ],
         "packages": [
           "webex"
@@ -810,8 +796,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -833,7 +818,9 @@
       ],
       "match": {
         "filenames": [
-          "protonmail*"
+          "protonmailsetup*",
+          "protonmail setup*",
+          "protonmail desktop*"
         ],
         "packages": [
           "proton-mail"
@@ -859,8 +846,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",

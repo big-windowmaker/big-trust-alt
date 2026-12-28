@@ -45,8 +45,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "Steam is native on Linux and runs Windows games through Proton.",
-          "pt_BR": "A Steam é nativa no Linux e roda jogos do Windows pelo Proton."
+          "en": "Steam is native on Linux and runs Windows games through Proton."
         }
       },
       "verified": "2026-11-12",
@@ -96,8 +95,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -226,24 +224,21 @@
           "id": "heroic",
           "relation": "launcher",
           "note": {
-            "en": "Native launcher for Epic, GOG and Amazon games, running them with Wine/Proton.",
-            "pt_BR": "Lançador nativo para jogos da Epic, GOG e Amazon, executados com Wine/Proton."
+            "en": "Native launcher for Epic, GOG and Amazon games, running them with Wine/Proton."
           }
         },
         {
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         }
       ],
       "windows": {
         "wine": "partial",
         "note": {
-          "en": "Heroic gives a native front end to the Epic library.",
-          "pt_BR": "O Heroic oferece uma interface nativa para a biblioteca da Epic."
+          "en": "Heroic gives a native front end to the Epic library."
         }
       },
       "verified": "2026-11-12",
@@ -274,24 +269,21 @@
           "id": "heroic",
           "relation": "launcher",
           "note": {
-            "en": "Native launcher for Epic, GOG and Amazon games, running them with Wine/Proton.",
-            "pt_BR": "Lançador nativo para jogos da Epic, GOG e Amazon, executados com Wine/Proton."
+            "en": "Native launcher for Epic, GOG and Amazon games, running them with Wine/Proton."
           }
         },
         {
           "id": "minigalaxy",
           "relation": "launcher",
           "note": {
-            "en": "Simple native client for GOG games.",
-            "pt_BR": "Cliente nativo simples para jogos da GOG."
+            "en": "Simple native client for GOG games."
           }
         },
         {
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         }
       ],
@@ -327,24 +319,21 @@
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         },
         {
           "id": "bottles",
           "relation": "launcher",
           "note": {
-            "en": "Runs Windows programs and launchers in managed Wine prefixes.",
-            "pt_BR": "Executa programas e lançadores do Windows em prefixos Wine gerenciados."
+            "en": "Runs Windows programs and launchers in managed Wine prefixes."
           }
         },
         {
           "id": "steam",
           "relation": "launcher",
           "note": {
-            "en": "Add the installer as a non-Steam game and run it with Proton.",
-            "pt_BR": "Adicione o instalador como jogo de fora da Steam e execute-o com o Proton."
+            "en": "Add the installer as a non-Steam game and run it with Proton."
           }
         }
       ],
@@ -380,24 +369,21 @@
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         },
         {
           "id": "bottles",
           "relation": "launcher",
           "note": {
-            "en": "Runs Windows programs and launchers in managed Wine prefixes.",
-            "pt_BR": "Executa programas e lançadores do Windows em prefixos Wine gerenciados."
+            "en": "Runs Windows programs and launchers in managed Wine prefixes."
           }
         },
         {
           "id": "steam",
           "relation": "launcher",
           "note": {
-            "en": "If you own the game on Steam, Proton runs it directly.",
-            "pt_BR": "Se você tem o jogo na Steam, o Proton o executa diretamente."
+            "en": "If you own the game on Steam, Proton runs it directly."
           }
         }
       ],
@@ -433,16 +419,14 @@
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         },
         {
           "id": "bottles",
           "relation": "launcher",
           "note": {
-            "en": "Runs Windows programs and launchers in managed Wine prefixes.",
-            "pt_BR": "Executa programas e lançadores do Windows em prefixos Wine gerenciados."
+            "en": "Runs Windows programs and launchers in managed Wine prefixes."
           }
         }
       ],
@@ -450,8 +434,7 @@
         "wine": "partial"
       },
       "message": {
-        "en": "EA replaced Origin with the EA app in 2022.",
-        "pt_BR": "A EA substituiu o Origin pelo EA app em 2022."
+        "en": "EA replaced Origin with the EA app in 2022."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -482,24 +465,21 @@
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         },
         {
           "id": "bottles",
           "relation": "launcher",
           "note": {
-            "en": "Runs Windows programs and launchers in managed Wine prefixes.",
-            "pt_BR": "Executa programas e lançadores do Windows em prefixos Wine gerenciados."
+            "en": "Runs Windows programs and launchers in managed Wine prefixes."
           }
         },
         {
           "id": "steam",
           "relation": "launcher",
           "note": {
-            "en": "If you own the game on Steam, Proton runs it directly.",
-            "pt_BR": "Se você tem o jogo na Steam, o Proton o executa diretamente."
+            "en": "If you own the game on Steam, Proton runs it directly."
           }
         }
       ],
@@ -534,16 +514,14 @@
           "id": "steam",
           "relation": "launcher",
           "note": {
-            "en": "If you own the game on Steam, Proton runs it directly.",
-            "pt_BR": "Se você tem o jogo na Steam, o Proton o executa diretamente."
+            "en": "If you own the game on Steam, Proton runs it directly."
           }
         },
         {
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         }
       ],
@@ -551,8 +529,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "The Bethesda.net Launcher was shut down in 2022; its games moved to Steam.",
-        "pt_BR": "O Bethesda.net Launcher foi desativado em 2022; os jogos foram para a Steam."
+        "en": "The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -592,8 +569,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -628,8 +604,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser.",
-          "pt_BR": "O GeForce NOW é um serviço na nuvem; use a opção para Linux da NVIDIA ou o navegador."
+          "en": "GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
         }
       },
       "verified": "2026-11-12",
@@ -680,16 +655,14 @@
           "id": "prismlauncher",
           "relation": "alternative",
           "note": {
-            "en": "Open-source launcher for Minecraft: Java Edition with mod and instance management.",
-            "pt_BR": "Lançador de código aberto para o Minecraft: Java Edition com gerenciamento de mods e instâncias."
+            "en": "Open-source launcher for Minecraft: Java Edition with mod and instance management."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -706,6 +679,7 @@
       "category": "games",
       "kind": "launcher",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -755,16 +729,14 @@
           "id": "sober",
           "relation": "alternative",
           "note": {
-            "en": "Unofficial Linux runtime for the Roblox Android client.",
-            "pt_BR": "Ambiente não oficial para Linux que roda o cliente Android do Roblox."
+            "en": "Unofficial Linux runtime for the Roblox Android client."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Roblox's anti-cheat blocks Wine.",
-          "pt_BR": "O antitrapaça do Roblox bloqueia o Wine."
+          "en": "Roblox's anti-cheat blocks Wine."
         }
       },
       "verified": "2026-11-12",
@@ -823,8 +795,7 @@
           "id": "vinegar",
           "relation": "launcher",
           "note": {
-            "en": "Runs Roblox Studio on Linux through Wine.",
-            "pt_BR": "Executa o Roblox Studio no Linux pelo Wine."
+            "en": "Runs Roblox Studio on Linux through Wine."
           }
         }
       ],
@@ -888,13 +859,11 @@
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Its anti-cheat blocks Linux and Wine/Proton.",
-          "pt_BR": "O sistema antitrapaça bloqueia Linux e Wine/Proton."
+          "en": "Its anti-cheat blocks Linux and Wine/Proton."
         }
       },
       "message": {
-        "en": "League of Legends uses Riot Vanguard, which does not allow Linux. It cannot be played on Linux.",
-        "pt_BR": "League of Legends usa o Riot Vanguard, que não permite Linux. O jogo não roda no Linux."
+        "en": "League of Legends uses Riot Vanguard, which does not allow Linux. It cannot be played on Linux."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -913,7 +882,9 @@
       ],
       "match": {
         "filenames": [
-          "overwatch*"
+          "overwatch",
+          "overwatch setup*",
+          "overwatch 2 setup*"
         ],
         "formats": [
           "exe",
@@ -928,8 +899,7 @@
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         }
       ],
@@ -968,8 +938,7 @@
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         }
       ],
@@ -1004,16 +973,14 @@
           "id": "lutris",
           "relation": "launcher",
           "note": {
-            "en": "Game manager with install scripts for many Windows launchers.",
-            "pt_BR": "Gerenciador de jogos com scripts de instalação para vários lançadores do Windows."
+            "en": "Game manager with install scripts for many Windows launchers."
           }
         },
         {
           "id": "bottles",
           "relation": "launcher",
           "note": {
-            "en": "Runs Windows programs and launchers in managed Wine prefixes.",
-            "pt_BR": "Executa programas e lançadores do Windows em prefixos Wine gerenciados."
+            "en": "Runs Windows programs and launchers in managed Wine prefixes."
           }
         }
       ],
@@ -1036,7 +1003,7 @@
       ],
       "match": {
         "filenames": [
-          "*distance*windows setup*"
+          "distance windows setup*"
         ],
         "formats": [
           "exe",
@@ -1049,8 +1016,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "Distance has a native Linux version on Steam.",
-          "pt_BR": "Distance tem versão nativa para Linux na Steam."
+          "en": "Distance has a native Linux version on Steam."
         }
       },
       "verified": "2026-11-12",
@@ -1081,16 +1047,14 @@
           "id": "waydroid",
           "relation": "alternative",
           "note": {
-            "en": "Runs a full Android system in a container (needs Wayland).",
-            "pt_BR": "Roda um Android completo em contêiner (exige Wayland)."
+            "en": "Runs a full Android system in a container (needs Wayland)."
           }
         },
         {
           "id": "genymotion",
           "relation": "alternative",
           "note": {
-            "en": "Commercial Android emulator with a Linux version.",
-            "pt_BR": "Emulador de Android comercial com versão para Linux."
+            "en": "Commercial Android emulator with a Linux version."
           }
         }
       ],
@@ -1158,8 +1122,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1205,8 +1168,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1238,8 +1200,7 @@
           "id": "antimicrox",
           "relation": "alternative",
           "note": {
-            "en": "Maps gamepad buttons to keyboard and mouse.",
-            "pt_BR": "Mapeia botões do controle para teclado e mouse."
+            "en": "Maps gamepad buttons to keyboard and mouse."
           }
         }
       ],
@@ -1288,8 +1249,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1331,8 +1291,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1353,8 +1312,8 @@
       ],
       "match": {
         "filenames": [
-          "dolphin * x64*",
-          "dolphin master*"
+          "dolphin [0-9]* x64*",
+          "dolphin master [0-9]*"
         ],
         "packages": [
           "dolphin-emu"
@@ -1379,8 +1338,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1427,8 +1385,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1470,8 +1427,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1507,8 +1463,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1553,8 +1508,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1600,8 +1554,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1644,8 +1597,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1678,16 +1630,14 @@
           "id": "retroarch",
           "relation": "alternative",
           "note": {
-            "en": "Multi-system emulator front end with many cores.",
-            "pt_BR": "Interface de emulação multissistema com vários núcleos."
+            "en": "Multi-system emulator front end with many cores."
           }
         },
         {
           "id": "simple64",
           "relation": "alternative",
           "note": {
-            "en": "Nintendo 64 emulator based on mupen64plus.",
-            "pt_BR": "Emulador de Nintendo 64 baseado no mupen64plus."
+            "en": "Nintendo 64 emulator based on mupen64plus."
           }
         }
       ],
@@ -1705,6 +1655,7 @@
       "category": "emulator",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -1745,16 +1696,14 @@
           "id": "ryujinx",
           "relation": "alternative",
           "note": {
-            "en": "Community-maintained Switch emulator (Ryubing fork).",
-            "pt_BR": "Emulador de Switch mantido pela comunidade (fork Ryubing)."
+            "en": "Community-maintained Switch emulator (Ryubing fork)."
           }
         },
         {
           "id": "eden",
           "relation": "successor",
           "note": {
-            "en": "Community fork that continues yuzu's code.",
-            "pt_BR": "Fork da comunidade que continua o código do yuzu."
+            "en": "Community fork that continues yuzu's code."
           }
         }
       ],
@@ -1762,8 +1711,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "yuzu was discontinued in 2024.",
-        "pt_BR": "O yuzu foi descontinuado em 2024."
+        "en": "yuzu was discontinued in 2024."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -1776,6 +1724,7 @@
       "category": "emulator",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -1788,10 +1737,10 @@
           "ryujinx"
         ],
         "flatpak": [
-          "io.github.ryubing.Ryujinx"
+          "app.ryujinx.Ryujinx"
         ],
         "desktop": [
-          "io.github.ryubing.Ryujinx.desktop"
+          "app.ryujinx.Ryujinx.desktop"
         ]
       },
       "verified": "2026-11-12",
@@ -1854,8 +1803,7 @@
           "id": "azahar",
           "relation": "successor",
           "note": {
-            "en": "Azahar continues the Citra project.",
-            "pt_BR": "O Azahar dá continuidade ao projeto Citra."
+            "en": "Azahar continues the Citra project."
           }
         }
       ],
@@ -1863,8 +1811,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "Citra was discontinued in 2024.",
-        "pt_BR": "O Citra foi descontinuado em 2024."
+        "en": "Citra was discontinued in 2024."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -1906,8 +1853,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1928,8 +1874,12 @@
       ],
       "match": {
         "filenames": [
-          "*flash*player*",
-          "install flash player*"
+          "flashplayer [0-9]*",
+          "flashplayer[0-9]*",
+          "install flash player*",
+          "install flashplayer*",
+          "adobe flash player*",
+          "adobe flashplayer*"
         ],
         "formats": [
           "exe",
@@ -1941,8 +1891,7 @@
           "id": "ruffle",
           "relation": "alternative",
           "note": {
-            "en": "Flash Player emulator that runs most old SWF content safely.",
-            "pt_BR": "Emulador do Flash Player que roda a maior parte do conteúdo SWF antigo com segurança."
+            "en": "Flash Player emulator that runs most old SWF content safely."
           }
         }
       ],
@@ -1950,8 +1899,7 @@
         "wine": "unsupported"
       },
       "message": {
-        "en": "Flash Player reached end of life in 2020 and should not be installed.",
-        "pt_BR": "O Flash Player chegou ao fim da vida em 2020 e não deve ser instalado."
+        "en": "Flash Player reached end of life in 2020 and should not be installed."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -1964,6 +1912,7 @@
       "category": "runtime",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {

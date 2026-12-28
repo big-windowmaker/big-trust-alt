@@ -1,4 +1,4 @@
-# 12 — Relatório de entrega (0.1.0, 12/11/2026)
+# 12: Relatório de entrega (0.1.0, 12/11/2026)
 
 **Repositório:** https://github.com/big-windowmaker/big-trust-alt. Tag `v0.1.0`; CI verde em `main` e na tag.
 

@@ -42,8 +42,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -80,16 +79,14 @@
           "id": "libreoffice",
           "relation": "successor",
           "note": {
-            "en": "LibreOffice continued OpenOffice's code and is actively developed.",
-            "pt_BR": "O LibreOffice continuou o código do OpenOffice e é desenvolvido ativamente."
+            "en": "LibreOffice continued OpenOffice's code and is actively developed."
           }
         },
         {
           "id": "onlyoffice",
           "relation": "alternative",
           "note": {
-            "en": "Office suite with an interface close to Microsoft Office and good DOCX/XLSX/PPTX compatibility.",
-            "pt_BR": "Suíte de escritório com interface parecida com o Microsoft Office e boa compatibilidade com DOCX/XLSX/PPTX."
+            "en": "Office suite with an interface close to Microsoft Office and good DOCX/XLSX/PPTX compatibility."
           }
         }
       ],
@@ -128,6 +125,7 @@
       },
       "linux": {
         "packages": [
+          "onlyoffice-desktopeditors",
           "onlyoffice-bin"
         ],
         "flatpak": [
@@ -142,8 +140,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -193,8 +190,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -237,32 +233,28 @@
           "id": "libreoffice",
           "relation": "alternative",
           "note": {
-            "en": "Free office suite that opens and saves Word, Excel and PowerPoint files.",
-            "pt_BR": "Suíte de escritório livre que abre e salva arquivos do Word, Excel e PowerPoint."
+            "en": "Free office suite that opens and saves Word, Excel and PowerPoint files."
           }
         },
         {
           "id": "onlyoffice",
           "relation": "alternative",
           "note": {
-            "en": "Office suite with an interface close to Microsoft Office and good DOCX/XLSX/PPTX compatibility.",
-            "pt_BR": "Suíte de escritório com interface parecida com o Microsoft Office e boa compatibilidade com DOCX/XLSX/PPTX."
+            "en": "Office suite with an interface close to Microsoft Office and good DOCX/XLSX/PPTX compatibility."
           }
         },
         {
           "id": "wps-office",
           "relation": "alternative",
           "note": {
-            "en": "Proprietary office suite with a Microsoft Office-like interface.",
-            "pt_BR": "Suíte de escritório proprietária com interface semelhante ao Microsoft Office."
+            "en": "Proprietary office suite with a Microsoft Office-like interface."
           }
         }
       ],
       "windows": {
         "wine": "partial",
         "note": {
-          "en": "Recent Office versions are not supported by Wine; the web version works in the browser.",
-          "pt_BR": "Versões recentes do Office não funcionam no Wine; a versão web funciona no navegador."
+          "en": "Recent Office versions are not supported by Wine; the web version works in the browser."
         }
       },
       "verified": "2026-11-12",
@@ -294,16 +286,14 @@
           "id": "microsoft-office",
           "relation": "web",
           "note": {
-            "en": "Word, Excel and PowerPoint on the web with a Microsoft account.",
-            "pt_BR": "Word, Excel e PowerPoint na web com uma conta Microsoft."
+            "en": "Word, Excel and PowerPoint on the web with a Microsoft account."
           }
         },
         {
           "id": "libreoffice",
           "relation": "alternative",
           "note": {
-            "en": "Free office suite that opens and saves Word, Excel and PowerPoint files.",
-            "pt_BR": "Suíte de escritório livre que abre e salva arquivos do Word, Excel e PowerPoint."
+            "en": "Free office suite that opens and saves Word, Excel and PowerPoint files."
           }
         }
       ],
@@ -347,40 +337,35 @@
           "id": "okular",
           "relation": "alternative",
           "note": {
-            "en": "KDE document viewer: PDF, annotations, forms and signatures.",
-            "pt_BR": "Visualizador de documentos do KDE: PDF, anotações, formulários e assinaturas."
+            "en": "KDE document viewer: PDF, annotations, forms and signatures."
           }
         },
         {
           "id": "papers",
           "relation": "alternative",
           "note": {
-            "en": "Simple GNOME document viewer for PDF files.",
-            "pt_BR": "Visualizador de documentos simples do GNOME para PDF."
+            "en": "Simple GNOME document viewer for PDF files."
           }
         },
         {
           "id": "xournalpp",
           "relation": "alternative",
           "note": {
-            "en": "Handwriting and annotation app that can fill and sign PDFs.",
-            "pt_BR": "Aplicativo de anotações à mão que preenche e assina PDFs."
+            "en": "Handwriting and annotation app that can fill and sign PDFs."
           }
         },
         {
           "id": "masterpdfeditor",
           "relation": "alternative",
           "note": {
-            "en": "Proprietary PDF editor with text editing; the free edition has limits.",
-            "pt_BR": "Editor de PDF proprietário com edição de texto; a edição gratuita tem limitações."
+            "en": "Proprietary PDF editor with text editing; the free edition has limits."
           }
         }
       ],
       "windows": {
         "wine": "partial",
         "note": {
-          "en": "Native PDF viewers cover reading, forms and annotations.",
-          "pt_BR": "Visualizadores nativos cobrem leitura, formulários e anotações."
+          "en": "Native PDF viewers cover reading, forms and annotations."
         }
       },
       "verified": "2026-11-12",
@@ -410,16 +395,14 @@
           "id": "okular",
           "relation": "alternative",
           "note": {
-            "en": "KDE document viewer: PDF, annotations, forms and signatures.",
-            "pt_BR": "Visualizador de documentos do KDE: PDF, anotações, formulários e assinaturas."
+            "en": "KDE document viewer: PDF, annotations, forms and signatures."
           }
         },
         {
           "id": "papers",
           "relation": "alternative",
           "note": {
-            "en": "Simple GNOME document viewer for PDF files.",
-            "pt_BR": "Visualizador de documentos simples do GNOME para PDF."
+            "en": "Simple GNOME document viewer for PDF files."
           }
         }
       ],
@@ -456,24 +439,21 @@
           "id": "okular",
           "relation": "alternative",
           "note": {
-            "en": "KDE document viewer: PDF, annotations, forms and signatures.",
-            "pt_BR": "Visualizador de documentos do KDE: PDF, anotações, formulários e assinaturas."
+            "en": "KDE document viewer: PDF, annotations, forms and signatures."
           }
         },
         {
           "id": "papers",
           "relation": "alternative",
           "note": {
-            "en": "Simple GNOME document viewer for PDF files.",
-            "pt_BR": "Visualizador de documentos simples do GNOME para PDF."
+            "en": "Simple GNOME document viewer for PDF files."
           }
         },
         {
           "id": "masterpdfeditor",
           "relation": "alternative",
           "note": {
-            "en": "Proprietary PDF editor with text editing; the free edition has limits.",
-            "pt_BR": "Editor de PDF proprietário com edição de texto; a edição gratuita tem limitações."
+            "en": "Proprietary PDF editor with text editing; the free edition has limits."
           }
         }
       ],
@@ -508,24 +488,21 @@
           "id": "masterpdfeditor",
           "relation": "alternative",
           "note": {
-            "en": "Proprietary PDF editor with text editing; the free edition has limits.",
-            "pt_BR": "Editor de PDF proprietário com edição de texto; a edição gratuita tem limitações."
+            "en": "Proprietary PDF editor with text editing; the free edition has limits."
           }
         },
         {
           "id": "pdfarranger",
           "relation": "alternative",
           "note": {
-            "en": "Merge, split, rotate and reorder PDF pages.",
-            "pt_BR": "Junta, divide, gira e reorganiza páginas de PDF."
+            "en": "Merge, split, rotate and reorder PDF pages."
           }
         },
         {
           "id": "libreoffice",
           "relation": "alternative",
           "note": {
-            "en": "LibreOffice Draw can open and edit simple PDFs.",
-            "pt_BR": "O LibreOffice Draw abre e edita PDFs simples."
+            "en": "LibreOffice Draw can open and edit simple PDFs."
           }
         }
       ],
@@ -560,8 +537,7 @@
           "id": "naps2",
           "relation": "alternative",
           "note": {
-            "en": "Scan documents and turn them into searchable PDFs with OCR.",
-            "pt_BR": "Digitaliza documentos e gera PDFs pesquisáveis com OCR."
+            "en": "Scan documents and turn them into searchable PDFs with OCR."
           }
         }
       ],
@@ -604,8 +580,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -650,8 +625,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -669,6 +643,7 @@
       "category": "documents",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -732,6 +707,7 @@
       "category": "documents",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -793,8 +769,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -842,8 +817,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -912,16 +886,14 @@
           "id": "calibre",
           "relation": "alternative",
           "note": {
-            "en": "Manage and read DRM-free e-books; does not open Kindle DRM books.",
-            "pt_BR": "Gerencia e lê e-books sem DRM; não abre livros com DRM da Kindle."
+            "en": "Manage and read DRM-free e-books; does not open Kindle DRM books."
           }
         },
         {
           "id": "foliate",
           "relation": "alternative",
           "note": {
-            "en": "Clean e-book reader for EPUB and other DRM-free formats.",
-            "pt_BR": "Leitor de e-books simples para EPUB e outros formatos sem DRM."
+            "en": "Clean e-book reader for EPUB and other DRM-free formats."
           }
         }
       ],
@@ -973,8 +945,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1019,8 +990,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1061,8 +1031,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1106,8 +1075,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1151,8 +1119,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1197,8 +1164,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1244,8 +1210,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1268,8 +1233,7 @@
       ],
       "match": {
         "filenames": [
-          "notion setup*",
-          "notion * setup*"
+          "notion setup*"
         ],
         "formats": [
           "exe",
@@ -1284,32 +1248,28 @@
           "id": "anytype",
           "relation": "alternative",
           "note": {
-            "en": "Local-first workspace of pages, databases and notes.",
-            "pt_BR": "Espaço de trabalho local de páginas, bancos de dados e notas."
+            "en": "Local-first workspace of pages, databases and notes."
           }
         },
         {
           "id": "appflowy",
           "relation": "alternative",
           "note": {
-            "en": "Open-source workspace for docs, wikis and kanban boards.",
-            "pt_BR": "Espaço de trabalho de código aberto para documentos, wikis e quadros kanban."
+            "en": "Open-source workspace for docs, wikis and kanban boards."
           }
         },
         {
           "id": "obsidian",
           "relation": "alternative",
           "note": {
-            "en": "Markdown notes stored as local files, with links and plugins.",
-            "pt_BR": "Notas em Markdown guardadas em arquivos locais, com links e plugins."
+            "en": "Markdown notes stored as local files, with links and plugins."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "Notion works in the browser on Linux.",
-          "pt_BR": "O Notion funciona no navegador no Linux."
+          "en": "Notion works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -1345,24 +1305,21 @@
           "id": "joplin",
           "relation": "alternative",
           "note": {
-            "en": "Open-source notes with sync and encryption; imports Evernote files.",
-            "pt_BR": "Notas de código aberto com sincronização e criptografia; importa arquivos do Evernote."
+            "en": "Open-source notes with sync and encryption; imports Evernote files."
           }
         },
         {
           "id": "obsidian",
           "relation": "alternative",
           "note": {
-            "en": "Markdown notes stored as local files, with links and plugins.",
-            "pt_BR": "Notas em Markdown guardadas em arquivos locais, com links e plugins."
+            "en": "Markdown notes stored as local files, with links and plugins."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "Evernote works in the browser on Linux.",
-          "pt_BR": "O Evernote funciona no navegador no Linux."
+          "en": "Evernote works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -1406,8 +1363,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1445,8 +1401,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "Trello has no Linux app; it works fully in the browser.",
-        "pt_BR": "O Trello não tem aplicativo para Linux; funciona totalmente no navegador."
+        "en": "Trello has no Linux app; it works fully in the browser."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -1480,8 +1435,7 @@
         "wine": "unknown"
       },
       "message": {
-        "en": "Grammarly has no Linux app; use its web editor or browser extension.",
-        "pt_BR": "O Grammarly não tem aplicativo para Linux; use o editor web ou a extensão do navegador."
+        "en": "Grammarly has no Linux app; use its web editor or browser extension."
       },
       "verified": "2026-11-12",
       "provenance": [
@@ -1529,8 +1483,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1564,8 +1517,7 @@
           "id": "trelby",
           "relation": "alternative",
           "note": {
-            "en": "Free screenwriting program with industry-standard script formatting.",
-            "pt_BR": "Programa livre para roteiros com formatação padrão da indústria."
+            "en": "Free screenwriting program with industry-standard script formatting."
           }
         }
       ],
@@ -1583,6 +1535,7 @@
       "category": "office",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -1631,16 +1584,14 @@
           "id": "manuskript",
           "relation": "alternative",
           "note": {
-            "en": "Open-source tool for planning and writing novels.",
-            "pt_BR": "Ferramenta de código aberto para planejar e escrever romances."
+            "en": "Open-source tool for planning and writing novels."
           }
         },
         {
           "id": "trelby",
           "relation": "alternative",
           "note": {
-            "en": "Free screenwriting program.",
-            "pt_BR": "Programa livre para roteiros."
+            "en": "Free screenwriting program."
           }
         }
       ],
@@ -1658,6 +1609,7 @@
       "category": "office",
       "kind": "application",
       "platforms": [
+        "windows",
         "linux"
       ],
       "match": {
@@ -1699,8 +1651,7 @@
           "id": "apostrophe",
           "relation": "alternative",
           "note": {
-            "en": "Distraction-free Markdown editor.",
-            "pt_BR": "Editor de Markdown sem distrações."
+            "en": "Distraction-free Markdown editor."
           }
         }
       ],

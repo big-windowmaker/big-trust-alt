@@ -19,12 +19,12 @@ MAX_FILE = 4 << 20
 
 
 def data_dirs() -> list[Path]:
-    """Where packaged data lives: env override, source tree, then /usr/share."""
+    """Where packaged data lives: env override, source tree, then the installed copy."""
     dirs = []
     if os.environ.get("BIG_TRUST_ALT_DATA"):
         dirs.append(Path(os.environ["BIG_TRUST_ALT_DATA"]))
     dirs.append(Path(__file__).resolve().parents[3] / "data")
-    dirs.append(Path("/usr/share/big-trust-alt"))
+    dirs.append(Path(__file__).resolve().parents[2])
     return [d for d in dirs if (d / "app-db" / "catalog").is_dir()]
 
 

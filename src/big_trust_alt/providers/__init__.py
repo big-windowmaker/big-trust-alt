@@ -8,12 +8,12 @@ Commands run with argument lists and LC_ALL=C; never through a shell.
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import shutil
 import subprocess
 import threading
-import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -30,8 +30,16 @@ class ProviderUnavailable(Exception):
 def run(cmd: list[str], timeout: float = 15) -> str:
     env = dict(os.environ, LC_ALL="C", LANG="C")
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env,
-                              stdin=subprocess.DEVNULL, check=False)
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            check=False,
+        )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise ProviderUnavailable(f"{cmd[0]}: {exc}") from None
     if proc.returncode != 0:
@@ -58,10 +66,11 @@ class Repos:
     def available(self) -> bool:
         return shutil.which("pacman") is not None
 
-    def _load(self) -> None:
+    def _load(self) -> tuple[dict[str, RepoPackage], set[str]]:
+        """What pacman knows. Callers use the return value: refresh_installed() may run in between."""
         with self._lock:
-            if self._sync is not None:
-                return
+            if self._sync is not None and self._local is not None:
+                return self._sync, self._local
             if not self.available():
                 raise ProviderUnavailable("pacman not found")
             local = set(run(["pacman", "-Qq"]).split())
@@ -71,14 +80,23 @@ class Repos:
                 if len(parts) >= 3 and parts[1] not in sync:
                     sync[parts[1]] = RepoPackage(parts[1], parts[0], parts[2], parts[1] in local)
             self._sync, self._local = sync, local
+            return sync, local
 
     def get(self, name: str) -> RepoPackage | None:
-        self._load()
-        return self._sync.get(name)
+        return self._load()[0].get(name)
 
     def installed(self, name: str) -> bool:
-        self._load()
-        return name in self._local
+        """Also true for a package from outside the repositories (AUR, package file)."""
+        return name in self._load()[1]
+
+    def launchers(self, name: str) -> list[str]:
+        """The .desktop ids an installed package brings to the applications menu."""
+        prefix = "/usr/share/applications/"
+        return [
+            path.removeprefix(prefix)
+            for path in run(["pacman", "-Qlq", "--", name]).splitlines()
+            if path.startswith(prefix) and path.endswith(".desktop")
+        ]
 
     def refresh_installed(self) -> None:
         with self._lock:
@@ -111,14 +129,24 @@ class Aur:
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     data = json.loads(resp.read(4 << 20))
-            except (urllib.error.URLError, OSError, ValueError, TimeoutError) as exc:
+                if data["type"] == "error":
+                    raise ValueError(data.get("error"))
+                found = {
+                    item["Name"]: AurPackage(
+                        item["Name"],
+                        str(item.get("Version", "")),
+                        int(item.get("NumVotes") or 0),
+                        float(item.get("Popularity") or 0),
+                        item.get("Maintainer") or "",
+                        bool(item.get("OutOfDate")),
+                        item.get("URL") or "",
+                    )
+                    for item in data["results"]
+                }
+            except (OSError, http.client.HTTPException) as exc:
                 raise ProviderUnavailable(f"AUR: {exc}") from None
-            found = {}
-            for item in data.get("results", []):
-                found[item.get("Name")] = AurPackage(
-                    item.get("Name", ""), str(item.get("Version", "")), int(item.get("NumVotes") or 0),
-                    float(item.get("Popularity") or 0), item.get("Maintainer") or "",
-                    bool(item.get("OutOfDate")), item.get("URL") or "")
+            except (ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
+                raise ProviderUnavailable(f"AUR: unexpected answer ({exc})") from None
             for name in missing:
                 self._cache[name] = found.get(name)
         return {n: self._cache.get(n) for n in names}
@@ -127,21 +155,21 @@ class Aur:
 class Flatpak:
     def __init__(self) -> None:
         self._lock = threading.Lock()
-        self._remote: dict[str, str] | None = None
+        self._remote: dict[str, tuple[str, str]] | None = None
         self._installed: set[str] | None = None
         self._remote_failed = False
 
     def available(self) -> bool:
         return shutil.which("flatpak") is not None
 
-    def _load(self) -> None:
+    def _load(self) -> tuple[dict[str, tuple[str, str]], set[str]]:
         with self._lock:
-            if self._remote is not None:
-                return
+            if self._remote is not None and self._installed is not None:
+                return self._remote, self._installed
             if not self.available():
                 raise ProviderUnavailable("flatpak not installed")
-            remote: dict[str, str] = {}
-            answered = False
+            remote: dict[str, tuple[str, str]] = {}
+            asked = answered = False
             for scope in ("--system", "--user"):
                 try:
                     remotes = run(["flatpak", "remotes", scope, "--columns=name"]).split()
@@ -149,10 +177,13 @@ class Flatpak:
                     continue
                 if not remotes:
                     continue
+                asked = True
                 # The cached summary lives in the user's cache; a new user (or an
                 # emptied ~/.cache) has none yet, so fall back to fetching it.
-                for cmd in (["flatpak", "remote-ls", scope, "--cached", "--app", "--columns=application,origin"],
-                            ["flatpak", "remote-ls", scope, "--app", "--columns=application,origin"]):
+                for cmd in (
+                    ["flatpak", "remote-ls", scope, "--cached", "--app", "--columns=application,origin"],
+                    ["flatpak", "remote-ls", scope, "--app", "--columns=application,origin"],
+                ):
                     try:
                         out = run(cmd, timeout=30)
                     except ProviderUnavailable:
@@ -161,25 +192,28 @@ class Flatpak:
                     for line in out.splitlines():
                         parts = line.split("\t")
                         if len(parts) >= 2:
-                            remote.setdefault(parts[0].strip(), parts[1].strip())
+                            app_id, origin = parts[0].strip(), parts[1].strip()
+                            # Any remote can list any id; Flathub is the one the catalog was checked against.
+                            if app_id not in remote or (origin == "flathub" != remote[app_id][0]):
+                                remote[app_id] = (origin, scope)
                     break
-            self._remote_failed = not answered
+            self._remote_failed = asked and not answered
             try:
                 installed = set(run(["flatpak", "list", "--app", "--columns=application"]).split())
             except ProviderUnavailable:
                 installed = set()
             self._remote, self._installed = remote, installed
+            return remote, installed
 
-    def remote_of(self, app_id: str) -> str:
-        """Remote that offers app_id ("" if none); raises if no remote could be read."""
-        self._load()
+    def remote_of(self, app_id: str) -> tuple[str, str]:
+        """Remote that offers app_id and its scope option (empty if none); raises if no remote could be read."""
+        remote, _installed = self._load()
         if self._remote_failed:
             raise ProviderUnavailable("flatpak remotes could not be listed")
-        return self._remote.get(app_id, "")
+        return remote.get(app_id, ("", ""))
 
     def installed(self, app_id: str) -> bool:
-        self._load()
-        return app_id in self._installed
+        return app_id in self._load()[1]
 
     def refresh(self) -> None:
         with self._lock:
@@ -192,6 +226,7 @@ class DesktopApp:
     name: str
     icon: str
     path: str
+    in_menu: bool = True
 
 
 class Desktop:
@@ -200,9 +235,12 @@ class Desktop:
     def dirs(self) -> list[Path]:
         home = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
         system = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
-        bases = [home, *system.split(":"),
-                 os.path.expanduser("~/.local/share/flatpak/exports/share"),
-                 "/var/lib/flatpak/exports/share"]
+        bases = [
+            home,
+            *system.split(":"),
+            os.path.expanduser("~/.local/share/flatpak/exports/share"),
+            "/var/lib/flatpak/exports/share",
+        ]
         seen, out = set(), []
         for base in bases:
             path = Path(base) / "applications"
@@ -218,7 +256,13 @@ class Desktop:
                 fields = _desktop_fields(path)
                 if fields.get("Hidden") == "true" or fields.get("Type", "Application") != "Application":
                     continue
-                return DesktopApp(desktop_id, fields.get("Name", desktop_id[:-8]), fields.get("Icon", ""), str(path))
+                return DesktopApp(
+                    desktop_id,
+                    fields.get("Name", desktop_id[:-8]),
+                    fields.get("Icon", ""),
+                    str(path),
+                    fields.get("NoDisplay") != "true",
+                )
         return None
 
 
@@ -227,8 +271,8 @@ def _desktop_fields(path: Path) -> dict[str, str]:
     try:
         with path.open(encoding="utf-8", errors="replace") as fh:
             in_entry = False
-            for line in fh:
-                line = line.strip()
+            for raw in fh:
+                line = raw.strip()
                 if line.startswith("["):
                     if in_entry:
                         break

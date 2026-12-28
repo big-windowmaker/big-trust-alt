@@ -7,9 +7,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
+os.environ["LANGUAGE"] = "en"  # the catalog is chosen when the program is imported
 
-from big_trust_alt.providers import (AurPackage, DesktopApp, ProviderUnavailable,  # noqa: E402
-                                     RepoPackage)
+from big_trust_alt.providers import AurPackage, DesktopApp, ProviderUnavailable, RepoPackage  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -17,7 +17,6 @@ def isolated_home(tmp_path, monkeypatch):
     """Never touch the real user's config, history or mimeapps.list."""
     for var, sub in (("XDG_CONFIG_HOME", "config"), ("XDG_STATE_HOME", "state"), ("XDG_DATA_HOME", "data")):
         monkeypatch.setenv(var, str(tmp_path / sub))
-    monkeypatch.setenv("LANGUAGE", "en")
     yield
 
 
@@ -30,6 +29,7 @@ def _fixture_catalog():
     from big_trust_alt.database.catalog import Catalog
     import json
     from big_trust_alt.database.schema import validate_catalog, validate_document
+
     doc = json.loads((ROOT / "tests/fixtures/catalog/test.json").read_text())
     entries = validate_document(doc)
     validate_catalog(entries)
@@ -51,6 +51,9 @@ class FakeRepos:
 
     def installed(self, name):
         return name in self.local
+
+    def launchers(self, name):
+        return [f"{name}.desktop"]
 
     def refresh_installed(self):
         pass
@@ -79,7 +82,7 @@ class FakeFlatpak:
     def remote_of(self, app_id):
         if not self.present:
             raise ProviderUnavailable("flatpak")
-        return "flathub" if app_id in self.remote else ""
+        return ("flathub", "--system") if app_id in self.remote else ("", "")
 
     def installed(self, app_id):
         if not self.present:
@@ -123,4 +126,5 @@ def write(tmp_path):
         path.write_bytes(data if isinstance(data, bytes) else data.encode())
         os.chmod(path, mode)
         return str(path)
+
     return _write

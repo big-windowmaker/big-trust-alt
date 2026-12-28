@@ -1,66 +1,54 @@
 # Maintainer: Rafael Ruscher <rruscher@gmail.com>
 # Maintainer: Barnabé Di Kartola <barnabedikartola@gmail.com>
-# Big WindowMaker: https://github.com/big-windowmaker
 #
-# Big Trust Alt: identifica programas baixados (.exe, .msi, .deb, .rpm,
-# AppImage…) sem executá-los e mostra a melhor maneira de usá-los no
-# BigLinux: pacote dos repositórios, Flatpak, AUR, site oficial, uma
-# alternativa funcional ou, por escolha do usuário, o Wine.
+# BIG_TRUST_ALT_SOURCE builds something other than the released tag, a checkout for
+# example: BIG_TRUST_ALT_SOURCE="git+file://$PWD/..#branch=main" makepkg
 #
-# A instalação não muda nenhuma associação de arquivo: o .desktop só se
-# declara capaz de abrir os tipos do Windows. Tornar-se o padrão é uma
-# opção nas Preferências, com volta ao que era antes.
-#
-# BIG_TRUST_ALT_SOURCE troca a fonte (ex.: git+file:///caminho/big-trust-alt).
+# Installing changes no file association: the .desktop file only says which types the
+# program can open. Becoming the default is a choice in Preferences, and can be undone.
+
 pkgname=big-trust-alt
-pkgver=0.1.1
-pkgrel=2
+pkgver=0.2.0
+pkgrel=1
 pkgdesc='Find the best way to use a downloaded program on Linux: native packages, Flatpak, AUR or Wine'
-arch=(any)
+arch=('any')
 url='https://github.com/big-windowmaker/big-trust-alt'
 license=('GPL-3.0-or-later')
-depends=(
-  glib2
-  gtk4
-  hicolor-icon-theme
-  libadwaita
-  pacman          # chamado em tempo de execução: pacman -Sl / -Qq
-  pango
-  python
-  python-gobject
-)
-makedepends=(git gettext)
-checkdepends=(python-pytest)
-optdepends=(
-  'pamac-gtk: instalar dos repositórios e do AUR com revisão da transação (pamac-installer)'
-  'flatpak: aplicativos do Flathub'
-  'big-pkg-installer: converter e instalar pacotes .deb e .rpm'
-  'wine: executar programas do Windows, por escolha do usuário'
-  'jre-openjdk: executar aplicativos Java (.jar)'
-  'steam: abrir na loja do Steam os jogos que têm versão para Linux'
-)
-source=("big-trust-alt::${BIG_TRUST_ALT_SOURCE:-git+$url.git#tag=v$pkgver}")
+# bash runs the launcher and the script that opens a program in a terminal. pacman says
+# what is installed and in the repositories. Python 3.14 is the first that reads .zst.
+depends=('bash' 'glib2' 'gtk4' 'hicolor-icon-theme' 'libadwaita>=1:1.7' 'pacman' 'pango'
+         'python>=3.14' 'python-gobject')
+makedepends=('gettext' 'git')
+checkdepends=('python-pytest')
+optdepends=('pamac-gtk: install from the repositories and the AUR, reviewing the changes first'
+            'flatpak: applications from Flathub, Bottles among them'
+            'big-pkg-installer: convert and install .deb and .rpm packages'
+            'wine: run Windows programs, when you choose to'
+            'java-runtime: run Java applications (.jar), when you choose to'
+            'steam: open the store page of games that have a Linux version'
+            'xdg-terminal-exec: open programs in the terminal of your choice')
+source=("$pkgname::${BIG_TRUST_ALT_SOURCE:-git+$url.git#tag=v$pkgver}")
 sha256sums=('SKIP')
 
 prepare() {
-  local v
-  v=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' big-trust-alt/src/big_trust_alt/__init__.py)
-  if [[ ${v} != "${pkgver}" ]]; then
-    echo "__init__.py diz ${v}, mas pkgver=${pkgver}" >&2
+  local version
+  version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' "$pkgname/src/big_trust_alt/__init__.py")
+  if [[ $version != "$pkgver" ]]; then
+    echo "The source is version $version, and pkgver is $pkgver" >&2
     return 1
   fi
 }
 
 build() {
-  make -C big-trust-alt build
+  make -C "$pkgname" build
 }
 
 check() {
-  make -C big-trust-alt check
+  make -C "$pkgname" check
 }
 
 package() {
-  make -C big-trust-alt install DESTDIR="$pkgdir" PREFIX=/usr
-  install -Dm644 big-trust-alt/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
-  install -Dm644 big-trust-alt/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  make -C "$pkgname" install DESTDIR="$pkgdir" PREFIX=/usr
+  install -Dm644 "$pkgname/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

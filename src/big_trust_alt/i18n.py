@@ -8,15 +8,14 @@ import os
 from pathlib import Path
 
 DOMAIN = "big-trust-alt"
-_DEV_LOCALE = Path(__file__).resolve().parents[2] / "build" / "locale"
+_BASE = Path(__file__).resolve().parents[2]  # the source tree, or PREFIX/share once installed
 
 
 def _localedir() -> str:
     if os.environ.get("BIG_TRUST_ALT_LOCALEDIR"):
         return os.environ["BIG_TRUST_ALT_LOCALEDIR"]
-    if _DEV_LOCALE.is_dir():
-        return str(_DEV_LOCALE)
-    return "/usr/share/locale"
+    built = _BASE / "build" / "locale"
+    return str(built if built.is_dir() else _BASE / "locale")
 
 
 try:
@@ -26,7 +25,6 @@ except locale.Error:
 LOCALEDIR = _localedir()
 _translation = gettext.translation(DOMAIN, LOCALEDIR, fallback=True)
 _ = _translation.gettext
-ngettext = _translation.ngettext
 
 
 def bind_gtk() -> None:
@@ -39,14 +37,12 @@ def bind_gtk() -> None:
 
 
 def catalog_lang() -> str:
-    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
-        value = os.environ.get(var, "")
-        if value:
-            return "pt_BR" if value.lower().startswith("pt") else "en"
-    return "en"
+    """The language of the interface, so that both speak the same one."""
+    return _translation.info().get("language", "")
 
 
 def pick(texts: dict | None) -> str:
+    """A text of the application catalog: its own translation, or the program's of the English one."""
     if not texts:
         return ""
-    return texts.get(catalog_lang()) or texts.get("en", "")
+    return texts.get(catalog_lang()) or _(texts["en"])

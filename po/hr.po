@@ -1,0 +1,2360 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Prepoznaje preuzete programe i pronalazi najbolji način za njihovu upotrebu "
+"na Linuxu."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "datoteke za otvaranje u prozoru"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "analiziraj datoteku i ispiši rezultat"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "potraži program u katalogu"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "strojno čitljiv ispis"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "nemoj slati upite AUR-u preko mreže"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "prikaži pridruživanja datoteka"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"postavi Big Trust Alt kao zadani za preuzete programe i pakete (prethodni se "
+"odabiri spremaju)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "vrati prethodna pridruživanja datoteka"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "ispiši dijagnostički izvještaj bez osobnih podataka"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Pridružene vrste datoteka: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Vraćene vrste datoteka: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Vrsta"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Preuzeto s"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Identifikacija"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Preporučeno"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Nije provjereno (bez veze ili nedostupno): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Ništa nije pronađeno za „{text}“."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Naziv skriva znakove koji mijenjaju način na koji se prikazuje. Stvarni "
+"nastavak možda nije onaj koji vidite."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Naziv sadrži nevidljive upravljačke znakove."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Dvostruki nastavak ({detail}): program prerušen u dokument?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Vrlo dug naziv datoteke."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "Prema nastavku to je dokument, ali sadržaj je program ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Nastavak ne odgovara sadržaju ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Izrađeno za drugi procesor ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Nema digitalnog potpisa."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Ima digitalni potpis; ovdje nije provjeren."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Pri pokretanju od Windowsa traži administratorske ovlasti."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+"Koristi .NET (za pokretanje pod Wineom potreban je Mono ili wine-mono)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Datoteka izgleda oštećeno ili skraćeno ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Datoteka je prazna."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Otvoreno preko simboličke poveznice na {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Drugi korisnici mogu mijenjati ovu datoteku."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr ""
+"Dodaje pakete iz udaljenog Flatpak repozitorija treće strane ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Sadrži Windowsove biblioteke: možda neće raditi na Linuxu."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Sadrži Windowsove programe: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Pročitano je samo prvih {detail} skripte."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Preuzima i pokreće kôd s interneta."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Traži administratorske ovlasti (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Rekurzivno briše mape."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Izravno zapisuje na diskove ili particije."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Mijenja sistemske datoteke."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Omogućuje svima pisanje u datoteke (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Sadrži skriveni ili kodirani kôd."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Postavlja da se nešto automatski pokreće."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Sadrži ugrađene binarne podatke."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Datoteka ne postoji (možda je premještena ili izbrisana)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Nemate dopuštenje za čitanje ove datoteke."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Ovo nije obična datoteka (mapa, uređaj ili cjevovod)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Datoteku nije bilo moguće pročitati."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Analiza je otkazana."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Nešto je pošlo po zlu u programu. Pojedinosti su u njegovim porukama "
+"(terminal ili dnevnik)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Potvrđeno podudaranje"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Vjerojatno podudaranje"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Više mogućih programa"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Program nije prepoznat"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "naziv paketa"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "naziv proizvoda"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "naziv datoteke"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "proizvođač"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "web-stranica preuzimanja"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "adresa za nadogradnje"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Analizirano: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "dovršeno"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "pokrenuto"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "neuspjelo"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "otkazano"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "odbijeno"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Isti program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Nasljednik"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Funkcionalna zamjena"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Web-inačica"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Pokretač igara"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Sloj kompatibilnosti"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Ova datoteka"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Otvori"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Instaliraj"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Izgradi i instaliraj"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Pretvori i instaliraj"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Otvori web-stranicu"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Otvori u Steamu"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Pokreni…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windowsova biblioteka (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windowsov instalacijski program ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windowsov instalacijski program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windowsov program"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Skripta ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Paket Windows Installera (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Paket Windowsove aplikacije (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windowsova skripta"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linuxov program"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debian/Ubuntu paket (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE paket (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linux paket"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java aplikacija (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpak referenca"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Samostalni Flatpak paket"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Samoraspakirajući instalacijski program (shell)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Komprimirana arhiva (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "Komprimirana datoteka"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP arhiva"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Tekstualna datoteka"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office/OLE dokument"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Nepoznata datoteka"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac nije instaliran."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman u ovoj datoteci ne pronalazi ovdje prikazani paket."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Pregledajte promjene u prozoru Pamaca…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac nije primijenio promjene (otkazano ili neuspjelo)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac je završio, ali paket nije instaliran."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak nije instaliran na ovom sustavu."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak je završio bez grešaka."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak je završio, ali aplikacija nije instalirana."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Instalacija je otkazana. Flatpak uklanja djelomično preuzete podatke."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak je prijavio grešku (kôd {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Datoteka se promijenila nakon analize. Ponovno je analizirajte."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Pritisnite Enter za zatvaranje."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Datoteka nije izvršna. Najprije dopustite njezino pokretanje."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "Alat {tool} nije instaliran."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Nije pronađen nijedan emulator terminala."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr ""
+"Datoteku {file} nije bilo moguće pročitati, pa ništa nije promijenjeno: "
+"{error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "Datoteku {file} nije bilo moguće zapisati: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Instalirano na ovom računalu"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Instalirano na ovom računalu (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "BigLinux repozitoriji ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam nije instaliran."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Paket zajednice: BigLinux ne pregledava njegovu skriptu za izgradnju. "
+"Pročitajte je prije izgradnje."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Označeno kao zastarjelo."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Bez održavatelja."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Službena web-stranica"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Upute za instalaciju"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Pretvara paket u Archov format i instalira ga. Ako postoji nativni paket, "
+"radije odaberite njega."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer nije instaliran."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "Pamac instalira datoteku paketa samo ako njezin naziv sadrži .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr "Datoteka paketa izvan repozitorija: neće se automatski nadograđivati."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Dolazi izvan Flathuba. Onaj tko održava ovaj repozitorij odlučuje što se "
+"instalira sada i pri svakoj nadogradnji: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Ovaj samostalni paket nije stigao preko Flathuba. Može dodati vlastiti "
+"repozitorij, koji tada odlučuje o nadogradnjama."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine pokreće Windowsove programe, ali nije sigurnosno izolirano okruženje: "
+"program može čitati i mijenjati vaše osobne datoteke."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Pokreni Windowsovu datoteku pomoću Winea"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine nije instaliran."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Potrebno samo ako želite pokrenuti samu Windowsovu datoteku."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Otvori pomoću Bottlesa"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles svaki Windowsov program drži u zasebnom Wine prefiksu."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Pokreni ovu datoteku"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Pokreni pomoću Jave"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Nije instalirano Java okruženje za izvođenje (paket jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Već je instalirano. Nema stavku u izborniku: koristite ga iz terminala ili "
+"iz drugih programa."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Mogu se analizirati samo lokalne datoteke."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Prepoznaje programe preuzete s interneta i pokazuje najbolji način za "
+"njihovu upotrebu na Linuxu: najprije nativni paketi, bez oduzimanja "
+"mogućnosti izbora."
+
+#: src/big_trust_alt/ui/app.py
+msgid "2026 improvements"
+msgstr "Poboljšanja u 2026."
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Temelji se na idejama i podacima od"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Radi s"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Posebna zahvala"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Osobitosti"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Općenito"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Izvori"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Sigurnosne provjere ostaju iste što god odabrali."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Daj prednost Flatpaku"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Preporuči Flathub prije sistemskih repozitorija"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Prikaži AUR pakete"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Paketi zajednice, izgrađeni na vašem računalu"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Privatnost"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Vodi povijest"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr ""
+"Nazivi datoteka, hash vrijednosti i odabiri; spremaju se samo na ovom "
+"računalu"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Pridruživanja datoteka"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Otvaranje preuzetog programa ili paketa (.exe, .msi, .deb, .rpm, AppImage, "
+"skripte…) u upravitelju datoteka najprije prikazuje Big Trust Alt. U "
+"sesijama Big WindowMaker to je već zadano. Vaši se prethodni odabiri "
+"spremaju i vraćaju kad ovo isključite."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Otvaraj preuzete programe i pakete pomoću Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Nije spremljeno: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Instaliranje: {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Pokretanje…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Prikaži poruke"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Odustani"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Otkažite u prozoru Pamaca."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Instalacija"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Otkazivanje…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "Program {name} je instaliran"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Instalirano i provjereno."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Instalacija je otkazana"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Instalacija nije dovršena"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Instalirano; pronađite ga u izborniku aplikacija."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Analiza nije uspjela"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Rezultat"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Budite oprezni s ovom datotekom"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Što vrijedi provjeriti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Pronašli smo bolji način za upotrebu ovog programa na Linuxu."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Pronašli smo najbolji način za instaliranje ovog programa."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Odaberite koji je ovo program"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Nismo uspjeli prepoznati ovaj program"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Napravljeno za Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Napravljeno za Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr ""
+"Prepoznato prema nazivu i pojedinostima datoteke; to nije jamstvo podrijetla."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Koji je to od ovih programa?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"Datoteka odgovara više programa. Odaberite jedan; još se ništa ne instalira."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "PREPORUČENO ZA BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Otvori instalirani program"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Instaliraj inačicu za Linux"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Instaliraj {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Već je instalirano: nema što preuzimati."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Dolazi iz sistemskih repozitorija: testirano s BigLinuxom i nadograđuje se s "
+"ostatkom sustava."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak iz izvora {source}: instalira se odvojeno od sistemskih paketa i ima "
+"vlastite nadogradnje."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Izgrađuje se iz AUR-a, repozitorija zajednice."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Razvijatelj na službenoj web-stranici nudi inačicu za Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Dostupno na Steamu, koji ga pokreće na Linuxu."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Ova datoteka upućuje na Flatpak aplikaciju."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Arch paket može se izravno instalirati."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Druge mogućnosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Mogućnosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Izvorna datoteka"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Pokrenite je samo ako vjerujete njezinu izvoru."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Pogledaj sadržaj"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Prije odluke pročitajte skriptu."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Pojedinosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Tehničke pojedinosti"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Vrsta, hash, podrijetlo i podaci o datoteci"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Veličina"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Lokacija"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Simbolička poveznica na"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Dopuštenje za izvršavanje"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Da"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Ne"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Napomena"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Kandidat"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Naredba za „{title}“"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Kopirano"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Prijavi pogrešno podudaranje"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Analiziraj drugu datoteku"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Ovaj je izvještaj kopiran u međuspremnik. Ne sadrži nazive mapa ni osobne "
+"podatke; provjerite ga prije objave. Ništa se ne šalje automatski."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Zatvori"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Otvori stranicu s prijavama problema"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Što vrijedi provjeriti (naznake, a ne presuda):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "Prvi redovi datoteke, prikazani kao tekst. Ništa nije pokrenuto."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Sadržaj"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "Poveznicu nije bilo moguće otvoriti."
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Eksperimentalno"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Zatvoriti tijekom instalacije?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Instalacija bi mogla stati na pola puta."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Ostavi otvoreno"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Otvori datoteku…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Pronađi zamjenu…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Povijest"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "O programu Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Glavni izbornik"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Otvorite preuzeti program"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Ispustite datoteku ovdje ili je odaberite. Big Trust Alt otkriva što je to i "
+"koji je najbolji način za njezinu upotrebu na Linuxu. Tijekom analize ništa "
+"se ne pokreće."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Odaberi datoteku…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Pronađi zamjenu za program na Linuxu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Odaberite preuzetu datoteku"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Otvorene datoteke: {n} od {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Analiziranje…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Analiziranje"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Otvaranje: {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Program nije bilo moguće otvoriti."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Otvoreno u big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Instalirati „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Datoteku nije bilo moguće pokrenuti."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"Programi se izvode s vašim ovlastima: mogu čitati i mijenjati vaše datoteke."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr ""
+"Wine nije izolirano okruženje. Ako postoje mogućnosti za Linux, radije "
+"odaberite njih."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Napomene o ovoj datoteci:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Pokrenuti „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Dopusti pokretanje ove datoteke (označi kao izvršnu)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Otvori u terminalu kako biste vidjeli poruke"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Pokreni"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Pokrenuto."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Windowsov program, npr. Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Pronađi zamjenu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Upišite naziv programa da biste vidjeli mogućnosti za Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Za ovaj program još nije poznata nijedna mogućnost za Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Zamjene"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Ovo su drugi programi slične namjene, a ne inačice programa {name} za Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Očisti povijest"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Nema povijesti"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Ovdje se pojavljuju analizirane datoteke i vaši odabiri. Čuvaju se samo "
+"nazivi datoteka, nikada mape."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Povijest je očišćena"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Pomoćnik za kompatibilnost programa"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "Pronađite najbolji način za upotrebu preuzetog programa na Linuxu"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;instaliraj;zamjena;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Otvorite datoteku preuzetu s interneta (Windowsov instalacijski "
+"program, .deb, .rpm, AppImage) i Big Trust Alt će vam reći što je to i kako "
+"to koristiti na BigLinuxu: nativni paket, Flatpak, AUR, službeno preuzimanje "
+"za Linux, funkcionalna zamjena ili, ako tako odaberete, Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Tijekom analize ništa se ne izvršava. Pokretanje izvorne datoteke uvijek "
+"zahtijeva vašu potvrdu."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Postoji nativna inačica za Linux; koristite nju umjesto Windowsovog "
+"instalacijskog programa."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Koristite inačicu za Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Preglednik otvorenog kôda na kojem su izgrađeni Chrome, Edge i drugi, bez "
+"usluga proizvođača."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "Neovisan Mozillin preglednik otvorenog kôda, s vlastitim pogonom."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr "Internet Explorer je ukinut i bio je dio starih inačica Windowsa."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft je Internet Explorer zamijenio Edgeom, koji ima inačicu za Linux."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Preglednik temeljen na Firefoxu s okomitim karticama i radnim prostorima, "
+"sličnog duha."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr ""
+"Preglednik temeljen na Chromiumu s naslaganim karticama i bočnim pločama."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Preglednik temeljen na Chromiumu s ugrađenim blokiranjem oglasa i pratitelja."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook je dostupan i u pregledniku."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Paket za e-poštu i kalendar koji se može povezati s računima Microsoft "
+"Exchange/365."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Potpun Mozillin klijent za e-poštu, kalendar i kontakte."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft je u svibnju 2025. ukinuo Skype."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr "Microsoft je 2025. ukinuo Skype i premjestio korisnike na Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Besplatne šifrirane poruke i pozivi."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft nudi Teams za Linux samo u pregledniku."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Neslužbena aplikacija za radnu površinu za web-aplikaciju Teams, s "
+"obavijestima i ikonom u sistemskoj traci."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr ""
+"WhatsApp nema aplikaciju za Linux; WhatsApp Web radi u svakom pregledniku."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Neslužbena aplikacija za radnu površinu za WhatsApp Web, s obavijestima i "
+"ikonom u sistemskoj traci."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr ""
+"VS Code izgrađen iz otvorenog izvornog kôda, bez Microsoftove telemetrije."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Microsoftovo izdanje VS Codea otvorenog kôda; proširenja dolaze s Open VSX-a."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Microsoftov uređivač kôda, nativno dostupan za Linux."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ radi u Wineu, ali nativne zamjene bolje se uklapaju u sustav."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Višeplatformska nova implementacija Notepad++."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"Napredni KDE-ov uređivač teksta s karticama, sesijama i isticanjem sintakse."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Lagan i brz uređivač teksta i IDE."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git je nativni alat za Linux i obično je već instaliran."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "Inačica GitHub Desktopa koju održava zajednica, s dodatnim značajkama."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine radi nativno na Linuxu, bez virtualnog stroja."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Grafički alat otvorenog kôda za kontejnere (Podman i Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python je već dio BigLinuxa; za dodatne pakete koristite pacman ili "
+"virtualno okruženje (python -m venv)."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Umjesto toga instalirajte Node.js za Linux iz repozitorija."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"SSH i Telnet klijent, nativan na Linuxu; radi i naredba ssh u terminalu."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Klijent za udaljenu radnu površinu koji podržava i SSH i SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "FTP, FTPS i SFTP klijent sa sučeljem s dvije ploče."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "KDE-ov upravitelj datoteka izravno otvara sftp:// adrese."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "Višeplatformski IDE za .NET i C# tvrtke JetBrains."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "IDE za C i C++ s podrškom za CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Vizualni alat za usporedbu i spajanje datoteka i mapa."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Uspoređuje i spaja do tri datoteke ili mape."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets se više ne održava aktivno."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "Steam je nativan na Linuxu i pokreće Windowsove igre putem Protona."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic pruža nativno sučelje za Epicovu biblioteku."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Nativni pokretač za Epic, GOG i Amazon igre, koje pokreće pomoću Winea/"
+"Protona."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr ""
+"Upravitelj igara s instalacijskim skriptama za brojne Windowsove pokretače."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Jednostavan nativni klijent za GOG igre."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr "Pokreće Windowsove programe i pokretače u upravljanim Wine prefiksima."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr ""
+"Dodajte instalacijski program kao igru izvan Steama i pokrenite ga Protonom."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Ako igru posjedujete na Steamu, Proton je pokreće izravno."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA je 2022. zamijenio Origin aplikacijom EA app."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Bethesda.net Launcher ugašen je 2022.; njegove su igre prešle na Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW je usluga u oblaku; koristite NVIDIA-inu mogućnost za Linux ili "
+"preglednik."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Pokretač otvorenog kôda za Minecraft: Java Edition s upravljanjem modovima i "
+"instancama."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Robloxova zaštita od varanja blokira Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Neslužbeno Linux okruženje za Robloxov Android klijent."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Pokreće Roblox Studio na Linuxu putem Winea."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends koristi Riot Vanguard, koji ne dopušta Linux. Na Linuxu se "
+"ne može igrati."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Zaštita od varanja te igre blokira Linux i Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance na Steamu ima nativnu inačicu za Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "Pokreće cijeli Android sustav u kontejneru (potreban je Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Komercijalni emulator Androida s inačicom za Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Preslikava tipke gamepada na tipkovnicu i miša."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Sučelje za emulatore raznih sustava s velikim izborom jezgri."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Emulator za Nintendo 64 temeljen na mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "Razvoj yuzua prekinut je 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Emulator za Switch koji održava zajednica (Ryubing fork)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Fork zajednice koji nastavlja yuzuov kôd."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Razvoj Citre prekinut je 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar nastavlja projekt Citra."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr ""
+"Flash Player došao je do kraja životnog vijeka 2020. i ne bi ga trebalo "
+"instalirati."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Emulator Flash Playera koji sigurno pokreće većinu starog SWF sadržaja."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Jednostavan uređivač slika po uzoru na Paint.NET."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Slobodan program za slikanje i ilustraciju s kistovima i slojevima."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "Slobodan uređivač rasterske grafike sa slojevima, maskama i filtrima."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr "Brz preglednik slika i skupni pretvarač koji radi nativno na Linuxu."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "KDE-ov preglednik slika s osnovnim uređivanjem."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Jednostavan GNOME-ov preglednik slika."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Alat za snimke zaslona s označavanjem i slanjem na web."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "KDE-ov alat za snimke i snimanje zaslona."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "Trenutačne aplikacije Adobe Creative Cloud ne rade pod Wineom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Slobodan uređivač rasterske grafike sa slojevima, maskama i filtrima; za "
+"iste zadatke kao Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Slobodan uređivač vektorske grafike (SVG), usporediv s Illustratorom za "
+"većinu zadataka."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Slobodan uređivač rasterske grafike sa slojevima, maskama i filtrima; način "
+"rada drukčiji je nego u Photoshopu."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe neke aplikacije (Photoshop, Express) nudi u pregledniku."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Može se pokušati pokrenuti stare inačice programa za Windows u Wine "
+"prefiksu; rezultati se razlikuju."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Slobodan program za razvijanje i katalogiziranje RAW fotografija, sličan "
+"Lightroomu."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Slobodan program za obradu RAW fotografija."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Skripte zajednice pokreću Affinity pod prilagođenim Wineom; nije službeno "
+"podržano."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Slobodan uređivač vektorske grafike (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr ""
+"Slobodan program za stolno izdavaštvo, usporediv s Affinity Publisherom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma na Linuxu radi u pregledniku."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Alat otvorenog kôda za dizajn i izradu prototipova, usporediv s Figmom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva na Linuxu radi u pregledniku."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Alat otvorenog kôda za dizajn i izradu prototipova koji radi u pregledniku."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "Slobodan 3D paket za modeliranje, animaciju i renderiranje."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "Reproduktor koji oponaša sučelje Media Player Classica povrh mpv-a."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "Reproducira gotovo svaki zvučni ili videoformat bez dodatnih kodeka."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Jednostavan GTK videoreproduktor izgrađen na mpv-u."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "KDE-ov videoreproduktor izgrađen na mpv-u."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux ne koristi Windowsove pakete kodeka: kodeci dolaze sa sustavom (FFmpeg/"
+"GStreamer) i reproduktorima poput VLC-a."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Lagan videoreproduktor kojim se upravlja tipkovnicom."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music nema aplikaciju za Linux; radi u pregledniku."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes nije dostupan za Linux; zamjene ne podržavaju sinkronizaciju s "
+"iPhoneom."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music radi u pregledniku."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Glazbeni reproduktor i organizator lokalne zbirke."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music nema aplikaciju za Linux; radi u pregledniku."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Lagan zvučni reproduktor; može koristiti teme Winampa 2."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Lagan, prilagodljiv zvučni reproduktor sličan foobaru2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Slobodan medijski poslužitelj otvorenog kôda."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Besplatno snimanje zaslona i prijenos uživo."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic objavljuje službenu inačicu za Linux; potrebna joj je podržana "
+"grafička kartica."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Slobodan videouređivač s više traka."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Profesionalni videouređivač sa službenom inačicom za Linux."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Slobodan višeplatformski videouređivač."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Slobodan program za glazbenu produkciju sa sekvenciranjem obrazaca, poput FL "
+"Studija."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "Komercijalni DAW s nativnom inačicom za Linux, blizak Ableton Liveu."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Profesionalna digitalna audioradna stanica (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice je nastavio kôd OpenOfficea i aktivno se razvija."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Uredski paket sa sučeljem bliskim Microsoft Officeu i dobrom kompatibilnošću "
+"s DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Wine ne podržava novije inačice Officea; web-inačica radi u pregledniku."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Slobodan uredski paket koji otvara i sprema Word, Excel i PowerPoint "
+"datoteke."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr "Vlasnički uredski paket sa sučeljem sličnim Microsoft Officeu."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel i PowerPoint na webu s Microsoftovim računom."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr "Nativni preglednici PDF-a pokrivaju čitanje, obrasce i bilješke."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "KDE-ov preglednik dokumenata: PDF, bilješke, obrasci i potpisi."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Jednostavan GNOME-ov preglednik dokumenata za PDF datoteke."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Aplikacija za rukom pisane bilješke i komentare koja može ispuniti i "
+"potpisati PDF."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Vlasnički uređivač PDF-a s uređivanjem teksta; besplatno izdanje ima "
+"ograničenja."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "Spaja, dijeli, zakreće i mijenja redoslijed PDF stranica."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw može otvarati i uređivati jednostavne PDF-ove."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "Skenira dokumente i pomoću OCR-a pretvara ih u pretražive PDF-ove."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"Upravljanje e-knjigama bez DRM-a i njihovo čitanje; ne otvara Kindle knjige "
+"s DRM-om."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "Pregledan čitač e-knjiga za EPUB i druge formate bez DRM-a."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion na Linuxu radi u pregledniku."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Radni prostor sa stranicama, bazama podataka i bilješkama, s podacima "
+"ponajprije spremljenima lokalno."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr "Radni prostor otvorenog kôda za dokumente, wikije i kanban ploče."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Markdown bilješke spremljene kao lokalne datoteke, s poveznicama i dodacima."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote na Linuxu radi u pregledniku."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Program otvorenog kôda za bilješke, sa sinkronizacijom i šifriranjem; uvozi "
+"Evernoteove datoteke."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trello nema aplikaciju za Linux; u potpunosti radi u pregledniku."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly nema aplikaciju za Linux; koristite njegov web-uređivač ili "
+"proširenje preglednika."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"Slobodan program za scenarije s oblikovanjem prema industrijskom standardu."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Alat otvorenog kôda za planiranje i pisanje romana."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Slobodan program za pisanje scenarija."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Markdown uređivač bez ometanja."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Uređivač kompatibilan sa Scratchom s nativnom inačicom za Linux, brži i s "
+"dodacima."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Ova usluga na Linuxu radi u pregledniku."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr ""
+"Aplikacija za radnu površinu za razgovor s lokalnim AI modelima putem Ollame."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"Za .jar programe instalirajte OpenJDK iz repozitorija. U Wineu Java mora "
+"biti instalirana u istom prefiksu kao i program koji je treba."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Instalirajte OpenJDK iz repozitorija; Linux IDE-ovi i alati za izgradnju "
+"koriste ga izravno."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Moderni .NET radi nativno na Linuxu. U Wineu ga instalirajte zasebno po "
+"prefiksu (na primjer pomoću winetricksa); nativne aplikacije ne trebaju "
+"Windowsov instalacijski program."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime (WPF/Windows Forms) postoji samo za Windows. Koristan "
+"je jedino unutar Winea, za program koji ga je zatražio."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Instalirajte ga u Wine prefiks programa (winetricks ima naredbe "
+"dotnetdesktop) ili prepustite to Bottlesu/Lutrisu."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Instalirajte .NET SDK za Linux iz repozitorija."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+".NET Framework postoji samo za Windows i Linux programima nije potreban."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"U Wineu ga instalirajte zasebno po prefiksu pomoću winetricksa (npr. "
+"dotnet48); Wine uz to za mnoge aplikacije isporučuje wine-mono."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Visual C++ biblioteke pripadaju Windowsu i Linux programima nisu potrebne."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Ako ih treba Windowsov program u Wineu, instalirajte ih u njegov prefiks: "
+"winetricks vcrun2022 (Steam/Proton to rješava za svaku igru)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"Linux programi ne koriste DirectX. Wine i Proton prevode DirectX u Vulkan "
+"(DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Starim igrama možda će trebati dodatne DLL datoteke u prefiksu: winetricks "
+"d3dx9 / d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA je Windowsovo okruženje za izvođenje igara; koristan je samo unutar "
+"Winea za igru koja ga treba."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Instalirajte ga u prefiks igre pomoću winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 je Windowsova komponenta koju koriste neke Windowsove aplikacije; "
+"Linux programima nije potrebna."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Windowsovi antivirusni programi ne rade na Linuxu i ne mogu ga zaštititi. "
+"Redovito nadograđujte BigLinux, instalirajte softver iz službenih "
+"repozitorija i koristite ClamAV/ClamTk ako trebate provjeriti datoteke (na "
+"primjer datoteke koje ćete dijeliti s korisnicima Windowsa)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Antivirusni program ne može raditi kroz Wine."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Grafičko sučelje za ClamAV skener, za provjeru datoteka i USB pogona na "
+"zahtjev."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr "Izvanmrežni upravitelj lozinki kompatibilan s KeePass .kdbx bazama."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPass nema aplikaciju za radnu površinu za Linux; koristite njegovo "
+"proširenje preglednika."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Upravitelj lozinki otvorenog kôda sa sinkronizacijom u oblaku."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr "Uvezite OpenVPN datoteke pružatelja usluge u mrežne postavke sustava."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip ima službenu inačicu za Linux za naredbeni redak (7z); grafički "
+"arhiveri također otvaraju .7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "Višeplatformski arhiver sa sučeljem u stilu WinRAR/7-Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "KDE-ov upravitelj arhiva: zip, 7z, rar (raspakiravanje), tar i drugo."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "GNOME-ov upravitelj arhiva za zip, 7z, tar i drugo."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB nudi rar/unrar za Linux u naredbenom retku; grafički arhiveri koriste "
+"ih za otvaranje .rar datoteka."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Alat otvorenog kôda za udaljenu podršku, sličan TeamVieweru i AnyDesku."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys postoji samo za Windows. Mnoge njegove značajke (prianjanje "
+"prozora, pokretač, prečaci) ugrađene su u Linuxova radna okruženja."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Pokretač kojim se upravlja tipkovnicom, sličan PowerToys Runu."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Birač boja, sličan PowerToys Color Pickeru."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Skupno preimenovanje datoteka, slično PowerRenameu."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux nema registar koji treba čistiti; BleachBit uklanja predmemorije i "
+"privremene datoteke."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr ""
+"Oslobađa prostor na disku uklanjanjem predmemorija i privremenih datoteka."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"Prikazuje pojedinosti o procesoru, matičnoj ploči, memoriji i grafičkoj "
+"kartici, poput CPU-Z-a."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Alat za informacije o sustavu i mjerenje performansi."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "KDE-ov analizator zauzeća diska s prstenastim grafom."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "GNOME-ov analizator zauzeća diska."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr "KDE Plasma i GNOME imaju ugrađeno noćno svjetlo u postavkama zaslona."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "Prilagođava temperaturu boje zaslona prema dobu dana (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Alat za temperaturu boje zaslona koji radi i na Waylandu."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Zapisuje slike diska (ISO) na USB pogone."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "KDE-ov alat za zapisivanje ISO slika na USB pogone."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Priprema USB pogon s kojega se mogu pokretati brojne ISO datoteke."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Potpun upravitelj virtualnih strojeva temeljen na KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Jednostavna aplikacija za izradu i pokretanje virtualnih strojeva."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "Prikazuje Google Drive unutar KDE-ova upravitelja datoteka (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Alat naredbenog retka za sinkronizaciju i montiranje Google Drivea i mnogih "
+"drugih oblaka."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Neslužbeni OneDrive klijent za sinkronizaciju na Linuxu."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Može sinkronizirati i montirati OneDrive iz naredbenog retka."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Podržava Proton Drive iz naredbenog retka."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "BitTorrent klijent otvorenog kôda bez oglasa."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Jednostavan i lagan BitTorrent klijent."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "KDE-ov BitTorrent klijent."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Da biste koristili Windows uz BigLinux, instalirajte ga u virtualni stroj "
+"(GNOME Boxes, virt-manager ili VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Oracleov program za virtualne strojeve, dostupan i za Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"NVIDIA-in upravljački program za Windows ne radi na Linuxu. Instalirajte "
+"NVIDIA upravljački program pomoću BigLinuxova Upravitelja upravljačkih "
+"programa."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Upravljački programi ne mogu se instalirati kroz Wine."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr ""
+"Instalira odgovarajući upravljački program za vaš hardver i prebacuje sustav "
+"na njega."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"AMD-ovi grafički upravljački programi već su dio Linux jezgre i Mese; ništa "
+"ne treba instalirati."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Windowsovi upravljački programi ne rade na Linuxu. Većinu hardvera podržava "
+"jezgra; za ostalo koristite BigLinuxov Upravitelj upravljačkih programa ili "
+"upravitelj paketa."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Konfigurira Razerove uređaje pomoću OpenRazera."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Upravlja RGB osvjetljenjem uređaja mnogih marki."

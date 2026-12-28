@@ -40,8 +40,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -85,8 +84,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -119,8 +117,7 @@
           "id": "turbowarp",
           "relation": "alternative",
           "note": {
-            "en": "Scratch-compatible editor with a native Linux version, faster and with extras.",
-            "pt_BR": "Editor compatível com o Scratch com versão nativa para Linux, mais rápido e com extras."
+            "en": "Scratch-compatible editor with a native Linux version, faster and with extras."
           }
         }
       ],
@@ -165,8 +162,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -214,8 +210,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -253,16 +248,14 @@
           "id": "alpaca",
           "relation": "alternative",
           "note": {
-            "en": "Desktop chat app for local AI models through Ollama.",
-            "pt_BR": "Aplicativo de chat para modelos de IA locais via Ollama."
+            "en": "Desktop chat app for local AI models through Ollama."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "This service works in the browser on Linux.",
-          "pt_BR": "Este serviço funciona no navegador no Linux."
+          "en": "This service works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -299,16 +292,14 @@
           "id": "alpaca",
           "relation": "alternative",
           "note": {
-            "en": "Desktop chat app for local AI models through Ollama.",
-            "pt_BR": "Aplicativo de chat para modelos de IA locais via Ollama."
+            "en": "Desktop chat app for local AI models through Ollama."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "This service works in the browser on Linux.",
-          "pt_BR": "Este serviço funciona no navegador no Linux."
+          "en": "This service works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -344,16 +335,14 @@
           "id": "alpaca",
           "relation": "alternative",
           "note": {
-            "en": "Desktop chat app for local AI models through Ollama.",
-            "pt_BR": "Aplicativo de chat para modelos de IA locais via Ollama."
+            "en": "Desktop chat app for local AI models through Ollama."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "This service works in the browser on Linux.",
-          "pt_BR": "Este serviço funciona no navegador no Linux."
+          "en": "This service works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -389,16 +378,14 @@
           "id": "alpaca",
           "relation": "alternative",
           "note": {
-            "en": "Desktop chat app for local AI models through Ollama.",
-            "pt_BR": "Aplicativo de chat para modelos de IA locais via Ollama."
+            "en": "Desktop chat app for local AI models through Ollama."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "This service works in the browser on Linux.",
-          "pt_BR": "Este serviço funciona no navegador no Linux."
+          "en": "This service works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -439,16 +426,14 @@
           "id": "alpaca",
           "relation": "alternative",
           "note": {
-            "en": "Desktop chat app for local AI models through Ollama.",
-            "pt_BR": "Aplicativo de chat para modelos de IA locais via Ollama."
+            "en": "Desktop chat app for local AI models through Ollama."
           }
         }
       ],
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",

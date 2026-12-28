@@ -15,7 +15,7 @@
       ],
       "match": {
         "filenames": [
-          "gimp * setup*"
+          "gimp [0-9]* setup*"
         ],
         "products": [
           "gimp",
@@ -45,8 +45,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -98,8 +97,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -122,7 +120,7 @@
       ],
       "match": {
         "filenames": [
-          "blender * windows*"
+          "blender [0-9]* windows*"
         ],
         "products": [
           "blender"
@@ -153,8 +151,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -207,8 +204,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -245,24 +241,21 @@
           "id": "pinta",
           "relation": "alternative",
           "note": {
-            "en": "Simple image editor modelled on Paint.NET.",
-            "pt_BR": "Editor de imagens simples inspirado no Paint.NET."
+            "en": "Simple image editor modelled on Paint.NET."
           }
         },
         {
           "id": "krita",
           "relation": "alternative",
           "note": {
-            "en": "Free painting and illustration program with brushes and layers.",
-            "pt_BR": "Programa livre de pintura digital e ilustração com pincéis e camadas."
+            "en": "Free painting and illustration program with brushes and layers."
           }
         },
         {
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters."
           }
         }
       ],
@@ -310,8 +303,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -347,24 +339,21 @@
           "id": "xnview-mp",
           "relation": "alternative",
           "note": {
-            "en": "Fast image viewer and batch converter that runs natively on Linux.",
-            "pt_BR": "Visualizador de imagens rápido e conversor em lote com versão nativa para Linux."
+            "en": "Fast image viewer and batch converter that runs natively on Linux."
           }
         },
         {
           "id": "gwenview",
           "relation": "alternative",
           "note": {
-            "en": "KDE image viewer with basic editing.",
-            "pt_BR": "Visualizador de imagens do KDE com edição básica."
+            "en": "KDE image viewer with basic editing."
           }
         },
         {
           "id": "loupe",
           "relation": "alternative",
           "note": {
-            "en": "Simple GNOME image viewer.",
-            "pt_BR": "Visualizador de imagens simples do GNOME."
+            "en": "Simple GNOME image viewer."
           }
         }
       ],
@@ -415,8 +404,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -513,8 +501,7 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters."
           }
         }
       ],
@@ -551,16 +538,14 @@
           "id": "flameshot",
           "relation": "alternative",
           "note": {
-            "en": "Screenshot tool with annotation and upload.",
-            "pt_BR": "Ferramenta de captura de tela com anotações e envio."
+            "en": "Screenshot tool with annotation and upload."
           }
         },
         {
           "id": "spectacle",
           "relation": "alternative",
           "note": {
-            "en": "KDE screenshot and screen recording tool.",
-            "pt_BR": "Ferramenta de captura e gravação de tela do KDE."
+            "en": "KDE screenshot and screen recording tool."
           }
         }
       ],
@@ -594,16 +579,14 @@
           "id": "flameshot",
           "relation": "alternative",
           "note": {
-            "en": "Screenshot tool with annotation and upload.",
-            "pt_BR": "Ferramenta de captura de tela com anotações e envio."
+            "en": "Screenshot tool with annotation and upload."
           }
         },
         {
           "id": "spectacle",
           "relation": "alternative",
           "note": {
-            "en": "KDE screenshot and screen recording tool.",
-            "pt_BR": "Ferramenta de captura e gravação de tela do KDE."
+            "en": "KDE screenshot and screen recording tool."
           }
         }
       ],
@@ -652,8 +635,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -720,32 +702,28 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters, for what Photoshop does."
           }
         },
         {
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
           }
         },
         {
           "id": "krita",
           "relation": "alternative",
           "note": {
-            "en": "Free painting and illustration program with brushes and layers.",
-            "pt_BR": "Programa livre de pintura digital e ilustração com pincéis e camadas."
+            "en": "Free painting and illustration program with brushes and layers."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Current Adobe Creative Cloud apps do not run under Wine.",
-          "pt_BR": "Os aplicativos atuais da Adobe Creative Cloud não funcionam no Wine."
+          "en": "Current Adobe Creative Cloud apps do not run under Wine."
         }
       },
       "verified": "2026-11-12",
@@ -765,7 +743,9 @@
       ],
       "match": {
         "filenames": [
-          "adobe*photoshop*installer*",
+          "adobe photoshop installer*",
+          "adobe photoshop [0-9]*",
+          "adobe photoshop cc*",
           "photoshop set up*"
         ],
         "products": [
@@ -781,32 +761,28 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop."
           }
         },
         {
           "id": "krita",
           "relation": "alternative",
           "note": {
-            "en": "Free painting and illustration program with brushes and layers.",
-            "pt_BR": "Programa livre de pintura digital e ilustração com pincéis e camadas."
+            "en": "Free painting and illustration program with brushes and layers."
           }
         },
         {
           "id": "adobe-creative-cloud",
           "relation": "web",
           "note": {
-            "en": "Adobe offers some apps (Photoshop, Express) in the browser.",
-            "pt_BR": "A Adobe oferece alguns aplicativos (Photoshop, Express) no navegador."
+            "en": "Adobe offers some apps (Photoshop, Express) in the browser."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Current Adobe Creative Cloud apps do not run under Wine.",
-          "pt_BR": "Os aplicativos atuais da Adobe Creative Cloud não funcionam no Wine."
+          "en": "Current Adobe Creative Cloud apps do not run under Wine."
         }
       },
       "verified": "2026-11-12",
@@ -837,24 +813,21 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop."
           }
         },
         {
           "id": "krita",
           "relation": "alternative",
           "note": {
-            "en": "Free painting and illustration program with brushes and layers.",
-            "pt_BR": "Programa livre de pintura digital e ilustração com pincéis e camadas."
+            "en": "Free painting and illustration program with brushes and layers."
           }
         },
         {
           "id": "bottles",
           "relation": "launcher",
           "note": {
-            "en": "Can try to run old Windows versions in a Wine prefix; results vary.",
-            "pt_BR": "Pode tentar rodar versões antigas para Windows em um prefixo Wine; o resultado varia."
+            "en": "Can try to run old Windows versions in a Wine prefix; results vary."
           }
         }
       ],
@@ -890,32 +863,28 @@
           "id": "darktable",
           "relation": "alternative",
           "note": {
-            "en": "Free RAW photo developer and library, similar to Lightroom.",
-            "pt_BR": "Revelador de fotos RAW e catálogo livre, semelhante ao Lightroom."
+            "en": "Free RAW photo developer and library, similar to Lightroom."
           }
         },
         {
           "id": "rawtherapee",
           "relation": "alternative",
           "note": {
-            "en": "Free RAW photo processing program.",
-            "pt_BR": "Programa livre de processamento de fotos RAW."
+            "en": "Free RAW photo processing program."
           }
         },
         {
           "id": "adobe-creative-cloud",
           "relation": "web",
           "note": {
-            "en": "Adobe offers some apps (Photoshop, Express) in the browser.",
-            "pt_BR": "A Adobe oferece alguns aplicativos (Photoshop, Express) no navegador."
+            "en": "Adobe offers some apps (Photoshop, Express) in the browser."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Current Adobe Creative Cloud apps do not run under Wine.",
-          "pt_BR": "Os aplicativos atuais da Adobe Creative Cloud não funcionam no Wine."
+          "en": "Current Adobe Creative Cloud apps do not run under Wine."
         }
       },
       "verified": "2026-11-12",
@@ -947,24 +916,21 @@
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
           }
         },
         {
           "id": "adobe-creative-cloud",
           "relation": "web",
           "note": {
-            "en": "Adobe offers some apps (Photoshop, Express) in the browser.",
-            "pt_BR": "A Adobe oferece alguns aplicativos (Photoshop, Express) no navegador."
+            "en": "Adobe offers some apps (Photoshop, Express) in the browser."
           }
         }
       ],
       "windows": {
         "wine": "unsupported",
         "note": {
-          "en": "Current Adobe Creative Cloud apps do not run under Wine.",
-          "pt_BR": "Os aplicativos atuais da Adobe Creative Cloud não funcionam no Wine."
+          "en": "Current Adobe Creative Cloud apps do not run under Wine."
         }
       },
       "verified": "2026-11-12",
@@ -995,16 +961,14 @@
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
           }
         },
         {
           "id": "bottles",
           "relation": "launcher",
           "note": {
-            "en": "Can try to run old Windows versions in a Wine prefix; results vary.",
-            "pt_BR": "Pode tentar rodar versões antigas para Windows em um prefixo Wine; o resultado varia."
+            "en": "Can try to run old Windows versions in a Wine prefix; results vary."
           }
         }
       ],
@@ -1043,32 +1007,28 @@
           "id": "gimp",
           "relation": "alternative",
           "note": {
-            "en": "Free raster image editor with layers, masks and filters; different workflow from Photoshop.",
-            "pt_BR": "Editor de imagens livre com camadas, máscaras e filtros; fluxo de trabalho diferente do Photoshop."
+            "en": "Free raster image editor with layers, masks and filters."
           }
         },
         {
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG)."
           }
         },
         {
           "id": "scribus",
           "relation": "alternative",
           "note": {
-            "en": "Free desktop publishing program, comparable to Affinity Publisher.",
-            "pt_BR": "Programa livre de editoração eletrônica, comparável ao Affinity Publisher."
+            "en": "Free desktop publishing program, comparable to Affinity Publisher."
           }
         }
       ],
       "windows": {
         "wine": "partial",
         "note": {
-          "en": "Community scripts run Affinity under a patched Wine; not officially supported.",
-          "pt_BR": "Scripts da comunidade rodam o Affinity com um Wine modificado; sem suporte oficial."
+          "en": "Community scripts run Affinity under a patched Wine; not officially supported."
         }
       },
       "verified": "2026-11-12",
@@ -1103,24 +1063,21 @@
           "id": "penpot",
           "relation": "alternative",
           "note": {
-            "en": "Open-source design and prototyping tool, comparable to Figma.",
-            "pt_BR": "Ferramenta de design e protótipos de código aberto, comparável ao Figma."
+            "en": "Open-source design and prototyping tool, comparable to Figma."
           }
         },
         {
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG)."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "Figma works in the browser on Linux.",
-          "pt_BR": "O Figma funciona no navegador no Linux."
+          "en": "Figma works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -1159,8 +1116,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1197,24 +1153,21 @@
           "id": "inkscape",
           "relation": "alternative",
           "note": {
-            "en": "Free vector graphics editor (SVG), comparable to Illustrator for most tasks.",
-            "pt_BR": "Editor de gráficos vetoriais livre (SVG), comparável ao Illustrator na maioria das tarefas."
+            "en": "Free vector graphics editor (SVG)."
           }
         },
         {
           "id": "penpot",
           "relation": "alternative",
           "note": {
-            "en": "Open-source design and prototyping tool, comparable to Figma.",
-            "pt_BR": "Ferramenta de design e protótipos de código aberto, comparável ao Figma."
+            "en": "Open-source design and prototyping tool that runs in the browser."
           }
         }
       ],
       "windows": {
         "wine": "unknown",
         "note": {
-          "en": "Canva works in the browser on Linux.",
-          "pt_BR": "O Canva funciona no navegador no Linux."
+          "en": "Canva works in the browser on Linux."
         }
       },
       "verified": "2026-11-12",
@@ -1245,8 +1198,7 @@
           "id": "krita",
           "relation": "alternative",
           "note": {
-            "en": "Free painting and illustration program with brushes and layers.",
-            "pt_BR": "Programa livre de pintura digital e ilustração com pincéis e camadas."
+            "en": "Free painting and illustration program with brushes and layers."
           }
         }
       ],
@@ -1281,8 +1233,7 @@
           "id": "blender",
           "relation": "alternative",
           "note": {
-            "en": "Free 3D suite for modelling, animation and rendering.",
-            "pt_BR": "Suíte 3D livre para modelagem, animação e renderização."
+            "en": "Free 3D suite for modelling, animation and rendering."
           }
         }
       ],
@@ -1331,8 +1282,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1379,8 +1329,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1427,8 +1376,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1475,8 +1423,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",
@@ -1522,8 +1469,7 @@
       "windows": {
         "wine": "not-needed",
         "note": {
-          "en": "A native Linux version exists; use it instead of the Windows installer.",
-          "pt_BR": "Existe versão nativa para Linux; use-a em vez do instalador do Windows."
+          "en": "A native Linux version exists; use it instead of the Windows installer."
         }
       },
       "verified": "2026-11-12",

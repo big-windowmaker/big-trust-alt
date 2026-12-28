@@ -1,0 +1,2361 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Icelandic\n"
+"Language: is\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Bera kennsl á sótt forrit og finna bestu leiðina til að nota þau í Linux."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "skrár sem opna á í glugganum"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "greina skrá og birta niðurstöðuna"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "leita að forriti í vörulistanum"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "véllesanlegt úttak"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "ekki senda fyrirspurnir til AUR yfir netið"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "sýna skráavenslin"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"gera Big Trust Alt sjálfgefið fyrir sótt forrit og pakka (fyrri val eru "
+"vistuð)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "endurheimta fyrri skráavensl"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "birta greiningarskýrslu án persónugagna"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Tengdar skráategundir: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Endurheimtar skráategundir: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Tegund"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Sótt frá"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Auðkenning"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Mælt með"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Ekki spurt (án nettengingar eða ekki tiltækt): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Ekkert fannst fyrir „{text}“."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Nafnið felur stafi sem breyta því hvernig það birtist. Raunverulega "
+"skráarendingin er ef til vill ekki sú sem þú sérð."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Nafnið inniheldur ósýnilega stýristafi."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Tvöföld skráarending ({detail}): forrit dulbúið sem skjal?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Mjög langt skráarheiti."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr ""
+"Skráarendingin segir að þetta sé skjal, en innihaldið er forrit ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Skráarendingin passar ekki við innihaldið ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Smíðað fyrir annan örgjörva ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Engin stafræn undirritun."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Er með stafræna undirritun; hún var ekki sannreynd hér."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Biður Windows um kerfisstjóraréttindi þegar það er keyrt."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr "Notar .NET (Mono eða wine-mono þarf til að keyra það undir Wine)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Skráin virðist vera skemmd eða ófullgerð ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Skráin er tóm."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Opnað í gegnum tákntengil á {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Aðrir notendur geta breytt þessari skrá."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "Bætir við pökkum úr Flatpak-fjarsafni þriðja aðila ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Inniheldur Windows-aðgerðasöfn: virkar ef til vill ekki í Linux."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Inniheldur Windows-forrit: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Aðeins fyrstu {detail} skriftunnar voru lesin."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Sækir kóða af internetinu og keyrir hann."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Biður um kerfisstjóraréttindi (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Eyðir möppum ásamt öllu innihaldi."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Skrifar beint á diska eða disksneiðar."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Breytir kerfisskrám."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Gerir skrár skrifanlegar fyrir alla (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Inniheldur falinn eða kóðaðan kóða."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Stillir eitthvað til að ræsast sjálfkrafa."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Ber með sér innfelld tvíundargögn."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Skráin er ekki til (hún gæti hafa verið færð eða henni eytt)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Þú hefur ekki heimild til að lesa þessa skrá."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "Þetta er ekki venjuleg skrá (mappa, tæki eða pípa)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Ekki tókst að lesa skrána."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Hætt við greiningu."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Eitthvað fór úrskeiðis í forritinu. Nánari upplýsingar eru í skilaboðum þess "
+"(skjáhermir eða atburðaskrá)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Staðfest samsvörun"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Líkleg samsvörun"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Fleiri en eitt forrit kemur til greina"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Ekki tókst að bera kennsl á forritið"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "heiti pakka"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "vöruheiti"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "skráarheiti"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "útgefandi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "niðurhalsvefur"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "uppfærsluslóð"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Greint: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "lokið"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "ræst"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "mistókst"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "hætt við"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "hafnað"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Sama forrit"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Arftaki"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Sambærilegur valkostur"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Vefútgáfa"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Leikjaræsir"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Samhæfnilag"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "Þessi skrá"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Opna"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Setja upp"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Vistþýða og setja upp"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Umbreyta og setja upp"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Opna vefsvæði"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Opna í Steam"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Keyra…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windows-aðgerðasafn (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windows-uppsetningarforrit ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windows-uppsetningarforrit"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windows-forrit"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Skrifta ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS-forrit"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Windows Installer-pakki (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Windows-forritspakki (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windows-skrifta"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linux-forrit"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debian/Ubuntu-pakki (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE-pakki (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linux-pakki"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java-forrit (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpak-tilvísun"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Flatpak-vöndull"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Sjálfafþjappandi uppsetningarforrit (skel)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Þjöppuð safnskrá (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "Þjöppuð skrá"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP-safnskrá"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Textaskrá"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office/OLE-skjal"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Óþekkt skrá"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac er ekki uppsett."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman finnur ekki pakkann sem hér er sýndur í þessari skrá."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Farðu yfir breytingarnar í Pamac-glugganum…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac framkvæmdi ekki breytingarnar (hætt við eða mistókst)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac lauk vinnslu, en pakkinn er ekki uppsettur."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak er ekki uppsett á þessu kerfi."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak lauk vinnslu án villna."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak lauk vinnslu, en forritið er ekki uppsett."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Hætt við uppsetningu. Flatpak fjarlægir ófullgerð niðurhöl."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak tilkynnti villu (kóði {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Skráin breyttist eftir að hún var greind. Greindu hana aftur."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Ýttu á Enter til að loka."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Skráin er ekki keyranleg. Leyfðu fyrst að hún sé keyrð."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "{tool} er ekki uppsett."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Enginn skjáhermir fannst."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "Ekki tókst að lesa {file}, svo engu var breytt: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "Ekki tókst að skrifa {file}: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Uppsett á þessari tölvu"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Uppsett á þessari tölvu (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "Hugbúnaðarsöfn BigLinux ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam er ekki uppsett."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Samfélagspakki: BigLinux yfirfer ekki vistþýðingarskriftu hans. Lestu hana "
+"áður en þú vistþýðir pakkann."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Merkt sem úrelt."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Án umsjónarmanns."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Opinbert vefsvæði"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Leiðbeiningar um uppsetningu"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Umbreytir pakkanum í Arch-snið og setur hann upp. Veldu frekar pakka sem er "
+"gerður fyrir kerfið þegar hann er til."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer er ekki uppsett."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "Pamac setur aðeins upp pakkaskrá ef heiti hennar inniheldur .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"Pakkaskrá utan hugbúnaðarsafnanna: hún fær ekki sjálfvirkar uppfærslur."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"Þetta kemur ekki frá Flathub. Sá sem heldur úti þessu hugbúnaðarsafni ræður "
+"því hvað er sett upp núna og í hverri uppfærslu: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"Þessi vöndull kom ekki í gegnum Flathub. Hann getur bætt við eigin "
+"hugbúnaðarsafni, sem ræður þá uppfærslunum."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine keyrir Windows-forrit, en það er ekki öryggissandkassi: forritið getur "
+"lesið persónulegu skrárnar þínar og breytt þeim."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Keyra Windows-skrána með Wine"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine er ekki uppsett."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Þarf aðeins ef þú vilt keyra sjálfa Windows-skrána."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Opna með Bottles"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles geymir hvert Windows-forrit í eigin Wine-umhverfi (prefix)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Keyra þessa skrá"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Keyra með Java"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Ekkert Java-keyrsluumhverfi er uppsett (pakkinn jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Þegar uppsett. Það er ekki með færslu í valmynd: notaðu það úr skjáhermi eða "
+"úr öðrum forritum."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Aðeins er hægt að greina staðværar skrár."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Ber kennsl á forrit sem sótt eru af internetinu og sýnir bestu leiðina til "
+"að nota þau í Linux: pakkar sem eru gerðir fyrir kerfið koma fyrst, án þess "
+"að taka valið af þér."
+
+#: src/big_trust_alt/ui/app.py
+msgid "2026 improvements"
+msgstr "Endurbætur 2026"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Byggt á hugmyndum og gögnum frá"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Virkar með"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Sérstakar þakkir"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Kjörstillingar"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Almennt"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Uppsprettur"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Öryggisathuganirnar eru þær sömu hvað sem þú velur."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Kjósa frekar Flatpak"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Mæla með Flathub á undan hugbúnaðarsöfnum kerfisins"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Sýna AUR-pakka"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Samfélagspakkar, vistþýddir á tölvunni þinni"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Friðhelgi"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Halda feril"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr "Skráarheiti, tætigildi og val; aðeins geymt á þessari tölvu"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Skráavensl"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Þegar þú opnar sótt forrit eða pakka (.exe, .msi, .deb, .rpm, AppImage, "
+"skriftur…) í skráastjóranum birtist Big Trust Alt fyrst. Í Big WindowMaker-"
+"setum er þetta þegar sjálfgefið. Fyrri val þín eru vistuð og koma aftur "
+"þegar þú slekkur á þessu."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Opna sótt forrit og pakka með Big Trust Alt"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Ekki vistað: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Set upp {name}"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Ræsi…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Sýna skilaboð"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Hætta við"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Hættu við í Pamac-glugganum."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Uppsetning"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Hætti við…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} er uppsett"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Uppsett og sannreynt."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Hætt við uppsetningu"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Uppsetningu ekki lokið"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Uppsett; þú finnur það í forritavalmyndinni."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Ekki tókst að greina"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Niðurstaða"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Farðu varlega með þessa skrá"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Vert að skoða nánar"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Við fundum betri leið til að nota þetta forrit í Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Við fundum bestu leiðina til að setja þetta forrit upp."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Veldu hvaða forrit þetta er"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Okkur tókst ekki að bera kennsl á þetta forrit"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Gert fyrir Windows"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Gert fyrir Linux"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr ""
+"Auðkennt eftir heiti og upplýsingum um skrána; það tryggir ekki uppruna "
+"hennar."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Hvert þessara er það?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr ""
+"Skráin samsvarar fleiri en einu forriti. Veldu eitt; ekkert er sett upp enn."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "MÆLT MEÐ FYRIR BIGLINUX"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Opna uppsett forrit"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Setja upp Linux-útgáfu"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Setja upp {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "Það er þegar uppsett: ekkert þarf að sækja."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Kemur úr hugbúnaðarsöfnum kerfisins: prófað með BigLinux og uppfært ásamt "
+"öðrum hlutum kerfisins."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak frá {source}: sett upp aðskilið frá kerfispökkunum, með eigin "
+"uppfærslum."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Vistþýtt úr AUR, hugbúnaðarsafni samfélagsins."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Þróunaraðilinn býður upp á Linux-útgáfu á opinbera vefsvæðinu."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Fáanlegt á Steam, sem keyrir það í Linux."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "Þessi skrá vísar á Flatpak-forrit."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Arch-pakka er hægt að setja upp beint."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Aðrir valkostir"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Valkostir"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Upprunalega skráin"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Keyrðu hana aðeins ef þú treystir því hvaðan hún kemur."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Skoða innihaldið"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Lestu skriftuna áður en þú ákveður þig."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Nánar"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Tæknilegar upplýsingar"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Tegund, tætigildi, uppruni og upplýsingar um skrána"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Afrita"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Stærð"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Staðsetning"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Tákntengill á"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Keyrsluheimild"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Já"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Nei"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Athugasemd"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Kemur til greina"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Skipun fyrir „{title}“"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Afritað"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Tilkynna ranga samsvörun"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Greina aðra skrá"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"Þessi skýrsla var afrituð á klippispjaldið. Hún inniheldur hvorki möppuheiti "
+"né persónugögn; farðu yfir hana áður en þú birtir hana. Ekkert er sent "
+"sjálfkrafa."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Loka"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Opna síðuna fyrir villutilkynningar"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Vert að skoða nánar (vísbendingar, ekki úrskurður):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "Fyrstu línur skrárinnar, sýndar sem texti. Ekkert var keyrt."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Innihald"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "Ekki tókst að opna tengilinn."
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Á tilraunastigi"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Loka á meðan uppsetning stendur yfir?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Uppsetningin gæti stöðvast í miðju kafi."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Halda opnu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Opna skrá…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Finna sambærilegt forrit…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Ferill"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "Um Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Aðalvalmynd"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Opnaðu sótt forrit"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Slepptu skrá hér eða veldu eina. Big Trust Alt kemst að því hvað hún er og "
+"hvernig best er að nota hana í Linux. Ekkert er keyrt á meðan greiningu "
+"stendur."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Velja skrá…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Finna Linux-forrit í stað annars forrits"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Veldu sótta skrá"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Opnaðar skrár: {n} af {total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Greini…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Greini"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Opna {name}…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Ekki tókst að opna forritið."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Opnað í big-pkg-installer."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Setja upp „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Ekki tókst að keyra skrána."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"Forrit eru keyrð með þínum heimildum: þau geta lesið skrárnar þínar og "
+"breytt þeim."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr ""
+"Wine er ekki sandkassi. Veldu frekar Linux-valkostina þegar þeir eru í boði."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Athugasemdir um þessa skrá:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Keyra „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Leyfa keyrslu þessarar skrár (merkja sem keyranlega)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Opna í skjáhermi til að sjá skilaboðin"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Keyra"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Ræst."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Windows-forrit, t.d. Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Finna sambærilegt forrit"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Sláðu inn heiti forrits til að sjá valkostina í Linux."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Enn er enginn Linux-valkostur þekktur fyrir þetta forrit."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Sambærileg forrit"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Þetta eru önnur forrit með svipaðan tilgang, ekki Linux-útgáfur af {name}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Hreinsa feril"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Enginn ferill"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Greindar skrár og val þín birtast hér. Aðeins skráarheiti eru geymd, aldrei "
+"möppur."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Ferill hreinsaður"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Aðstoð við samhæfni forrita"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "Finndu bestu leiðina til að nota sótt forrit í Linux"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;uppsetning;valkostur;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Opnaðu skrá sem sótt var af internetinu – Windows-"
+"uppsetningarforrit, .deb, .rpm, AppImage – og Big Trust Alt segir þér hvað "
+"hún er og hvernig þú notar hana í BigLinux: pakkann sem er gerður fyrir "
+"kerfið, Flatpak, AUR, opinbera Linux-niðurhalið, sambærilegan valkost eða, "
+"ef þú velur það, Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Ekkert er keyrt á meðan greiningu stendur. Til að keyra upprunalegu skrána "
+"þarf alltaf staðfestingu þína."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr ""
+"Til er sérstök Linux-útgáfa; notaðu hana í stað Windows-"
+"uppsetningarforritsins."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Notaðu Linux-útgáfuna."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Vafri með opnum grunnkóða sem Chrome, Edge og fleiri byggja á, án þjónustu "
+"frá framleiðanda."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "Óháður vafri með opnum grunnkóða frá Mozilla, með eigin vél."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Internet Explorer hefur verið lagður niður og tilheyrir gömlum útgáfum af "
+"Windows."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft skipti Internet Explorer út fyrir Edge, sem er til í Linux-útgáfu."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Vafri byggður á Firefox með lóðréttum flipum og vinnusvæðum, svipaður í anda."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "Vafri byggður á Chromium með flipastöflum og hliðarspjöldum."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Vafri byggður á Chromium með innbyggðri lokun á auglýsingar og rekjara."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook er einnig aðgengilegt í vafranum."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"Forritapakki fyrir tölvupóst og dagatal sem getur tengst Microsoft Exchange/"
+"365-reikningum."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Fullbúið forrit fyrir tölvupóst, dagatal og tengiliði frá Mozilla."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft hætti með Skype í maí 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr ""
+"Microsoft lagði Skype niður árið 2025 og færði notendur þess yfir í Teams."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Ókeypis, dulrituð skilaboð og símtöl."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft býður aðeins upp á Teams fyrir Linux í vafranum."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Óopinbert skjáborðsforrit utan um Teams-vefforritið, með tilkynningum og "
+"táknmynd í kerfisbakka."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr "WhatsApp er ekki með Linux-forrit; WhatsApp Web virkar í öllum vöfrum."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"Óopinbert skjáborðsforrit fyrir WhatsApp Web, með tilkynningum og táknmynd í "
+"kerfisbakka."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr "VS Code vistþýtt úr opna grunnkóðanum, án fjarmælinga frá Microsoft."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Útgáfa Microsoft af VS Code með opnum grunnkóða; viðbæturnar koma frá Open "
+"VSX."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Kóðaritill Microsoft, sem er til í sérstakri Linux-útgáfu."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ keyrir í Wine, en forrit sem eru gerð fyrir Linux falla betur að "
+"kerfinu."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Endurgerð Notepad++ fyrir mörg stýrikerfi."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr "Öflugur textaritill KDE með flipum, setum og málskipunarlitun."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Léttur og hraðvirkur textaritill og þróunarumhverfi."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git er verkfæri sem er gert fyrir Linux og er yfirleitt þegar uppsett."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "Samfélagsútgáfa af GitHub Desktop með viðbótareiginleikum."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine keyrir beint í Linux, án sýndarvélar."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr "Myndrænt verkfæri með opnum grunnkóða fyrir gáma (Podman og Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python er þegar hluti af BigLinux; notaðu pacman eða sýndarumhverfi (python "
+"-m venv) fyrir viðbótarpakka."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Settu frekar upp Node.js fyrir Linux úr hugbúnaðarsöfnunum."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"SSH- og Telnet-biðlari sem er gerður fyrir Linux; skipunin ssh í skjáhermi "
+"virkar líka."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Biðlari fyrir fjartengt skjáborð sem ræður líka við SSH og SFTP."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "FTP-, FTPS- og SFTP-biðlari með tvískiptu viðmóti."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "Skráastjóri KDE opnar sftp://-vistföng beint."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "Þróunarumhverfi JetBrains fyrir .NET og C#, fyrir mörg stýrikerfi."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "Þróunarumhverfi fyrir C og C++ með stuðningi við CMake."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Myndrænt verkfæri til að bera saman og sameina skrár og möppur."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Ber saman og sameinar allt að þrjár skrár eða möppur."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Brackets er ekki lengur í virku viðhaldi."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr "Steam er til fyrir Linux og keyrir Windows-leiki með Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic býður upp á Linux-viðmót fyrir Epic-leikjasafnið."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Linux-ræsir fyrir leiki frá Epic, GOG og Amazon sem keyrir þá með Wine/"
+"Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "Leikjastjóri með uppsetningarskriftum fyrir marga Windows-ræsa."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Einfaldur Linux-biðlari fyrir GOG-leiki."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr ""
+"Keyrir Windows-forrit og ræsa í sérstökum Wine-umhverfum (prefix) sem það "
+"heldur utan um."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr ""
+"Bættu uppsetningarforritinu við sem leik utan Steam og keyrðu það með Proton."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Ef þú átt leikinn á Steam keyrir Proton hann beint."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA skipti Origin út fyrir EA-appið árið 2022."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Bethesda.net Launcher var lokað árið 2022; leikirnir voru færðir yfir á "
+"Steam."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr "GeForce NOW er skýjaþjónusta; notaðu Linux-valkost NVIDIA eða vafrann."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Ræsir með opnum grunnkóða fyrir Minecraft: Java Edition, með utanumhaldi um "
+"viðbætur (mods) og uppsetningar."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Svindlvörn Roblox lokar á Wine."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Óopinbert Linux-keyrsluumhverfi fyrir Android-biðlara Roblox."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Keyrir Roblox Studio í Linux með Wine."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends notar Riot Vanguard, sem leyfir ekki Linux. Ekki er hægt "
+"að spila leikinn í Linux."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Svindlvörn leiksins lokar á Linux og Wine/Proton."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Distance er til í sérstakri Linux-útgáfu á Steam."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "Keyrir heilt Android-kerfi í gámi (þarf Wayland)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Android-hermir sem er söluvara og er til í Linux-útgáfu."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Varpar hnöppum leikjafjarstýringar á lyklaborð og mús."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Viðmót fyrir herma margra leikjakerfa, með fjölda hermikjarna."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Nintendo 64-hermir byggður á mupen64plus."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "Hætt var með yuzu árið 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Switch-hermir sem samfélagið heldur við (kvíslin Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Kvísl samfélagsins sem heldur áfram með kóða yuzu."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Hætt var með Citra árið 2024."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar heldur Citra-verkefninu áfram."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "Líftíma Flash Player lauk árið 2020 og ekki ætti að setja hann upp."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Flash Player-hermir sem keyrir megnið af gömlu SWF-efni á öruggan hátt."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Einfaldur myndritill að fyrirmynd Paint.NET."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Frjálst teikni- og myndskreytiforrit með penslum og lögum."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "Frjáls punktamyndaritill með lögum, hulum og síum."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr "Hraðvirkur myndskoðari og magnumbreytir sem keyrir beint í Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "Myndskoðari KDE með einfaldri myndvinnslu."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Einfaldur myndskoðari frá GNOME."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Skjámyndatól með merkingum og upphleðslu."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "Skjámynda- og skjáupptökutól KDE."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "Núverandi forrit Adobe Creative Cloud keyra ekki undir Wine."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Frjáls punktamyndaritill með lögum, hulum og síum, fyrir það sem Photoshop "
+"gerir."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Frjáls vigurteikniritill (SVG), sambærilegur við Illustrator í flestum "
+"verkum."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Frjáls punktamyndaritill með lögum, hulum og síum; annað vinnulag en í "
+"Photoshop."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe býður upp á sum forrit (Photoshop, Express) í vafranum."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Getur reynt að keyra gamlar útgáfur fyrir Windows í Wine-umhverfi (prefix); "
+"árangurinn er misjafn."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr ""
+"Frjálst forrit til að framkalla og halda utan um RAW-ljósmyndir, svipað og "
+"Lightroom."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Frjálst forrit til að vinna RAW-ljósmyndir."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Skriftur frá samfélaginu keyra Affinity undir breyttri útgáfu af Wine; ekki "
+"opinberlega stutt."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Frjáls vigurteikniritill (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "Frjálst umbrotsforrit, sambærilegt við Affinity Publisher."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma virkar í vafranum í Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Verkfæri með opnum grunnkóða fyrir hönnun og frumgerðir, sambærilegt við "
+"Figma."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva virkar í vafranum í Linux."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Verkfæri með opnum grunnkóða fyrir hönnun og frumgerðir sem keyrir í "
+"vafranum."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr "Frjáls þrívíddarpakki fyrir líkanagerð, hreyfimyndagerð og myndgerð."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr "Spilari sem líkir eftir viðmóti Media Player Classic ofan á mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr ""
+"Spilar nánast öll hljóð- og myndskeiðasnið án þess að þurfa fleiri "
+"kóðunarlykla."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Einfaldur GTK-myndskeiðaspilari byggður á mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "Myndskeiðaspilari KDE byggður á mpv."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux notar ekki kóðunarlyklapakka fyrir Windows: kóðunarlyklar fylgja "
+"kerfinu (FFmpeg/GStreamer) og spilurum á borð við VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Léttur myndskeiðaspilari sem stýrt er með lyklaborðinu."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Music er ekki með Linux-forrit; það virkar í vafranum."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes er ekki til fyrir Linux; sambærilegu forritin styðja ekki "
+"samstillingu við iPhone."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music virkar í vafranum."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Tónlistarspilari sem heldur utan um tónlistarsafnið á tölvunni."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Music er ekki með Linux-forrit; það virkar í vafranum."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Léttur hljóðspilari; getur notað Winamp 2-þemu."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Léttur, sérsníðanlegur hljóðspilari, svipaður og foobar2000."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Frjáls og opinn margmiðlunarþjónn."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Ókeypis skjáupptaka og bein útsending."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic gefur út opinbera Linux-útgáfu; hún þarf studdan skjáörgjörva "
+"(GPU)."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Frjálst fjölrása myndklippiforrit."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Myndklippiforrit fyrir fagfólk með opinberri Linux-útgáfu."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Frjálst myndklippiforrit fyrir mörg stýrikerfi."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr ""
+"Frjálst forrit til tónlistargerðar með mynsturbundinni röðun, líkt og FL "
+"Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr ""
+"Hljóðvinnslustöð (DAW) sem er söluvara og er til í sérstakri Linux-útgáfu, "
+"svipuð og Ableton Live."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Stafræn hljóðvinnslustöð (DAW) fyrir fagfólk."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice tók við kóða OpenOffice og er í virkri þróun."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Skrifstofupakki með viðmóti sem líkist Microsoft Office og góðri samhæfni "
+"við DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Wine styður ekki nýlegar útgáfur af Office; vefútgáfan virkar í vafranum."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Frjáls skrifstofupakki sem opnar og vistar Word-, Excel- og PowerPoint-skrár."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr ""
+"Skrifstofupakki með séreignarleyfi og viðmóti sem líkist Microsoft Office."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel og PowerPoint á vefnum með Microsoft-reikningi."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr "PDF-skoðarar fyrir Linux duga fyrir lestur, eyðublöð og skýringar."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "Skjalaskoðari KDE: PDF, skýringar, eyðublöð og undirritanir."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Einfaldur skjalaskoðari frá GNOME fyrir PDF-skrár."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Forrit fyrir handskrift og skýringar sem getur fyllt út og undirritað PDF-"
+"skjöl."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"PDF-ritill með séreignarleyfi sem getur breytt texta; ókeypis útgáfan hefur "
+"takmarkanir."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "Sameinaðu PDF-síður, skiptu þeim upp, snúðu þeim og endurraðaðu."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw getur opnað einföld PDF-skjöl og breytt þeim."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr ""
+"Skannaðu skjöl og breyttu þeim í leitarbær PDF-skjöl með ljóslestri (OCR)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"Haltu utan um og lestu rafbækur án DRM-læsinga; opnar ekki Kindle-bækur með "
+"DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr "Stílhreinn rafbókalesari fyrir EPUB og önnur snið án DRM."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion virkar í vafranum í Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Vinnusvæði með síðum, gagnagrunnum og minnispunktum sem er fyrst og fremst "
+"geymt á tölvunni."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr ""
+"Vinnusvæði með opnum grunnkóða fyrir skjöl, wiki-síður og kanban-töflur."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Markdown-minnispunktar geymdir sem staðværar skrár, með tenglum og viðbótum."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote virkar í vafranum í Linux."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Minnispunktaforrit með opnum grunnkóða, samstillingu og dulritun; flytur inn "
+"Evernote-skrár."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trello er ekki með Linux-forrit; það virkar að fullu í vafranum."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarly er ekki með Linux-forrit; notaðu vefritilinn eða vafraviðbótina."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr ""
+"Frjálst handritaforrit með handritasniði samkvæmt venjum "
+"kvikmyndagreinarinnar."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Verkfæri með opnum grunnkóða til að skipuleggja og skrifa skáldsögur."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Frjálst handritaforrit."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Markdown-ritill án truflana."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Ritill samhæfður við Scratch sem er til í sérstakri Linux-útgáfu, "
+"hraðvirkari og með viðbótareiginleikum."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "Þessi þjónusta virkar í vafranum í Linux."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr ""
+"Spjallforrit á skjáborði fyrir staðvær gervigreindarlíkön í gegnum Ollama."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+"Settu upp OpenJDK úr hugbúnaðarsöfnunum fyrir .jar-forrit. Inni í Wine þarf "
+"Java að vera uppsett í sama umhverfi (prefix) og forritið sem þarf það."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Settu upp OpenJDK úr hugbúnaðarsöfnunum; þróunarumhverfi og smíðatól fyrir "
+"Linux nota það beint."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Nútímaútgáfur .NET keyra beint í Linux. Inni í Wine þarf að setja það upp í "
+"hverju umhverfi (prefix) fyrir sig (til dæmis með winetricks); forrit sem "
+"eru gerð fyrir Linux þurfa ekki Windows-uppsetningarforritið."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime (WPF/Windows Forms) er aðeins til fyrir Windows. Það "
+"gagnast aðeins inni í Wine, fyrir forritið sem bað um það."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Settu það upp í Wine-umhverfi (prefix) forritsins (winetricks er með "
+"dotnetdesktop-skipanir) eða láttu Bottles/Lutris sjá um það."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Settu upp .NET SDK fyrir Linux úr hugbúnaðarsöfnunum."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ""
+".NET Framework er aðeins til fyrir Windows og Linux-forrit þurfa það ekki."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Inni í Wine skaltu setja það upp í hverju umhverfi (prefix) með winetricks "
+"(t.d. dotnet48); Wine kemur einnig með wine-mono fyrir mörg forrit."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Visual C++-keyrslusöfnin eru Windows-aðgerðasöfn og Linux-forrit þurfa þau "
+"ekki."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Ef Windows-forrit í Wine þarf þau, settu þau upp í því umhverfi (prefix): "
+"winetricks vcrun2022 (Steam/Proton sér um þetta fyrir hvern leik)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"Linux-forrit nota ekki DirectX. Wine og Proton þýða DirectX yfir í Vulkan "
+"(DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Gamlir leikir gætu þurft viðbótar-DLL-skrár í umhverfi sínu (prefix): "
+"winetricks d3dx9 / d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA er keyrsluumhverfi fyrir Windows-leiki; það gagnast aðeins inni í Wine "
+"fyrir leikinn sem þarf það."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Settu það upp í umhverfi leiksins (prefix) með winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 er Windows-íhlutur sem sum Windows-forrit nota; Linux-forrit þurfa "
+"hann ekki."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Vírusvarnir fyrir Windows keyra ekki í Linux og geta ekki varið það. Haltu "
+"BigLinux uppfærðu, settu upp hugbúnað úr opinberu hugbúnaðarsöfnunum og "
+"notaðu ClamAV/ClamTk ef þú þarft að skanna skrár (til dæmis skrár sem þú "
+"ætlar að deila með Windows-notendum)."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Vírusvarnir geta ekki virkað í gegnum Wine."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"Myndrænt viðmót fyrir ClamAV-skannann, til að athuga skrár og USB-lykla "
+"eftir þörfum."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr ""
+"Ónettengdur lykilorðastjóri sem er samhæfður .kdbx-gagnagrunnum KeePass."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPass er ekki með skjáborðsforrit fyrir Linux; notaðu vafraviðbótina."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Lykilorðastjóri með opnum grunnkóða og samstillingu í skýi."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr "Flyttu OpenVPN-skrár þjónustuveitunnar inn í netstillingar kerfisins."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zip er með opinbera skipanalínuútgáfu fyrir Linux (7z); myndræn "
+"safnskráaforrit ráða líka við .7z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "Safnskráaforrit fyrir mörg stýrikerfi með viðmóti í stíl WinRAR/7-Zip."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "Safnskráastjóri KDE: zip, 7z, rar (afþjöppun), tar og fleira."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "Safnskráastjóri GNOME fyrir zip, 7z, tar og fleira."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB býður upp á rar/unrar fyrir Linux á skipanalínunni; myndræn "
+"safnskráaforrit nota þau til að opna .rar-skrár."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Verkfæri með opnum grunnkóða fyrir fjaraðstoð, svipað og TeamViewer og "
+"AnyDesk."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys er aðeins til fyrir Windows. Margir eiginleikar þess (festing "
+"glugga við skjájaðra, forritaræsir, flýtilyklar) eru innbyggðir í Linux-"
+"skjáborð."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Forritaræsir fyrir lyklaborðið, svipaður og PowerToys Run."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Litaveljari, svipaður og PowerToys Color Picker."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Tól til að endurnefna margar skrár í einu, svipað og PowerRename."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linux er ekki með neinn skrásetningargrunn sem þarf að hreinsa; BleachBit "
+"fjarlægir skyndiminni og bráðabirgðaskrár."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr "Losar diskpláss með því að fjarlægja skyndiminni og bráðabirgðaskrár."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"Sýnir upplýsingar um örgjörva, móðurborð, minni og skjáörgjörva, líkt og CPU-"
+"Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Tól fyrir kerfisupplýsingar og afkastaprófanir."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "Tól KDE til að greina disknotkun, með hringriti."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "Tól GNOME til að greina disknotkun."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr "KDE Plasma og GNOME eru með innbyggt næturljós í skjástillingunum."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "Stillir litahitastig skjásins eftir tíma dags (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Tól fyrir litahitastig skjásins sem virkar líka í Wayland."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Skrifar diskmyndir (ISO) á USB-lykla."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "Tól KDE til að skrifa ISO-diskmyndir á USB-lykla."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Útbýr USB-lykil sem getur ræst margar ISO-skrár."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Fullbúinn sýndarvélastjóri byggður á KVM/QEMU."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Einfalt forrit til að búa til og keyra sýndarvélar."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "Sýnir Google Drive í skráastjóra KDE (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Skipanalínutól til að samstilla og tengja Google Drive og margar aðrar "
+"skýjaþjónustur."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Óopinber OneDrive-samstillingarbiðlari fyrir Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Getur samstillt og tengt OneDrive frá skipanalínunni."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Styður Proton Drive frá skipanalínunni."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "BitTorrent-biðlari með opnum grunnkóða og án auglýsinga."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Einfaldur og léttur BitTorrent-biðlari."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "BitTorrent-biðlari KDE."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Til að nota Windows samhliða BigLinux skaltu setja það upp í sýndarvél "
+"(GNOME Boxes, virt-manager eða VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Sýndarvélaforrit Oracle, einnig fáanlegt fyrir Linux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"Windows-rekill NVIDIA virkar ekki í Linux. Settu upp NVIDIA-rekilinn með "
+"reklastjóra BigLinux."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Ekki er hægt að setja upp rekla í gegnum Wine."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "Setur upp og skiptir yfir í réttan rekil fyrir vélbúnaðinn þinn."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"Skjákortareklar AMD eru þegar hluti af Linux-kjarnanum og Mesa; ekkert þarf "
+"að setja upp."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Windows-reklar virka ekki í Linux. Kjarninn styður mestallan vélbúnað; fyrir "
+"afganginn skaltu nota reklastjóra BigLinux eða pakkastjórann."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Stillir Razer-tæki með OpenRazer."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Stýrir RGB-lýsingu margra vörumerkja."

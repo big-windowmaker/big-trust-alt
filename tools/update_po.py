@@ -1,54 +1,95 @@
 #!/usr/bin/env python3
-"""Regenerate po/big-trust-alt.pot and po/pt_BR.po, then compile build/locale."""
+"""Refresh po/big-trust-alt.pot from every text a person reads, and merge it into the catalogs.
 
-import ast
+The texts come from the program, the menu entry, the software-center page and the notes of the
+application catalog, which hold only the English text. `make build` puts the translations in place.
+"""
+
+import json
 import re
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-from pt_BR import T  # noqa: E402
+POT = ROOT / "po/big-trust-alt.pot"
+DATA = "data/desktop/io.github.big_windowmaker.BigTrustAlt"
+NAMES = ("Big Trust Alt", "Big WindowMaker")  # the same in every language
 
 
-def esc(s: str) -> str:
-    return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+def quoted(text: str) -> str:
+    return json.dumps(text, ensure_ascii=False)
+
+
+def notes() -> Iterator[tuple[str, str]]:
+    """Each English note of the application catalog, with the file it is in."""
+    for path in sorted((ROOT / "data/app-db/catalog").glob("*.json")):
+        for entry in json.loads(path.read_text(encoding="utf-8"))["entries"]:
+            blocks = [entry.get("message"), entry.get("windows", {}).get("note")]
+            blocks += [alternative.get("note") for alternative in entry.get("alternatives", ())]
+            for block in blocks:
+                if block:
+                    yield str(path.relative_to(ROOT)), block["en"]
+
+
+def run(*command: str, text: str | None = None) -> str:
+    return subprocess.run(command, cwd=ROOT, check=True, input=text, stdout=subprocess.PIPE, encoding="utf-8").stdout
+
+
+def extract() -> str:
+    version = re.findall(r'__version__ = "(.+)"', (ROOT / "src/big_trust_alt/__init__.py").read_text(encoding="utf-8"))[0]
+    build = ROOT / "build"
+    build.mkdir(exist_ok=True)
+    names = build / "names.po"
+    names.write_text("\n".join(f'msgid {quoted(name)}\nmsgstr ""\n' for name in NAMES), encoding="utf-8")
+    common = ["--from-code=UTF-8", "--add-location=file", "--output=-", f"--exclude-file={names}"]
+    program = run(
+        "xgettext",
+        "--language=Python",
+        "--keyword=_",
+        "--package-name=big-trust-alt",
+        f"--package-version={version}",
+        "--msgid-bugs-address=https://github.com/big-windowmaker/big-trust-alt/issues",
+        *common,
+        *sorted(str(path.relative_to(ROOT)) for path in (ROOT / "src").rglob("*.py")),
+    )
+    menu_keys = ["--keyword", "--keyword=GenericName", "--keyword=Comment", "--keyword=Keywords"]
+    menu = run("xgettext", "--language=Desktop", *menu_keys, *common, f"{DATA}.desktop.in")
+    # Gettext's own rules leave the release notes out; those of AppStream, where installed, do not.
+    rules = max(Path("/usr/share").glob("gettext-*/its/metainfo.its"))
+    page = run("xgettext", f"--its={rules}", *common, f"{DATA}.metainfo.xml.in")
+    header = 'msgid ""\nmsgstr "Content-Type: text/plain; charset=UTF-8\\n"\n\n'
+    catalog = header + "\n".join(f'#: {path}\nmsgid {quoted(text)}\nmsgstr ""\n' for path, text in notes())
+    parts = []
+    for name, text in (("program", program), ("menu", menu), ("page", page), ("notes", run("msguniq", "-", text=catalog))):
+        parts.append(build / f"{name}.pot")
+        parts[-1].write_text(text.replace("charset=CHARSET", "charset=UTF-8"), encoding="utf-8")
+    return run("msgcat", "--use-first", "--add-location=file", *map(str, parts))
 
 
 def main() -> int:
-    sources = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "src").rglob("*.py"))
-    subprocess.run(["xgettext", "--language=Python", "--keyword=_", "--keyword=ngettext:1,2",
-                    "--from-code=UTF-8", "--package-name=big-trust-alt", "--package-version=0.1.0",
-                    "--msgid-bugs-address=https://github.com/big-windowmaker/big-trust-alt/issues",
-                    "-o", "po/big-trust-alt.pot", *sources], cwd=ROOT, check=True)
-    potfile = ROOT / "po/big-trust-alt.pot"
-    potfile.write_text(potfile.read_text(encoding="utf-8").replace("charset=CHARSET", "charset=UTF-8"), encoding="utf-8")
-    pot = potfile.read_text(encoding="utf-8").split("\n\n", 1)[1]
-    header = ('msgid ""\nmsgstr ""\n"Project-Id-Version: big-trust-alt\\n"\n"PO-Revision-Date: 2026-11-12 00:00-0300\\n"\n"Last-Translator: Rafael Ruscher <rruscher@gmail.com>\\n"\n"Language-Team: Portuguese (Brazil)\\n"\n"Language: pt_BR\\n"\n'
-              '"MIME-Version: 1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n'
-              '"Content-Transfer-Encoding: 8bit\\n"\n"Plural-Forms: nplurals=2; plural=(n > 1);\\n"\n\n')
-    missing = []
+    def undated(text: str) -> str:
+        return re.sub(r'"POT-Creation-Date: .*\n', "", text)
 
-    def fill(m: re.Match) -> str:
-        block = m.group(1)
-        msgid = "".join(ast.literal_eval(line) for line in block.strip().split("\n"))
-        tr = T.get(msgid)
-        if tr is None:
-            missing.append(msgid)
-            tr = ""
-        return f'msgid {block}msgstr "{esc(tr)}"\n'
-
-    body = re.sub(r'^msgid ((?:".*"\n)+)msgstr ""\n', fill, pot, flags=re.M)
-    (ROOT / "po/pt_BR.po").write_text(header + body, encoding="utf-8")
-    out = ROOT / "build/locale/pt_BR/LC_MESSAGES"
-    out.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["msgfmt", "--check", "-o", str(out / "big-trust-alt.mo"), "po/pt_BR.po"], cwd=ROOT, check=True)
-    if missing:
-        print("untranslated:", *missing, sep="\n  ", file=sys.stderr)
-        return 1
-    print(f"pt_BR: {len(T)} translations, 0 missing")
-    return 0
+    pot = extract()
+    if not POT.exists() or undated(POT.read_text(encoding="utf-8")) != undated(pot):
+        POT.write_text(pot, encoding="utf-8")
+    incomplete = False
+    for lang in (ROOT / "po/LINGUAS").read_text(encoding="utf-8").split():
+        catalog = f"po/{lang}.po"
+        run("msgmerge", "--quiet", "--update", "--backup=none", "--add-location=file", catalog, str(POT))
+        state = subprocess.run(
+            ["msgfmt", "--check", "--statistics", "-o", "/dev/null", catalog],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+            env={"PATH": "/usr/bin", "LC_ALL": "C"},
+        ).stderr.strip()
+        incomplete |= "," in state
+        print(f"{lang}: {state}")
+    return int(incomplete)
 
 
 if __name__ == "__main__":

@@ -1,248 +1,221 @@
-<p align="center">
-  <img src="data/icons/hicolor/scalable/apps/io.github.big_windowmaker.BigTrustAlt.svg" width="112" alt="">
-</p>
+# Big Trust Alt
 
-<h1 align="center">Big Trust Alt</h1>
+<div align="center">
 
-<p align="center">
-  <b>A maneira inteligente de abrir, instalar e encontrar alternativas para programas no Linux.</b><br>
-  Parte do <a href="https://github.com/big-windowmaker">Big WindowMaker</a> · feito para o <a href="https://www.biglinux.com.br">BigLinux</a>
-</p>
+<img src="data/icons/hicolor/scalable/apps/io.github.big_windowmaker.BigTrustAlt.svg" width="112" alt="Big Trust Alt icon: a blue shield with a path that splits in two and a green check mark">
 
-<p align="center">
-  <a href="https://github.com/big-windowmaker/big-trust-alt/actions/workflows/ci.yml"><img src="https://github.com/big-windowmaker/big-trust-alt/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/big-windowmaker/big-trust-alt/tags"><img src="https://img.shields.io/badge/vers%C3%A3o-0.1.1-4a86cf" alt="Versão 0.1.1"></a>
-  <img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later">
-  <img src="https://img.shields.io/badge/GTK4-libadwaita-4a86cf" alt="GTK4 + libadwaita">
-  <img src="https://img.shields.io/badge/X11%20%2B%20Wayland-testado-success" alt="X11 e Wayland">
-</p>
+**Find the best way to use a downloaded program on BigLinux, before anything runs.**
 
----
+[![CI](https://github.com/big-windowmaker/big-trust-alt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/big-windowmaker/big-trust-alt/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/big-windowmaker/big-trust-alt?label=release&color=2d85c6)](https://github.com/big-windowmaker/big-trust-alt/releases/latest)
+[![29 languages](https://img.shields.io/badge/languages-29-2ea44f)](po/LINGUAS)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-Você baixou `ChromeSetup.exe`, `DiscordSetup.exe` ou `npp.8.9.Installer.x64.exe` e deu dois cliques.
-Em vez de um erro, ou de o Wine abrir sem perguntar nada, o **Big Trust Alt** mostra **o que o arquivo é**
-e **a melhor maneira de ter esse programa no BigLinux**: o pacote dos repositórios, o Flatpak, o
-AUR, o download oficial para Linux, um programa diferente com a mesma finalidade ou, se você
-escolher, o próprio arquivo com o Wine.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/result-dark.png">
+  <img src="docs/screenshots/result.png" width="620" alt="DiscordSetup.exe identified as Discord: the package from the BigLinux repositories recommended, and Flathub, the official website and Wine below">
+</picture>
 
-**Nada é executado durante a análise.**
+</div>
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/discord-x11.png" alt="DiscordSetup.exe identificado no Window Maker: correspondência confirmada, e a recomendação é instalar o Discord dos repositórios do BigLinux; Flathub e site oficial em Outras opções"></td>
-    <td width="50%"><img src="docs/screenshots/notepadpp-escuro.png" alt="Instalador do Notepad++ no tema escuro: o Kate, já instalado, é a alternativa funcional recomendada; Geany e Notepad Next em Outras opções"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Um instalador do Windows com versão Linux: instala dos repositórios</sub></td>
-    <td align="center"><sub>Sem versão Linux: uma alternativa honesta (aqui, já instalada), no tema escuro</sub></td>
-  </tr>
-</table>
+You downloaded a `.exe`, a `.deb` or a script. Big Trust Alt reads the file, says which program it is and what deserves a second look, and offers the version made for your system.
 
-## 📑 Sumário
+- 🔎 **Know what the file is.** It is identified by its content and never run.
+- 🐧 **Install the Linux version** from the repositories, Flathub or the AUR, or open its page on Steam or the official website.
+- 🔁 **Get an alternative** when there is no Linux version, with a note on how it differs.
+- ⚠️ **Read the warnings first:** a program disguised as a document, no digital signature, a script that downloads and runs code.
+- 🤝 **Keep the choice.** Wine, Bottles and the file itself stay available, always behind a confirmation.
 
-- [O que ele faz](#-o-que-ele-faz)
-- [Capturas](#-capturas)
-- [X11 e Wayland](#-x11-e-wayland)
-- [Instalação](#-instalação)
-- [Uso](#-uso)
-- [Como funciona](#-como-funciona)
-- [Contribuir](#-contribuir)
-- [Agradecimentos](#-agradecimentos) · [Licença](#-licença) · [English](#english)
+[📊 At a glance](#-at-a-glance) · [📸 Screenshots](#-screenshots) · [📥 Install](#-install) · [📦 Dependencies](#-dependencies) · [🚀 Use](#-use) · [🔒 Privacy and safety](#-privacy-and-safety) · [🆘 Help](#-help) · [🔨 Contributing](#-contributing) · [🙏 Credits](#-credits)
 
-## ✨ O que ele faz
+## 📊 At a glance
 
 | | |
 |---|---|
-| 🔎 **Identifica pelo conteúdo, não pela extensão** | Lê os dados internos de `.exe` (version info, .NET, assinatura, tipo de instalador), `.msi`, `.msix/.appx`, `.deb`, `.rpm`, AppImage, pacotes do Arch, `.jar`, scripts (`.sh`, `.bat`, `.cmd`, `.ps1`), `.flatpakref` e arquivos compactados, sem executá-los nem extraí-los. |
-| 🧭 **Recomenda o melhor caminho para o BigLinux** | Mostra se você já tem o programa, se ele está nos repositórios, no Flathub, no AUR, no Steam ou no site oficial, e explica o porquê. |
-| 🔁 **Mostra alternativas honestas** | O Photoshop leva ao GIMP e ao Krita, com o aviso de que *não são* o Photoshop. Lançadores de jogos levam ao Heroic, ao Lutris ou ao Steam. |
-| 🛡️ **Avisa sobre o que importa** | Extensão falsa (`fatura.pdf.exe`), nome com caracteres invisíveis, programa sem assinatura ou feito para outro processador, script que baixa e executa código, ou arquivo que mudou depois da análise. |
-| 🍷 **Não tira a sua escolha** | O Wine, o Bottles (Flatpak) e a execução do próprio arquivo continuam à vista, sempre com confirmação, o SHA-256 e o aviso de que o Wine não isola nada. |
-| 📦 **Integra o que o BigLinux já tem** | O Pamac instala dos repositórios e compila do AUR, com a revisão da transação. O Flatpak instala do Flathub, com progresso real. O [big-pkg-installer](https://github.com/biglinux/big-pkg-installer) converte `.deb/.rpm`, mas só depois de mostrar se há um pacote nativo. |
-| 🌐 **Funciona sem internet** | Com o catálogo local (358 entradas) e os repositórios do sistema. Só o AUR consulta a rede, e dá para desligar. |
-| 🔒 **Privado** | Nada é enviado. O histórico fica só no seu computador e guarda apenas o nome do arquivo, o hash e a escolha. |
+| 🏷️ **Package and command** | `big-trust-alt` |
+| 💻 **Systems** | BigLinux, Big WindowMaker, Manjaro and Arch Linux |
+| 🖥️ **Sessions** | X11 and Wayland, tested on Window Maker and wlmaker |
+| 🧰 **Made with** | Python 3.14, GTK 4 and libadwaita |
+| 📚 **Catalog** | 361 programs, each with the date it was checked |
+| 🌍 **Languages** | 29, menu entry and catalog notes included |
+| ⚡ **Speed** | up to 22 ms to identify a file, plus the time to read it for its SHA-256 ([measurements](docs/09-tests.md#desempenho-medido)) |
+| 📄 **License** | GPL-3.0-or-later |
 
-## 📸 Capturas
+### 🗂️ What it recognizes
 
-Capturas de 14/11/2026 (versão 0.1.1), num servidor X próprio (Xvfb) com a
-sessão do Big WindowMaker: Window Maker no X11 e wlmaker aninhado no
-Wayland. Os arquivos analisados são de teste, gerados pelos mesmos
-construtores da suíte (`tests/builders.py`); nada foi executado.
-
-| | | |
-|---|---|---|
-| ![Tela inicial: Abra um programa baixado, com os botões Escolher arquivo e Procurar alternativa Linux para um programa](docs/screenshots/inicio.png) | ![Procurar alternativa: Adobe Photoshop leva ao GIMP e ao Krita como alternativas funcionais dos repositórios e ao Adobe Creative Cloud no navegador, com o aviso de que são programas diferentes](docs/screenshots/busca.png) | ![fatura.pdf.exe: não identificado, com o alerta Cuidado com este arquivo, extensão dupla, e só a opção de executar com o Wine](docs/screenshots/alerta.png) |
-| Início: solte um arquivo ou procure uma alternativa | Sem arquivo: alternativas para o Photoshop | Extensão dupla: o aviso vem antes de tudo |
-
-| | |
+| Made for | Files |
 |---|---|
-| ![Confirmação antes de executar fatura.pdf.exe com o Wine: permissões do usuário, o Wine não é isolamento, as observações sobre o arquivo, a opção de abrir num terminal e o SHA-256](docs/screenshots/confirmacao.png) | ![Preferências no Wayland: preferir Flatpak, mostrar pacotes do AUR, manter histórico e a associação de arquivos](docs/screenshots/preferencias-wayland.png) |
-| Executar o próprio arquivo sempre pede confirmação | Preferências (Wayland): fontes, privacidade e associação de arquivos |
+| 🪟 Windows | `.exe`, `.msi`, `.msix`, `.appx`, `.bat`, `.cmd`, `.ps1` |
+| 🐧 Linux | `.deb`, `.rpm`, AppImage, `.flatpakref`, `.flatpak`, `.pkg.tar.zst`, `.sh`, `.run`, ELF programs |
+| 📦 Either | `.jar`, `.zip`, `.tar.gz`, `.tar.xz`, `.tar.zst`, `.tar.bz2` |
 
-<p align="center">
-  <img src="docs/screenshots/spotify-wayland.png" width="100%" alt="SpotifySetup.exe no Big WindowMaker Wayland: o Spotify dos repositórios recomendado, com o Dock, o Clip e o Dock com Abas do wlmaker">
-</p>
-<p align="center"><sub>O mesmo fluxo na sessão Wayland do Big WindowMaker (wlmaker), com a moldura do compositor.</sub></p>
+### 🧭 Where it looks, in order
 
-## 🖥️ X11 e Wayland
+1. ✅ A program already installed on your computer.
+2. 🏛️ The system repositories, through Pamac.
+3. 📦 Flathub. **Prefer Flatpak**, in Preferences, puts it before the repositories.
+4. 🎮 Steam, for games with a Linux version.
+5. 🧪 The AUR, with a warning that its packages come from the community.
+6. 🌐 The official website.
+7. 🔁 Another program that does the same job, always labeled as a different one.
+8. 🍷 Wine or Bottles, offered and never recommended.
 
-O Big Trust Alt é um aplicativo GTK4 + libadwaita comum: não depende de
-KDE, GNOME nem de um compositor, e o comportamento é o mesmo nas duas
-sessões.
+## 📸 Screenshots
 
-| | X11 (Window Maker) | Wayland (wlmaker) |
-|---|---|---|
-| Moldura | a do Window Maker (sem CSD) | a do wlmaker |
-| Análise, recomendação, alternativas, confirmação | ✅ | ✅ |
-| Abrir pelo gerenciador de arquivos | ✅ (`windowmaker-mimeapps.list` do big-wm põe o Big Trust Alt primeiro) | ✅ (`wlmaker-mimeapps.list`) |
-| Arrastar e soltar na janela | implementado; não verificado com um gerenciador de arquivos de verdade | idem |
-| Pamac e Flatpak (Polkit) | delegados a eles; não verificados no laboratório | idem |
+| 🏠 Start: drop a file or choose one | ⚠️ A program disguised as a document |
+|---|---|
+| <img src="docs/screenshots/home.png" alt="First window, with the buttons Choose a file and Find a Linux alternative for a program"> | <img src="docs/screenshots/warning.png" alt="Invoice_December.pdf.exe with a red card about its double extension and a yellow one about the missing digital signature"> |
 
-Fora das sessões do Big WindowMaker, instalar não muda nenhum padrão: a
-opção *Abrir programas e pacotes baixados com o Big Trust Alt* das
-Preferências (ou `--associate`) grava o padrão em `~/.config/mimeapps.list`
-e guarda os anteriores; desligar (`--dissociate`) devolve tudo. Detalhes
-em [Wayland e X11](docs/08-wayland-x11.md).
+| 🔁 Alternatives to a Windows program | 📜 A script, read before it runs |
+|---|---|
+| <img src="docs/screenshots/search.png" alt="Alternatives to Adobe Photoshop: GIMP, already installed, Krita from the repositories and Adobe Creative Cloud on the web"> | <img src="docs/screenshots/script-content.png" alt="Content of install.sh, with hints that it downloads and runs code, asks for administrator rights and starts by itself"> |
 
-## 📥 Instalação
+| 🛑 Running the original file asks first | ⚙️ Preferences |
+|---|---|
+| <img src="docs/screenshots/confirm.png" alt="Question before running DiscordSetup.exe with Wine, with what the program will be able to do, the notes about the file and its SHA-256"> | <img src="docs/screenshots/preferences.png" alt="Preferences: prefer Flatpak, show AUR packages, keep a history and open downloaded programs with Big Trust Alt"> |
 
-### Pacote (BigLinux, Manjaro, Arch)
+## 📥 Install
 
-O PKGBUILD fica em [`pkgbuild/PKGBUILD`](pkgbuild/PKGBUILD) e compila a
-tag da versão (`v0.1.1`); `BIG_TRUST_ALT_SOURCE` troca a fonte por um clone
-local:
+Big Trust Alt is not in the BigLinux repositories. Install the package of the [latest release](https://github.com/big-windowmaker/big-trust-alt/releases/latest), on BigLinux, Manjaro or Arch:
 
-```bash
+```sh
+address=https://github.com/big-windowmaker/big-trust-alt/releases/download/v0.2.0
+curl -fLO $address/big-trust-alt-0.2.0-1-any.pkg.tar.zst &&
+curl -fLO $address/SHA256SUMS &&
+sha256sum -c SHA256SUMS &&
+sudo pacman -Syu &&
+sudo pacman -U big-trust-alt-0.2.0-1-any.pkg.tar.zst
+```
+
+### 🔧 Or build the package
+
+```sh
 git clone https://github.com/big-windowmaker/big-trust-alt.git
 cd big-trust-alt/pkgbuild
 makepkg -si
 ```
 
-| Pacote | Para quê |
-|---|---|
-| `python`, `python-gobject`, `gtk4`, `libadwaita`, `glib2`, `pango` | a janela (GTK4 + libadwaita) |
-| `pacman` | o que está instalado e nos repositórios (`pacman -Qq` / `-Sl`) |
-| `hicolor-icon-theme` | ícones |
-| `pamac-gtk` (opcional) | instalar dos repositórios e do AUR com revisão da transação (`pamac-installer`) |
-| `flatpak` (opcional) | aplicativos do Flathub; o Bottles também vem por ele |
-| `big-pkg-installer` (opcional) | converter e instalar `.deb` e `.rpm` |
-| `wine` (opcional) | executar programas do Windows, por escolha sua |
-| `jre-openjdk` (opcional) | executar aplicativos Java (`.jar`) |
-| `steam` (opcional) | abrir na loja do Steam os jogos que têm versão para Linux |
+`makepkg` installs what is missing, runs the tests and builds the released version.
 
-Para compilar: `git` e `gettext`; para os testes, `python-pytest`.
-Remover: `sudo pacman -R big-trust-alt` (as preferências ficam em
-`~/.config/big-trust-alt/` e o histórico em `~/.local/state/big-trust-alt/`).
+### 🗑️ Remove
 
-### Direto do código (sem instalar)
-
-```bash
-make build                       # compila as traduções
-PYTHONPATH=src python3 -m big_trust_alt ~/Downloads/ChromeSetup.exe
+```sh
+sudo pacman -Rn big-trust-alt
 ```
 
-## 🚀 Uso
+If you made Big Trust Alt the default for downloaded files, turn that off in Preferences first: your previous choices come back. The [installation guide](docs/10-installation.md) (in Portuguese) lists every installed file and what stays in your home folder.
 
-- **Dois cliques** num programa ou pacote baixado (`.exe`, `.msi`, `.deb`, `.rpm`, AppImage, scripts…) no gerenciador de arquivos. Nas sessões Big WindowMaker ele já é o primeiro; em outros desktops, ligue *Preferências → Abrir programas e pacotes baixados com o Big Trust Alt*.
-- **Arraste** um arquivo para a janela, ou use *Abrir arquivo…*.
-- **Sem arquivo:** *Procurar alternativa…*, por exemplo "Photoshop" ou "WinRAR".
+## 📦 Dependencies
 
-| Atalho | Ação |
+`pacman` installs the required ones. The list that counts is the one in the [PKGBUILD](pkgbuild/PKGBUILD).
+
+| Required | What for |
 |---|---|
-| `Ctrl+O` | Abrir arquivo |
-| `Ctrl+F` | Procurar alternativa |
-| `Ctrl+H` | Histórico |
-| `Ctrl+,` | Preferências |
+| `python` 3.14 or newer, `python-gobject` | the program |
+| `gtk4`, `libadwaita` 1.7 or newer, `glib2`, `pango`, `hicolor-icon-theme` | the window and its icons |
+| `pacman` | what is installed and in the repositories |
+| `bash` | the launcher, and opening a program in a terminal |
 
-No terminal:
+| Optional | What it adds |
+|---|---|
+| `pamac-gtk` | install from the repositories and the AUR, reviewing the changes first |
+| `flatpak` | applications from Flathub, Bottles among them |
+| [`big-pkg-installer`](https://github.com/biglinux/big-pkg-installer) | convert and install `.deb` and `.rpm` packages |
+| `wine` | run Windows programs, when you choose to |
+| `java-runtime`, such as `jre-openjdk` | run Java applications (`.jar`) |
+| `steam` | open the store page of games |
+| `xdg-terminal-exec` | open programs in the terminal of your choice |
 
-```bash
-big-trust-alt ~/Downloads/DiscordSetup.exe                  # abre a janela com o resultado
-big-trust-alt --analyze ~/Downloads/DiscordSetup.exe        # resultado legível
-big-trust-alt --analyze arquivo.msi --json --offline         # JSON, sem consultar o AUR
-big-trust-alt --search "notepad++"
-big-trust-alt --associate | --dissociate | --associations
-big-trust-alt --diagnostics                                  # relatório sem dados pessoais
+To build: `base-devel`, `git` and `gettext`; for the tests, `python-pytest`.
+
+## 🚀 Use
+
+1. 📂 Open a downloaded file with **Big Trust Alt** from the file manager, or start it from the menu and drop the file on the window.
+2. 👀 Read what the file is and the warnings, if any.
+3. ✅ Choose the recommended option, or another one below it. Pamac shows the changes before it installs anything.
+
+To look for a program without a file, use **Find a Linux alternative for a program**.
+
+> [!TIP]
+> In the Big WindowMaker sessions a double click on a downloaded program already opens Big Trust Alt. In other desktops, turn on **Open downloaded programs and packages with Big Trust Alt** in Preferences.
+
+### ⌨️ Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+O` | Open a file |
+| `Ctrl+F` | Find an alternative |
+| `Ctrl+H` | History |
+| `Ctrl+,` | Preferences |
+| `Ctrl+W` | Close the window |
+| `Ctrl+Q` | Quit |
+
+### 💻 In a terminal
+
+```sh
+big-trust-alt --analyze ~/Downloads/DiscordSetup.exe
+big-trust-alt --analyze ~/Downloads/DiscordSetup.exe --json --offline
+big-trust-alt --search photoshop
 ```
 
-```console
-$ big-trust-alt --analyze DiscordSetup.exe
+```text
 DiscordSetup.exe
-  Tipo: Instalador do Windows · x86
-  Identificação: Correspondência confirmada — Discord
-  [warning] Sem assinatura digital.
-  Recomendado: Discord — Repositórios do BigLinux (extra)
-   - Mesmo programa: Discord · Flathub
-   - Mesmo programa: Discord · Site oficial
-   - Camada de compatibilidade: Executar o arquivo do Windows com o Wine · Wine
+  Type: Windows installer (Squirrel) · x86
+  SHA-256: 03e2179416784ed9b181bec6dbc15ef8e451f2dfa69b2c81ebbb97dae7b892de
+  Identification: Confirmed match · Discord
+  [info] Has a digital signature; it was not verified here.
+  Recommended: Discord · BigLinux repositories (extra)
+   - Same program: Discord · BigLinux repositories (extra)
+   - Same program: Discord · Flathub
+   - Same program: Discord · Official website
+   - Compatibility layer: Run the Windows file with Wine · Wine
 ```
 
-## 🧩 Como funciona
+`big-trust-alt --help` lists the other options.
 
+## 🔒 Privacy and safety
+
+- 🙈 **Nothing is sent about you or your files.** The network is used to ask the AUR about packages, which `--offline` or Preferences turn off, and by Flatpak when it has no local copy of the Flathub list.
+- 🗃️ **The history stays on your computer:** file name, hash and choice. Preferences can turn it off.
+- 🔐 **It never runs as administrator.** Pamac and Flatpak ask the system for the permission they need.
+- 🧾 **The file is checked again** before it is run, installed or converted. If it changed since the analysis, the program refuses it.
+
+> [!IMPORTANT]
+> Big Trust Alt is not an antivirus. Recognizing a program does not mean that the file is safe, and Wine does not keep a program away from your files.
+
+## 🆘 Help
+
+| What happens | What to do |
+|---|---|
+| The program is not recognized, or is taken for another one | use **Report a wrong match** in the result: it copies a report without folder names or personal data, to paste in a [new issue](https://github.com/big-windowmaker/big-trust-alt/issues/new/choose) |
+| The Flathub options are missing or disabled | install `flatpak` and add the [Flathub repository](https://flathub.org/setup) |
+| Installing from the repositories fails with "Pamac is not installed" | install `pamac-gtk` |
+| A `.deb` or `.rpm` cannot be converted | install `big-pkg-installer` |
+| A double click opens another program | turn on the file association in Preferences |
+
+For any other problem, open an [issue](https://github.com/big-windowmaker/big-trust-alt/issues/new/choose) with the output of `big-trust-alt --diagnostics`, which has no personal data.
+
+## 🔨 Contributing
+
+The most useful help is a better catalog of programs, in `data/app-db/catalog/`. [CONTRIBUTING.md](CONTRIBUTING.md) says how to add an entry and how to test a change; the [architecture](docs/02-architecture.md) explains the parts. Both are in Portuguese. To run it from the source:
+
+```sh
+make build
+PYTHONPATH=src python3 -m big_trust_alt
 ```
-arquivo ─▶ detectores (só leitura) ─▶ catálogo + pontuação ─▶ provedores (pacman, Flatpak, AUR, instalados)
-        ─▶ opções ordenadas + recomendada ─▶ janela ou JSON ─▶ ação escolhida (Pamac, Flatpak, big-pkg-installer, Wine)
-```
 
-- **Catálogo:** 358 entradas verificadas em `data/app-db/catalog/`, com esquema versionado e validado (`tools/validate_catalog.py`).
-- **Correspondência:** confirmada, provável, ambígua (você escolhe) ou não identificada.
-- **Documentação técnica** em [`docs/`](docs/):
+## 🙏 Credits
 
-| | | |
-|---|---|---|
-| [Pesquisa](docs/01-research.md) | [Arquitetura](docs/02-architecture.md) | [Segurança](docs/03-security.md) |
-| [Catálogo](docs/04-app-database.md) | [Detecção](docs/05-file-detection.md) | [Provedores](docs/06-package-providers.md) |
-| [Interface](docs/07-ux-ui.md) | [Wayland e X11](docs/08-wayland-x11.md) | [Testes](docs/09-tests.md) |
-| [Instalação](docs/10-installation.md) | [Próximos passos](docs/11-roadmap.md) | [Relatório da 0.1](docs/12-final-report.md) |
+- ✨ **2026 improvements:** Rafael Ruscher ([rruscher@gmail.com](mailto:rruscher@gmail.com)).
+- 👥 **Maintainers:** Rafael Ruscher and Barnabé Di Kartola.
+- 💡 [Zorin Exec Guard](https://github.com/ruscher/zorin-exec-guard) and its [App DB](https://github.com/ruscher/zorin-exec-guard-app-db), by Zorin OS Technologies Ltd.: the original idea, and the data that 247 catalog entries started from.
+- 📦 [big-pkg-installer](https://github.com/biglinux/big-pkg-installer) and [big-executable](https://github.com/biglinux/big-executable): Bruno Gonçalves, Tales A. Mendonça and the BigLinux community.
+- 🪟 [Window Maker](https://www.windowmaker.org), by Alfredo Kojima, and [wlmaker](https://github.com/phkaeser/wlmaker), by Philipp Kaeser, which Big WindowMaker is built on.
 
-## 🤝 Contribuir
+<p align="center">
+  <img src="docs/screenshots/credits.png" width="420" alt="Credits page of the About window: code by Rafael Ruscher and Barnabé Di Kartola, 2026 improvements by Rafael Ruscher">
+</p>
 
-O jeito mais útil de ajudar é **melhorar o catálogo**. Encontrou um programa que não foi
-reconhecido, ou foi reconhecido errado?
+## 📄 License
 
-1. No resultado, clique em **Informar identificação errada**. O relatório (sem pastas nem dados pessoais) vai para a área de transferência.
-2. Abra uma [issue](https://github.com/big-windowmaker/big-trust-alt/issues/new/choose) com ele, ou corrija o JSON em `data/app-db/catalog/` e abra um PR.
-
-Para código, veja [CONTRIBUTING.md](CONTRIBUTING.md). Antes do PR:
-
-```bash
-make check     # catálogo + 76 testes
-make lint      # ruff
-```
-
-Para testar a interface sem mexer na sua sessão: um Xvfb com o Window
-Maker, ou o wlmaker aninhado, com HOME descartável
-([Testes](docs/09-tests.md)).
-
-## 🙏 Agradecimentos
-
-- **[Zorin Exec Guard](https://github.com/ruscher/zorin-exec-guard)** e **[Zorin Exec Guard App DB](https://github.com/ruscher/zorin-exec-guard-app-db)**, da Zorin OS Technologies Ltd. (GPL-3.0+ / GPL-2.0+). A ideia original e a base de 241 mapeamentos: 247 das nossas entradas partiram dela, reescritas e conferidas.
-- **[big-pkg-installer](https://github.com/biglinux/big-pkg-installer)** e **[big-executable](https://github.com/biglinux/big-executable)**: Bruno Gonçalves, Tales A. Mendonça e a comunidade BigLinux.
-- **[Pamac](https://github.com/manjaro/pamac)**, **[Flatpak](https://flatpak.org)/[Flathub](https://flathub.org)**, o **[AUR](https://aur.archlinux.org)** e o **[Wine](https://www.winehq.org)**.
-- **Bruno Gonçalves** ([BigLinux](https://www.biglinux.com.br)) e **Tales A. Mendonça** ([BigCommunity](https://communitybig.org)).
-- **Alfredo Kojima** ([Window Maker](https://www.windowmaker.org)) e **Philipp Kaeser** ([wlmaker](https://github.com/phkaeser/wlmaker)), sobre quem o Big WindowMaker é construído.
-
-**Mantenedores:** Rafael Ruscher &lt;rruscher@gmail.com&gt; · Barnabé Di Kartola &lt;barnabedikartola@gmail.com&gt;
-
-## 📄 Licença
-
-[GPL-3.0-or-later](LICENSE). Os dados do catálogo derivados da Zorin Exec Guard App DB (GPL-2.0-or-later)
-são redistribuídos sob a GPL-3.0-or-later, conforme a cláusula "ou posterior".
-
----
-
-## English
-
-**Big Trust Alt** identifies a downloaded program (a Windows `.exe`/`.msi`, a `.deb`, an `.rpm`, an
-AppImage…) **without running it**. It then shows the best way to get that program on BigLinux:
-
-- the repository package;
-- the Flatpak;
-- the AUR;
-- the official Linux download;
-- a clearly labelled functional alternative;
-- or, if you choose it, Wine.
-
-It is built with GTK4 + libadwaita and runs on Big WindowMaker X11 (Window Maker) and Wayland (wlmaker) and on other XDG desktops. It sends nothing over the network except AUR metadata queries. Its catalog has 358 verified entries.
-
-To install, run `makepkg -si` in `pkgbuild/`. To use it, run `big-trust-alt FILE`, `big-trust-alt --analyze FILE --json` or `big-trust-alt --search NAME`. Contributions to the catalog are very welcome.
+[GPL-3.0-or-later](LICENSE). The catalog data derived from the Zorin Exec Guard App DB (GPL-2.0-or-later) is distributed under GPL-3.0-or-later, as its "or later" clause allows.

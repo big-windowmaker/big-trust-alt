@@ -1,0 +1,2346 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: big-trust-alt 0.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/big-windowmaker/big-trust-alt/"
+"issues\n"
+"POT-Creation-Date: 2026-12-27 23:47-0300\n"
+"PO-Revision-Date: 2026-12-27 18:00-0300\n"
+"Last-Translator: Big WindowMaker\n"
+"Language-Team: Estonian\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"Identify downloaded programs and find the best way to use them on Linux."
+msgstr ""
+"Tuvasta allalaaditud programmid ja leia parim viis neid Linuxis kasutada."
+
+#: src/big_trust_alt/cli.py
+msgid "files to open in the window"
+msgstr "aknas avatavad failid"
+
+#: src/big_trust_alt/cli.py
+msgid "analyze a file and print the result"
+msgstr "analüüsib faili ja väljastab tulemuse"
+
+#: src/big_trust_alt/cli.py
+msgid "search the catalog for a program"
+msgstr "otsib kataloogist programmi"
+
+#: src/big_trust_alt/cli.py
+msgid "machine-readable output"
+msgstr "masinloetav väljund"
+
+#: src/big_trust_alt/cli.py
+msgid "do not query the AUR over the network"
+msgstr "ei tee AUR-i päringuid üle võrgu"
+
+#: src/big_trust_alt/cli.py
+msgid "show the file associations"
+msgstr "näitab failiseoseid"
+
+#: src/big_trust_alt/cli.py
+msgid ""
+"make Big Trust Alt the default for downloaded programs and packages "
+"(previous choices are saved)"
+msgstr ""
+"määrab Big Trust Alt-i allalaaditud programmide ja pakkide vaikerakenduseks "
+"(senised valikud salvestatakse)"
+
+#: src/big_trust_alt/cli.py
+msgid "restore the previous file associations"
+msgstr "taastab varasemad failiseosed"
+
+#: src/big_trust_alt/cli.py
+msgid "print a diagnostics report without personal data"
+msgstr "väljastab diagnostikaaruande ilma isikuandmeteta"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types associated: {n}"
+msgstr "Seotud failitüüpe: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "File types restored: {n}"
+msgstr "Taastatud failitüüpe: {n}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Type"
+msgstr "Tüüp"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/result.py
+msgid "Downloaded from"
+msgstr "Alla laaditud asukohast"
+
+#: src/big_trust_alt/cli.py
+msgid "Identification"
+msgstr "Tuvastamine"
+
+#: src/big_trust_alt/cli.py
+msgid "Recommended"
+msgstr "Soovitatav"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/widgets.py
+#, python-brace-format
+msgid "Not consulted (offline or unavailable): {names}"
+msgstr "Päringut ei tehtud (võrguta või pole saadaval): {names}"
+
+#: src/big_trust_alt/cli.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Nothing found for “{text}”."
+msgstr "Päringule „{text}“ ei leitud midagi."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"The name hides characters that change how it is displayed. The real "
+"extension may not be the one you see."
+msgstr ""
+"Nimes on peidetud märke, mis muudavad selle kuvamist. Tegelik faililaiend ei "
+"pruugi olla see, mida näed."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The name contains invisible control characters."
+msgstr "Nimi sisaldab nähtamatuid juhtmärke."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Double extension ({detail}): a program disguised as a document?"
+msgstr "Topeltlaiend ({detail}): kas dokumendiks maskeeritud programm?"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Very long file name."
+msgstr "Väga pikk failinimi."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension says document, but the content is a program ({detail})."
+msgstr "Laiend viitab dokumendile, kuid sisu on programm ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The extension does not match the content ({detail})."
+msgstr "Laiend ei vasta sisule ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Built for another processor ({detail})."
+msgstr "Kompileeritud teisele protsessorile ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "No digital signature."
+msgstr "Digiallkiri puudub."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Has a digital signature; it was not verified here."
+msgstr "Sisaldab digiallkirja; seda siin ei kontrollitud."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks Windows for administrator rights when it runs."
+msgstr "Küsib käivitamisel Windowsi administraatori õigusi."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Uses .NET (Mono or wine-mono needed to run it under Wine)."
+msgstr ""
+"Kasutab .NET-i (Wine'i all käivitamiseks on vaja Monot või wine-mono't)."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "The file looks damaged or truncated ({detail})."
+msgstr "Fail näib olevat rikutud või poolik ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file is empty."
+msgstr "Fail on tühi."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Opened through a symbolic link to {detail}."
+msgstr "Avatud nimeviida kaudu, mille siht on {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Other users can change this file."
+msgstr "Teised kasutajad saavad seda faili muuta."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Adds packages from a third-party Flatpak remote ({detail})."
+msgstr "Lisab pakke kolmanda osapoole Flatpaki kaughoidlast ({detail})."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains Windows libraries: may not work on Linux."
+msgstr "Sisaldab Windowsi teeke: ei pruugi Linuxis töötada."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Contains Windows programs: {detail}."
+msgstr "Sisaldab Windowsi programme: {detail}."
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Only the first {detail} of the script were read."
+msgstr "Skriptist loeti ainult esimesed {detail}."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Downloads and runs code from the internet."
+msgstr "Laadib internetist koodi alla ja käivitab selle."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Asks for administrator rights (sudo/pkexec)."
+msgstr "Küsib administraatori õigusi (sudo/pkexec)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Deletes folders recursively."
+msgstr "Kustutab kaustu koos kogu sisuga."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Writes to disks or partitions directly."
+msgstr "Kirjutab otse ketastele või partitsioonidele."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Changes system files."
+msgstr "Muudab süsteemifaile."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Makes files writable by everyone (chmod 777)."
+msgstr "Muudab failid kõigile kirjutatavaks (chmod 777)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Contains hidden or encoded code."
+msgstr "Sisaldab peidetud või kodeeritud koodi."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Configures something to start automatically."
+msgstr "Seadistab midagi automaatselt käivituma."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Carries an embedded binary payload."
+msgstr "Sisaldab manustatud binaarsisu."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file does not exist (it may have been moved or deleted)."
+msgstr "Faili pole olemas (see võib olla teisaldatud või kustutatud)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "You do not have permission to read this file."
+msgstr "Sul puudub õigus seda faili lugeda."
+
+#: src/big_trust_alt/core/messages.py
+msgid "This is not a regular file (folder, device or pipe)."
+msgstr "See pole tavaline fail (kaust, seade või toru)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "The file could not be read."
+msgstr "Faili ei õnnestunud lugeda."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Analysis cancelled."
+msgstr "Analüüs katkestati."
+
+#: src/big_trust_alt/core/messages.py
+msgid ""
+"Something went wrong in the program. The details are in its messages "
+"(terminal or journal)."
+msgstr ""
+"Programmis läks midagi valesti. Üksikasjad on selle teadetes (terminalis või "
+"süsteemilogis)."
+
+#: src/big_trust_alt/core/messages.py
+msgid "Confirmed match"
+msgstr "Kinnitatud vaste"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Probable match"
+msgstr "Tõenäoline vaste"
+
+#: src/big_trust_alt/core/messages.py
+msgid "More than one possible program"
+msgstr "Võimalikke programme on mitu"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Program not identified"
+msgstr "Programmi ei tuvastatud"
+
+#: src/big_trust_alt/core/messages.py
+msgid "package name"
+msgstr "paki nimi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "product name"
+msgstr "toote nimi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "file name"
+msgstr "faili nimi"
+
+#: src/big_trust_alt/core/messages.py
+msgid "vendor"
+msgstr "tootja"
+
+#: src/big_trust_alt/core/messages.py
+msgid "download site"
+msgstr "allalaadimise sait"
+
+#: src/big_trust_alt/core/messages.py
+msgid "update address"
+msgstr "uuenduste aadress"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Analyzed: {result}"
+msgstr "Analüüsitud: {result}"
+
+#: src/big_trust_alt/core/messages.py
+msgid "finished"
+msgstr "lõpetatud"
+
+#: src/big_trust_alt/core/messages.py
+msgid "started"
+msgstr "käivitatud"
+
+#: src/big_trust_alt/core/messages.py
+msgid "failed"
+msgstr "nurjus"
+
+#: src/big_trust_alt/core/messages.py
+msgid "cancelled"
+msgstr "katkestatud"
+
+#: src/big_trust_alt/core/messages.py
+msgid "refused"
+msgstr "keeldutud"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/window.py
+msgid "Same program"
+msgstr "Sama programm"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Successor"
+msgstr "Järglane"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Functional alternative"
+msgstr "Funktsionaalne alternatiiv"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Web version"
+msgstr "Veebiversioon"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Game launcher"
+msgstr "Mängukäivitaja"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compatibility layer"
+msgstr "Ühilduvuskiht"
+
+#: src/big_trust_alt/core/messages.py
+msgid "This file"
+msgstr "See fail"
+
+#: src/big_trust_alt/core/messages.py src/big_trust_alt/ui/progress.py
+msgid "Open"
+msgstr "Ava"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Install"
+msgstr "Paigalda"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Build and install"
+msgstr "Kompileeri ja paigalda"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Convert and install"
+msgstr "Teisenda ja paigalda"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open website"
+msgstr "Ava veebisait"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Open in Steam"
+msgstr "Ava Steamis"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Run…"
+msgstr "Käivita…"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows library (DLL)"
+msgstr "Windowsi teek (DLL)"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Windows installer ({builder})"
+msgstr "Windowsi paigaldaja ({builder})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows installer"
+msgstr "Windowsi paigaldaja"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows program"
+msgstr "Windowsi programm"
+
+#: src/big_trust_alt/core/messages.py
+#, python-brace-format
+msgid "Script ({interpreter})"
+msgstr "Skript ({interpreter})"
+
+#: src/big_trust_alt/core/messages.py
+msgid "DOS program"
+msgstr "DOS-i programm"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows Installer package (MSI)"
+msgstr "Windows Installeri pakk (MSI)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows app package (MSIX/AppX)"
+msgstr "Windowsi rakenduse pakk (MSIX/AppX)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Windows script"
+msgstr "Windowsi skript"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Linux program"
+msgstr "Linuxi programm"
+
+#: src/big_trust_alt/core/messages.py
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Debian/Ubuntu package (.deb)"
+msgstr "Debiani/Ubuntu pakk (.deb)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Fedora/openSUSE package (.rpm)"
+msgstr "Fedora/openSUSE pakk (.rpm)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Arch Linux package"
+msgstr "Arch Linuxi pakk"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Java application (.jar)"
+msgstr "Java rakendus (.jar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak reference"
+msgstr "Flatpaki viitefail"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Flatpak bundle"
+msgstr "Flatpaki kimp"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Self-extracting installer (shell)"
+msgstr "Isepakkuv paigaldaja (kest)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed archive (tar)"
+msgstr "Tihendatud arhiiv (tar)"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Compressed file"
+msgstr "Tihendatud fail"
+
+#: src/big_trust_alt/core/messages.py
+msgid "ZIP archive"
+msgstr "ZIP-arhiiv"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Text file"
+msgstr "Tekstifail"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Office/OLE document"
+msgstr "Office/OLE dokument"
+
+#: src/big_trust_alt/core/messages.py
+msgid "Unknown file"
+msgstr "Tundmatu fail"
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac is not installed."
+msgstr "Pamac pole paigaldatud."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pacman does not find the package shown here in this file."
+msgstr "Pacman ei leia sellest failist siin näidatud pakki."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Review the changes in the Pamac window…"
+msgstr "Vaata muudatused Pamaci aknas üle…"
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac did not apply the changes (cancelled or failed)."
+msgstr "Pamac ei rakendanud muudatusi (katkestatud või nurjunud)."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Pamac finished, but the package is not installed."
+msgstr "Pamac lõpetas, kuid pakk pole paigaldatud."
+
+#: src/big_trust_alt/installers/runner.py
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Flatpak is not installed on this system."
+msgstr "Flatpak pole sellesse süsteemi paigaldatud."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished without errors."
+msgstr "Flatpak lõpetas vigadeta."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Flatpak finished, but the app is not installed."
+msgstr "Flatpak lõpetas, kuid rakendus pole paigaldatud."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Installation cancelled. Flatpak removes partial downloads."
+msgstr "Paigaldamine katkestati. Flatpak eemaldab poolikud allalaadimised."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "Flatpak reported an error (code {code})."
+msgstr "Flatpak teatas veast (kood {code})."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file changed after it was analyzed. Analyze it again."
+msgstr "Fail on pärast analüüsimist muutunud. Analüüsi seda uuesti."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "Press Enter to close."
+msgstr "Sulgemiseks vajuta Enter."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "The file is not executable. Allow it to be run first."
+msgstr "Fail pole käivitatav. Luba kõigepealt selle käivitamine."
+
+#: src/big_trust_alt/installers/runner.py
+#, python-brace-format
+msgid "{tool} is not installed."
+msgstr "Tööriist {tool} pole paigaldatud."
+
+#: src/big_trust_alt/installers/runner.py
+msgid "No terminal emulator was found."
+msgstr "Terminaliemulaatorit ei leitud."
+
+#: src/big_trust_alt/integrations/mime.py
+#, python-brace-format
+msgid "{file} could not be read, so nothing was changed: {error}"
+msgstr "Faili {file} ei õnnestunud lugeda, seega midagi ei muudetud: {error}"
+
+#: src/big_trust_alt/integrations/mime.py src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "{file} could not be written: {error}"
+msgstr "Faili {file} ei õnnestunud kirjutada: {error}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer"
+msgstr "Paigaldatud sellesse arvutisse"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installed on this computer (Flatpak)"
+msgstr "Paigaldatud sellesse arvutisse (Flatpak)"
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid "BigLinux repositories ({repo})"
+msgstr "BigLinuxi hoidlad ({repo})"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Steam is not installed."
+msgstr "Steam pole paigaldatud."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Community package: its build script is not reviewed by BigLinux. Read it "
+"before building."
+msgstr ""
+"Kogukonna pakk: BigLinux ei vaata selle kompileerimisskripti üle. Loe see "
+"enne kompileerimist läbi."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Marked out of date."
+msgstr "Märgitud aegunuks."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Without a maintainer."
+msgstr "Hooldaja puudub."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Official website"
+msgstr "Ametlik veebisait"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Installation instructions"
+msgstr "Paigaldusjuhised"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Converts the package to the Arch format and installs it. Prefer a native "
+"package when there is one."
+msgstr ""
+"Teisendab paki Archi vormingusse ja paigaldab selle. Eelista Archi oma "
+"pakki, kui see on olemas."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "big-pkg-installer is not installed."
+msgstr "big-pkg-installer pole paigaldatud."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Pamac installs a package file only when its name has .pkg.tar in it."
+msgstr "Pamac paigaldab pakifaili ainult siis, kui selle nimes on .pkg.tar."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"A package file from outside the repositories: it will not receive updates "
+"automatically."
+msgstr ""
+"Hoidlatest väljaspool pärit pakifail: see ei saa uuendusi automaatselt."
+
+#: src/big_trust_alt/resolvers/resolver.py
+#, python-brace-format
+msgid ""
+"It comes from outside Flathub. Whoever keeps this repository decides what is "
+"installed now and in every update: {address}"
+msgstr ""
+"See pärineb väljastpoolt Flathubi. Selle hoidla haldaja otsustab, mis "
+"paigaldatakse praegu ja iga uuendusega: {address}"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"This bundle did not come through Flathub. It can add its own repository, "
+"which then decides the updates."
+msgstr ""
+"See kimp ei tulnud Flathubi kaudu. See võib lisada oma hoidla, mis hakkab "
+"seejärel uuendusi määrama."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Wine runs Windows programs, but it is not a security sandbox: the program "
+"can read and change your personal files."
+msgstr ""
+"Wine käivitab Windowsi programme, kuid see pole turvaline liivakast: "
+"programm saab sinu isiklikke faile lugeda ja muuta."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run the Windows file with Wine"
+msgstr "Käivita Windowsi fail Wine'iga"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Wine is not installed."
+msgstr "Wine pole paigaldatud."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Needed only if you want to run the Windows file itself."
+msgstr "Vajalik ainult siis, kui soovid käivitada Windowsi faili ennast."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Open with Bottles"
+msgstr "Ava Bottlesiga"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Bottles keeps each Windows program in its own Wine prefix."
+msgstr "Bottles hoiab iga Windowsi programmi eraldi Wine'i prefiksis."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run this file"
+msgstr "Käivita see fail"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "Run with Java"
+msgstr "Käivita Javaga"
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid "No Java runtime is installed (package jre-openjdk)."
+msgstr "Java käituskeskkonda pole paigaldatud (pakk jre-openjdk)."
+
+#: src/big_trust_alt/resolvers/resolver.py
+msgid ""
+"Already installed. It has no menu entry: use it from the terminal or from "
+"other programs."
+msgstr ""
+"Juba paigaldatud. Sellel pole menüükirjet: kasuta seda terminalist või "
+"teistest programmidest."
+
+#: src/big_trust_alt/ui/app.py src/big_trust_alt/ui/window.py
+msgid "Only local files can be analyzed."
+msgstr "Analüüsida saab ainult kohalikke faile."
+
+#: src/big_trust_alt/ui/app.py
+msgid ""
+"Identifies programs downloaded from the internet and shows the best way to "
+"use them on Linux: native packages first, without taking away your choice."
+msgstr ""
+"Tuvastab internetist alla laaditud programmid ja näitab parimat viisi neid "
+"Linuxis kasutada: esikohal on Linuxi oma pakid, valikuvabadust sult võtmata."
+
+#: src/big_trust_alt/ui/app.py
+msgid "2026 improvements"
+msgstr "2026. aasta täiustused"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Based on ideas and data from"
+msgstr "Põhineb ideedel ja andmetel, mille autorid on"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Works with"
+msgstr "Töötab koos järgmistega"
+
+#: src/big_trust_alt/ui/app.py
+msgid "Special thanks"
+msgstr "Eriline tänu"
+
+#: src/big_trust_alt/ui/preferences.py src/big_trust_alt/ui/window.py
+msgid "Preferences"
+msgstr "Eelistused"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "General"
+msgstr "Üldine"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Sources"
+msgstr "Allikad"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Safety checks stay the same whatever you choose."
+msgstr "Turvakontrollid jäävad samaks, mida iganes sa ka ei vali."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Prefer Flatpak"
+msgstr "Eelista Flatpaki"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Recommend Flathub before the system repositories"
+msgstr "Soovita Flathubi enne süsteemi hoidlaid"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Show AUR packages"
+msgstr "Näita AUR-i pakke"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Community packages, built on your computer"
+msgstr "Kogukonna pakid, mis kompileeritakse sinu arvutis"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Privacy"
+msgstr "Privaatsus"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Keep a history"
+msgstr "Säilita ajalugu"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File names, hashes and choices; stored only on this computer"
+msgstr "Failinimed, räsid ja valikud; salvestatakse ainult sellesse arvutisse"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "File associations"
+msgstr "Failiseosed"
+
+#: src/big_trust_alt/ui/preferences.py
+msgid ""
+"Opening a downloaded program or package (.exe, .msi, .deb, .rpm, AppImage, "
+"scripts…) in the file manager shows Big Trust Alt first. In the Big "
+"WindowMaker sessions this is already the default. Your previous choices are "
+"saved and come back when you turn this off."
+msgstr ""
+"Kui avad failihalduris allalaaditud programmi või paki "
+"(.exe, .msi, .deb, .rpm, AppImage, skriptid…), näidatakse esmalt Big Trust "
+"Alt-i. Big WindowMakeri seanssides on see juba vaikimisi nii. Sinu senised "
+"valikud salvestatakse ja taastatakse, kui selle välja lülitad."
+
+#: src/big_trust_alt/ui/preferences.py
+msgid "Open downloaded programs and packages with Big Trust Alt"
+msgstr "Ava allalaaditud programmid ja pakid Big Trust Alt-iga"
+
+#: src/big_trust_alt/ui/preferences.py
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Ei salvestatud: {error}"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Programmi {name} paigaldamine"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Starting…"
+msgstr "Käivitamine…"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Show messages"
+msgstr "Näita teateid"
+
+#: src/big_trust_alt/ui/progress.py src/big_trust_alt/ui/window.py
+msgid "Cancel"
+msgstr "Loobu"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancel in the Pamac window."
+msgstr "Loobu Pamaci aknas."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation"
+msgstr "Paigaldamine"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Cancelling…"
+msgstr "Katkestamine…"
+
+#: src/big_trust_alt/ui/progress.py
+#, python-brace-format
+msgid "{name} is installed"
+msgstr "{name} on paigaldatud"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed and verified."
+msgstr "Paigaldatud ja kontrollitud."
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation cancelled"
+msgstr "Paigaldamine katkestati"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installation not completed"
+msgstr "Paigaldamist ei viidud lõpule"
+
+#: src/big_trust_alt/ui/progress.py
+msgid "Installed; find it in the applications menu."
+msgstr "Paigaldatud; leiad selle rakenduste menüüst."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Could not analyze"
+msgstr "Analüüsimine nurjus"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Result"
+msgstr "Tulemus"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Be careful with this file"
+msgstr "Ole selle failiga ettevaatlik"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look"
+msgstr "Tasub tähele panna"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found a better way to use this program on Linux."
+msgstr "Leidsime parema viisi selle programmi kasutamiseks Linuxis."
+
+#: src/big_trust_alt/ui/result.py
+msgid "We found the best way to install this program."
+msgstr "Leidsime parima viisi selle programmi paigaldamiseks."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Choose which program this is"
+msgstr "Vali, mis programm see on"
+
+#: src/big_trust_alt/ui/result.py
+msgid "We could not identify this program"
+msgstr "Me ei suutnud seda programmi tuvastada"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Windows"
+msgstr "Loodud Windowsile"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Made for Linux"
+msgstr "Loodud Linuxile"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Java"
+msgstr "Java"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Identified by name and file details; it is not a guarantee of origin."
+msgstr "Tuvastatud nime ja faili andmete põhjal; see ei taga päritolu."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Which of these is it?"
+msgstr "Milline neist see on?"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"The file matches more than one program. Choose one; nothing is installed yet."
+msgstr "Fail vastab mitmele programmile. Vali üks; veel ei paigaldata midagi."
+
+#: src/big_trust_alt/ui/result.py
+msgid "RECOMMENDED FOR BIGLINUX"
+msgstr "BIGLINUXI JAOKS SOOVITATAV"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open installed program"
+msgstr "Ava paigaldatud programm"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Install Linux version"
+msgstr "Paigalda Linuxi versioon"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Install {name}"
+msgstr "Paigalda {name}"
+
+#: src/big_trust_alt/ui/result.py
+msgid "It is already installed: nothing to download."
+msgstr "See on juba paigaldatud: midagi pole vaja alla laadida."
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"Comes from the system repositories: tested with BigLinux and updated with "
+"the rest of the system."
+msgstr ""
+"Pärineb süsteemi hoidlatest: BigLinuxiga testitud ja uueneb koos ülejäänud "
+"süsteemiga."
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid ""
+"Flatpak from {source}: installed apart from the system packages, with its "
+"own updates."
+msgstr ""
+"Flatpak allikast {source}: paigaldatakse süsteemipakkidest eraldi ja uueneb "
+"iseseisvalt."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Built from the AUR, the community repository."
+msgstr "Kompileeritakse AUR-ist, kogukonna hoidlast."
+
+#: src/big_trust_alt/ui/result.py
+msgid "The developer offers a Linux version on the official website."
+msgstr "Arendaja pakub ametlikul veebisaidil Linuxi versiooni."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Available on Steam, which runs it on Linux."
+msgstr "Saadaval Steamis, mis käivitab selle Linuxis."
+
+#: src/big_trust_alt/ui/result.py
+msgid "This file points to a Flatpak app."
+msgstr "See fail viitab Flatpaki rakendusele."
+
+#: src/big_trust_alt/ui/result.py
+msgid "An Arch package can be installed directly."
+msgstr "Archi paki saab paigaldada otse."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Other options"
+msgstr "Muud valikud"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Options"
+msgstr "Valikud"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Original file"
+msgstr "Algne fail"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Run it only if you trust where it came from."
+msgstr "Käivita ainult siis, kui usaldad selle päritolu."
+
+#: src/big_trust_alt/ui/result.py
+msgid "View the content"
+msgstr "Vaata sisu"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Read the script before deciding."
+msgstr "Loe skript enne otsustamist läbi."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Details"
+msgstr "Üksikasjad"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Technical details"
+msgstr "Tehnilised üksikasjad"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Type, hash, origin and file information"
+msgstr "Tüüp, räsi, päritolu ja faili andmed"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copy"
+msgstr "Kopeeri"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Size"
+msgstr "Suurus"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Location"
+msgstr "Asukoht"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Symbolic link to"
+msgstr "Nimeviida siht"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Executable permission"
+msgstr "Käivitamisõigus"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Yes"
+msgstr "Jah"
+
+#: src/big_trust_alt/ui/result.py
+msgid "No"
+msgstr "Ei"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Note"
+msgstr "Märkus"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Candidate"
+msgstr "Kandidaat"
+
+#: src/big_trust_alt/ui/result.py
+#, python-brace-format
+msgid "Command for “{title}”"
+msgstr "Käsk: „{title}“"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Copied"
+msgstr "Kopeeritud"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Report a wrong match"
+msgstr "Teata valest tuvastusest"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Analyze another file"
+msgstr "Analüüsi teist faili"
+
+#: src/big_trust_alt/ui/result.py
+msgid ""
+"This report was copied to the clipboard. It has no folder names or personal "
+"data; check it before posting. Nothing is sent automatically."
+msgstr ""
+"See aruanne kopeeriti lõikepuhvrisse. Selles pole kaustanimesid ega "
+"isikuandmeid; kontrolli seda enne postitamist. Midagi ei saadeta "
+"automaatselt."
+
+#: src/big_trust_alt/ui/result.py src/big_trust_alt/ui/window.py
+msgid "Close"
+msgstr "Sulge"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Open the issue page"
+msgstr "Ava veateadete leht"
+
+#: src/big_trust_alt/ui/result.py
+msgid "Worth a look (hints, not a verdict):"
+msgstr "Tasub tähele panna (vihjed, mitte lõplik otsus):"
+
+#: src/big_trust_alt/ui/result.py
+msgid "First lines of the file, shown as text. Nothing was run."
+msgstr "Faili esimesed read tekstina. Midagi ei käivitatud."
+
+#: src/big_trust_alt/ui/result.py
+msgid "Content"
+msgstr "Sisu"
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Could not open the link."
+msgstr "Linki ei õnnestunud avada."
+
+#: src/big_trust_alt/ui/widgets.py
+msgid "Experimental"
+msgstr "Katseline"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Close during the installation?"
+msgstr "Kas sulgeda paigaldamise ajal?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "The installation may stop halfway."
+msgstr "Paigaldamine võib pooleli jääda."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Keep open"
+msgstr "Hoia avatuna"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open file…"
+msgstr "Ava fail…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative…"
+msgstr "Otsi alternatiivi…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "History"
+msgstr "Ajalugu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "About Big Trust Alt"
+msgstr "Teave: Big Trust Alt"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Main menu"
+msgstr "Peamenüü"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open a downloaded program"
+msgstr "Ava allalaaditud programm"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Drop a file here or choose one. Big Trust Alt finds out what it is and the "
+"best way to use it on Linux. Nothing is run during the analysis."
+msgstr ""
+"Lohista fail siia või vali see. Big Trust Alt selgitab välja, mis see on ja "
+"kuidas seda Linuxis kõige parem kasutada. Analüüsi ajal ei käivitata midagi."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a file…"
+msgstr "Vali fail…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find a Linux alternative for a program"
+msgstr "Leia programmile Linuxi alternatiiv"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Choose a downloaded file"
+msgstr "Vali allalaaditud fail"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Files opened: {n} of {total}."
+msgstr "Avatud faile: {n}/{total}."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing…"
+msgstr "Analüüsimine…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Analyzing"
+msgstr "Analüüsimine"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Opening {name}…"
+msgstr "Programmi {name} avamine…"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not open the program."
+msgstr "Programmi ei õnnestunud avada."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Opened in big-pkg-installer."
+msgstr "Avatud big-pkg-installeris."
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Install “{name}”?"
+msgstr "Kas paigaldada „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Could not run the file."
+msgstr "Faili ei õnnestunud käivitada."
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Programs run with your permissions: they can read and change your files."
+msgstr ""
+"Programmid töötavad sinu õigustega: need saavad sinu faile lugeda ja muuta."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Wine is not a sandbox. Prefer the Linux options when there is one."
+msgstr "Wine pole liivakast. Eelista Linuxi valikuid, kui neid on."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Notes about this file:"
+msgstr "Märkused selle faili kohta:"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid "Run “{name}”?"
+msgstr "Kas käivitada „{name}“?"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Allow this file to run (mark as executable)"
+msgstr "Luba selle faili käivitamine (märgi käivitatavaks)"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Open in a terminal to see its messages"
+msgstr "Ava terminalis, et näha selle teateid"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Run"
+msgstr "Käivita"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Started."
+msgstr "Käivitatud."
+
+#: src/big_trust_alt/ui/window.py
+msgid "A Windows program, e.g. Photoshop"
+msgstr "Windowsi programm, nt Photoshop"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Find an alternative"
+msgstr "Otsi alternatiivi"
+
+#: src/big_trust_alt/ui/window.py
+msgid "Type a program name to see its Linux options."
+msgstr "Sisesta programmi nimi, et näha selle Linuxi valikuid."
+
+#: src/big_trust_alt/ui/window.py
+msgid "No Linux option is known for this program yet."
+msgstr "Selle programmi jaoks pole veel ühtegi Linuxi valikut teada."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Alternatives"
+msgstr "Alternatiivid"
+
+#: src/big_trust_alt/ui/window.py
+#, python-brace-format
+msgid ""
+"These are different programs with a similar purpose, not Linux versions of "
+"{name}."
+msgstr ""
+"Need on sarnase otstarbega teised programmid, mitte programmi {name} Linuxi "
+"versioonid."
+
+#: src/big_trust_alt/ui/window.py
+msgid "Clear history"
+msgstr "Tühjenda ajalugu"
+
+#: src/big_trust_alt/ui/window.py
+msgid "No history"
+msgstr "Ajalugu puudub"
+
+#: src/big_trust_alt/ui/window.py
+msgid ""
+"Analyzed files and your choices appear here. Only file names are kept, never "
+"folders."
+msgstr ""
+"Siin kuvatakse analüüsitud failid ja sinu valikud. Alles jäetakse ainult "
+"failinimed, mitte kunagi kaustad."
+
+#: src/big_trust_alt/ui/window.py
+msgid "History cleared"
+msgstr "Ajalugu tühjendati"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Program compatibility assistant"
+msgstr "Programmide ühilduvuse abiline"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "Find the best way to use a downloaded program on Linux"
+msgstr "Leia parim viis allalaaditud programmi kasutamiseks Linuxis"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.desktop.in
+msgid "exe;msi;windows;wine;install;alternative;deb;rpm;appimage;flatpak;"
+msgstr "exe;msi;windows;wine;paigaldamine;alternatiiv;deb;rpm;appimage;flatpak;"
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Open a file downloaded from the internet — a Windows installer, a .deb, "
+"an .rpm, an AppImage — and Big Trust Alt tells you what it is and how to use "
+"it on BigLinux: the native package, Flatpak, AUR, the official Linux "
+"download, a functional alternative or, if you choose it, Wine."
+msgstr ""
+"Ava internetist alla laaditud fail (Windowsi paigaldaja, .deb, .rpm või "
+"AppImage) ning Big Trust Alt ütleb, mis see on ja kuidas seda BigLinuxis "
+"kasutada: Linuxi oma pakk, Flatpak, AUR, ametlik Linuxi allalaadimine, "
+"funktsionaalne alternatiiv või, kui sa selle valid, Wine."
+
+#: data/desktop/io.github.big_windowmaker.BigTrustAlt.metainfo.xml.in
+msgid ""
+"Nothing is executed during the analysis. Running the original file always "
+"needs your confirmation."
+msgstr ""
+"Analüüsi ajal ei käivitata midagi. Algse faili käivitamiseks on alati vaja "
+"sinu kinnitust."
+
+#: data/app-db/catalog/browsers.json data/app-db/catalog/communication.json
+#: data/app-db/catalog/development.json data/app-db/catalog/games.json
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+#: data/app-db/catalog/office-documents.json data/app-db/catalog/other.json
+#: data/app-db/catalog/security-network.json
+#: data/app-db/catalog/utilities-system.json
+msgid "A native Linux version exists; use it instead of the Windows installer."
+msgstr "Olemas on Linuxi omaversioon; kasuta seda Windowsi paigaldaja asemel."
+
+#: data/app-db/catalog/browsers.json
+msgid "Use the Linux version."
+msgstr "Kasuta Linuxi versiooni."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Open-source browser that Chrome, Edge and others are built on, without "
+"vendor services."
+msgstr ""
+"Avatud lähtekoodiga brauser, millel põhinevad Chrome, Edge ja teised, ilma "
+"tootja teenusteta."
+
+#: data/app-db/catalog/browsers.json
+msgid "Independent open-source browser by Mozilla, with its own engine."
+msgstr "Mozilla sõltumatu avatud lähtekoodiga brauser oma mootoriga."
+
+#: data/app-db/catalog/browsers.json
+msgid "Internet Explorer is retired and part of old Windows versions."
+msgstr ""
+"Internet Explorer on kasutuselt kõrvaldatud ja kuulus Windowsi vanadesse "
+"versioonidesse."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Microsoft replaced Internet Explorer with Edge, which has a Linux version."
+msgstr ""
+"Microsoft asendas Internet Exploreri Edge'iga, millel on Linuxi versioon."
+
+#: data/app-db/catalog/browsers.json
+msgid ""
+"Firefox-based browser with a vertical tab layout and workspaces, similar in "
+"spirit."
+msgstr ""
+"Firefoxil põhinev brauser, millel on vertikaalsed kaardid ja tööruumid; "
+"vaimult sarnane."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with tab stacks and side panels."
+msgstr "Chromiumil põhinev brauser kaardivirnade ja külgpaneelidega."
+
+#: data/app-db/catalog/browsers.json
+msgid "Chromium-based browser with built-in ad and tracker blocking."
+msgstr ""
+"Chromiumil põhinev brauser sisseehitatud reklaamide ja jälgijate "
+"blokeerimisega."
+
+#: data/app-db/catalog/communication.json
+msgid "Outlook is also available in the browser."
+msgstr "Outlook on saadaval ka brauseris."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"E-mail and calendar suite that can connect to Microsoft Exchange/365 "
+"accounts."
+msgstr ""
+"E-posti ja kalendri tarkvarapakett, mis saab ühenduda Microsoft Exchange/365 "
+"kontodega."
+
+#: data/app-db/catalog/communication.json
+msgid "Full e-mail, calendar and contacts client by Mozilla."
+msgstr "Mozilla täisväärtuslik e-posti, kalendri ja kontaktide klient."
+
+#: data/app-db/catalog/communication.json
+msgid "Skype was discontinued by Microsoft in May 2025."
+msgstr "Microsoft lõpetas Skype'i teenuse mais 2025."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft retired Skype in 2025 and moved its users to Teams."
+msgstr ""
+"Microsoft sulges 2025. aastal Skype'i ja viis selle kasutajad üle Teamsi."
+
+#: data/app-db/catalog/communication.json
+msgid "Free, encrypted messaging and calls."
+msgstr "Tasuta krüptitud sõnumid ja kõned."
+
+#: data/app-db/catalog/communication.json
+msgid "Microsoft offers Teams for Linux only in the browser."
+msgstr "Microsoft pakub Linuxile Teamsi ainult brauseris."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop wrapper for the Teams web app, with notifications and "
+"tray icon."
+msgstr ""
+"Teamsi veebirakenduse mitteametlik töölauakest teavituste ja salveikooniga."
+
+#: data/app-db/catalog/communication.json
+msgid "WhatsApp has no Linux app; WhatsApp Web works in any browser."
+msgstr "WhatsAppil pole Linuxi rakendust; WhatsApp Web töötab igas brauseris."
+
+#: data/app-db/catalog/communication.json
+msgid ""
+"Unofficial desktop app for WhatsApp Web, with notifications and tray icon."
+msgstr ""
+"WhatsApp Webi mitteametlik töölauarakendus teavituste ja salveikooniga."
+
+#: data/app-db/catalog/development.json
+msgid "VS Code built from the open-source code, without Microsoft telemetry."
+msgstr ""
+"Avatud lähtekoodist kompileeritud VS Code ilma Microsofti telemeetriata."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Microsoft's open-source build of VS Code; its extensions come from Open VSX."
+msgstr ""
+"Microsofti avatud lähtekoodiga VS Code'i järk; selle laiendused tulevad Open "
+"VSX-ist."
+
+#: data/app-db/catalog/development.json
+msgid "Microsoft's code editor, available natively for Linux."
+msgstr "Microsofti koodiredaktor, saadaval Linuxi omaversioonina."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Notepad++ runs in Wine, but the native alternatives integrate better with "
+"the system."
+msgstr ""
+"Notepad++ töötab Wine'is, kuid Linuxi omased alternatiivid sobituvad "
+"süsteemiga paremini."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform reimplementation of Notepad++."
+msgstr "Notepad++ platvormiülene uusteostus."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's advanced text editor with tabs, sessions and syntax highlighting."
+msgstr ""
+"KDE võimalusterohke tekstiredaktor kaartide, seansside ja süntaksi "
+"esiletõstuga."
+
+#: data/app-db/catalog/development.json
+msgid "Light and fast text editor and IDE."
+msgstr "Kerge ja kiire tekstiredaktor ja IDE."
+
+#: data/app-db/catalog/development.json
+msgid "Git is a native Linux tool and is usually already installed."
+msgstr "Git on Linuxi omane tööriist ja enamasti juba paigaldatud."
+
+#: data/app-db/catalog/development.json
+msgid "Community version of GitHub Desktop with extra features."
+msgstr "GitHub Desktopi kogukonnaversioon lisavõimalustega."
+
+#: data/app-db/catalog/development.json
+msgid "Docker Engine runs natively on Linux, without a virtual machine."
+msgstr "Docker Engine töötab Linuxis vahetult, ilma virtuaalmasinata."
+
+#: data/app-db/catalog/development.json
+msgid "Open-source graphical tool for containers (Podman and Docker)."
+msgstr ""
+"Avatud lähtekoodiga graafiline tööriist konteinerite jaoks (Podman ja "
+"Docker)."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"Python is already part of BigLinux; use pacman or a virtual environment "
+"(python -m venv) for extra packages."
+msgstr ""
+"Python on juba BigLinuxi osa; lisapakkide jaoks kasuta pacmani või "
+"virtuaalkeskkonda (python -m venv)."
+
+#: data/app-db/catalog/development.json
+msgid "Install the Linux Node.js from the repositories instead."
+msgstr "Paigalda selle asemel hoidlatest Node.js-i Linuxi versioon."
+
+#: data/app-db/catalog/development.json
+msgid ""
+"SSH and Telnet client, native on Linux; the terminal's ssh command also "
+"works."
+msgstr ""
+"SSH ja Telneti klient, millel on Linuxi omaversioon; töötab ka terminali "
+"käsk ssh."
+
+#: data/app-db/catalog/development.json
+msgid "Remote desktop client that also handles SSH and SFTP."
+msgstr "Kaugtöölaua klient, mis saab hakkama ka SSH ja SFTP-ga."
+
+#: data/app-db/catalog/development.json
+msgid "FTP, FTPS and SFTP client with a two-pane interface."
+msgstr "Kahe paaniga FTP, FTPS ja SFTP klient."
+
+#: data/app-db/catalog/development.json
+msgid "KDE's file manager opens sftp:// addresses directly."
+msgstr "KDE failihaldur avab sftp:// aadressid otse."
+
+#: data/app-db/catalog/development.json
+msgid "Cross-platform .NET and C# IDE by JetBrains."
+msgstr "JetBrainsi platvormiülene .NET-i ja C# IDE."
+
+#: data/app-db/catalog/development.json
+msgid "C and C++ IDE with CMake support."
+msgstr "C ja C++ IDE CMake'i toega."
+
+#: data/app-db/catalog/development.json
+msgid "Visual diff and merge tool for files and folders."
+msgstr "Visuaalne failide ja kaustade võrdlemise ja ühendamise tööriist."
+
+#: data/app-db/catalog/development.json
+msgid "Compares and merges up to three files or folders."
+msgstr "Võrdleb ja ühendab kuni kolme faili või kausta."
+
+#: data/app-db/catalog/development.json
+msgid "Brackets is no longer actively maintained."
+msgstr "Bracketsit enam aktiivselt ei hooldata."
+
+#: data/app-db/catalog/games.json
+msgid "Steam is native on Linux and runs Windows games through Proton."
+msgstr ""
+"Steamil on Linuxi omaversioon ja see käivitab Windowsi mänge Protoni abil."
+
+#: data/app-db/catalog/games.json
+msgid "Heroic gives a native front end to the Epic library."
+msgstr "Heroic pakub Epicu mängukogule Linuxi omast kasutajaliidest."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Native launcher for Epic, GOG and Amazon games, running them with Wine/"
+"Proton."
+msgstr ""
+"Linuxi omane käivitaja Epicu, GOG-i ja Amazoni mängudele, mis käivitab need "
+"Wine'i/Protoniga."
+
+#: data/app-db/catalog/games.json
+msgid "Game manager with install scripts for many Windows launchers."
+msgstr "Mänguhaldur paigaldusskriptidega paljude Windowsi käivitajate jaoks."
+
+#: data/app-db/catalog/games.json
+msgid "Simple native client for GOG games."
+msgstr "Lihtne Linuxi omane klient GOG-i mängudele."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Windows programs and launchers in managed Wine prefixes."
+msgstr ""
+"Käivitab Windowsi programme ja käivitajaid hallatavates Wine'i prefiksites."
+
+#: data/app-db/catalog/games.json
+msgid "Add the installer as a non-Steam game and run it with Proton."
+msgstr "Lisa paigaldaja Steami-välise mänguna ja käivita see Protoniga."
+
+#: data/app-db/catalog/games.json
+msgid "If you own the game on Steam, Proton runs it directly."
+msgstr "Kui mäng on sul Steamis olemas, käivitab Proton selle otse."
+
+#: data/app-db/catalog/games.json
+msgid "EA replaced Origin with the EA app in 2022."
+msgstr "EA asendas 2022. aastal Origini rakendusega EA app."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"The Bethesda.net Launcher was shut down in 2022; its games moved to Steam."
+msgstr ""
+"Bethesda.net Launcher suleti 2022. aastal; selle mängud kolisid Steami."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"GeForce NOW is a cloud service; use NVIDIA's Linux option or the browser."
+msgstr ""
+"GeForce NOW on pilveteenus; kasuta NVIDIA Linuxi lahendust või brauserit."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"Open-source launcher for Minecraft: Java Edition with mod and instance "
+"management."
+msgstr ""
+"Avatud lähtekoodiga käivitaja Minecraft: Java Editionile modide ja "
+"eksemplaride haldusega."
+
+#: data/app-db/catalog/games.json
+msgid "Roblox's anti-cheat blocks Wine."
+msgstr "Robloxi pettusevastane kaitse blokeerib Wine'i."
+
+#: data/app-db/catalog/games.json
+msgid "Unofficial Linux runtime for the Roblox Android client."
+msgstr "Mitteametlik Linuxi käituskeskkond Robloxi Androidi kliendile."
+
+#: data/app-db/catalog/games.json
+msgid "Runs Roblox Studio on Linux through Wine."
+msgstr "Käivitab Roblox Studio Linuxis Wine'i kaudu."
+
+#: data/app-db/catalog/games.json
+msgid ""
+"League of Legends uses Riot Vanguard, which does not allow Linux. It cannot "
+"be played on Linux."
+msgstr ""
+"League of Legends kasutab Riot Vanguardi, mis ei luba Linuxit. Linuxis seda "
+"mängida ei saa."
+
+#: data/app-db/catalog/games.json
+msgid "Its anti-cheat blocks Linux and Wine/Proton."
+msgstr "Selle pettusevastane kaitse blokeerib Linuxi ja Wine'i/Protoni."
+
+#: data/app-db/catalog/games.json
+msgid "Distance has a native Linux version on Steam."
+msgstr "Mängul Distance on Steamis Linuxi omaversioon."
+
+#: data/app-db/catalog/games.json
+msgid "Runs a full Android system in a container (needs Wayland)."
+msgstr "Käitab konteineris tervet Androidi süsteemi (vajab Waylandi)."
+
+#: data/app-db/catalog/games.json
+msgid "Commercial Android emulator with a Linux version."
+msgstr "Kommertslik Androidi emulaator, millel on Linuxi versioon."
+
+#: data/app-db/catalog/games.json
+msgid "Maps gamepad buttons to keyboard and mouse."
+msgstr "Seob mängupuldi nupud klaviatuuri ja hiirega."
+
+#: data/app-db/catalog/games.json
+msgid "Multi-system emulator front end with many cores."
+msgstr "Mitme süsteemi emulaatori kasutajaliides paljude emulaatorituumadega."
+
+#: data/app-db/catalog/games.json
+msgid "Nintendo 64 emulator based on mupen64plus."
+msgstr "Nintendo 64 emulaator, mis põhineb mupen64plusil."
+
+#: data/app-db/catalog/games.json
+msgid "yuzu was discontinued in 2024."
+msgstr "yuzu arendamine lõpetati 2024. aastal."
+
+#: data/app-db/catalog/games.json
+msgid "Community-maintained Switch emulator (Ryubing fork)."
+msgstr "Kogukonna hooldatav Switchi emulaator (haru Ryubing)."
+
+#: data/app-db/catalog/games.json
+msgid "Community fork that continues yuzu's code."
+msgstr "Kogukonna haru, mis arendab yuzu koodi edasi."
+
+#: data/app-db/catalog/games.json
+msgid "Citra was discontinued in 2024."
+msgstr "Citra arendamine lõpetati 2024. aastal."
+
+#: data/app-db/catalog/games.json
+msgid "Azahar continues the Citra project."
+msgstr "Azahar jätkab Citra projekti."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player reached end of life in 2020 and should not be installed."
+msgstr "Flash Playeri tugi lõppes 2020. aastal ja seda ei tohiks paigaldada."
+
+#: data/app-db/catalog/games.json
+msgid "Flash Player emulator that runs most old SWF content safely."
+msgstr ""
+"Flash Playeri emulaator, mis käitab enamikku vanast SWF-sisust turvaliselt."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple image editor modelled on Paint.NET."
+msgstr "Lihtne pildiredaktor Paint.NET-i eeskujul."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free painting and illustration program with brushes and layers."
+msgstr "Vaba joonistamis- ja illustreerimisprogramm pintslite ja kihtidega."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free raster image editor with layers, masks and filters."
+msgstr "Vaba rasterpildiredaktor kihtide, maskide ja filtritega."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Fast image viewer and batch converter that runs natively on Linux."
+msgstr ""
+"Kiire pildinäitaja ja hulgiteisendaja, mis töötab Linuxis omaversioonina."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE image viewer with basic editing."
+msgstr "KDE pildinäitaja põhiliste redigeerimisvõimalustega."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Simple GNOME image viewer."
+msgstr "Lihtne GNOME'i pildinäitaja."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Screenshot tool with annotation and upload."
+msgstr "Kuvatõmmiste tööriist märkuste lisamise ja üleslaadimisega."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "KDE screenshot and screen recording tool."
+msgstr "KDE kuvatõmmiste ja ekraani salvestamise tööriist."
+
+#: data/app-db/catalog/graphics-design.json data/app-db/catalog/multimedia.json
+msgid "Current Adobe Creative Cloud apps do not run under Wine."
+msgstr "Adobe Creative Cloudi praegused rakendused Wine'i all ei tööta."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters, for what Photoshop "
+"does."
+msgstr ""
+"Vaba rasterpildiredaktor kihtide, maskide ja filtritega Photoshopi "
+"ülesannete jaoks."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free vector graphics editor (SVG), comparable to Illustrator for most tasks."
+msgstr ""
+"Vaba vektorgraafika redaktor (SVG), enamiku ülesannete puhul võrreldav "
+"Illustratoriga."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Free raster image editor with layers, masks and filters; different workflow "
+"from Photoshop."
+msgstr ""
+"Vaba rasterpildiredaktor kihtide, maskide ja filtritega; töövoog erineb "
+"Photoshopist."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Adobe offers some apps (Photoshop, Express) in the browser."
+msgstr "Adobe pakub mõnda rakendust (Photoshop, Express) brauseris."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Can try to run old Windows versions in a Wine prefix; results vary."
+msgstr ""
+"Võib proovida käitada programmi vanu Windowsi versioone Wine'i prefiksis; "
+"tulemused varieeruvad."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo developer and library, similar to Lightroom."
+msgstr "Vaba RAW-fotode ilmutaja ja fotokogu, sarnane Lightroomiga."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free RAW photo processing program."
+msgstr "Vaba RAW-fotode töötlemise programm."
+
+#: data/app-db/catalog/graphics-design.json
+msgid ""
+"Community scripts run Affinity under a patched Wine; not officially "
+"supported."
+msgstr ""
+"Kogukonna skriptid käitavad Affinityt paigatud Wine'i all; ametlikku tuge "
+"pole."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free vector graphics editor (SVG)."
+msgstr "Vaba vektorgraafika redaktor (SVG)."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free desktop publishing program, comparable to Affinity Publisher."
+msgstr "Vaba küljendusprogramm, võrreldav Affinity Publisheriga."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Figma works in the browser on Linux."
+msgstr "Figma töötab Linuxis brauseris."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool, comparable to Figma."
+msgstr ""
+"Avatud lähtekoodiga disaini- ja prototüüpimistööriist, võrreldav Figmaga."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Canva works in the browser on Linux."
+msgstr "Canva töötab Linuxis brauseris."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Open-source design and prototyping tool that runs in the browser."
+msgstr ""
+"Avatud lähtekoodiga disaini- ja prototüüpimistööriist, mis töötab brauseris."
+
+#: data/app-db/catalog/graphics-design.json
+msgid "Free 3D suite for modelling, animation and rendering."
+msgstr ""
+"Vaba 3D-tarkvarapakett modelleerimiseks, animeerimiseks ja renderdamiseks."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Player that reproduces the Media Player Classic interface on top of mpv."
+msgstr ""
+"Mängija, mis põhineb mpv-l ja taasloob Media Player Classicu kasutajaliidese."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Plays almost any audio or video format without extra codecs."
+msgstr "Esitab peaaegu iga heli- või videovormingu ilma lisakoodekiteta."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Simple GTK video player built on mpv."
+msgstr "Lihtne mpv-l põhinev GTK videomängija."
+
+#: data/app-db/catalog/multimedia.json
+msgid "KDE video player built on mpv."
+msgstr "KDE videomängija, mis põhineb mpv-l."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Linux does not use Windows codec packs: codecs come with the system (FFmpeg/"
+"GStreamer) and players like VLC."
+msgstr ""
+"Linux ei kasuta Windowsi koodekipakke: koodekid tulevad koos süsteemiga "
+"(FFmpeg/GStreamer) ja mängijatega nagu VLC."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, keyboard-driven video player."
+msgstr "Kerge, klaviatuurilt juhitav videomängija."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music has no Linux app; it works in the browser."
+msgstr "Apple Musicul pole Linuxi rakendust; see töötab brauseris."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"iTunes is not available for Linux; iPhone sync is not supported by the "
+"alternatives."
+msgstr ""
+"iTunes pole Linuxile saadaval; alternatiivid ei toeta iPhone'i sünkroonimist."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Apple Music works in the browser."
+msgstr "Apple Music töötab brauseris."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Music player and library organizer for local collections."
+msgstr "Muusikamängija ja kohalike kogude korrastaja."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Amazon Music has no Linux app; it works in the browser."
+msgstr "Amazon Musicul pole Linuxi rakendust; see töötab brauseris."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight audio player; can use Winamp 2 skins."
+msgstr "Kerge helimängija; saab kasutada Winamp 2 kujundusi."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Lightweight, customizable audio player similar to foobar2000."
+msgstr "Kerge ja kohandatav helimängija, sarnane foobar2000-ga."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free and open-source media server."
+msgstr "Vaba ja avatud lähtekoodiga meediaserver."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free screen recording and live streaming."
+msgstr "Tasuta ekraani salvestamine ja otseülekanne."
+
+#: data/app-db/catalog/multimedia.json
+msgid ""
+"Blackmagic publishes an official Linux version; it needs a supported GPU."
+msgstr ""
+"Blackmagic avaldab ametlikku Linuxi versiooni; see vajab toetatud "
+"graafikaprotsessorit."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free multi-track video editor."
+msgstr "Vaba mitmerajaline videoredaktor."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional video editor with an official Linux version."
+msgstr "Professionaalne videoredaktor ametliku Linuxi versiooniga."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free cross-platform video editor."
+msgstr "Vaba platvormiülene videoredaktor."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Free music production with pattern-based sequencing, like FL Studio."
+msgstr "Vaba muusikaloome programm mustripõhise sekventseriga, nagu FL Studio."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Commercial DAW with a native Linux version, close to Ableton Live."
+msgstr "Kommertslik DAW Linuxi omaversiooniga, lähedane Ableton Live'ile."
+
+#: data/app-db/catalog/multimedia.json
+msgid "Professional digital audio workstation (DAW)."
+msgstr "Professionaalne digitaalne helitööjaam (DAW)."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice continued OpenOffice's code and is actively developed."
+msgstr "LibreOffice jätkas OpenOffice'i koodi ja seda arendatakse aktiivselt."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Office suite with an interface close to Microsoft Office and good DOCX/XLSX/"
+"PPTX compatibility."
+msgstr ""
+"Kontoritarkvara pakett, mille kasutajaliides on lähedane Microsoft "
+"Office'ile ja mis ühildub hästi vormingutega DOCX/XLSX/PPTX."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Recent Office versions are not supported by Wine; the web version works in "
+"the browser."
+msgstr ""
+"Wine ei toeta Office'i uuemaid versioone; veebiversioon töötab brauseris."
+
+#: data/app-db/catalog/office-documents.json
+msgid ""
+"Free office suite that opens and saves Word, Excel and PowerPoint files."
+msgstr ""
+"Vaba kontoritarkvara pakett, mis avab ja salvestab Wordi, Exceli ja "
+"PowerPointi faile."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary office suite with a Microsoft Office-like interface."
+msgstr ""
+"Omandvaraline kontoritarkvara pakett Microsoft Office'iga sarnase "
+"kasutajaliidesega."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Word, Excel and PowerPoint on the web with a Microsoft account."
+msgstr "Word, Excel ja PowerPoint veebis Microsofti kontoga."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Native PDF viewers cover reading, forms and annotations."
+msgstr ""
+"Linuxi omased PDF-vaaturid võimaldavad lugemist, vormide täitmist ja "
+"märkuste lisamist."
+
+#: data/app-db/catalog/office-documents.json
+msgid "KDE document viewer: PDF, annotations, forms and signatures."
+msgstr "KDE dokumendivaatur: PDF, märkused, vormid ja allkirjad."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Simple GNOME document viewer for PDF files."
+msgstr "Lihtne GNOME'i dokumendivaatur PDF-failide jaoks."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Handwriting and annotation app that can fill and sign PDFs."
+msgstr ""
+"Käsitsi kirjutamise ja märkuste rakendus, millega saab PDF-e täita ja "
+"allkirjastada."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Proprietary PDF editor with text editing; the free edition has limits."
+msgstr ""
+"Omandvaraline PDF-redaktor tekstiredigeerimisega; tasuta väljaandel on "
+"piirangud."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Merge, split, rotate and reorder PDF pages."
+msgstr "PDF-i lehtede ühendamine, tükeldamine, pööramine ja ümberjärjestamine."
+
+#: data/app-db/catalog/office-documents.json
+msgid "LibreOffice Draw can open and edit simple PDFs."
+msgstr "LibreOffice Draw saab lihtsaid PDF-e avada ja redigeerida."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Scan documents and turn them into searchable PDFs with OCR."
+msgstr "Skanni dokumente ja muuda need OCR-i abil otsitavateks PDF-ideks."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Manage and read DRM-free e-books; does not open Kindle DRM books."
+msgstr ""
+"DRM-ita e-raamatute haldamine ja lugemine; DRM-iga Kindle'i raamatuid ei ava."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Clean e-book reader for EPUB and other DRM-free formats."
+msgstr ""
+"Selge kujundusega e-raamatute luger EPUB-ile ja teistele DRM-ita "
+"vormingutele."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Notion works in the browser on Linux."
+msgstr "Notion töötab Linuxis brauseris."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Local-first workspace of pages, databases and notes."
+msgstr ""
+"Tööruum lehtede, andmebaaside ja märkmete jaoks, mis hoiab andmeid eelkõige "
+"sinu arvutis."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source workspace for docs, wikis and kanban boards."
+msgstr ""
+"Avatud lähtekoodiga tööruum dokumentide, vikide ja kanban-tahvlite jaoks."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Markdown notes stored as local files, with links and plugins."
+msgstr ""
+"Kohalike failidena salvestatud Markdowni märkmed linkide ja pluginatega."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Evernote works in the browser on Linux."
+msgstr "Evernote töötab Linuxis brauseris."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source notes with sync and encryption; imports Evernote files."
+msgstr ""
+"Avatud lähtekoodiga märkmerakendus sünkroonimise ja krüptimisega; impordib "
+"Evernote'i faile."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Trello has no Linux app; it works fully in the browser."
+msgstr "Trellol pole Linuxi rakendust; brauseris on kõik võimalused olemas."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Grammarly has no Linux app; use its web editor or browser extension."
+msgstr ""
+"Grammarlyl pole Linuxi rakendust; kasuta selle veebiredaktorit või "
+"brauserilaiendust."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program with industry-standard script formatting."
+msgstr "Vaba stsenaariumiprogramm valdkonnas tavapärase vorminguga."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Open-source tool for planning and writing novels."
+msgstr "Avatud lähtekoodiga tööriist romaanide kavandamiseks ja kirjutamiseks."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Free screenwriting program."
+msgstr "Vaba stsenaariumiprogramm."
+
+#: data/app-db/catalog/office-documents.json
+msgid "Distraction-free Markdown editor."
+msgstr "Segajatevaba Markdowni redaktor."
+
+#: data/app-db/catalog/other.json
+msgid ""
+"Scratch-compatible editor with a native Linux version, faster and with "
+"extras."
+msgstr ""
+"Scratchiga ühilduv redaktor Linuxi omaversiooniga, kiirem ja "
+"lisavõimalustega."
+
+#: data/app-db/catalog/other.json
+msgid "This service works in the browser on Linux."
+msgstr "See teenus töötab Linuxis brauseris."
+
+#: data/app-db/catalog/other.json
+msgid "Desktop chat app for local AI models through Ollama."
+msgstr "Töölaua vestlusrakendus kohalikele tehisarumudelitele Ollama kaudu."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories for .jar programs. Inside Wine, Java "
+"must be installed in the same prefix as the program that needs it."
+msgstr ""
+".jar-programmide jaoks paigalda hoidlatest OpenJDK. Wine'is tuleb Java "
+"paigaldada samasse prefiksisse kui seda vajav programm."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install OpenJDK from the repositories; Linux IDEs and build tools use it "
+"directly."
+msgstr ""
+"Paigalda hoidlatest OpenJDK; Linuxi IDE-d ja kompileerimistööriistad "
+"kasutavad seda otse."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Modern .NET runs natively on Linux. Inside Wine, install it per prefix (for "
+"example with winetricks); native apps do not need the Windows installer."
+msgstr ""
+"Tänapäevane .NET töötab Linuxis vahetult. Wine'is paigalda see igasse "
+"prefiksisse eraldi (näiteks winetricksiga); Linuxi omarakendused ei vaja "
+"Windowsi paigaldajat."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"The .NET Desktop Runtime (WPF/Windows Forms) exists only for Windows. It is "
+"only useful inside Wine, for the program that asked for it."
+msgstr ""
+".NET Desktop Runtime (WPF/Windows Forms) on olemas ainult Windowsile. "
+"Sellest on kasu ainult Wine'is, programmile, mis seda küsis."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Install it in the program's Wine prefix (winetricks has dotnetdesktop verbs) "
+"or let Bottles/Lutris handle it."
+msgstr ""
+"Paigalda see programmi Wine'i prefiksisse (winetricksil on dotnetdesktop-"
+"käsud) või lase Bottlesil/Lutrisel sellega tegeleda."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install the Linux .NET SDK from the repositories."
+msgstr "Paigalda hoidlatest .NET SDK Linuxi versioon."
+
+#: data/app-db/catalog/runtimes.json
+msgid ".NET Framework is Windows-only and is not needed by Linux programs."
+msgstr ".NET Framework on ainult Windowsile ja Linuxi programmid seda ei vaja."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Inside Wine, install it per prefix with winetricks (e.g. dotnet48); Wine "
+"also ships wine-mono for many apps."
+msgstr ""
+"Wine'is paigalda see igasse prefiksisse eraldi winetricksiga (nt dotnet48); "
+"Wine'iga tuleb kaasa ka wine-mono paljude rakenduste jaoks."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Visual C++ runtimes are Windows libraries and are not needed by Linux "
+"programs."
+msgstr ""
+"Visual C++ käitusteegid on Windowsi teegid ja Linuxi programmid neid ei vaja."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"If a Windows program in Wine needs it, install it in that prefix: winetricks "
+"vcrun2022 (Steam/Proton handles this per game)."
+msgstr ""
+"Kui Windowsi programm Wine'is seda vajab, paigalda see vastavasse "
+"prefiksisse: winetricks vcrun2022 (Steam/Proton teeb seda mängu kaupa)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"DirectX is not used by Linux programs. Wine and Proton translate DirectX to "
+"Vulkan (DXVK, VKD3D)."
+msgstr ""
+"Linuxi programmid DirectX-i ei kasuta. Wine ja Proton tõlgivad DirectX-i "
+"Vulkaniks (DXVK, VKD3D)."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"Old games may need extra DLLs in their prefix: winetricks d3dx9 / "
+"d3dcompiler_47."
+msgstr ""
+"Vanad mängud võivad vajada oma prefiksis lisa-DLL-e: winetricks d3dx9 / "
+"d3dcompiler_47."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"XNA is a Windows game runtime; it is only useful inside Wine for the game "
+"that needs it."
+msgstr ""
+"XNA on Windowsi mängude käituskeskkond; sellest on kasu ainult Wine'is, "
+"mängule, mis seda vajab."
+
+#: data/app-db/catalog/runtimes.json
+msgid "Install it in the game's prefix with winetricks xna40."
+msgstr "Paigalda see mängu prefiksisse käsuga winetricks xna40."
+
+#: data/app-db/catalog/runtimes.json
+msgid ""
+"WebView2 is a Windows component used by some Windows apps; Linux programs do "
+"not need it."
+msgstr ""
+"WebView2 on Windowsi komponent, mida kasutavad mõned Windowsi rakendused; "
+"Linuxi programmid seda ei vaja."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Windows antivirus software does not run on Linux and cannot protect it. Keep "
+"BigLinux updated, install software from the official repositories, and use "
+"ClamAV/ClamTk if you need to scan files (for example, files you will share "
+"with Windows users)."
+msgstr ""
+"Windowsi viirusetõrjetarkvara Linuxis ei tööta ega suuda seda kaitsta. Hoia "
+"BigLinux ajakohane, paigalda tarkvara ametlikest hoidlatest ja kui on vaja "
+"faile kontrollida (näiteks faile, mida jagad Windowsi kasutajatega), kasuta "
+"ClamAV-d/ClamTk-d."
+
+#: data/app-db/catalog/security-network.json
+msgid "Antivirus software cannot work through Wine."
+msgstr "Viirusetõrjetarkvara ei saa Wine'i kaudu töötada."
+
+#: data/app-db/catalog/security-network.json
+msgid ""
+"Graphical front end for the ClamAV scanner, to check files and USB drives on "
+"demand."
+msgstr ""
+"ClamAV skanneri graafiline kasutajaliides failide ja USB-pulkade "
+"kontrollimiseks vajaduse korral."
+
+#: data/app-db/catalog/security-network.json
+msgid "Offline password manager compatible with KeePass .kdbx databases."
+msgstr ""
+"Võrguta töötav paroolihaldur, mis ühildub KeePassi .kdbx-andmebaasidega."
+
+#: data/app-db/catalog/security-network.json
+msgid "LastPass has no Linux desktop app; use its browser extension."
+msgstr ""
+"LastPassil pole Linuxi töölauarakendust; kasuta selle brauserilaiendust."
+
+#: data/app-db/catalog/security-network.json
+msgid "Open-source password manager with cloud sync."
+msgstr "Avatud lähtekoodiga paroolihaldur pilvesünkroonimisega."
+
+#: data/app-db/catalog/security-network.json
+msgid "Import the provider's OpenVPN files into the system network settings."
+msgstr "Impordi teenusepakkuja OpenVPN-i failid süsteemi võrguseadetesse."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"7-Zip has an official Linux command-line version (7z); graphical managers "
+"handle .7z too."
+msgstr ""
+"7-Zipil on ametlik Linuxi käsurea versioon (7z); graafilised arhiivihaldurid "
+"saavad .7z-ga samuti hakkama."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Cross-platform archiver with a WinRAR/7-Zip style interface."
+msgstr "Platvormiülene pakkija WinRAR-i/7-Zipi stiilis kasutajaliidesega."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE archive manager: zip, 7z, rar (extract), tar and more."
+msgstr "KDE arhiivihaldur: zip, 7z, rar (lahtipakkimine), tar ja muud."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME archive manager for zip, 7z, tar and more."
+msgstr "GNOME'i arhiivihaldur zip-, 7z-, tar- ja muude arhiivide jaoks."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"RARLAB offers rar/unrar for Linux on the command line; graphical archivers "
+"use them to open .rar files."
+msgstr ""
+"RARLAB pakub Linuxile käsurea rar/unrar-i; graafilised pakkijad kasutavad "
+"neid .rar-failide avamiseks."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Open-source remote support tool, similar to TeamViewer and AnyDesk."
+msgstr ""
+"Avatud lähtekoodiga kaugtoe tööriist, sarnane TeamVieweri ja AnyDeskiga."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"PowerToys is Windows-only. Many of its features (window snapping, launcher, "
+"shortcuts) are built into Linux desktops."
+msgstr ""
+"PowerToys on ainult Windowsile. Paljud selle võimalused (akende haakimine, "
+"käivitaja, kiirklahvid) on Linuxi töölauakeskkondadesse sisse ehitatud."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Keyboard launcher, similar to PowerToys Run."
+msgstr "Klaviatuurilt juhitav käivitaja, sarnane PowerToys Runiga."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Color picker, similar to the PowerToys Color Picker."
+msgstr "Värvivalija, sarnane PowerToysi Color Pickeriga."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Batch file renamer, similar to PowerRename."
+msgstr "Failide hulgi ümbernimetaja, sarnane PowerRename'iga."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Linux has no registry to clean; BleachBit removes caches and temporary files."
+msgstr ""
+"Linuxis pole registrit, mida puhastada; BleachBit eemaldab vahemälud ja "
+"ajutised failid."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Frees disk space by removing caches and temporary files."
+msgstr "Vabastab kettaruumi, eemaldades vahemälud ja ajutised failid."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows CPU, motherboard, memory and GPU details, like CPU-Z."
+msgstr ""
+"Näitab protsessori, emaplaadi, mälu ja graafikaprotsessori andmeid nagu CPU-"
+"Z."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "System information and benchmark tool."
+msgstr "Süsteemiteabe ja jõudlustestimise tööriist."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE disk usage analyzer with a ring chart."
+msgstr "KDE kettakasutuse analüsaator rõngasdiagrammiga."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "GNOME disk usage analyzer."
+msgstr "GNOME'i kettakasutuse analüsaator."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"KDE Plasma and GNOME include a built-in night light in the display settings."
+msgstr "KDE Plasmas ja GNOME'is on kuvaseadetes sisseehitatud öövalgus."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Adjusts screen color temperature by time of day (X11)."
+msgstr "Kohandab ekraani värvitemperatuuri kellaaja järgi (X11)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Screen color temperature tool that also works on Wayland."
+msgstr "Ekraani värvitemperatuuri tööriist, mis töötab ka Waylandis."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Writes disk images (ISO) to USB drives."
+msgstr "Kirjutab kettatõmmised (ISO) USB-pulkadele."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE tool to write ISO images to USB drives."
+msgstr "KDE tööriist ISO-tõmmiste kirjutamiseks USB-pulkadele."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Prepares a USB drive that boots many ISO files."
+msgstr "Valmistab ette USB-pulga, millelt saab käivitada mitmeid ISO-faile."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Full virtual machine manager based on KVM/QEMU."
+msgstr "Täisväärtuslik KVM/QEMU-põhine virtuaalmasinate haldur."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple app to create and run virtual machines."
+msgstr "Lihtne rakendus virtuaalmasinate loomiseks ja käitamiseks."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Shows Google Drive inside KDE's file manager (Dolphin)."
+msgstr "Näitab Google Drive'i KDE failihalduris (Dolphin)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Command-line sync and mount tool for Google Drive and many other clouds."
+msgstr ""
+"Käsureatööriist Google Drive'i ja paljude teiste pilvede sünkroonimiseks ja "
+"haakimiseks."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Unofficial OneDrive sync client for Linux."
+msgstr "Mitteametlik OneDrive'i sünkroonimisklient Linuxile."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Can sync and mount OneDrive from the command line."
+msgstr "Suudab OneDrive'i käsurealt sünkroonida ja haakida."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Supports Proton Drive from the command line."
+msgstr "Toetab Proton Drive'i käsurealt."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Ad-free open-source BitTorrent client."
+msgstr "Reklaamivaba avatud lähtekoodiga BitTorrenti klient."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Simple, lightweight BitTorrent client."
+msgstr "Lihtne ja kerge BitTorrenti klient."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "KDE BitTorrent client."
+msgstr "KDE BitTorrenti klient."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"To use Windows alongside BigLinux, install it in a virtual machine (GNOME "
+"Boxes, virt-manager or VirtualBox)."
+msgstr ""
+"Windowsi kasutamiseks BigLinuxi kõrval paigalda see virtuaalmasinasse (GNOME "
+"Boxes, virt-manager või VirtualBox)."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Oracle's virtual machine program, also available for Linux."
+msgstr "Oracle'i virtuaalmasinate programm, saadaval ka Linuxile."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"NVIDIA's Windows driver does not work on Linux. Install the NVIDIA driver "
+"with the BigLinux Driver Manager."
+msgstr ""
+"NVIDIA Windowsi draiver Linuxis ei tööta. Paigalda NVIDIA draiver BigLinuxi "
+"draiverihalduriga."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Drivers cannot be installed through Wine."
+msgstr "Wine'i kaudu draivereid paigaldada ei saa."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Installs and switches the right driver for your hardware."
+msgstr "Paigaldab sinu riistvarale sobiva draiveri ja võtab selle kasutusele."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"AMD graphics drivers are already part of the Linux kernel and Mesa; nothing "
+"needs to be installed."
+msgstr ""
+"AMD graafikadraiverid on juba Linuxi tuuma ja Mesa osa; midagi pole vaja "
+"paigaldada."
+
+#: data/app-db/catalog/utilities-system.json
+msgid ""
+"Windows drivers do not work on Linux. Most hardware is supported by the "
+"kernel; for the rest use the BigLinux Driver Manager or the package manager."
+msgstr ""
+"Windowsi draiverid Linuxis ei tööta. Suuremat osa riistvarast toetab tuum; "
+"ülejäänu jaoks kasuta BigLinuxi draiverihaldurit või pakihaldurit."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Configures Razer devices using OpenRazer."
+msgstr "Seadistab Razeri seadmeid OpenRazeri abil."
+
+#: data/app-db/catalog/utilities-system.json
+msgid "Controls RGB lighting of many brands."
+msgstr "Juhib mitme tootja RGB-valgustust."

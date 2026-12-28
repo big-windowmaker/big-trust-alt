@@ -1,5 +1,7 @@
 # 10: Instalação e empacotamento
 
+O pacote pronto está nos [Releases](https://github.com/big-windowmaker/big-trust-alt/releases/latest); o [README](../README.md#-install) mostra os comandos. Para gerar do código:
+
 ```sh
 cd pkgbuild && makepkg -si           # da tag da versão (pkgver)
 BIG_TRUST_ALT_SOURCE="git+file://$PWD/..#branch=main" makepkg -si   # do clone local
@@ -7,15 +9,17 @@ BIG_TRUST_ALT_SOURCE="git+file://$PWD/..#branch=main" makepkg -si   # do clone l
 
 | Pacote | Para quê |
 |---|---|
-| `python`, `python-gobject`, `gtk4`, `libadwaita`, `glib2`, `pango` | a janela (GTK4 + libadwaita) |
+| `python` 3.14, `python-gobject`, `gtk4`, `libadwaita` 1.7, `glib2`, `pango` | a janela (GTK4 + libadwaita) |
+| `bash` | o lançador e o script que abre um programa no terminal |
 | `pacman` | o que está instalado e nos repositórios (`pacman -Qq` / `-Sl`) |
 | `hicolor-icon-theme` | ícones |
 | `pamac-gtk` (opcional) | instalar dos repositórios e do AUR com revisão da transação (`pamac-installer`) |
 | `flatpak` (opcional) | aplicativos do Flathub; o Bottles também vem por ele |
 | `big-pkg-installer` (opcional) | converter e instalar `.deb` e `.rpm` |
 | `wine` (opcional) | executar programas do Windows, por escolha sua |
-| `jre-openjdk` (opcional) | executar aplicativos Java (`.jar`) |
+| `java-runtime`, por exemplo o `jre-openjdk` (opcional) | executar aplicativos Java (`.jar`) |
 | `steam` (opcional) | abrir na loja do Steam os jogos que têm versão para Linux |
+| `xdg-terminal-exec` (opcional) | abrir programas no terminal da sua escolha |
 
 Para compilar: `git` e `gettext`; para os testes, `python-pytest`.
 Remover: `sudo pacman -R big-trust-alt` (as preferências ficam em

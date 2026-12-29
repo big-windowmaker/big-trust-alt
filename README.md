@@ -79,12 +79,12 @@ You downloaded a `.exe`, a `.deb` or a script. Big Trust Alt reads the file, say
 Big Trust Alt is not in the BigLinux repositories. Install the package of the [latest release](https://github.com/big-windowmaker/big-trust-alt/releases/latest), on BigLinux, Manjaro or Arch:
 
 ```sh
-address=https://github.com/big-windowmaker/big-trust-alt/releases/download/v0.2.0
-curl -fLO $address/big-trust-alt-0.2.0-1-any.pkg.tar.zst &&
+address=https://github.com/big-windowmaker/big-trust-alt/releases/download/v0.2.1
+curl -fLO $address/big-trust-alt-0.2.1-1-any.pkg.tar.zst &&
 curl -fLO $address/SHA256SUMS &&
 sha256sum -c SHA256SUMS &&
 sudo pacman -Syu &&
-sudo pacman -U big-trust-alt-0.2.0-1-any.pkg.tar.zst
+sudo pacman -U big-trust-alt-0.2.1-1-any.pkg.tar.zst
 ```
 
 ### 🔧 Or build the package

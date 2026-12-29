@@ -17,13 +17,13 @@
   </developer>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.0/docs/screenshots/result.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.1/docs/screenshots/result.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.0/docs/screenshots/warning.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.1/docs/screenshots/warning.png</image>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.0/docs/screenshots/search.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/v0.2.1/docs/screenshots/search.png</image>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
@@ -33,6 +33,9 @@
     <mediatype>application/x-msi</mediatype>
   </provides>
   <releases>
+    <release version="0.2.1" date="2026-12-29">
+      <description><p>The window shrinks to 360 pixels of height, to stay above a docked on-screen keyboard.</p></description>
+    </release>
     <release version="0.2.0" date="2026-12-28">
       <description>
         <p>Safer with unknown files, and in 29 languages.</p>

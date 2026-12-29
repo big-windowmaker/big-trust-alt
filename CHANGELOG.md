@@ -1,6 +1,6 @@
 # Changelog
 
-## Não lançada
+## 0.2.1 - 2026-12-29
 
 - A janela encolhe até 360 px de altura, para caber acima do teclado virtual acoplado em uma tela de 768 linhas.
 
